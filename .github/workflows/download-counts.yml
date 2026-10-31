@@ -26,7 +26,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir stats
-          if git fetch --depth=1 origin stats; then git show FETCH_HEAD:downloads.json > stats/downloads.json; fi
+          # Only a missing branch starts a new history; any other failure stops the run, so it
+          # cannot replace the history with a single day.
+          if git ls-remote --exit-code origin refs/heads/stats > /dev/null; then
+            git fetch --depth=1 origin stats
+            git show FETCH_HEAD:downloads.json > stats/downloads.json
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then echo "::error::Could not look up the stats branch (git ls-remote exited with $status)"; exit 1; fi
+            echo '::warning title=No stats branch::The stats branch is missing, so the download history starts over today. Deleting that branch erases the history.'
+          fi
           node _tools/download-counts.js stats/downloads.json
 
       - name: Save them on the stats branch
@@ -37,4 +46,9 @@ jobs:
           git init -q -b stats
           git add downloads.json
           git -c user.name='github-actions[bot]' -c user.email='41898213+github-actions[bot]@users.noreply.github.com' commit -q -m 'Download counts'
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f "$remote" stats || { echo '::error::Could not push to the stats branch'; exit 1; }
+          # The run only succeeds when the branch on GitHub really holds the new commit.
+          pushed=$(git ls-remote "$remote" refs/heads/stats | cut -f1)
+          if [ "$pushed" != "$(git rev-parse HEAD)" ]; then echo "::error::The stats branch is at '${pushed:-nothing}', not at the new commit $(git rev-parse HEAD)"; exit 1; fi
+          echo "The stats branch is at $pushed"
