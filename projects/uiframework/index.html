@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.6.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.7.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -285,6 +285,24 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.7.0] - 2026-11-28</h2>
+<p>A window can watch actions of Streamer.bot and follow, while it is open, whether each is there and enabled. It
+needs the host block and the settings action of this release, which is 0.3.5 now; <code>MinHostStub</code> stays 0.1.0, and
+with an older settings action every watched action counts as enabled.</p>
+<h3>Added</h3>
+<ul>
+<li><strong><code>Actions(Act(name, id, title), …)</code> on the window, <code>actions</code> in the schema.</strong> The window asks the settings action
+about these actions when it opens and about once a second after that. What the user enables, disables or deletes
+in Streamer.bot shows in the window within a moment; it does not have to be opened again.</li>
+<li><strong>A condition on an action: <code>action:name</code>.</strong> In <code>requires</code>, <code>showWhen</code>, a section&#39;s <code>showWhen</code> and a pill&#39;s
+<code>when</code>: <code>&quot;action:poster&quot;</code> holds while the action is there and enabled, <code>&quot;!action:poster&quot;</code> while it is not,
+<code>&quot;action:poster=off&quot;</code> and <code>&quot;action:poster=missing&quot;</code> tell the two apart. With <code>requires</code> the fields of a page stay
+where they are and are greyed out.</li>
+<li><strong><code>followsAction</code> on a switch.</strong> While the action is disabled or gone, the switch shows off, cannot be changed and
+says why under it. Its own value is kept: nothing counts as changed, and a save writes what the user set.</li>
+<li><strong><code>setsAction</code> on a switch.</strong> The switch shows whether the action is enabled, and a click enables or disables it
+in Streamer.bot at once. It holds no value and is never saved.</li>
+</ul>
 <h2>[2.6.0] - 2026-11-28</h2>
 <p>A window that takes over the values of the version before can leave out what that version shipped in place of a
 value, and the settings action can ask the first of several actions. Declaring <code>AdoptExcept</code> needs the host block
@@ -2601,6 +2619,16 @@ conventions cannot know.</p>
 <td>true: shown, not editable (a status the project writes); <code>readonly</code> is read too (host block: <code>readOnly:</code> on <code>S()</code>)</td>
 </tr>
 <tr>
+<td><code>followsAction</code></td>
+<td>no</td>
+<td>on a switch: the name of an action of Streamer.bot the window watches (<code>Actions</code>, below). While that action is disabled or gone, the switch shows off, cannot be changed and says why in a line under it; its own value is kept, is what a save writes, and shows again once the action is back. See <em>Actions of Streamer.bot</em> below</td>
+</tr>
+<tr>
+<td><code>setsAction</code></td>
+<td>no</td>
+<td>on a switch: the name of a watched action the switch stands for. It shows whether the action is enabled and enables or disables it in Streamer.bot at once, with the click; it holds no value, is never saved and is no change. While the action is gone it cannot be used and says so</td>
+</tr>
+<tr>
 <td><code>twitchOnly</code></td>
 <td>no</td>
 <td>a switch carries a &quot;Twitch only&quot; pill; any other field with a label says &quot;(Twitch only)&quot; in it (a reward&#39;s id, a button)</td>
@@ -3025,6 +3053,10 @@ whatever order the window declares them in (a page of the project&#39;s own with
 <td>the action a version before this window kept its settings in, as Set Argument sub-actions: while nothing has been saved yet, their values come into the window as unsaved changes; see <em>Values from the version before</em> below</td>
 </tr>
 <tr>
+<td><code>Actions(Act(name, id, title), …)</code></td>
+<td>the actions of Streamer.bot the window watches while it is open: a condition asks about one as <code>action:name</code>, and a switch is bound to one with <code>followsAction</code> or <code>setsAction</code>; see <em>Actions of Streamer.bot</em> below</td>
+</tr>
+<tr>
 <td><code>AdoptExcept(values…)</code></td>
 <td>what the old version shipped where the user was to put a value of their own (<code>&quot;&lt;&lt; YOUR_* &gt;&gt;&quot;</code>): <code>Adopt</code> leaves out a value that still reads so</td>
 </tr>
@@ -3290,6 +3322,31 @@ fields that are locked when the window opens, one per line as <code>key|why</cod
 A locked field shows its value (a <code>masked</code> one as dots), a <em>Locked</em> pill and the reason, and is not edited, reset or
 imported, like a <code>readOnly</code> one. In the schema: <code>&quot;lockedFields&quot;: { &quot;tournamentOdds&quot;: &quot;Set by the tournament.&quot; }</code>. A
 message locked either way shows its text on the Messages page with the reason where its chips would be.</p>
+<p><strong>Actions of Streamer.bot.</strong> A project whose actions the user may disable or delete one by one can show that in
+its window. The window names the actions it watches, each by a name of its own, its id in Streamer.bot (a GUID; an
+import keeps it) and what to call it in a text:</p>
+<pre><code class="language-csharp">    .Actions(Act(&quot;poster&quot;, &quot;3f6c1a52-8b0e-4d47-9a61-c2e5d7f04b18&quot;, &quot;My Project Poster&quot;))
+</code></pre>
+<p>While the window is open, the settings action is asked about once a second whether each is there and enabled, so
+the window follows what the user does in Streamer.bot without being opened again.</p>
+<ul>
+<li><strong>A condition</strong> asks about an action as <code>action:name</code>, wherever a condition stands (<code>requires</code>, <code>showWhen</code>, a
+section&#39;s <code>showWhen</code>, a pill&#39;s <code>when</code>), alone or joined with <code>&amp;&amp;</code>: <code>&quot;action:poster&quot;</code> holds while the action is
+there and enabled, <code>&quot;!action:poster&quot;</code> while it is not, and <code>&quot;action:poster=off&quot;</code> and <code>&quot;action:poster=missing&quot;</code>
+tell the two apart. <code>requires: &quot;action:poster&quot;</code> greys a field out and leaves it where it is; a note with
+<code>showWhen: &quot;action:poster=off&quot;</code> says why.</li>
+<li><strong>A switch that follows</strong> (<code>followsAction: &quot;poster&quot;</code>) is for the project&#39;s own &quot;use this&quot; switch: while the action
+is disabled or gone it shows off and cannot be changed, with the reason under it. The value it holds is not
+touched, so nothing counts as changed and a save writes what the user set.</li>
+<li><strong>A switch that sets</strong> (<code>setsAction: &quot;poster&quot;</code>) is the action&#39;s own switch: it shows whether the action is enabled,
+and a click enables or disables it in Streamer.bot at once. It is never saved.</li>
+</ul>
+<p>It needs the settings action of 2.7.0 (stub 0.3.5). With an older one, in the preview and in the pictures for the
+docs nobody tells the window, and every watched action counts as enabled: nothing is greyed out, and a switch that
+sets has nothing to set. The red <strong>i</strong> names a condition on an action the window does not watch, a state that is
+none of <code>on</code>, <code>off</code> and <code>missing</code>, and <code>followsAction</code> or <code>setsAction</code> on what is no switch. In the schema:
+<code>&quot;actions&quot;: [ { &quot;name&quot;: &quot;poster&quot;, &quot;id&quot;: &quot;&lt;guid&gt;&quot;, &quot;title&quot;: &quot;My Project Poster&quot; } ]</code> in the window, and
+<code>&quot;followsAction&quot;: &quot;poster&quot;</code> or <code>&quot;setsAction&quot;: &quot;poster&quot;</code> on the setting.</p>
 <p><strong>A secret in a global.</strong> <code>S(&quot;botToken&quot;, &quot;&quot;, masked: true, global: &quot;MyProject_botToken&quot;)</code> keeps the value in a
 persisted global of Streamer.bot, where the project&#39;s other actions read it, and out of the settings file, so an
 exported settings file carries no secret. The settings action reads the global when the window opens and writes

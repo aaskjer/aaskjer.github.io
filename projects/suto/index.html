@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/suto/">
-  <meta property="og:title" content="Suggestions To  •  v2.1.0">
+  <meta property="og:title" content="Suggestions To  •  v2.2.0">
   <meta property="og:description" content="Chat suggestions from Twitch, YouTube and Kick, straight to your Discord, Stoat or GameVox server. A free Streamer.bot import.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/suto.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.1.0">
+  <meta name="twitter:data1" content="v2.2.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.1.0","made":"1.0.7","min":"1.0.4","actions":5,"code":5,"commands":["!suggestion","!vorschlag"],"words":[],"timers":0,"sites":["discord.com","gamevox.com","github.com","raw.githubusercontent.com","stoat.chat"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.2.0","made":"1.0.7","min":"1.0.4","actions":5,"code":5,"commands":["!suggestion","!vorschlag"],"words":[],"timers":0,"sites":["discord.com","gamevox.com","github.com","raw.githubusercontent.com","stoat.chat"],"updateCheck":false}</script>
 </head>
-<body data-repo="SuTo" data-files="Import-String.md|README.md|Setup-Guide.md" data-release="v2.1.0">
+<body data-repo="SuTo" data-files="Import-String.md|README.md|Setup-Guide.md" data-release="v2.2.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -243,7 +243,9 @@ belong to their respective owners.</p>
 <li><strong>GameVox webhooks only reach cloud-hosted GameVox servers.</strong> A self-hosted server answers with &quot;not found&quot;.</li>
 <li><strong>The commands</strong> are in Streamer.bot&#39;s <strong>Commands</strong> tab, group <strong>[SuTo] Suggestions To</strong>: one per server, all three on <code>!suggestion</code> and <code>!vorschlag</code>. Change the command words, cooldowns and permissions there, the same for all three. Streamer.bot switches them off with every import; enable the ones you use again after an update.</li>
 <li><strong>Leave the actions as they are.</strong> The <strong>No Touchy!</strong> group looks up Kick avatars and runs the code, and <strong>[SuTo] Settings Host</strong> answers the settings window: do not delete or disable it, the window does not open without it. Nothing in them is a setting.</li>
-<li><strong>A server&#39;s action that is disabled or deleted</strong> cannot post. The window shows it: the server&#39;s page is locked, and its pill in the header reads <strong>action off</strong> or <strong>action missing</strong>. Enable the action again, or import SuTo again.</li>
+<li><strong>A server&#39;s action that is disabled or deleted</strong> cannot post. The window shows it within a moment, also while it is open: the server&#39;s page is greyed out, the switch at its top shows off and says why, and its pill in the header reads <strong>action off</strong> or <strong>action missing</strong>. Enable the action again, or import SuTo again; the page is back as you had it, and your settings are not touched.</li>
+</ul>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/screenshots/stoat-action-off.png" alt="The Stoat page of the settings window while the action for Stoat is disabled: every field is greyed out, the switch Post suggestions to Stoat shows off with the reason under it, and the pill in the header reads Stoat: action off" width="720"></p><ul>
 <li><strong>Something not posting?</strong> The <strong>Log</strong> page of the window shows what SuTo wrote into Streamer.bot&#39;s log: lines starting with <code>[SuTo/Discord]</code>, <code>[SuTo/Stoat]</code> or <code>[SuTo/GameVox]</code> say why. <a href="#when-nothing-arrives">When nothing arrives</a> lists the usual ones.</li>
 </ul>
 <hr>
@@ -498,7 +500,7 @@ belong to their respective owners.</p>
 <td>The server&#39;s command is off in Streamer.bot&#39;s <strong>Commands</strong> tab, as it is after every import. Right-click it → <strong>Enabled</strong>.</td>
 </tr>
 <tr>
-<td>nothing at all, and the server&#39;s page in the window is locked</td>
+<td>nothing at all, and the server&#39;s page in the window is greyed out</td>
 <td>The server&#39;s action is disabled or deleted in Streamer.bot. The pill in the window&#39;s header says which. Enable it, or import SuTo again.</td>
 </tr>
 <tr>
@@ -569,14 +571,32 @@ belong to their respective owners.</p>
 </tr>
 <tr>
 <td><code>UIFramework\lib\&lt;version&gt;\UIFramework.dll</code></td>
-<td>The window itself, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a> 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens and offers the update when an older one is there.</td>
+<td>The window itself, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a> 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens and offers the update when an older one is there.</td>
 </tr>
 </tbody></table>
 </div>
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/SuTo/releases">releases on GitHub</a>.</p><h2>v2.1.0 — SuTo v2.1.0: a fixed picture per platform, on every server</h2><p class="release__date">November 28, 2026</p><h3>🖼️ A fixed picture per platform, on every server</h3>
+        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/SuTo/releases">releases on GitHub</a>.</p><h2>v2.2.0 — SuTo v2.2.0: the window follows your actions, live</h2><p class="release__date">November 28, 2026</p><h3>🔌 The window follows your actions, live</h3>
+<p>Disable or delete one of SuTo&#39;s actions in Streamer.bot, and the settings window shows it within a moment, also while it is open.</p>
+<h4>New</h4>
+<ul>
+<li><strong>A server&#39;s page is greyed out while its action cannot post.</strong> Nothing disappears: every switch, box and button stays where it is, greyed out. The switch at the top, <em>Post suggestions to …</em>, shows off and says why underneath: the action is disabled in Streamer.bot, or it is not there.</li>
+<li><strong>It follows live.</strong> Enable the action again and the page is back, the switch as you had set it. No need to open the settings again.</li>
+<li><strong>The pill in the header</strong> reads <em>action off</em> or <em>action missing</em> for that server.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li>Your settings are not touched by any of this: a page that is greyed out keeps its values, and nothing counts as an unsaved change.</li>
+<li>The page of such a server is no longer shown as locked text, as in 2.1.0.</li>
+</ul>
+<h3>🔄 Updating from 2.1.0</h3>
+<p>Import the new version over the old one. Streamer.bot switches the three commands off with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.</p>
+<h2>v2.1.0 — SuTo v2.1.0: a fixed picture per platform, on every server</h2><p class="release__date">November 28, 2026</p><h3>🖼️ A fixed picture per platform, on every server</h3>
 <p>Discord and GameVox get what only Stoat had: a picture of your choice in place of the viewer&#39;s avatar.</p>
 <h4>New</h4>
 <ul>
