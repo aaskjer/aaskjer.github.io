@@ -7,7 +7,8 @@
  * _tools/update-pages.js keeps the line "version: …, stars: …, downloads: …,"
  * of every project with a page current, so leave it on one line.
  * Public repositories that are not listed here appear on their own under
- * "More on GitHub".
+ * "More on GitHub", as long as they have to do with Streamer.bot: a topic
+ * like "streamerbot", or Streamer.bot in the name or the About text.
  *
  *   repo       repository name on GitHub (required)
  *   streamerbot  the oldest Streamer.bot the project runs in, e.g. '1.0.7': in anything older its C# code

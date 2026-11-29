@@ -20,6 +20,12 @@
   // this site and the profile README are repositories too
   const NOT_PROJECTS = new Set([`${user}.github.io`, user].map(name => name.toLowerCase()));
   const PLATFORM_TOPICS = { twitch: 'Twitch', youtube: 'YouTube', kick: 'Kick', discord: 'Discord', stoat: 'Stoat', gamevox: 'GameVox', obs: 'OBS' };
+  // A repository that is not in projects.js joins "More on GitHub" only when it has to do with
+  // Streamer.bot: a topic like "streamerbot" or "streamer-bot", or Streamer.bot in its name or
+  // About text ("Streamer.bot", "StreamerBot", "streamer bot"). The others (a BetterDiscord plugin,
+  // say) stay out of the lists and the numbers.
+  const isStreamerBot = l => (l.topics || []).some(t => t.replace(/-/g, '').includes('streamerbot'))
+    || /streamer[\s._-]?bot/i.test(`${l.name} ${l.description || ''}`);
 
   const $ = sel => document.querySelector(sel);
   const repoUrl = repo => `https://github.com/${user}/${encodeURIComponent(repo)}`;
@@ -730,7 +736,7 @@
 
     const known = new Set(projects.map(p => p.repo.toLowerCase()));
     extras = live
-      .filter(l => !known.has(l.name.toLowerCase()))
+      .filter(l => !known.has(l.name.toLowerCase()) && isStreamerBot(l))
       .sort((a, b) => b.pushed.localeCompare(a.pushed))
       .map(l => ({
         repo: l.name,
