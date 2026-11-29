@@ -33,7 +33,7 @@
   <script src="../../assets/js/search.js" defer></script>
   <script type="application/json" id="import-facts">{"version":"4.0.1","made":"1.0.7","min":"1.0.7","actions":21,"code":21,"commands":["!Permit","!EndPermit","!Vote","!EndVoting","!CheckLink","!AMAdd","!AMList","!AMRemove","!EGAdd","!EGList","!EGRemove","!EUAdd","!EUList","!EURemove","!KWAdd","!KWList","!KWRemove","!TLDAdd","!TLDList","!TLDRemove","!VEGAdd","!VEGList","!VEGRemove","!VEUAdd","!VEUList","!VEURemove","!WLAdd","!WLList","!WLRemove","!bwadd","!bwlist","!bwremove","!tsUndo","!AntiRaid","!FollowWave","!nuke","!HateRaid"],"words":[],"timers":1,"sites":["discord.com","gamevox.com","iana.org","ipqualityscore.com","ntfy.sh","raw.githubusercontent.com","stoat.chat","twitch.tv","twitchsentry.workers.dev","virustotal.com"],"updateCheck":true}</script>
 </head>
-<body data-repo="TwitchSentry" data-files="FAQ.md|Manual.md|README.md|Utilities/Comparison.md|Utilities/Import-String.md" data-release="v4.1.0-beta.2">
+<body data-repo="TwitchSentry" data-files="FAQ.md|Manual.md|README.md|Utilities/Comparison.md|Utilities/Import-String.md" data-release="v4.1.0-beta.3">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -141,7 +141,8 @@ ban or restriction. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/M
 <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#check-link">Check Link</a> scans URLs with VirusTotal and IPQualityScore.
 <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#voting">Voting</a> lets chat vote someone out, never anyone above VIP.</li>
 <li>↩️ <strong>Undo for every module.</strong> <code>!tsundo</code> takes back the last action, whichever module took it. Action, spam,
-clean-chat and status logs show what happened and why.</li>
+clean-chat and status logs show what happened and why, and the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#user-history">User History</a> keeps
+what was done to each viewer, by TwitchSentry and by your moderators.</li>
 <li>🎛️ <strong>Control from anywhere.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#deck-buttons">Deck Buttons</a> on a Stream Deck, a Streamer.bot Deck or
 the OBS dock switch profiles and modules. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#notifications">Notifications</a> go to Discord, Stoat or
 GameVox webhooks, ntfy or Windows, with a summary when the stream ends. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#offline-protection">Offline Protection</a>
@@ -335,6 +336,38 @@ to put on a key under <em>Switch From A Deck</em>.</p>
 <img loading="lazy" width="926" alt="General Settings" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/general-settings.png" /><p>Behaviour shared by every module: whether to speak through your bot account, whether to reply in chat, and whether a message may refer to a viewer by <a href="#speaking-of-a-viewer-by-their-pronouns">their pronouns</a>.</p>
 <p><strong>Default Action</strong> is what the Message Filter, the Link Filter and Spam Scoring do with a message that breaks a rule: delete it, time the viewer out for <em>Timeout Duration</em>, or ban them. It is one choice for all three; Raid Protection has its own, on its Detection tab.</p>
 <p>Then the <strong>exemptions</strong> — followers, subscribers, VIPs, named viewers and Streamer.bot groups — which apply to the six modules that take action on a message (followers are read from Twitch when Streamer.bot starts and kept in <code>Cache/followers.txt</code>; a new follow counts the moment it arrives unless Follow Wave Protection takes the account for a bot, and an unfollow drops out at the next start), and <strong>test mode</strong>&#39;s duration and wording. The whitelist and <strong>Always Allowed</strong> are on the <a href="#link-filter">Link Filter</a> page.</p>
+<h3>User lists as Streamer.bot groups</h3>
+<p>Four user lists are also kept as groups in Streamer.bot (Settings &gt; Groups), where your other actions can read them:</p>
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>Streamer.bot group</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>General Settings → Exemptions: &#39;Exclude Single Users&#39;</td>
+<td><code>TwitchSentry Excluded</code></td>
+</tr>
+<tr>
+<td>General Settings → Exemptions: &#39;Trusted Users&#39;</td>
+<td><code>TwitchSentry Trusted</code></td>
+</tr>
+<tr>
+<td>Raid Protection → Raid Window: &#39;Trusted Raiders&#39;</td>
+<td><code>TwitchSentry Trusted Raiders</code></td>
+</tr>
+<tr>
+<td>Voting → Exemptions: &#39;Excluded Users&#39;</td>
+<td><code>TwitchSentry Vote Excluded</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>The list decides.</strong> A name added to or removed from a list, in the window or with a chat command, is added to or removed from its group. Nothing travels the other way on its own.</li>
+<li><strong>A group changed in Streamer.bot is asked about.</strong> The next time the settings window opens it shows what differs and lets you choose per list: keep TwitchSentry&#39;s list (the group is made to match) or take the group&#39;s list (the list is changed and saved). Left undecided, nothing changes and the question comes back.</li>
+<li><strong>A lost settings file empties nothing.</strong> While <code>configs.json</code> is missing or does not hold a list, the modules go by the group instead, and the window offers the group&#39;s names back.</li>
+<li><strong>Streamer.bot only takes viewers it has already seen</strong> into a group. A name it does not know yet stays on the list, counts there as always, and joins the group once that viewer has been in your chat.</li>
+</ul>
 <h3>Chat Bot badge (optional)</h3>
 <p>Twitch gives its <strong>Chat Bot</strong> badge to messages a bot account posts through a Twitch application, never to the broadcaster&#39;s own account and never to a message posted the usual way. With an application of your own, every chat message a module writes goes out that way: the same bot account, the same words, with the badge beside the name. They all go through one action, <strong>Chat</strong>. If Twitch refuses, the message still goes out as before, only without the badge, and the Status Log says why; a setup Twitch keeps refusing is left alone for ten minutes, or until you save the settings, so it never slows the chat down. <em>Send As Action</em> does not come along: Twitch&#39;s API takes plain text, so a message with the badge is never in italics.</p>
 <p>You need a second Twitch account as your bot, signed in to Streamer.bot as its bot account, and that account has to be a moderator in your channel (<code>/mod &lt;bot name&gt;</code>).</p>
@@ -1203,6 +1236,33 @@ particular (an escalation notice, say) always takes the third form.</li>
 <h2>Action Log</h2>
 <img loading="lazy" width="926" alt="Action Log" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/action-log.png" /><p>Every action involving a viewer on the day picked at the top, filterable by module and by result, with the raw line underneath. This is the page for <em>what happened</em>. Each module brings its own columns, and <strong>Details</strong> holds whatever a line says that has no column of its own, such as the changes of a Word Filter sync. A removed message has a <strong>Message</strong> column, so you can judge the removal without opening another page.</p>
 <p>Each day starts a new <code>action-log.txt</code> at midnight, and so does every other log in the <code>Logs</code> folder except the Clean Chat Log. The day before is moved aside in the same folder as <code>action-log-2026-11-24.txt</code> and so on, and nothing is deleted; the day list at the top of the page reads them, newest first, the way the Status Log picks a day of the Streamer.bot log. The Home counters still count the older days, the stream summary reads every day a stream ran through, and the Spam Learner&#39;s History Lines reach back into them, so a new day does not start its memory from nothing.</p>
+<h2>User History</h2>
+<img loading="lazy" width="926" alt="User History" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/user-history.png" /><p>What was done to each viewer, kept for good: every ban, timeout, deleted message, warning, restriction and unban, whether TwitchSentry did it or one of your moderators. The Action Log tells you what happened on a day; this page tells you what has happened to a person.</p>
+<ul>
+<li><strong>Nothing is removed.</strong> An entry that no longer stands is marked instead: <em>Lifted</em> once the viewer was unbanned (and by whom), <em>Expired</em> once a timeout ran out, <em>Acknowledged</em> once a warning was confirmed, <em>Invalid</em> when you set it aside yourself.</li>
+<li><strong>Two columns can be changed, and a change is saved at once.</strong> Untick <strong>Counts</strong> for an entry that was a mistake, and write into <strong>Note</strong> what a later reader should know. The entry itself stays as it was written.</li>
+<li><strong>Reset Viewer...</strong> sets the picked viewer back to 0, for someone who has earned a fresh start. Nothing is deleted: their entries move to <code>Settings/user-history.bak</code> and stay there, the list keeps a line saying when it happened and how many entries moved, and their Streamer.bot user variables count from 0 again.</li>
+<li><strong>The history follows the viewer&#39;s ID</strong>, so it stays with them through a change of name. Each time the stream goes live the names are compared with Twitch; the list then shows who used to be called what, and how often they have renamed. Search finds a viewer under an earlier name too.</li>
+<li><strong>TwitchSentry&#39;s own actions</strong> carry the module that took them. What a moderator did carries the moderator&#39;s name, as far as Twitch reports it; for a deleted message Twitch names nobody.</li>
+</ul>
+<p><strong>Recording.</strong> &#39;Keep A User History&#39; writes each action into <code>Settings/user-history.jsonl</code> the moment it happens. &#39;Write To Streamer.bot User Variables&#39; copies the history into each viewer&#39;s user variables, where Streamer.bot shows it and your other actions can read it:</p>
+<table>
+<thead>
+<tr>
+<th>User variable</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ts_bans</code>, <code>ts_timeouts</code>, <code>ts_deletes</code>, <code>ts_warns</code></td>
+<td>How many of each still count: an entry marked <em>Invalid</em> does not, a lifted or expired one does.</td>
+</tr>
+<tr>
+<td><code>ts_history</code></td>
+<td>The entries as JSON: when (to the minute), what, by whom, the module, the seconds, the reason and the mark, plus the earlier names. No message text.</td>
+</tr>
+</tbody></table>
+<p>The copy is made once TwitchSentry has taken no action for half a minute and stops again the moment it acts, so a bot wave is never slowed down by it. Accounts that were treated alike in the same minute are written in one call, which is why even a wave of hundreds takes a few seconds.</p>
 <h2>Status Log</h2>
 <img loading="lazy" width="926" alt="Status Log" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/status-log.png" /><p>What TwitchSentry has been saying about <em>itself</em>, pulled out of the Streamer.bot log: an API key still on its placeholder, a download that failed, an action Twitch refused. None of that is announced in chat, so this is the page to open when something quietly did not happen. Streamer.bot starts a new log file at midnight; the day list at the top picks which one to read.</p>
 <h2>Spam Log</h2>
@@ -1894,7 +1954,7 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <p>Cleanup of rules and suggestions that no longer turn up in recent violations. With <strong>Decay Enabled</strong> on, suggestions are always cleaned up, active rules in <code>spam.json</code> only while <strong>Auto Promote Trusted Rules</strong> is on as well, and never a rule the spam feed brought or TwitchSentry shipped. Entries starting with <code>!</code> are protected too, while <strong>Protect Manual Rules</strong> is on (the default).</p>
 <hr>
 <p><strong>Q: Where can I see what was removed?</strong></p>
-<p>Under Results: the <strong>Action Log</strong> shows each action with the message it was taken on, and the <strong>Spam Log</strong> lists every message the Spam Filter and the Link Filter removed; <strong>Clean Chat Log</strong> is the sample of normal chat the learner compares against. Every log page has a day list at the top, and the two message logs have search and a per-account filter.</p>
+<p>Under Results: the <strong>Action Log</strong> shows each action with the message it was taken on, and the <strong>Spam Log</strong> lists every message the Spam Filter and the Link Filter removed; <strong>Clean Chat Log</strong> is the sample of normal chat the learner compares against. Every log page has a day list at the top, and the two message logs have search and a per-account filter. The <strong>User History</strong> is the view per person rather than per day: every ban, timeout, deleted message and warning a viewer ever got, from TwitchSentry and from your moderators.</p>
 <hr>
 <p><strong>Q: Where did yesterday&#39;s log go?</strong></p>
 <p>Each day starts a new <code>action-log.txt</code> and <code>spam-log.txt</code> at midnight. The day before is moved aside in the same <code>Logs</code> folder as <code>action-log-2026-11-24.txt</code> / <code>spam-log-2026-11-24.txt</code> and so on, and the day list at the top of each log page reads them. Nothing is deleted, so you can remove old days by hand whenever you like.</p>
@@ -2064,7 +2124,35 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/TwitchSentry/releases">releases on GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.2 — (TESTERS NEEDED) Live spam feed, held links and stream summary</h2><p class="release__date">November 27, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
+        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/TwitchSentry/releases">releases on GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.3 — (TESTERS NEEDED) User History and user lists as Streamer.bot groups</h2><p class="release__date">November 28, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
+<hr>
+<h5>⚠️ Older versions</h5>
+<ul>
+<li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
+</ul>
+<h5>⚠️ Import again</h5>
+<ul>
+<li>This release has a new action, <code>[TS] - User History</code>, with eleven triggers. Import <code>TwitchSentry-pre-release.sb</code> again; replacing the scripts alone is not enough.</li>
+</ul>
+<h5>✨ Added</h5>
+<ul>
+<li>User History: a new page under Results. Every ban, timeout, deleted message, warning, restriction and unban is kept per viewer, by TwitchSentry and by your moderators, in <code>Settings/user-history.jsonl</code>.<ul>
+<li>Nothing is removed: an entry is marked Lifted, Expired, Acknowledged or, by hand, Invalid. &#39;Counts&#39; and &#39;Note&#39; can be changed in the list and are saved at once.</li>
+<li>User History → Viewers: &#39;Reset Viewer...&#39; sets a viewer back to 0. Their entries move to <code>Settings/user-history.bak</code> and stay there, the list notes when, and their user variables count from 0 again.</li>
+<li>The history follows the viewer&#39;s ID; names are compared with Twitch each time the stream goes live, and earlier names stay searchable.</li>
+<li>User History → Recording: &#39;Write To Streamer.bot User Variables&#39; (on) copies it into <code>ts_bans</code>, <code>ts_timeouts</code>, <code>ts_deletes</code>, <code>ts_warns</code> and <code>ts_history</code>, where Streamer.bot shows it and your other actions can read it. The copy is made once TwitchSentry has taken no action for half a minute.</li>
+<li>User History → Recording: &#39;Keep A User History&#39; (on) switches the recording off altogether; what is already written stays.</li>
+</ul>
+</li>
+<li>User lists as Streamer.bot groups: &#39;Exclude Single Users&#39;, &#39;Trusted Users&#39;, &#39;Trusted Raiders&#39; and Voting&#39;s &#39;Excluded Users&#39; are also kept as the groups <code>TwitchSentry Excluded</code>, <code>TwitchSentry Trusted</code>, <code>TwitchSentry Trusted Raiders</code> and <code>TwitchSentry Vote Excluded</code>, for your other actions to read.<ul>
+<li>The list decides: a name added or removed in the window or by chat command is added to or removed from its group, never the other way round.</li>
+<li>A group changed in Streamer.bot is asked about when the settings window opens: keep the list or take the group&#39;s, per list.</li>
+<li>While <code>configs.json</code> is missing or does not hold a list, the modules go by the group, and the window offers its names back.</li>
+<li>Streamer.bot only takes viewers it has already seen into a group; other names wait and are tried again.</li>
+</ul>
+</li>
+</ul>
+<h2 data-prerelease>v4.1.0-beta.2 — (TESTERS NEEDED) Live spam feed, held links and stream summary</h2><p class="release__date">November 27, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
 <h5>⚠️ Older versions</h5>
 <ul>

@@ -5,9 +5,46 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-11-28T14:54:48Z</updated>
+  <updated>2026-11-28T23:38:25Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>TwitchSentry v4.1.0-beta.3: (TESTERS NEEDED) User History and user lists as Streamer.bot groups (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3"/>
+    <id>https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3</id>
+    <published>2026-11-28T23:38:25Z</published>
+    <updated>2026-11-28T23:38:25Z</updated>
+    <category term="TwitchSentry" label="TwitchSentry"/>
+    <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
+&lt;hr&gt;
+&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;⚠️ Import again&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;This release has a new action, &lt;code&gt;[TS] - User History&lt;/code&gt;, with eleven triggers. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;✨ Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;User History: a new page under Results. Every ban, timeout, deleted message, warning, restriction and unban is kept per viewer, by TwitchSentry and by your moderators, in &lt;code&gt;Settings/user-history.jsonl&lt;/code&gt;.&lt;ul&gt;
+&lt;li&gt;Nothing is removed: an entry is marked Lifted, Expired, Acknowledged or, by hand, Invalid. &amp;#39;Counts&amp;#39; and &amp;#39;Note&amp;#39; can be changed in the list and are saved at once.&lt;/li&gt;
+&lt;li&gt;User History → Viewers: &amp;#39;Reset Viewer...&amp;#39; sets a viewer back to 0. Their entries move to &lt;code&gt;Settings/user-history.bak&lt;/code&gt; and stay there, the list notes when, and their user variables count from 0 again.&lt;/li&gt;
+&lt;li&gt;The history follows the viewer&amp;#39;s ID; names are compared with Twitch each time the stream goes live, and earlier names stay searchable.&lt;/li&gt;
+&lt;li&gt;User History → Recording: &amp;#39;Write To Streamer.bot User Variables&amp;#39; (on) copies it into &lt;code&gt;ts_bans&lt;/code&gt;, &lt;code&gt;ts_timeouts&lt;/code&gt;, &lt;code&gt;ts_deletes&lt;/code&gt;, &lt;code&gt;ts_warns&lt;/code&gt; and &lt;code&gt;ts_history&lt;/code&gt;, where Streamer.bot shows it and your other actions can read it. The copy is made once TwitchSentry has taken no action for half a minute.&lt;/li&gt;
+&lt;li&gt;User History → Recording: &amp;#39;Keep A User History&amp;#39; (on) switches the recording off altogether; what is already written stays.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;User lists as Streamer.bot groups: &amp;#39;Exclude Single Users&amp;#39;, &amp;#39;Trusted Users&amp;#39;, &amp;#39;Trusted Raiders&amp;#39; and Voting&amp;#39;s &amp;#39;Excluded Users&amp;#39; are also kept as the groups &lt;code&gt;TwitchSentry Excluded&lt;/code&gt;, &lt;code&gt;TwitchSentry Trusted&lt;/code&gt;, &lt;code&gt;TwitchSentry Trusted Raiders&lt;/code&gt; and &lt;code&gt;TwitchSentry Vote Excluded&lt;/code&gt;, for your other actions to read.&lt;ul&gt;
+&lt;li&gt;The list decides: a name added or removed in the window or by chat command is added to or removed from its group, never the other way round.&lt;/li&gt;
+&lt;li&gt;A group changed in Streamer.bot is asked about when the settings window opens: keep the list or take the group&amp;#39;s, per list.&lt;/li&gt;
+&lt;li&gt;While &lt;code&gt;configs.json&lt;/code&gt; is missing or does not hold a list, the modules go by the group, and the window offers its names back.&lt;/li&gt;
+&lt;li&gt;Streamer.bot only takes viewers it has already seen into a group; other names wait and are tried again.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3&quot;&gt;Download v4.1.0-beta.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Suggestions To v2.2.0: SuTo v2.2.0: the window follows your actions, live</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.2.0"/>
@@ -1675,33 +1712,5 @@ at a time; two at once could read the same balance and lose one of the two chang
 number is kept across restarts (it is not drawn anew at every start).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.2&quot;&gt;Download v2.3.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/high-low-game/&quot;&gt;High-Low Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Slot Machine Game v16.4.2: The update question says when to restart Streamer.bot</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.2"/>
-    <id>https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.2</id>
-    <published>2026-11-12T20:15:18Z</published>
-    <updated>2026-11-12T20:15:18Z</updated>
-    <category term="Slot-Machine-Game" label="Slot Machine Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The update question says when Streamer.bot needs a restart.&lt;/strong&gt; A newer UIFramework can be used at once only
-while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
-of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
-as before until then.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Closing the update question means &amp;quot;not now&amp;quot;.&lt;/strong&gt; &lt;em&gt;Yes&lt;/em&gt; takes the new UIFramework, &lt;em&gt;No&lt;/em&gt; skips that version, and
-&lt;em&gt;Cancel&lt;/em&gt;, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A skipped version is skipped in every game.&lt;/strong&gt; It is kept once, in &lt;code&gt;UIFramework\loader.json&lt;/code&gt; beside
-Streamer.bot, and so is &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;. What a game&amp;#39;s &lt;code&gt;uiframework.layout.json&lt;/code&gt; holds is still read.&lt;/li&gt;
-&lt;li&gt;The settings action is 0.3.1, the host block UIFramework 1.9.0&amp;#39;s. Nothing in your settings changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A download GitHub does not deliver is tried three times&lt;/strong&gt; before the settings action gives up.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;No answer from the game shows as no answer.&lt;/strong&gt; A Try button said &amp;quot;done&amp;quot; and a table showed as empty when the
-game action did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A late answer is not taken for the next one.&lt;/strong&gt; Every request to the game has a variable of its own.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.2&quot;&gt;Download v16.4.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/slot-machine-game/&quot;&gt;Slot Machine Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>
