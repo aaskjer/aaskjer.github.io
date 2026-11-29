@@ -415,7 +415,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!blackjack', '!bjduel', '!house', '!stats'] }],
       },
-      version: 'v17.5.4', stars: 2, downloads: 162,
+      version: 'v17.5.4', stars: 2, downloads: 163,
     },
     {
       repo: 'Classic-Chat-Gamble',
