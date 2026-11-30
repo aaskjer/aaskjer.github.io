@@ -106,7 +106,7 @@ window.SITE = {
         blocks: [{ features: true }],
         aside: [{ label: 'A few of its chat commands', commands: ['!Permit', '!CheckLink', '!Vote', '!AntiRaid', '!nuke'] }],
       },
-      version: 'v4.0.1', stars: 7, downloads: 139,
+      version: 'v4.0.1', stars: 8, downloads: 139,
     },
     {
       repo: 'Better-Stream-Announcements',
