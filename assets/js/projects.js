@@ -216,7 +216,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v2.0.0', stars: 0, downloads: 149,
+      version: 'v2.0.0', stars: 0, downloads: 150,
     },
     {
       repo: 'SuTo',
@@ -313,7 +313,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Marked in the message', list: ['🆕 New', '🔥 Ends soon', '📉 Lowest price ever', '🚫 Not in your country'] }],
       },
-      version: 'v2.1.1', stars: 0, downloads: 10,
+      version: 'v2.1.1', stars: 0, downloads: 14,
     },
     {
       repo: 'ChatCalendar',
@@ -613,7 +613,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Rhyme', '!RhymeBattle'] }],
       },
-      version: 'v2.4.2', stars: 1, downloads: 15,
+      version: 'v2.4.2', stars: 1, downloads: 16,
     },
     {
       repo: 'High-Low-Game',
