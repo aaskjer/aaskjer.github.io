@@ -5,9 +5,52 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-11-28T23:38:25Z</updated>
+  <updated>2026-12-03T22:44:06Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v2.8.0: UIFramework v2.8.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0</id>
+    <published>2026-12-03T22:44:06Z</published>
+    <updated>2026-12-03T22:44:06Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The customise mode moves a whole section and sets sections side by side, and the names given in it are kept as a
+language of the user&amp;#39;s own. All of it comes with the DLL: the host block and the settings action stay as they are
+(0.3.5), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A section moves as a whole.&lt;/strong&gt; In the customise mode every heading has a handle: dragged, it takes the section
+along with all its fields. Dropped on the top or bottom half of another section it lands above or below it, on a
+page in the rail it moves to the end of that page. The heading&amp;#39;s menu has &lt;em&gt;Rename&lt;/em&gt;, &lt;em&gt;Move to page&lt;/em&gt;, &lt;em&gt;Move up&lt;/em&gt;,
+&lt;em&gt;Move down&lt;/em&gt; and &lt;em&gt;Reset this section&lt;/em&gt;, and Alt+Up and Alt+Down move the section from the keyboard. The fields
+before a page&amp;#39;s first heading stay on top.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sections side by side.&lt;/strong&gt; A section dropped on the left or right edge of another stands beside it, the two in
+columns of the same width; &lt;em&gt;Beside the section above&lt;/em&gt; and &lt;em&gt;On a line of its own&lt;/em&gt; in the heading&amp;#39;s menu do it
+without the mouse. Beside another section two numbers share a line instead of three and a switch has a line to
+itself. A window too narrow for the columns shows the sections under each other until there is room. The layout
+file keeps it as &lt;code&gt;sections.&amp;lt;page&amp;gt;.&amp;lt;name&amp;gt;.row&lt;/code&gt;; a locked window draws its sections as declared.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A language of the user&amp;#39;s own.&lt;/strong&gt; A name given in the customise mode (a field&amp;#39;s label, a section&amp;#39;s heading, the
+title of a page or of a group of pages) goes into &lt;code&gt;uiframework.lang.&amp;lt;name&amp;gt;.json&lt;/code&gt; next to the layout file. With
+the first name the window asks what the language should be called and switches to it. The language picker lists
+it under the others, and a right-click on the picker has &lt;em&gt;New language&lt;/em&gt;, &lt;em&gt;Rename this language&lt;/em&gt;, &lt;em&gt;Open its file&lt;/em&gt;
+and &lt;em&gt;Delete this language&lt;/em&gt;. The file has the shape of a conventions language file and is laid over the language
+the window was in; the layout file names it as &lt;code&gt;own:&amp;lt;name&amp;gt;&lt;/code&gt;. With another language picked the declared names show
+again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rename by a double click or F2&lt;/strong&gt;, on a field, a section&amp;#39;s heading and a page in the rail.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;sections&lt;/code&gt; and &lt;code&gt;groups&lt;/code&gt; in a language file&lt;/strong&gt;: a section&amp;#39;s heading by the name the project declares, ahead of
+&lt;code&gt;texts&lt;/code&gt;, and the heading of a group of pages by its id.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A name given in the customise mode no longer goes into the layout file&lt;/strong&gt;, except in a window whose project
+names its language (&lt;code&gt;InLanguage&lt;/code&gt;), which offers no other. Names a layout file holds from before still apply, on
+top of any language; what is renamed again loses its old name there. &lt;em&gt;Reset layout&lt;/em&gt; leaves the names in a
+language of the user&amp;#39;s own alone, and takes back the lines the sections share with the rest.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4890200c9d4603195a975bf9035b22dd532c00960959d8671674a6793353c096&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0&quot;&gt;Download v2.8.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>TwitchSentry v4.1.0-beta.3: (TESTERS NEEDED) User History and user lists as Streamer.bot groups (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3"/>
@@ -1280,373 +1323,6 @@ leaves a running one alone that needs a newer settings action. A download that b
 too.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.4&quot;&gt;Download v17.5.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.0.0: UIFramework v2.0.0</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.0.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.0.0</id>
-    <published>2026-11-15T00:50:14Z</published>
-    <updated>2026-11-15T00:50:14Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The window comes in French and Brazilian Portuguese, a path field opens Windows&amp;#39; file dialog, and a group field
-suggests Streamer.bot&amp;#39;s groups. 2.0.0 starts the v2 line: its &lt;code&gt;latest.json&lt;/code&gt; is &lt;code&gt;lib/v2/latest.json&lt;/code&gt;, which settings
-action 0.3.2 reads. A project gets 2.0.0 offered once it ships stub 0.3.2 and its host block; one on an older stub
-reads &lt;code&gt;lib/v1/latest.json&lt;/code&gt;, stays on 1.9.0 and uses 2.0.0 only when another project has installed it. Nothing was
-removed: the window still works with every settings action from stub 0.1.0 on (&lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0).&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;French and Brazilian Portuguese.&lt;/strong&gt; &lt;code&gt;fr.json&lt;/code&gt; and &lt;code&gt;pt-BR.json&lt;/code&gt; carry every page, key, placeholder, text and
-window text, translated from the revised English and read a second time; no native speaker has read them yet. The
-language picker takes the width of its longest name now, at least the 110 px it had and at most 220, so &amp;quot;Português
-(Brasil)&amp;quot; is no longer cut off. A test holds every language file the DLL carries to English&amp;#39;s entries and
-placeholders.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&amp;quot;Fix a translation&amp;quot;, an issue form for the window&amp;#39;s texts in any language.&lt;/strong&gt; It asks for the language, what the
-window says now and what it should say. It links the new section &lt;em&gt;Proofreading a language&lt;/em&gt; in
-&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Conventions.md#proofreading-a-language&quot;&gt;docs/Conventions.md&lt;/a&gt;, which shows how to try a wording first in a
-&lt;code&gt;UIFramework\lang\&amp;lt;code&amp;gt;.json&lt;/code&gt; beside Streamer.bot.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A &lt;code&gt;path&lt;/code&gt; field has a button for Windows&amp;#39; file or folder dialog.&lt;/strong&gt; &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md&quot;&gt;docs/Schema.md&lt;/a&gt; promised &amp;quot;a
-folder/file dialog&amp;quot;, but the field was a text box with a button that only opened the folder in Explorer. The new
-button opens a file dialog when the value or the default names a file (it has an extension, or a file of that name
-exists), otherwise a folder dialog. The dialog starts where the value points, or where the default points while
-the value is empty; a relative value counts from the Streamer.bot folder. A file the action has not written yet
-can be chosen. A choice is written as a full path, also under the Streamer.bot folder: a project may read a
-relative value from a folder of its own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A &lt;code&gt;grouplist&lt;/code&gt; field suggests Streamer.bot&amp;#39;s groups (stub 0.3.2).&lt;/strong&gt; docs/Schema.md promised &amp;quot;chips with
-Streamer.bot&amp;#39;s groups suggested&amp;quot;; the field had the hint &amp;quot;Add a Streamer.bot group&amp;quot; and took what was typed. The
-first time a group field gets the cursor, the window asks the settings action for the groups, once. The action
-reads them with &lt;code&gt;CPH.GetGroups()&lt;/code&gt; on Streamer.bot&amp;#39;s thread, and the window stays usable meanwhile. A list under
-the box then shows the groups not added yet, narrowed by what is typed: Up and Down pick one, Enter or a click
-adds it, Esc closes the list. Enter without a picked group adds what was typed, as before. The list comes with the
-DLL, the groups with stub 0.3.2; with an older settings action, and in the preview, the field works as it did.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A request that takes long on purpose says it is still at work: &lt;code&gt;UiHost.StillWorking()&lt;/code&gt; (host block, stub
-0.3.2).&lt;/strong&gt; The project calls it while such a request runs (a Try button that imports a word list), and the settings
-action waits 30 seconds from then for the answer. It gave every request 30 seconds from its start and then dropped
-the answer while the work went on; Hangman stopped its import at 28 seconds for that. Without the call, a request
-still gets 30 seconds. A request from a window opened again meanwhile waits for one that says it still works
-instead of starting beside it after 35 seconds, and a request that hung before it no longer takes its
-&lt;code&gt;StillWorking()&lt;/code&gt; away when it ends. See &lt;em&gt;The game&amp;#39;s side&lt;/em&gt; in &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md&quot;&gt;docs/Schema.md&lt;/a&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The update dialog says when Streamer.bot needs a restart (stub 0.3.1).&lt;/strong&gt; A newer UIFramework can be used at once
-only while none runs in this Streamer.bot; a project that loads it at the start (the update notice, &lt;code&gt;UiLive&lt;/code&gt;) or a
-window opened before keeps the running one in use. The dialog now says which case it is: &amp;quot;Streamer.bot needs no
-restart&amp;quot;, or &amp;quot;takes effect once Streamer.bot is restarted&amp;quot; with the version that runs until then. After a download
-that has to wait, a second note says it once more (restart Streamer.bot; no hurry, it can wait until after the
-stream). Before, the window opened as usual and only the log told. Nothing changes in the DLL; a project gets it
-when it ships stub 0.3.1 or later.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A language code means its language in any case, and across a region.&lt;/strong&gt; The layout file&amp;#39;s &lt;code&gt;language&lt;/code&gt;, a project&amp;#39;s
-fixed language (&lt;code&gt;InLanguage&lt;/code&gt;), the codes of its &lt;code&gt;Lang&lt;/code&gt; and the names of the files in &lt;code&gt;UIFramework\lang&lt;/code&gt; were
-matched letter for letter. &lt;code&gt;&amp;quot;language&amp;quot;: &amp;quot;DE&amp;quot;&lt;/code&gt; or &lt;code&gt;&amp;quot;de-AT&amp;quot;&lt;/code&gt; opened the window in English, and a project&amp;#39;s
-&lt;code&gt;Lang(&amp;quot;pt-br&amp;quot;, …)&lt;/code&gt; beside the DLL&amp;#39;s &lt;code&gt;pt-BR&lt;/code&gt;, or a &lt;code&gt;pt-br.json&lt;/code&gt; beside Streamer.bot, added a second Portuguese to
-the picker whose words never reached the framework&amp;#39;s. Now a code matches a language in any case. A regional code
-falls back to its language (&lt;code&gt;de-AT&lt;/code&gt; is German), a language to its only regional file (&lt;code&gt;pt&lt;/code&gt; is &lt;code&gt;pt-BR&lt;/code&gt;), and
-anything else to English. The picker, the layout file and the update notice keep the language file&amp;#39;s spelling.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An &lt;code&gt;en.json&lt;/code&gt; in &lt;code&gt;UIFramework\lang&lt;/code&gt; corrects English.&lt;/strong&gt; A file there was laid over every language the DLL carries
-except English, which always came from the DLL, so a proofreader&amp;#39;s corrections to English never showed. It is now
-read when the window opens, as &lt;code&gt;de.json&lt;/code&gt; there is. Without such a file, English is the DLL&amp;#39;s own, loaded once.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s texts in English, German and Spanish are read again.&lt;/strong&gt; Stiff wording is plainer now, and a text
-that meant whatever the window belongs to, rather than a game, says &amp;quot;extension&amp;quot;. Three said what the window does
-not do and are corrected: the accent colour holds for this extension&amp;#39;s window only, &lt;em&gt;Reset layout&lt;/em&gt; also takes the
-help under the fields back into the tooltips, and a newer version shows as a red label at the top of the window,
-not on the About page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Help page comes by itself&lt;/strong&gt; when the window declares help sections, custom triggers or methods and does not
-name &lt;code&gt;help&lt;/code&gt; among its pages, as Messages and About already did. The triggers with their Fire buttons and the
-method list had no page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The red &amp;quot;i&amp;quot; names a log declared without its page, and a range slider whose whole default meets a fraction.&lt;/strong&gt; A
-window with &lt;code&gt;Log(folder, files)&lt;/code&gt; that does not name &lt;code&gt;log&lt;/code&gt; had no Log page and no switch for the log, without a
-word. A range slider&amp;#39;s default decides what it holds (&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md&quot;&gt;docs/Schema.md&lt;/a&gt;), so &lt;code&gt;S(&amp;quot;x&amp;quot;, 1, kind: &amp;quot;slider&amp;quot;, min: 0, max: 2, step: 0.5)&lt;/code&gt; is a slider of whole numbers on a 0.5 grid: it saves 0.5 as 0 and 1.5 as 2,
-the same as the place next to each, and nothing said so. The rule stays; the check names a slider whose default is
-a whole number while its step, minimum or maximum has a fraction, and says to write the default as &lt;code&gt;1.0&lt;/code&gt; for a
-slider of decimals.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An action&amp;#39;s &lt;code&gt;status&lt;/code&gt; reaches the footer also when the action has a &lt;code&gt;panel&lt;/code&gt;.&lt;/strong&gt; With a panel, and so with every
-&lt;code&gt;auto&lt;/code&gt; action, the status went nowhere, or into the panel only while the panel was empty, and the documented
-answer with &lt;code&gt;lines&lt;/code&gt;, &lt;code&gt;bar&lt;/code&gt;, &lt;code&gt;set&lt;/code&gt; and &lt;code&gt;status&lt;/code&gt; could not be shown whole. The footer now shows the status beside
-the panel.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An &lt;code&gt;emote&lt;/code&gt; field with &lt;code&gt;platform: youtube&lt;/code&gt; shows its picture,&lt;/strong&gt; as a list&amp;#39;s emote column does: YouTube&amp;#39;s own
-emojis (&lt;code&gt;:name:&lt;/code&gt;) from the table inside the DLL. The single field had no picture at all.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The docs are read again,&lt;/strong&gt; README and docs/ alike, as the code now is and for any project: plainer wording,
-&amp;quot;project&amp;quot; or &amp;quot;extension&amp;quot; where any user of the framework is meant, &amp;quot;game&amp;quot; only where a game is. Corrected where
-text and code disagreed: field help as a tooltip, units in the label, &lt;code&gt;step&lt;/code&gt; only for sliders, a percent compared
-as stored, &lt;code&gt;path&lt;/code&gt; and &lt;code&gt;grouplist&lt;/code&gt; as they now work, the accent colour per extension, &lt;code&gt;Lock()&lt;/code&gt;, the Log page&amp;#39;s
-order, what keeps a 2.x DLL from a 1.x settings action, the troubleshooting rows. README&amp;#39;s tree and tool list
-follow the repository. The demo&amp;#39;s README counts the settings it declares as they are and names the tick on
-&lt;em&gt;Precompile on Application Start&lt;/em&gt; that the update notice needs.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The demo and the mirrors in &lt;code&gt;hosts/&lt;/code&gt; carry the host block of stub 0.3.2,&lt;/strong&gt; and the demo&amp;#39;s import is built again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;CI runs once per commit and checks what is made from the sources.&lt;/strong&gt; It ran on every push to every branch, and a
-branch with a pull request had each check run twice; it now runs on pushes to &lt;code&gt;main&lt;/code&gt; and on pull requests. Beside
-the build, the tests and &lt;code&gt;docs/Conventions.md&lt;/code&gt;, it checks that the demo and the eight games&amp;#39; copies in &lt;code&gt;hosts/&lt;/code&gt;
-carry the template&amp;#39;s host block and that the demo&amp;#39;s import carries the demo and the stub.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The release workflow runs CI&amp;#39;s checks as well.&lt;/strong&gt; It does not wait for CI, and 1.6.0 was published while CI
-failed on its &lt;code&gt;docs/Conventions.md&lt;/code&gt;. A tag is released only when the conventions doc, the demo&amp;#39;s host block and
-the demo&amp;#39;s import pass there too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Leftovers are gone.&lt;/strong&gt; The seven facades in &lt;code&gt;hosts/&lt;/code&gt; (six games&amp;#39; &lt;code&gt;SettingsFacade.cs&lt;/code&gt; and Blackjack&amp;#39;s
-&lt;code&gt;StatsFacade.cs&lt;/code&gt;) were copies of the games&amp;#39; settings classes from the port to the generic stub; nothing read them,
-and they had drifted from the games. Three empty &lt;code&gt;.gitkeep&lt;/code&gt; files are gone with them, and
-&lt;code&gt;tools/spec-to-window.ps1&lt;/code&gt; leaves too: no project has had a &lt;code&gt;spec.json&lt;/code&gt; of its own since 1.9.0.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;p&gt;In the DLL, for every project with the next UIFramework release:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A save keeps what changed while the project checked it.&lt;/strong&gt; A save waits for the project&amp;#39;s &lt;code&gt;validate&lt;/code&gt;. An answer
-that came in meanwhile (a preset button&amp;#39;s or an &lt;code&gt;ask&lt;/code&gt; field&amp;#39;s &lt;code&gt;set&lt;/code&gt;) or a timer put its values into the fields
-after the save had taken its copy, and the window said &amp;quot;Saved&amp;quot; with no unsaved change while the file held the old
-values: closing asked nothing, and the values were gone. They now count as unsaved, the status line says how many,
-&lt;em&gt;Save &amp;amp; Exit&lt;/em&gt; asks before it closes, and the next save writes them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The questions after the project&amp;#39;s check belong to the window.&lt;/strong&gt; When the project took its time and the user went
-to another window meanwhile, &lt;em&gt;Not checked&lt;/em&gt; and &lt;em&gt;Check your settings&lt;/em&gt; (and the notes after a save or an import that
-failed) had no owner. The settings window took clicks again with the save still open, its X closed it while the
-question stayed up, and the settings could not be opened again until that question was answered. The questions are
-now modal to the settings window.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Reset all keeps the unsaved rows of a list in a file of its own.&lt;/strong&gt; Such a list is not reset, as the question
-says, but rows typed into it and not yet saved were replaced by the file&amp;#39;s without a word, and the status said &amp;quot;No
-unsaved changes&amp;quot;. They stay in the list now, still unsaved, as &lt;em&gt;Reset page&lt;/em&gt; leaves them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The red &amp;quot;i&amp;quot; speaks of an unreadable list file in the window&amp;#39;s language.&lt;/strong&gt; The line was English in every window.
-It now names the list and its file, followed by the list&amp;#39;s own tooltip (&lt;code&gt;list.unreadable&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A settings file gone beside its &lt;code&gt;.bak&lt;/code&gt; is shown from the &lt;code&gt;.bak&lt;/code&gt;, as the project reads it.&lt;/strong&gt; When the settings
-file was missing and its &lt;code&gt;.bak&lt;/code&gt; lay beside it (a swap that was cut off, or a file deleted by hand), the project&amp;#39;s
-&lt;code&gt;UiSettings.Load&lt;/code&gt; ran on the &lt;code&gt;.bak&lt;/code&gt;, but the window showed the defaults, and its first save, an import or &lt;em&gt;Reset
-all&lt;/em&gt; wrote them over what the project was using. The window now reads the &lt;code&gt;.bak&lt;/code&gt; too and says so in the log and in
-a line under the red &amp;quot;i&amp;quot;; its next save writes the settings file from the values it shows. A file that was never
-saved still gives the defaults on both sides.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A &lt;code&gt;null&lt;/code&gt; in the settings file stands for the setting&amp;#39;s default, in the window as in the project.&lt;/strong&gt; The host
-block&amp;#39;s &lt;code&gt;UiSettings&lt;/code&gt; reads past a &lt;code&gt;null&lt;/code&gt; to an old key, then to the default. The window took the &lt;code&gt;null&lt;/code&gt; as the
-value and showed 0, an empty box or a switch that is off, none of which the project went by, and dropped an old
-key&amp;#39;s value beside it. It now reads the default (or the old key&amp;#39;s value) as the host block does, and the next save
-writes that in place of the &lt;code&gt;null&lt;/code&gt;. An import that names a setting with &lt;code&gt;null&lt;/code&gt; brings nothing for it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An old key&amp;#39;s factor leaves no float noise in the settings file.&lt;/strong&gt; An old fraction moved to a percent with its
-factor of 100, such as 0.29, was written as &lt;code&gt;28.999999999999996&lt;/code&gt; while the box showed 29 (Hangman&amp;#39;s overlay
-opacity, whose default is a decimal). The moved value is now rounded to ten decimals, as a number box saves it.
-The host block rounds it the same way (below).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An import takes a slider&amp;#39;s value through the slider.&lt;/strong&gt; It wrote whatever the file named for a slider: a number
-beyond its range, text where its number belongs, a stop it does not have. The window then showed the slider at its
-end and called the value corrected, while the project read the file&amp;#39;s value until the next save. A number is now
-pulled into the range (to a whole number on a whole-number slider); text or a stop the slider lacks is not taken,
-and the dialog says why, as for a dropdown. If the import names the value the slider already holds, one none of
-its stops offers, that value stays.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An import trims a token, a path, a colour and an emote as a save does.&lt;/strong&gt; A token with a line break after it in
-the imported file was written with it and stayed so until the field was changed. A plain text field still keeps
-the spaces at either end, as typed.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A click on the stop a slider sits on chooses it.&lt;/strong&gt; A slider over stops that holds a value none of them offers
-names that value beside its label and sits on its first stop. A click on that stop&amp;#39;s caption or on the thumb chose
-the stop without the window noticing: the count of unsaved changes stayed the same, a condition on the slider did
-not follow, and a field with &lt;code&gt;ask&lt;/code&gt; did not ask the project. It now counts as one change.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A slider over decimal stops finds the stop of its number.&lt;/strong&gt; A default or a &lt;code&gt;set&lt;/code&gt; of 2.0 arrives as 2, and with
-the stops &lt;code&gt;&amp;quot;0.5&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;2.0&amp;quot;&lt;/code&gt; and &lt;code&gt;&amp;quot;5.0&amp;quot;&lt;/code&gt; it was taken for the index of the third stop: the slider showed &lt;em&gt;Fast&lt;/em&gt; and
-the next save wrote &lt;code&gt;&amp;quot;5.0&amp;quot;&lt;/code&gt;. A number now finds the stop of the same value however either is written (&lt;code&gt;&amp;quot;0.50&amp;quot;&lt;/code&gt; is
-the stop &lt;code&gt;&amp;quot;0.5&amp;quot;&lt;/code&gt;); an index finds a stop only among stops that are no numbers.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A slider over a range starts on its default when the file holds no number.&lt;/strong&gt; With &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; or &lt;code&gt;&amp;quot;abc&amp;quot;&lt;/code&gt; stored, it sat
-on its minimum, and the next save wrote that minimum. It now does what a number box does: it shows the default,
-and the save writes it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A field with &lt;code&gt;ask&lt;/code&gt; asks with the values the window shows.&lt;/strong&gt; It sent the saved ones. A preset slider that moved
-from &lt;code&gt;live&lt;/code&gt; to &lt;code&gt;ask&lt;/code&gt; (the name 1.9.0 gave it) was answered for the stop it was saved on, and &lt;code&gt;set&lt;/code&gt; put that stop&amp;#39;s
-numbers back. On such a field &lt;code&gt;ask&lt;/code&gt; now means what &lt;code&gt;live&lt;/code&gt; meant, as docs/Schema.md says. A window of 1.9.0 does it
-with &lt;code&gt;live&lt;/code&gt; beside &lt;code&gt;ask&lt;/code&gt;, which the host block of stub 0.3.2 writes by itself (below).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An &lt;code&gt;ask&lt;/code&gt; field&amp;#39;s answers land in the order it asked.&lt;/strong&gt; An answer that waited behind another request of the
-settings action and came after a later one put its values over the later one&amp;#39;s: the slider stood on one stop and
-the fields held another stop&amp;#39;s numbers. The field numbers its questions as a button does, and a late answer to an
-earlier one is dropped.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An action&amp;#39;s box no longer says it failed after an answer came.&lt;/strong&gt; When a Try button&amp;#39;s ask failed (the project did
-not answer in time) and the next answer only set fields or brought a &lt;code&gt;status&lt;/code&gt;, the box went on showing the
-failure. That answer takes the failure&amp;#39;s place now: its status shows, or the box hides when there is none. The
-lines of an earlier answer still stay under one that only sets fields.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An answer under a row hides with its action also with the help under the fields.&lt;/strong&gt; With help lines on, a button
-in a named row whose condition hid it left its answer box showing under the row.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Help page&amp;#39;s Fire button no longer freezes the window, and it says why the action did not answer.&lt;/strong&gt; It asked
-the project&amp;#39;s action on the window&amp;#39;s own thread: with another request still running, the window froze for five
-seconds, and the settings action&amp;#39;s reason for no answer was replaced by the hint that the action may run an older
-version. It now asks the way a Try button has since 1.9.0. The button stays greyed until the answer comes, and no
-answer shows the settings action&amp;#39;s reason. An answer that is none at all (a host block that does not know the
-request) keeps the older-version hint.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The project&amp;#39;s emote sources are asked without holding the window still.&lt;/strong&gt; The window asked for them (the
-broadcaster&amp;#39;s Twitch id and token, the project&amp;#39;s own YouTube pictures) on its own thread. As the first emote field
-was built, that froze the window for up to five seconds while the action was busy; a Try box with YouTube emotes
-(&lt;code&gt;:name:&lt;/code&gt;), asking before any emote field had, waited up to 35 seconds when the project&amp;#39;s handler hung. They are
-now asked once per window on another thread, and each picture shows once the answer has come. A shortcode holds
-its picture&amp;#39;s place until then and is drawn as text when it has none. A Unicode emoji still shows at once.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The tooltip of a 7TV, BTTV or FFZ emote picture is in the window&amp;#39;s language.&lt;/strong&gt; It was built in English in code;
-it is now the window text &lt;code&gt;field.emote.extension&lt;/code&gt;, in every language the DLL carries.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A sender switch the Messages page does not draw is a field on its page.&lt;/strong&gt; The window kept &lt;code&gt;useBot&lt;/code&gt;,
-&lt;code&gt;sendAction&lt;/code&gt;, &lt;code&gt;numberSeparator&lt;/code&gt; and the two cooldown switches for the Messages page, which draws them only while
-it has messages, and the cooldown pair only while a message is in the cooldown group. A project without messages,
-or one whose cooldown messages have no group (Blackjack&amp;#39;s), had settings its action reads and no field for them.
-Such a switch is now a field on its own page (&lt;code&gt;general&lt;/code&gt;, &lt;code&gt;cooldowns&lt;/code&gt;, or the page it declares), and a page that
-names one shows it. A standard page with nothing of its own (Messages without messages, Help without help) now
-shows the fields declared for it; before, it was left out together with them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;hidden&lt;/code&gt; hides the sender switches, the number format and the log switch.&lt;/strong&gt; The Messages and Log pages drew them
-hidden or not; only &lt;code&gt;Senders(useBot: null)&lt;/code&gt; left one out. A setting the project hides (&lt;code&gt;hidden&lt;/code&gt;, &lt;code&gt;Override(key, hidden: true)&lt;/code&gt;) has no field there now, and its value stays in the file.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A page&amp;#39;s own title stays in a language that does not title its id.&lt;/strong&gt; In a language with only the project&amp;#39;s own
-texts (&lt;code&gt;Lang(&amp;quot;nl&amp;quot;, …)&lt;/code&gt;) or a language file without page titles, the conventions&amp;#39; English title replaced the
-declared one: &amp;quot;How to play&amp;quot; read &amp;quot;Help&amp;quot;, &amp;quot;Scoreboard&amp;quot; read &amp;quot;Leaderboard&amp;quot;. As with a key&amp;#39;s label, the conventions&amp;#39;
-title for the id is taken only where it is a translation.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The red &amp;quot;i&amp;quot; looks for split sections on the page a field ends up on.&lt;/strong&gt; It read the page each setting declared,
-before the window&amp;#39;s pages claimed their fields. So it called a section split that a page&amp;#39;s claim had put back
-together, and missed one that a page collecting the fields of two pages split.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The timer&amp;#39;s random switch sits on the row of its two intervals, and the longest wait greys out with the timer&amp;#39;s
-switch too,&lt;/strong&gt; as docs/Schema.md says. The random switch stood on a line of its own, and with it on, the longest
-wait stayed open while the timer was off.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The About page translates the credits and the project&amp;#39;s own links.&lt;/strong&gt; The &lt;code&gt;Tx&lt;/code&gt; translations of the credits under
-the name and of the texts in &lt;code&gt;About(links:)&lt;/code&gt; were not used, although the page&amp;#39;s sections and the links inside them
-were translated and docs/Schema.md said &lt;code&gt;Tx&lt;/code&gt; translates the credits. They now go through the same lookup as every
-other declared text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customise mode: &lt;em&gt;Move up&lt;/em&gt; and &lt;em&gt;Move down&lt;/em&gt; move a field on the page it is shown on.&lt;/strong&gt; The sender switches, the
-number format and the log switch, which the Messages and Log pages draw wherever they are declared, counted among
-a page&amp;#39;s fields. On High-Low&amp;#39;s Cooldowns page and Blackjack&amp;#39;s Messages page a press went past one of them and
-nothing moved, the first field shown could still be moved up, and a field moved next to one took a section the
-page does not show. They are left out now.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customise mode: &lt;em&gt;Move up&lt;/em&gt; and &lt;em&gt;Move down&lt;/em&gt; cross a heading one place at a time.&lt;/strong&gt; The first field under a
-heading, moved up, landed between the last two fields of the section above; the last field of a section, moved
-down, went past the first field of the next. The places next to a heading could only be reached with the mouse. A
-step over a heading now takes the field into that section and leaves it where it stands.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customise mode: a field moved to another page no longer splits a section there.&lt;/strong&gt; &lt;em&gt;Move to page&lt;/em&gt; and a drop on a
-page in the rail left the field at its declared place among all settings, which on a page the user had sorted fell
-anywhere, often between two fields of one section, whose heading then showed twice. The field now goes to the end
-of its own section when that page has it, else to the end of the page, on a line of its own. The menu takes it out
-of its row too, as the drop did.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customise mode: on a page the user sorted, a field the user never placed goes where the project declares it.&lt;/strong&gt;
-Sorting a page gives each of its fields an order in the layout file. A field without one, which the project added
-in an update or &lt;em&gt;Reset this field&lt;/em&gt; gave back, kept its place among all the project&amp;#39;s settings; on a sorted page
-that place could be anywhere, often inside another section, whose heading then showed twice. It now goes behind
-the field the project declares before it on that page when the two share a section, else to the end of its own
-section there, else to the end of the page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An order typed into the layout file with too many digits no longer keeps the window from opening.&lt;/strong&gt; A whole
-number longer than 19 digits made every open fail. It now reads as the largest order, as a value of the wrong kind
-reads as not set.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The folder button of a &lt;code&gt;path&lt;/code&gt; field opens the folder a file is in.&lt;/strong&gt; For a value that names a file
-(&lt;code&gt;overlay\state.json&lt;/code&gt;), the button made a folder with the file&amp;#39;s name, after which the action could not write its
-file there; for a file that already existed it failed, and only the log said so. It now opens the file&amp;#39;s folder,
-and creates that folder when it is missing, as it does for a folder.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Log page: the folder button opens the log folder beside Streamer.bot.&lt;/strong&gt; It opened the declared folder (&lt;code&gt;Chat Games/Logs&lt;/code&gt;) relative to the process&amp;#39;s current directory, which a file dialog moves (the window&amp;#39;s own Export and
-Import, any dialog of Streamer.bot). After an export to the Desktop it created and opened an empty &lt;code&gt;Desktop\Chat Games\Logs&lt;/code&gt;. It now opens the folder the page follows and the settings action reads, under the Streamer.bot
-folder.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Log page: lines written in the same second show newest first.&lt;/strong&gt; The page sorts by time, which has whole seconds,
-and kept lines of equal time in the order it got them. The settings action hands them over as they were written,
-so lines written together, several in one second, showed oldest first inside a list that is newest first. The last
-line written is now the first row, on open and on every reload.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Log page: a line without a readable time leaves the Time column empty.&lt;/strong&gt; It showed &lt;code&gt;0001-01-01 00:00:00&lt;/code&gt;. A
-click on the column header still sorts by time.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice leaves out a UIFramework release the settings would not offer.&lt;/strong&gt; A release skipped with &lt;em&gt;No&lt;/em&gt;
-in the update dialog, or any release while the release check is off (&lt;code&gt;skipVersion&lt;/code&gt;, &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt; in
-&lt;code&gt;UIFramework\loader.json&lt;/code&gt;), was named in chat at every Streamer.bot start, and the log line sent the streamer to
-settings that did not offer it. The notice now follows the settings action&amp;#39;s rules. A project whose own
-&lt;code&gt;uiframework.layout.json&lt;/code&gt; skips the release or switches the check off counts as not offering it, and UIFramework
-is named while at least one project of the run would offer it. An unreadable &lt;code&gt;loader.json&lt;/code&gt; counts as empty, as in
-the settings action. The projects&amp;#39; own releases are named as before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A language file with broken braces no longer costs the update notice.&lt;/strong&gt; A file in &lt;code&gt;UIFramework\lang&lt;/code&gt; beside
-Streamer.bot whose &lt;em&gt;import it again&lt;/em&gt; text had lost a brace made the notice throw while it was put together, and
-that Streamer.bot run had no notice. The text is now filled the way the window fills its own, and a text with
-broken braces is used as it stands.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice uses the language a project fixes for its window.&lt;/strong&gt; It followed the language in the layout
-file, which a window with &lt;code&gt;InLanguage(&amp;quot;de&amp;quot;)&lt;/code&gt; never writes, so that project&amp;#39;s notice came in English or in a
-language picked before. The window now tells the notice its fixed language when it opens, and the notice keeps it
-for the Streamer.bot starts that follow.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The chat preview groups amounts as the window&amp;#39;s language does,&lt;/strong&gt; for a project without a thousands-separator
-setting. It wrote 1,500 in English and 1.500 in every other language. Now it takes the separator Windows gives the
-language: 1.500 in German, Spanish and Brazilian Portuguese, 1 500 in French. French officially uses a narrow
-no-break space; the preview writes a plain space, which chat and the text box both show. A language Windows does
-not know keeps the point.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In the settings action, for a project that ships stub 0.3.2:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A running UIFramework that needs a newer settings action is not taken (stub 0.3.2).&lt;/strong&gt; A host block of 1.9.0 or
-before, in another project, still loads the newest DLL as Streamer.bot starts. The stub passed such a DLL over
-when it was installed but used it when it was running, and the DLL then refused the window with the advice to
-remove its folder. The stub now leaves it alone in both cases; its dialog names the running version and the stub
-it needs, and says that updating the project opens the window.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A damaged DLL is set aside also while an older UIFramework runs (stub 0.3.2).&lt;/strong&gt; As Streamer.bot starts, the host
-block passes over a newest &lt;code&gt;UIFramework.dll&lt;/code&gt; that fails its hash and loads the next older one. The settings action
-then used the running one without checking the newest, so the damaged file stayed where it was: its version was
-never offered again, and at every start the log said it would be used from the next one. The settings action now
-checks the hash of the DLL it chose also beside a running UIFramework and sets a damaged file aside as &lt;code&gt;.broken&lt;/code&gt;;
-the next open offers that version again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The release check&amp;#39;s log line calls the installed version installed (stub 0.3.2).&lt;/strong&gt; With a project that loads
-UIFramework as Streamer.bot starts, the line called the newest installed version &amp;quot;in use&amp;quot; while an older one ran,
-and when the chosen DLL had failed and been set aside, the log still said it would be used from the next start.
-The line now says &amp;quot;installed&amp;quot;. The next-start line comes only when the chosen DLL is still there beside a
-UIFramework that ran before the window opened.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The project hears of every save (stub 0.3.2).&lt;/strong&gt; The &amp;quot;saved&amp;quot; request runs from the settings action&amp;#39;s queue. When
-it found another request still running, the log said &amp;quot;A queued step failed&amp;quot; and the project never heard of the
-save, so its overlay and timed action went on with the old settings. It is now sent again, three tries in all, and
-what still fails is said in the log and in a note beside the window. A run of the project&amp;#39;s action that ended
-without answering counts as not heard too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A download that breaks off is tried again (stub 0.3.2).&lt;/strong&gt; A connection reset while the file came in was not
-counted as a broken connection, and a connection closed early left a short file that failed the hash check with a
-message that read like tampering. Both get the three tries now, as does a connection that cannot be made; only
-after the last one does the dialog say that the file does not match.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A project&amp;#39;s action that runs without answering is &amp;quot;no answer&amp;quot; (stub 0.3.2).&lt;/strong&gt; One whose &lt;code&gt;Execute()&lt;/code&gt; never
-reached &lt;code&gt;UiHost.Handle&lt;/code&gt; counted as an empty answer: a Try button said &amp;quot;done&amp;quot;, and a save went on as checked.
-Streamer.bot reads a global set to empty text back as null, so the stub now marks the answer&amp;#39;s variable before the
-run and sees whether the project wrote it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A DLL in a folder named &lt;code&gt;1.9&lt;/code&gt; gets the no-answer marker (stub 0.3.2).&lt;/strong&gt; It was compared as older than 1.9.0 and
-got null instead.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A list or an object where a version belongs no longer breaks every open (stub 0.3.2).&lt;/strong&gt; &lt;code&gt;skipVersion&lt;/code&gt; in
-&lt;code&gt;loader.json&lt;/code&gt; or the layout file, or &lt;code&gt;minHostStub&lt;/code&gt; in &lt;code&gt;latest.json&lt;/code&gt;, made the window fail. Such a value counts as
-missing now, and the log says so.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An unreadable &lt;code&gt;loader.json&lt;/code&gt; is not written over (stub 0.3.2).&lt;/strong&gt; A damaged or locked &lt;code&gt;UIFramework\loader.json&lt;/code&gt;
-counted as empty, and &lt;em&gt;No&lt;/em&gt; in the update dialog replaced it with a file holding only &lt;code&gt;skipVersion&lt;/code&gt;. It now counts
-as empty without being written over, as the layout file already did; &lt;em&gt;No&lt;/em&gt; keeps the skip in the project&amp;#39;s layout
-file then, and the log says where it went (or that it could not be kept) and that &lt;code&gt;loader.json&lt;/code&gt; cannot be read.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A run that a later one took over ends there (stub 0.3.2).&lt;/strong&gt; When a project&amp;#39;s action that had hung for a minute
-answered after all, its first run went on to the update dialog and the window, beside the run that had opened it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Two runs that end together leave the window free (stub 0.3.2).&lt;/strong&gt; If the run that opened the window ended just as
-another run&amp;#39;s window closed, neither handed the window back, and the next open reused the old schema without
-asking the project or GitHub.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In the host block, for a project that ships the host block of stub 0.3.2:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A DLL that needs a newer settings action no longer locks a project&amp;#39;s window (host block).&lt;/strong&gt; The update notice
-and &lt;code&gt;UiLive&lt;/code&gt; loaded the newest &lt;code&gt;UIFramework.dll&lt;/code&gt; under &lt;code&gt;lib\&lt;/code&gt;, also one another project had installed for a newer
-stub. Only one UIFramework runs in a Streamer.bot, so the project&amp;#39;s settings window then failed on every start,
-although the stub passes such a DLL over. The host block now loads the newest DLL that fits the settings action
-released with it (&lt;code&gt;StubVersion&lt;/code&gt; in the host block, 0.3.2, kept equal to the stub&amp;#39;s); a DLL that names no stub
-fits. The block reads the DLL&amp;#39;s version without &lt;code&gt;System.dll&lt;/code&gt;, so it still compiles in an action that lists only
-mscorlib, System.Core, Newtonsoft.Json and Streamer.bot&amp;#39;s interface.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice takes the next older DLL when the newest cannot be used (host block).&lt;/strong&gt; When the newest
-&lt;code&gt;UIFramework.dll&lt;/code&gt; under &lt;code&gt;lib\&lt;/code&gt; failed its hash or threw once while loading, the block gave up on every DLL for the
-rest of the run: no update notice, and &lt;code&gt;UiLive&lt;/code&gt; said Unknown for Twitch and Kick until Streamer.bot restarted. It
-now tries the installed ones newest first and passes over one that is damaged, will not load, or needs a newer
-settings action (the entry above); a file downloaded again is tried again. Once a UIFramework is loaded, the block
-takes that one: .NET answers every later load of a &lt;code&gt;UIFramework.dll&lt;/code&gt;, whichever version, with the one already
-loaded.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;UiSettings.Load&lt;/code&gt; during a save reads the saved settings (host block).&lt;/strong&gt; The window swaps the new settings file
-in, the old one becoming the &lt;code&gt;.bak&lt;/code&gt;, and for that moment there is no file. &lt;code&gt;UiSettings.Load&lt;/code&gt; took the missing file
-for one never saved and gave the defaults without a word. It now waits a moment for a file that is being swapped
-in, and reads the &lt;code&gt;.bak&lt;/code&gt; (saying so in &lt;code&gt;Problem&lt;/code&gt;) when only that is left. A file missing beside its &lt;code&gt;.bak&lt;/code&gt; with no
-save under way is read from the &lt;code&gt;.bak&lt;/code&gt; at once, without the wait; a project whose settings were never saved still
-gets the defaults at once.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A save that switches the timer off keeps it off (host block).&lt;/strong&gt; &lt;code&gt;UiTimer.Rearm&lt;/code&gt; looked at the timed action, then
-switched it off and on; a save whose &lt;code&gt;UiTimer.Sync&lt;/code&gt; switched it off in between found it on again. The two now take
-turns.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;UiSettings&lt;/code&gt; reads an old key that is a setting of its own for that setting only (host block).&lt;/strong&gt; A setting whose
-&lt;code&gt;aliases&lt;/code&gt; named another setting&amp;#39;s key read that setting&amp;#39;s value while its own key was not in the file yet. The
-window leaves such an old key alone (the red &amp;quot;i&amp;quot; names it) and showed the default, so the project ran on another
-setting&amp;#39;s value until the first save. It now gets the default, as the window shows.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An old value moved with &lt;code&gt;aliasFactor&lt;/code&gt; is read as the window stores it (host block).&lt;/strong&gt; &lt;code&gt;UiSettings&lt;/code&gt; multiplied it
-as it was, so an old fraction of 0.07 became 7.000000000000001 percent in the project, also in a message that
-prints it. It is now rounded to ten decimals, as the window&amp;#39;s store does.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A field with &lt;code&gt;ask&lt;/code&gt; is asked with what the window shows, also in a window of 1.9.0 (host block).&lt;/strong&gt; The released
-DLL hands a request the window&amp;#39;s current values only for a setting marked &lt;code&gt;live&lt;/code&gt;, so a field declared with &lt;code&gt;ask&lt;/code&gt;
-alone (a preset slider) was answered from the values saved last, not from where the slider stood. The host block
-now writes &lt;code&gt;live&lt;/code&gt; beside &lt;code&gt;ask&lt;/code&gt; for every field that is no button.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In this repository&amp;#39;s tools and workflows:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The release workflow refuses an empty changelog section also when the next heading follows at once.&lt;/strong&gt; PowerShell
-counts a range down as well: with no line between the version&amp;#39;s heading and the next one, both headings were taken
-as the notes, and an empty section was released.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;tools/check-stub.ps1&lt;/code&gt; compiles into a folder of its own per checkout.&lt;/strong&gt; Two checkouts (worktrees) checked at
-once compiled into the same &lt;code&gt;Stub.dll&lt;/code&gt; and &lt;code&gt;Demo.dll&lt;/code&gt;, so one failed on a file the other had open, or read the
-other&amp;#39;s demo for its &lt;code&gt;schema.json&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;tools/update-host-block.ps1&lt;/code&gt; knows the earlier templates of every branch.&lt;/strong&gt; It read the lines of earlier host
-blocks from the checked-out history only. A project can carry the block of a branch not merged yet, and a plain
-&lt;code&gt;git log&lt;/code&gt; also leaves out a merged branch whose merge kept the other side&amp;#39;s file; such lines counted as the
-project&amp;#39;s own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;tools/docs-shots.ps1&lt;/code&gt; takes Newtonsoft.Json from the preview&amp;#39;s build.&lt;/strong&gt; It loaded it from a Streamer.bot folder
-that was its default on one machine only, and elsewhere the run stopped after seven of its eight windows.
-&lt;code&gt;-StreamerBotPath&lt;/code&gt; is gone; no Streamer.bot folder is needed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;28a632af6efaf1a92fedf1473efe557e75b42702cd375fd97d979b94de713a1c&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>High-Low Game v2.3.2: Outcome words, renamed commands, and when to restart Streamer.bot</title>

@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.7.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.8.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -127,10 +127,11 @@ texts come translated in every language the framework has a file for; your actio
 Anyone can correct a translation with the
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/issues/new?template=translation.yml">Fix a translation</a>
 form, and French and Brazilian Portuguese need it most: both are new, and no native speaker has read them yet.</li>
-<li>🎨 <strong>A customise mode.</strong> Users drag fields into a new order or onto another page, sort the pages, and rename or
-hide either with a right-click. They also pick the theme and the accent colour, and can have each field&#39;s help
-as a line under it instead of a tooltip. All of it lives in the project&#39;s <code>uiframework.layout.json</code> and
-survives every import of the project; <code>Lock()</code> turns the mode off for a project that wants its window exactly
+<li>🎨 <strong>A customise mode.</strong> Users drag fields into a new order or onto another page, move whole sections and set
+them side by side, sort the pages, and rename or hide fields and pages with a right-click. They also pick the
+theme and the accent colour, and can have each field&#39;s help as a line under it instead of a tooltip. All of it
+lives in the project&#39;s <code>uiframework.layout.json</code>, the names they give in a language file of their own beside
+it, and both survive every import of the project; <code>Lock()</code> turns the mode off for a project that wants its window exactly
 as declared.</li>
 <li>🔎 <strong>Search with Ctrl+F.</strong> One bar finds every setting, message and page of a window by label, help or key
 and takes you to the field. A project can add a tour that shows new users around on the first open.</li>
@@ -285,6 +286,40 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.8.0] - 2026-12-03</h2>
+<p>The customise mode moves a whole section and sets sections side by side, and the names given in it are kept as a
+language of the user&#39;s own. All of it comes with the DLL: the host block and the settings action stay as they are
+(0.3.5), and <code>MinHostStub</code> stays 0.1.0.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>A section moves as a whole.</strong> In the customise mode every heading has a handle: dragged, it takes the section
+along with all its fields. Dropped on the top or bottom half of another section it lands above or below it, on a
+page in the rail it moves to the end of that page. The heading&#39;s menu has <em>Rename</em>, <em>Move to page</em>, <em>Move up</em>,
+<em>Move down</em> and <em>Reset this section</em>, and Alt+Up and Alt+Down move the section from the keyboard. The fields
+before a page&#39;s first heading stay on top.</li>
+<li><strong>Sections side by side.</strong> A section dropped on the left or right edge of another stands beside it, the two in
+columns of the same width; <em>Beside the section above</em> and <em>On a line of its own</em> in the heading&#39;s menu do it
+without the mouse. Beside another section two numbers share a line instead of three and a switch has a line to
+itself. A window too narrow for the columns shows the sections under each other until there is room. The layout
+file keeps it as <code>sections.&lt;page&gt;.&lt;name&gt;.row</code>; a locked window draws its sections as declared.</li>
+<li><strong>A language of the user&#39;s own.</strong> A name given in the customise mode (a field&#39;s label, a section&#39;s heading, the
+title of a page or of a group of pages) goes into <code>uiframework.lang.&lt;name&gt;.json</code> next to the layout file. With
+the first name the window asks what the language should be called and switches to it. The language picker lists
+it under the others, and a right-click on the picker has <em>New language</em>, <em>Rename this language</em>, <em>Open its file</em>
+and <em>Delete this language</em>. The file has the shape of a conventions language file and is laid over the language
+the window was in; the layout file names it as <code>own:&lt;name&gt;</code>. With another language picked the declared names show
+again.</li>
+<li><strong>Rename by a double click or F2</strong>, on a field, a section&#39;s heading and a page in the rail.</li>
+<li><strong><code>sections</code> and <code>groups</code> in a language file</strong>: a section&#39;s heading by the name the project declares, ahead of
+<code>texts</code>, and the heading of a group of pages by its id.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>A name given in the customise mode no longer goes into the layout file</strong>, except in a window whose project
+names its language (<code>InLanguage</code>), which offers no other. Names a layout file holds from before still apply, on
+top of any language; what is renamed again loses its old name there. <em>Reset layout</em> leaves the names in a
+language of the user&#39;s own alone, and takes back the lines the sections share with the rest.</li>
+</ul>
 <h2>[2.7.0] - 2026-11-28</h2>
 <p>A window can watch actions of Streamer.bot and follow, while it is open, whether each is there and enabled. It
 needs the host block and the settings action of this release, which is 0.3.5 now; <code>MinHostStub</code> stays 0.1.0, and
@@ -2392,9 +2427,9 @@ settings apply. The demo pays a win into that variable with <code>CPH.GetTwitchU
 <li>A Messages page with placeholder chips and a live preview, sender switches, a cooldown group.</li>
 <li>A Log page that follows your log folder as your project writes it (<code>.Log(folder, files)</code> in the window).</li>
 <li>Reset to defaults, per page or all; unsaved-change tracking; dark and light theme; an accent colour.</li>
-<li>The customise mode: users rename, move and hide fields and pages. Their changes go into
-<code>uiframework.layout.json</code> next to the settings file and survive every import of your extension
-(<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>).</li>
+<li>The customise mode: users rename, move and hide fields and pages, and move sections or set them side by side.
+Their changes go into <code>uiframework.layout.json</code> next to the settings file, the names they give into a language
+file of their own beside it; both survive every import of your extension (<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>).</li>
 <li>Export and import of the settings.</li>
 <li>A red <strong>i</strong> in the header when the table or the window declares something the framework cannot use (an unknown
 kind, a requirement on a key that is not there) or something fails while the window is open. A click lists it
@@ -3176,12 +3211,13 @@ project wrote it. Pages are titled by id (<code>pages</code>) where the language
 language with only the English titles a page keeps the title it declares. Short declared texts are looked up by
 their English wording (<code>texts</code>): section headings, pill texts, page titles, option labels, message groups, list
 column headers, the log page&#39;s switch, and the help and about pages line by line (headings, notes, what a command
-does, link texts, the about page&#39;s credits). What nothing knows stays as declared, and the user&#39;s own layout (a
-renamed field or page) still has the last word.</p>
+does, link texts, the about page&#39;s credits). What nothing knows stays as declared, and the user&#39;s own names (a
+language of the user&#39;s own, or a name the layout file keeps; <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>) still have the last word.</p>
 <p>Every language there are texts for is offered, in the language picker by its own name (Deutsch, Français):
 English, the languages the DLL carries (<code>conventions/lang/*.json</code>), a language file a user put into
 <code>UIFramework\lang\</code> beside Streamer.bot (<code>es.json</code> or <code>en.json</code> there corrects or extends the DLL&#39;s, <code>nl.json</code> adds
-Dutch without a release), and every language the project brings texts for with <code>Lang</code>. A code is matched in any
+Dutch without a release), every language the project brings texts for with <code>Lang</code>, and a language of the user&#39;s
+own next to the settings file, by the name the user gave it. A code is matched in any
 case: a regional code falls back to its language (<code>de-AT</code> is <code>de</code>), a language to its only regional file (<code>pt</code> is
 <code>pt-BR</code>), and a code that fits none to English. So a project&#39;s <code>Lang(&quot;pt&quot;, …)</code> adds to the conventions&#39; <code>pt-BR</code>
 instead of offering a language of its own. A project without texts of its own gets what the conventions translate;
