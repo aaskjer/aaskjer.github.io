@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.8.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.9.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -219,7 +219,8 @@ known keys, standard pages, the links every About page ends with, translations, 
 global emotes. <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Conventions.md">docs/Conventions.md</a> lists them and explains how to add a language.</li>
 <li><strong>The project&#39;s schema:</strong> its settings and its window, answered on request through its host block.</li>
 <li><strong>The settings action:</strong> the generic stub, the same file in every project.</li>
-<li><strong><code>uiframework.layout.json</code></strong> next to the settings file: the user&#39;s changes. Survives every import.</li>
+<li><strong><code>uiframework.layout.json</code></strong> in the folder <code>UIFramework</code> next to the settings file: the user&#39;s changes.
+Survives every import.</li>
 </ol>
 <h2>🛠️ Development</h2>
 <p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says where fixes, translations and ideas go and what a pull request has to
@@ -286,6 +287,31 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.9.0] - 2026-12-04</h2>
+<p>The window keeps its files in a folder of their own, <code>UIFramework</code> next to the project&#39;s settings file, and writes
+the layout the project declares beside the layout file, to read and copy from. The folder comes with the settings
+action 0.4.0. <code>MinHostStub</code> stays 0.1.0: a project on an older settings action keeps its files where they were.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>The declared layout as a file.</strong> <code>uiframework.layout.default.json</code> beside the layout file holds the window as
+the project declares it, in the layout file&#39;s shape: every page, group, field and section with where it sits, an
+entry on each line. Whoever writes <code>uiframework.layout.json</code> by hand copies an entry over and changes it there.
+The window writes the file anew when it opens and when the customise mode is left, and never reads it. Each
+entry has a <code>name</code>, what the window calls the thing in its language; the layout file does not read it, so an
+entry copied as it is changes nothing and pins no name. A locked window names only what it reads.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The window&#39;s files lie in the folder <code>UIFramework</code></strong> next to the settings file: <code>uiframework.layout.json</code>, the
+languages of the user&#39;s own (<code>uiframework.lang.&lt;name&gt;.json</code>) and the declared layout. What an earlier version
+left next to the settings file moves there when the window opens; a file the folder has already is not replaced.
+This needs the settings action 0.4.0, which looks for the layout file there. With an older one everything stays
+next to the settings file, where that settings action keeps its note for the header pill, a skipped version and
+<code>autoUpdate</code>.</li>
+<li><strong>Settings action 0.4.0.</strong> It reads and writes the layout file where the UIFramework that shows the window looks
+for it: in the folder from 2.9.0 on, next to the settings file before. Nothing else changed, and no project has
+to follow.</li>
+</ul>
 <h2>[2.8.0] - 2026-12-03</h2>
 <p>The customise mode moves a whole section and sets sections side by side, and the names given in it are kept as a
 language of the user&#39;s own. All of it comes with the DLL: the host block and the settings action stay as they are
@@ -2428,8 +2454,10 @@ settings apply. The demo pays a win into that variable with <code>CPH.GetTwitchU
 <li>A Log page that follows your log folder as your project writes it (<code>.Log(folder, files)</code> in the window).</li>
 <li>Reset to defaults, per page or all; unsaved-change tracking; dark and light theme; an accent colour.</li>
 <li>The customise mode: users rename, move and hide fields and pages, and move sections or set them side by side.
-Their changes go into <code>uiframework.layout.json</code> next to the settings file, the names they give into a language
-file of their own beside it; both survive every import of your extension (<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>).</li>
+Their changes go into <code>uiframework.layout.json</code> in the folder <code>UIFramework</code> next to the settings file, the names
+they give into a language file of their own beside it; both survive every import of your extension. The layout
+you declare stands there as <code>uiframework.layout.default.json</code>, to read and copy from
+(<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>).</li>
 <li>Export and import of the settings.</li>
 <li>A red <strong>i</strong> in the header when the table or the window declares something the framework cannot use (an unknown
 kind, a requirement on a key that is not there) or something fails while the window is open. A click lists it
@@ -2447,9 +2475,9 @@ that version for every extension, and the update notice at the start no longer n
 the dialog) means &quot;not now&quot; and shows the version as a pill in the window&#39;s header until it is taken.</li>
 <li><strong>Turning the update check off:</strong> <code>{ &quot;autoUpdate&quot;: false }</code> in <code>&lt;Streamer.bot&gt;\UIFramework\loader.json</code> turns it
 off for every extension, and the update notice at the start then leaves UIFramework&#39;s releases out. For one
-extension alone, <code>&quot;autoUpdate&quot;: false</code> goes into its <code>uiframework.layout.json</code>, the file next to its settings
-file (<code>settingsFile</code>, relative to the Streamer.bot folder). The window then opens with the DLL it has and asks
-nothing.</li>
+extension alone, <code>&quot;autoUpdate&quot;: false</code> goes into its <code>uiframework.layout.json</code>, in the folder <code>UIFramework</code> next
+to its settings file (<code>settingsFile</code>, relative to the Streamer.bot folder). The window then opens with the DLL it
+has and asks nothing.</li>
 <li><strong>Without the window:</strong> your action needs the DLL for two things only, the update notice at the start and the
 live check (<code>UiLive</code>), and does without both when it is not there. With the settings action disabled, your
 project keeps working with its settings file, which can still be edited by hand.</li>
@@ -3217,7 +3245,7 @@ language of the user&#39;s own, or a name the layout file keeps; <a href="https:
 English, the languages the DLL carries (<code>conventions/lang/*.json</code>), a language file a user put into
 <code>UIFramework\lang\</code> beside Streamer.bot (<code>es.json</code> or <code>en.json</code> there corrects or extends the DLL&#39;s, <code>nl.json</code> adds
 Dutch without a release), every language the project brings texts for with <code>Lang</code>, and a language of the user&#39;s
-own next to the settings file, by the name the user gave it. A code is matched in any
+own beside the layout file, by the name the user gave it. A code is matched in any
 case: a regional code falls back to its language (<code>de-AT</code> is <code>de</code>), a language to its only regional file (<code>pt</code> is
 <code>pt-BR</code>), and a code that fits none to English. So a project&#39;s <code>Lang(&quot;pt&quot;, …)</code> adds to the conventions&#39; <code>pt-BR</code>
 instead of offering a language of its own. A project without texts of its own gets what the conventions translate;
