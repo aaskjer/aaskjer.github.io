@@ -5,9 +5,32 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-04T12:01:56Z</updated>
+  <updated>2026-12-06T17:53:23Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v2.10.0: UIFramework v2.10.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0</id>
+    <published>2026-12-06T17:53:23Z</published>
+    <updated>2026-12-06T17:53:23Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A name list takes a symbol by its name. It comes with the DLL: the host block and the settings action stay as they
+are (0.4.0), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A symbol goes into a name list by its name.&lt;/strong&gt; A &lt;code&gt;namelist&lt;/code&gt; whose &lt;code&gt;options&lt;/code&gt; name symbols, one character and a
+name each (&lt;code&gt;&amp;quot;,|Comma&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;&amp;#39;|Apostrophe&amp;quot;&lt;/code&gt;; several characters may share a name), takes a symbol typed on its own as
+that name, in the window&amp;#39;s language: a comma and Enter make the chip &lt;em&gt;Komma&lt;/em&gt; in a German window. A comma, a
+semicolon or an @ typed into the empty box is the symbol, not a separator; behind a name a comma still adds the
+name. A name that means a symbol the list has already (the character, its name in the declared language or the
+window&amp;#39;s, another character of the same name) is not added again. The list is stored as before, its names
+comma-separated, and a name list without such options works as it did. An older DLL takes the character as typed
+and a lone comma not at all.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;edd07ad8328b24744d378449a21acede83deff89f8e96a3d2c857b0cd4b6f57f&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0&quot;&gt;Download v2.10.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v2.9.0: UIFramework v2.9.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.9.0"/>
@@ -575,56 +598,6 @@ a closed one.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;2468df284c97370dbfaa765a5931ee5b0bbca39e8968ebb602915d78db348588&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.1&quot;&gt;Download v2.2.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.2.0: UIFramework v2.2.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.0</id>
-    <published>2026-11-19T18:20:39Z</published>
-    <updated>2026-11-19T18:20:39Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;For a window that should look the way a project&amp;#39;s own window did: a dropdown of the countries, a header that says
-how things stand, a hint inside an empty field, a heading that follows a switch. And a masked field no longer
-shrinks when it is revealed. The fix and the new look of check boxes come with the DLL; what a project declares
-anew needs the host block of this release. The settings action stays 0.3.3.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The kind &lt;code&gt;country&lt;/code&gt;: a dropdown of the countries.&lt;/strong&gt; It stores the two-letter code of ISO 3166 (&lt;code&gt;DE&lt;/code&gt;), or &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;
-for no country; Kosovo is in as &lt;code&gt;XK&lt;/code&gt;. An entry reads &amp;quot;Germany (DE)&amp;quot;, the list is sorted by name, and a typed
-letter jumps to the first country that starts with it. The names are in the window&amp;#39;s language: the English ones
-are built in, another language&amp;#39;s come from Windows (10 from 1703 on), and where it has none the English ones
-stand. &lt;code&gt;options&lt;/code&gt; narrow the list to the codes they name, and an option with an empty value names the entry for
-no country (&lt;code&gt;&amp;quot;|Everywhere&amp;quot;&lt;/code&gt;). A code the file holds in lower case is read, and written back in upper case; one
-that is no country stays as an entry of its own. A DLL before 2.2.0 shows a text field.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A header pill that says one of several things: &lt;code&gt;.Pill(State(when, text, tone, tooltip), …)&lt;/code&gt;.&lt;/strong&gt; The first state
-whose condition holds is shown (&amp;quot;Free: bot&amp;quot;, &amp;quot;Free: webhook&amp;quot;, &amp;quot;Free: not set up&amp;quot;), none where none holds. A
-condition is written as &lt;code&gt;showWhen&lt;/code&gt; writes one, the tone is &lt;code&gt;ok&lt;/code&gt;, &lt;code&gt;warn&lt;/code&gt;, &lt;code&gt;accent&lt;/code&gt; or &lt;code&gt;muted&lt;/code&gt;. The pill follows
-the window as it is typed in, and a field a Set Argument sets counts as filled in.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A hint inside an empty text field: &lt;code&gt;hint:&lt;/code&gt; on &lt;code&gt;S()&lt;/code&gt;.&lt;/strong&gt; Grey text in a one-line text field while it is empty
-(&lt;code&gt;not set&lt;/code&gt;, &lt;code&gt;optional&lt;/code&gt;), in a masked field too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A section&amp;#39;s heading that reads otherwise on a condition: &lt;code&gt;.Section(name, title:, titleWhen:, page:)&lt;/code&gt;.&lt;/strong&gt; One set
-of fields that stands for two actions while a switch joins them says so in its heading. &lt;code&gt;page&lt;/code&gt; keeps it to the
-section of that name on one page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An answer copies one field into another: &lt;code&gt;copy&lt;/code&gt;.&lt;/strong&gt; &lt;code&gt;&amp;quot;copy&amp;quot;: { &amp;quot;salesKey&amp;quot;: &amp;quot;freeKey&amp;quot; }&lt;/code&gt; in the answer of a
-button puts the value the window holds for &lt;code&gt;freeKey&lt;/code&gt; into &lt;code&gt;salesKey&lt;/code&gt;, as if typed. The project never sees the
-value, so a secret can be taken over this way.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A link that reads as words: &lt;code&gt;[words](https://…)&lt;/code&gt;&lt;/strong&gt; in a note, a help line and the reason of a locked field. A
-bare address is still a link as it stands.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The preview keeps globals of its own&lt;/strong&gt; (&lt;code&gt;-globals name=value,…&lt;/code&gt; fills some), so a setting kept in a global is
-a field there as it is behind Streamer.bot, not a locked line.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The check boxes of a &lt;code&gt;multi&lt;/code&gt; field stand in columns&lt;/strong&gt;, each as wide as the widest, where they wrapped ragged
-before. A &lt;code&gt;multi&lt;/code&gt; field named like the heading it stands under shows no caption of its own.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A masked field keeps its width when the eye button reveals it.&lt;/strong&gt; The revealed box was only as wide as its
-text.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;f0ec8eddf482e281b970d5fdbc574acc3fd619acd046c111bc521cc980a2fba6&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.0&quot;&gt;Download v2.2.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Hangman Game v13.3.3: The Log page colours a lost round and a wrong guess</title>

@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.9.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.10.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -287,6 +287,20 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.10.0] - 2026-12-06</h2>
+<p>A name list takes a symbol by its name. It comes with the DLL: the host block and the settings action stay as they
+are (0.4.0), and <code>MinHostStub</code> stays 0.1.0.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>A symbol goes into a name list by its name.</strong> A <code>namelist</code> whose <code>options</code> name symbols, one character and a
+name each (<code>&quot;,|Comma&quot;</code>, <code>&quot;&#39;|Apostrophe&quot;</code>; several characters may share a name), takes a symbol typed on its own as
+that name, in the window&#39;s language: a comma and Enter make the chip <em>Komma</em> in a German window. A comma, a
+semicolon or an @ typed into the empty box is the symbol, not a separator; behind a name a comma still adds the
+name. A name that means a symbol the list has already (the character, its name in the declared language or the
+window&#39;s, another character of the same name) is not added again. The list is stored as before, its names
+comma-separated, and a name list without such options works as it did. An older DLL takes the character as typed
+and a lone comma not at all.</li>
+</ul>
 <h2>[2.9.0] - 2026-12-04</h2>
 <p>The window keeps its files in a folder of their own, <code>UIFramework</code> next to the project&#39;s settings file, and writes
 the layout the project declares beside the layout file, to read and copy from. The folder comes with the settings
@@ -2584,7 +2598,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>options</code></td>
 <td>no</td>
-<td>the choices of <code>options</code> or a <code>slider</code>: <code>[&quot;a&quot;, &quot;b&quot;]</code>, with labels <code>[{ &quot;value&quot;: &quot;a&quot;, &quot;label&quot;: &quot;Label A&quot; }]</code>; the host block&#39;s short form `&quot;a</td>
+<td>the choices of <code>options</code> or a <code>slider</code>, the symbols of a <code>namelist</code>: <code>[&quot;a&quot;, &quot;b&quot;]</code>, with labels <code>[{ &quot;value&quot;: &quot;a&quot;, &quot;label&quot;: &quot;Label A&quot; }]</code>; the host block&#39;s short form `&quot;a</td>
 </tr>
 <tr>
 <td><code>optionsFrom</code></td>
@@ -2903,7 +2917,7 @@ settings action passes itself.</p>
 <td><code>namelist</code></td>
 <td>string</td>
 <td>chips, Enter adds one</td>
-<td>stored comma-separated</td>
+<td>stored comma-separated. <code>options</code> of one character and a name each (<code>&quot;,|Comma&quot;</code>, <code>&quot;&#39;|Apostrophe&quot;</code>; several characters may share a name) name symbols: one typed on its own goes in as its name, in the window&#39;s language, and a comma, a semicolon or an @ typed into the empty box is the symbol, not a separator. A name that means a symbol the list has already (the character, its name, another character of that name) is not added again. From 2.10.0 on; an older DLL takes the character as typed and a lone comma not at all</td>
 </tr>
 <tr>
 <td><code>grouplist</code></td>

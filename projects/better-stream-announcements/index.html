@@ -31,7 +31,7 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.1.1","made":"1.0.7","min":"1.0.7","actions":15,"code":14,"commands":[],"words":[],"timers":7,"sites":["discord.com","gamevox.com","googleapis.com","kick.com","picarto.tv","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":true}</script>
+  <script type="application/json" id="import-facts">{"version":"2.2.0","made":"1.0.7","min":"1.0.7","actions":15,"code":14,"commands":[],"words":[],"timers":7,"sites":["discord.com","gamevox.com","googleapis.com","kick.com","picarto.tv","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":true}</script>
 </head>
 <body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.1.1">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@
   <a href="https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Import-String.md"><b>Import String</b></a>
 </p><hr>
 <h2>📖 Overview</h2>
-<p>Better Stream Announcements posts go-live and stream-ended embeds to Discord, Stoat or GameVox.
+<p>Better Stream Announcements posts go-live and stream-ended announcements to Discord, Stoat or GameVox.
 It announces your own channel, the creators you pick as streamer friends and community promotions. It also
 runs perfectly 24/7 on a remote server.</p>
 <h2>✨ Highlights</h2>
@@ -105,8 +105,8 @@ runs perfectly 24/7 on a remote server.</p>
 <li>📣 <strong>Go-live and stream-ended posts.</strong> Embeds for your own channel, posted to Discord automatically.</li>
 <li>📡 <strong>Seven platforms.</strong> Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
 announcements across all of them.</li>
-<li>🎨 <strong>Embeds the way you want them.</strong> Game info, viewer and follower counts, tags, box art, preview images
-and a Watch button.</li>
+<li>🎨 <strong>Announcements the way you want them.</strong> Discord&#39;s Components V2 cards or classic embeds, with game info,
+viewer and follower counts, tags, box art, preview images, the stream length and a Watch button.</li>
 <li>🤝 <strong>Streamer Friends.</strong> It tracks the creators you select and announces their streams too, mapped to
 Discord roles and platform accounts.</li>
 <li>🔔 <strong>Control over pings.</strong> @everyone, @here or role mentions, automatic crossposting and cooldowns.</li>
@@ -210,9 +210,10 @@ walks through the setup in five steps, each with a button to its page; <strong>H
 <h2>Where Announcements Go</h2>
 <p>BsA posts to three places, and each one works on its own:</p>
 <ul>
-<li><strong>Discord</strong>, either through your own bot (a Channel-ID) or through a webhook. Only the bot gets the <strong>Watch</strong> button and
-a separate channel for stream-ended messages; everything else works with both.</li>
-<li><strong>GameVox</strong>, through a webhook. It gets the same post minus the buttons and the role mentions.</li>
+<li><strong>Discord</strong>, either through your own bot (a Channel-ID) or through a webhook. Only the bot gets a separate channel for
+stream-ended messages; everything else, the buttons included, works with both. Announcements go out as Components V2
+cards unless you switch <strong>Components V2 Layout</strong> off (Broadcaster → Online, Streamer Friends → Online).</li>
+<li><strong>GameVox</strong>, through a webhook. It gets the same post as a classic embed, minus the buttons and the role mentions.</li>
 <li><strong>Stoat</strong>, through a webhook. It gets the text and the embed without a preview picture, since Stoat only takes pictures
 uploaded by a bot account.</li>
 </ul>
@@ -236,14 +237,17 @@ comes through Streamer.bot&#39;s own Twitch connection.</li>
 <li><strong>Mentions:</strong> @everyone, @here or roles.</li>
 <li><strong>Embed Content:</strong> game, box art, viewer and follower counts, tags.</li>
 <li><strong>Embed Behavior:</strong> keep the post up to date while you stream (<strong>Update Announcements</strong>), publish it to the servers that
-follow your announcement channel (<strong>Auto Crosspost</strong>), the <strong>Watch</strong> button, and where the color comes from — your
-profile color, a random one, or a fixed color per platform. The swatch beside each color opens a picker.</li>
+follow your announcement channel (<strong>Auto Crosspost</strong>), the card or the classic embed (<strong>Components V2 Layout</strong>), the
+<strong>Watch</strong> button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
+The swatch beside each color opens a picker.</li>
 <li><strong>Messages:</strong> a line above the embed (<strong>Hypeline Message</strong>) and the embed&#39;s own text.</li>
 </ul>
 <h3>Offline</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-offline.png" alt="Broadcaster Offline page" width="680"></p><p>What happens to that post when you stop. With <strong>Edit Live Announcement Instead</strong> on (the default), the live post turns into
 the stream-ended one; with it off, a separate message is posted, and a <strong>Channel-ID</strong> here sends that message to another
-channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online.</p>
+channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online, and
+<strong>Show Stream Length</strong> adds how long the stream ran (&quot;Live for 3h 12m&quot;). The card or embed follows Online&#39;s
+<strong>Components V2 Layout</strong>.</p>
 <h2>Streamer Friends</h2>
 <h3>Platforms</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-platforms.png" alt="Streamer Friends Platforms page" width="680"></p><p>Where your friends are announced — Discord, GameVox and Stoat, as for your own announcement but set up separately — and
@@ -293,14 +297,16 @@ URL already holds one). <strong>All Platforms</strong> is the role for everyone;
 that platform.</p>
 <h3>Online</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-online.png" alt="Streamer Friends Online page" width="680"></p><p>How a friend&#39;s live announcement looks: the same filters, mentions and content as your own, <strong>Update Announcements</strong>,
-<strong>Use Streamer&#39;s Profile Color</strong>, a color per platform, and a <strong>Generic Description</strong> for everyone.</p>
+<strong>Components V2 Layout</strong> (a card with a <strong>Watch Stream</strong> button, or the classic embed), <strong>Use Streamer&#39;s Profile Color</strong>,
+a color per platform, and a <strong>Generic Description</strong> for everyone.</p>
 <p>A friend can have a text of their own. In that platform&#39;s Streamer Friends action, add a <code>Set Argument</code> sub-action to the
 group <code>Custom Messages</code> and name the variable after the friend as they stand in your list: <code>%aaskjerMessage%</code> for the
 friend <code>aaskjer</code> (case-sensitive). A YouTube <code>@handle</code> goes in without the <code>@</code>, an Owncast friend by the server&#39;s host name
 (<code>stream.example.orgMessage</code>), a Rumble friend by their display name.</p>
 <h3>Offline</h3>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-offline.png" alt="Streamer Friends Offline page" width="680"></p><p>What a friend&#39;s announcement turns into once they end: an ended message, and whether the announcement is removed
-<strong>Hour(s) till removal</strong> later — on Discord, GameVox and Stoat alike — so the promotion channel stays clean.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-offline.png" alt="Streamer Friends Offline page" width="680"></p><p>What a friend&#39;s announcement turns into once they end: an ended message, with how long they were live if <strong>Show Stream
+Length</strong> is on, and whether the announcement is removed <strong>Hour(s) till removal</strong> later — on Discord, GameVox and Stoat
+alike — so the promotion channel stays clean.</p>
 <h2>Discord Bot</h2>
 <h3>Bot Presence</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/bot-presence.png" alt="Bot Presence page" width="680"></p><p>Your own Discord bot: its token, your <strong>Server ID</strong> and the bot admins (users or roles; while empty, everyone with
@@ -318,8 +324,10 @@ streaming. It runs apart from the Streamer Friends checks; a role is only ever t
 </ul>
 <h3>Custom Crosspost</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/custom-crosspost.png" alt="Custom Crosspost page" width="680"></p><p>Members send chosen announcements to a channel on their own server through their own webhook, set up with
-<code>/crosspost setup</code>. Their webhook URLs are stored encrypted with a key tied to this Windows account: use
-<strong>Recovery Code → Show</strong> and keep the code somewhere safe, it is the only way to take the subscriptions to another PC.</p>
+<code>/crosspost setup</code>. Each subscription picks a layout there, with a preview: <strong>Normal</strong>, the full announcement, or
+<strong>Compact</strong>, one small card per stream with a <strong>Watch</strong> button on the side. Their webhook URLs are stored encrypted
+with a key tied to this Windows account: use <strong>Recovery Code → Show</strong> and keep the code somewhere safe, it is the
+only way to take the subscriptions to another PC.</p>
 <h2>Help</h2>
 <h3>Status Log</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/status-log.png" alt="Status Log page" width="680"></p><p>Everything BsA wrote to Streamer.bot&#39;s log, one day at a time, plus what Streamer.bot itself reported about a BsA action
@@ -384,15 +392,19 @@ in full. Start here when something is not posted.</p>
 <h2>📢 Broadcaster Announcements</h2>
 <p><strong>Q: What&#39;s the difference between the Channel-ID and Webhook options?</strong></p>
 <ul>
-<li><strong>Channel-ID</strong> (with <code>BOT_Token</code> set): the bot posts as itself. This is also the only way to get the <strong>Watch Stream</strong> button.</li>
-<li><strong>Webhook URL</strong>: no bot needed. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the &quot;ended&quot; one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.</li>
+<li><strong>Channel-ID</strong> (with <code>BOT_Token</code> set): the bot posts as itself.</li>
+<li><strong>Webhook URL</strong>: no bot needed. Since v2.2.0 it gets the <strong>Watch</strong> and <strong>VOD/Channel</strong> buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the &quot;ended&quot; one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.</li>
 </ul>
 <p>You only need one of the two. With both set, the channel and the bot win.</p>
+<p><strong>Q: What is the Components V2 layout, and can I keep the old embeds?</strong></p>
+<p>Components V2 is Discord&#39;s newer message layout. With <strong>Components V2 Layout</strong> on (the default since v2.2.0), an announcement is one card: the streamer&#39;s picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and a footer with the time in each reader&#39;s own time zone. The mentions stay a line above the card and ping as before.</p>
+<p>Untick <strong>Components V2 Layout</strong> on <strong>Broadcaster → Online</strong> (your own announcements and their ended message) or <strong>Streamer Friends → Online</strong> to go back to the classic embed. One thing Discord doesn&#39;t allow: a message that went out as a card can&#39;t become an embed again, so a card that is already posted stays a card until its stream is over. The next stream starts with the embed. It works the other way round too: an announcement that is live while you switch the layout on becomes a card on its next update.</p>
+<p>GameVox and Stoat always get the classic embed — neither knows Components V2.</p>
 <p><strong>Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?</strong></p>
 <p>Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once <strong>Remove Old Message</strong> takes it down. A target that isn&#39;t set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.</p>
 <p>What each one leaves out:</p>
 <ul>
-<li><strong>GameVox</strong> speaks Discord&#39;s webhook API, so it gets the Discord post minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook&#39;s own name and picture.</li>
+<li><strong>GameVox</strong> speaks Discord&#39;s webhook API, so it gets the Discord post as a classic embed, minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook&#39;s own name and picture.</li>
 <li><strong>Stoat</strong> has no author line, fields or footer in its embeds, so they become lines of text, and there&#39;s no preview picture: Stoat only takes pictures uploaded through a bot account. Message and embed share Stoat&#39;s 2000 characters, so a long description is shortened.</li>
 </ul>
 <p>A message is only posted for a stream that is starting, so a webhook added while someone is live starts with their next stream.</p>
@@ -639,6 +651,13 @@ in full. Start here when something is not posted.</p>
 <h2>🔀 Custom Crosspost</h2>
 <p><strong>Q: What does a subscriber actually get?</strong></p>
 <p>Whatever they picked in <code>/crosspost setup</code>: every Streamer Friends announcement on one platform, one specific Streamer Friend, or the Broadcaster&#39;s own announcements. It&#39;s delivered to their own Discord webhook, in their own server. Stream-ended messages and edits aren&#39;t crossposted.</p>
+<p><strong>Q: Can subscribers choose how the announcements look?</strong></p>
+<p>Yes, since v2.2.0. <code>/crosspost setup</code> asks for a layout before the webhook, with a preview of each:</p>
+<ul>
+<li><strong>Normal:</strong> the full announcement, the way your own server gets it (a Components V2 card or the classic embed, whatever <strong>Components V2 Layout</strong> says).</li>
+<li><strong>Compact:</strong> one small card per stream: who is live, the title, the game, the viewers and when it started, with a <strong>Watch</strong> button on the side.</li>
+</ul>
+<p>Subscriptions from before v2.2.0 are <strong>Normal</strong>. To change a layout, remove the subscription and set it up again.</p>
 <p><strong>Q: Do members need to allow DMs from the bot?</strong></p>
 <p>Not for the setup. It all happens in replies only they can see, including pasting the webhook URL. The bot only sends a DM when a subscription gets paused (next question).</p>
 <p><strong>Q: What happens when a subscriber&#39;s webhook stops working?</strong></p>
@@ -685,6 +704,36 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v2.2.0 — Components V2 Cards</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: eleven of the fourteen scripts carry new code (Broadcaster Online and Offline, the Settings window, all seven Streamer Friends actions and Custom Crosspost), and your settings stay as they are.</li>
+<li><strong>Your announcements switch to the new look by themselves.</strong> <strong>Components V2 Layout</strong> comes switched on, for your own announcements and for Streamer Friends alike. To keep the classic embed, untick it on <strong>Broadcaster → Online</strong> and <strong>Streamer Friends → Online</strong>.</li>
+<li><strong>An announcement that is live while you import becomes a card on its next update.</strong> Discord can&#39;t turn a card back into an embed, so a message that is a card stays one, even after you switch back to the classic embed. The next stream starts with whatever the setting says.</li>
+<li><strong>Check that <code>Broadcaster Online</code> and <code>Broadcaster Offline</code> are enabled afterwards</strong> if BsA announces your own stream. Both come switched off in the import, and an import over an existing install can switch them off again.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li><strong>Announcements as Components V2 cards.</strong> Discord&#39;s newer message layout draws every Discord announcement as one card: the streamer&#39;s picture beside &quot;… is now live&quot;, the stream title as a heading that links to the stream, the description, a divider, the stats (🎮 game, 👥 viewers, ❤️ followers, tags) with the box art beside them, the preview image, the buttons inside the card, and the footer with the time the stream went live, shown in each reader&#39;s own time zone. Your mentions and the line above the post stay above the card and ping as before.<ul>
+<li><strong>Your own announcements:</strong> Broadcaster → Online → <strong>Components V2 Layout</strong>. Broadcaster Offline&#39;s ended message follows the same switch.</li>
+<li><strong>Streamer Friends:</strong> Streamer Friends → Online → <strong>Components V2 Layout</strong>. Their card also gets a <strong>Watch Stream</strong> button.</li>
+<li>Through the bot and through a webhook alike. <strong>Update Announcements</strong>, the connection-trouble notice, the revive window, <strong>Remove Old Message</strong> and the frozen Twitch preview all work on cards.</li>
+<li><strong>GameVox and Stoat keep the classic embed.</strong> Neither knows Components V2, so they get exactly what they got before.</li>
+</ul>
+</li>
+<li><strong>Stream length on the ended message.</strong> The ended message says how long the stream ran — &quot;⏱️ Live for <strong>3h 12m</strong>&quot; on a card, a <strong>Live for</strong> field on a classic embed. When it ended stays where it was, in the footer. <strong>Show Stream Length</strong> on Broadcaster → Offline and Streamer Friends → Offline, on by default.</li>
+<li><strong>Custom Crosspost layouts.</strong> <code>/crosspost setup</code> has a new step before the webhook: <strong>Normal</strong>, the full announcement, or <strong>Compact</strong>, one small card per stream with the game, the viewers, when it started and a <strong>Watch</strong> button on the side. The step shows a preview of the layout you pick. <code>/crosspost list</code> marks compact subscriptions; the ones from before stay <strong>Normal</strong>. Normal arrives the way your own server gets it (card or classic embed), Compact is always a card.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Buttons through webhooks.</strong> A webhook made in a channel&#39;s settings used to drop the <strong>Watch</strong> button and the <strong>VOD/Channel</strong> button, so only the bot showed them. BsA now asks Discord to keep them, so both work with a webhook too, on cards and on classic embeds. Custom Crosspost deliveries get theirs the same way.</li>
+<li><strong><code>/crosspost</code> replies are cards</strong> as well. The layout preview needs it, and Discord can&#39;t switch a message back once it is one, so the whole setup is drawn that way.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide:</strong> new screenshots of Broadcaster Online and Offline and Streamer Friends Online and Offline; webhooks no longer read as button-less; the crosspost layout step.</li>
+<li><strong>FAQ:</strong> what the Components V2 layout is and how to keep the classic embed, and the Custom Crosspost layouts.</li>
+</ul>
 <h2>v2.1.1 — GameVox and Stoat Without Discord</h2>
 <h3>Upgrade notes</h3>
 <ul>
