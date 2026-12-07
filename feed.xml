@@ -5,9 +5,64 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-06T17:53:23Z</updated>
+  <updated>2026-12-06T20:28:09Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Hangman Game v13.4.0: Several rounds in a row, a jackpot, three overlay designs</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0"/>
+    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0</id>
+    <published>2026-12-06T20:28:09Z</published>
+    <updated>2026-12-06T20:28:09Z</updated>
+    <category term="Hangman-Game" label="Hangman Game"/>
+    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Several rounds in a row.&lt;/strong&gt; &lt;code&gt;!hm 3&lt;/code&gt; plays three rounds one after the other, &lt;code&gt;!hm blitz 3&lt;/code&gt; three blitz rounds.
+&lt;em&gt;Max per command&lt;/em&gt; (5) caps the number and &lt;em&gt;Pause between rounds&lt;/em&gt; (10 s) sets the gap; chat gets a line as the run
+starts, a header before each round and one at the end. The rest of a run is dropped when a moderator stops it, when
+a round runs out without a single guess, or when no word is left. Switch it off with &lt;em&gt;Allow several rounds in a row&lt;/em&gt;
+on the Game page and every start plays one round, as before. &lt;code&gt;StartRound&lt;/code&gt; takes the number as &lt;code&gt;hangmanRounds&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A second channel point reward for several rounds&lt;/strong&gt; (Twitch), beside the one that starts a single round: &lt;em&gt;Reward ID
+(several rounds)&lt;/em&gt; and &lt;em&gt;Max per redeem&lt;/em&gt; on the Access page. With &lt;em&gt;Require Viewer to Enter Text&lt;/em&gt; on the reward, viewers
+type the number of rounds; without it every redemption plays the maximum. The stake is spread over the rounds.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A jackpot.&lt;/strong&gt; Every round chat loses or lets run out, with at least one guess in it, adds a share of what its win
+would have paid (&lt;em&gt;Grows per lost round by&lt;/em&gt;, 50 %). It is won only at the end of a run of at least &lt;em&gt;Only from this
+many rounds&lt;/em&gt; (3), by whoever found the most letters or solved the most words in it (&lt;em&gt;The pot goes to&lt;/em&gt;); a tie
+shares it. A single round never wins it, and Free mode leaves it alone. Each platform has its own pot, kept across
+restarts of Streamer.bot.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Wrong guesses can cost points in Evil Hangman.&lt;/strong&gt; With &lt;em&gt;Wrong guesses cost points&lt;/em&gt; on, a wrong guess takes what a
+right letter would have paid, &lt;em&gt;Penalty&lt;/em&gt; percent of it (100 %), once per life it costs, times the blitz multiplier
+in a blitz round, and never more than the viewer has.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Symbols left out&lt;/strong&gt; on the Words page: characters chat never sees in a word, neither masked nor in clear, and
+never has to guess. Apostrophes are on the list from the start, so &lt;em&gt;don&amp;#39;t&lt;/em&gt; plays as &lt;code&gt;_ _ _ _&lt;/code&gt;. Type a symbol and
+press Enter, and it is listed by its name: a comma becomes &lt;em&gt;Comma&lt;/em&gt; (UIFramework 2.10.0, which the window fetches by
+itself).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Three designs for the overlay,&lt;/strong&gt; under &lt;em&gt;Design&lt;/em&gt; on the Overlay page: &lt;em&gt;Classic&lt;/em&gt; is the figure beside the word, as
+before; &lt;em&gt;Lower third&lt;/em&gt; is a bar along the bottom edge of the source; &lt;em&gt;Minimal&lt;/em&gt; sets the letters on lines with nothing
+behind them. Lower third and Minimal leave the figure out, the hearts count the lives.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The overlay shows the time left&lt;/strong&gt; with a bar that turns red for the last seconds (those of the time reminder,
+else 10), which round of a run is on, and the jackpot while it can be won. Each has its own switch under &lt;em&gt;Show on overlay&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The check before saving asks about&lt;/strong&gt; one reward ID used for both rewards, a jackpot while several rounds are off,
+runs too short for the jackpot to be won, and a penalty while letters pay nothing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The round&amp;#39;s clock stands still while Evil Hangman&amp;#39;s glitch plays,&lt;/strong&gt; on the overlay and in the game, so chat has
+the time it had left for the new word. The time reminder waits for the glitch too.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The demo and the sample round give the swapped word its own hint,&lt;/strong&gt; instead of keeping the one of the word before.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Only letters count as a word&amp;#39;s length.&lt;/strong&gt; Apostrophes, hyphens and digits no longer add to the length bonus, hold
+back the hint threshold or raise the length in the log.&lt;/li&gt;
+&lt;li&gt;The overlay is version 13 and replaces an older copy on the next round.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A channel point reward starts a round right after the import.&lt;/strong&gt; The game action had no &lt;em&gt;Reward Redemption&lt;/em&gt;
+trigger, so a redemption only reached the game once you had added one yourself. The import now brings one, set to
+any reward, and the game answers only the IDs under &lt;em&gt;Reward ID&lt;/em&gt; and &lt;em&gt;Reward ID (several rounds)&lt;/em&gt;. Every other
+reward is left alone: no refund, no chat line, nothing in the log.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0&quot;&gt;Download v13.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v2.10.0: UIFramework v2.10.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0"/>
@@ -1200,70 +1255,5 @@ leaves a running one alone that needs a newer settings action. A download that b
 too.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.4&quot;&gt;Download v17.5.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>High-Low Game v2.3.2: Outcome words, renamed commands, and when to restart Streamer.bot</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.2"/>
-    <id>https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.2</id>
-    <published>2026-11-12T20:18:55Z</published>
-    <updated>2026-11-12T20:18:55Z</updated>
-    <category term="High-Low-Game" label="High-Low Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The outcome message speaks your language, all of it.&lt;/strong&gt; What &lt;code&gt;{result}&lt;/code&gt;, &lt;code&gt;{emoji}&lt;/code&gt;, &lt;code&gt;{sign}&lt;/code&gt; and
-&lt;code&gt;{pointsSection}&lt;/code&gt; say (&lt;em&gt;correct&lt;/em&gt;, &lt;em&gt;incorrect&lt;/em&gt;, &lt;em&gt;won&lt;/em&gt;, &lt;em&gt;lost&lt;/em&gt;, ...) was fixed English; it is now on the Messages
-page under &lt;strong&gt;Outcome words&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Renamed commands still play.&lt;/strong&gt; The game and the scoreboard know their commands by their ID, so a command
-renamed in Streamer.bot or given an alias works as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;A tie on the scoreboard goes to fewer guesses.&lt;/strong&gt; With as many wins, the player who needed fewer guesses is
-ahead, and the same wins in the same number of guesses share a place. It used to go by name.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;The broadcaster or bot, left out of the scoreboard, gets their own stats&lt;/strong&gt; when they ask for it, instead of
-being told they are &amp;quot;sadly not in the Top 5&amp;quot;.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Session stats are kept by user ID, like the all-time ones: two YouTube viewers with the same display name no
-longer share one.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;The update question says when Streamer.bot needs a restart.&lt;/strong&gt; A newer UIFramework can be used at once only
-while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
-of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
-as before until then.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Closing the update question means &amp;quot;not now&amp;quot;.&lt;/strong&gt; &lt;em&gt;Yes&lt;/em&gt; takes the new UIFramework, &lt;em&gt;No&lt;/em&gt; skips that version, and
-&lt;em&gt;Cancel&lt;/em&gt;, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;A skipped version is skipped in every game.&lt;/strong&gt; It is kept once, in &lt;code&gt;UIFramework\loader.json&lt;/code&gt; beside
-Streamer.bot, and so is &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;. What a game&amp;#39;s &lt;code&gt;uiframework.layout.json&lt;/code&gt; holds is still read.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;The settings action is 0.3.1, the host block UIFramework 1.9.0&amp;#39;s. Nothing in your settings changes.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A download GitHub does not deliver is tried three times&lt;/strong&gt; before the settings action gives up.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;No answer from the game shows as no answer.&lt;/strong&gt; A Try button said &amp;quot;done&amp;quot; and a table showed as empty when the
-game action did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A late answer is not taken for the next one.&lt;/strong&gt; Every request to the game has a variable of its own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Messages fit YouTube.&lt;/strong&gt; YouTube takes 200 characters per message; the scoreboards, &lt;code&gt;!hlgpersonal&lt;/code&gt; and a long
-outcome went out in one piece of up to 490 and were cut off. Every message is now sent in pieces that fit the
-platform (200 on YouTube, 500 on Twitch and Kick), cut between words.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A blocked viewer gets no reply at all.&lt;/strong&gt; A blocked viewer on cooldown got the cooldown message, and so did a
-Twitch chat command while guesses come from channel points.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A typed bet of &lt;code&gt;1.5&lt;/code&gt; is refused&lt;/strong&gt;, not read as 15 (or &lt;code&gt;2,50&lt;/code&gt; as 250). Thousands separators still work: &lt;code&gt;1.500&lt;/code&gt;
-is 1500.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A game reward redeemed while channel points are off is refunded.&lt;/strong&gt; It used to keep the channel points and play
-nothing.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Two guesses at the same moment both count.&lt;/strong&gt; The draw, the counters and the points change now happen one guess
-at a time; two at once could read the same balance and lose one of the two changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The log and &lt;code&gt;hlg_last*&lt;/code&gt; no longer show the last player&amp;#39;s points&lt;/strong&gt; for a guess whose balance could not be read.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A bot account that cannot be read no longer puts the broadcaster on the scoreboard.&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;!hlgpersonal&lt;/code&gt; without a user (a test trigger) logs a warning instead of looking up the stats of nobody.&lt;/li&gt;
-&lt;li&gt;How to play names &lt;code&gt;guessSessionGuesses&lt;/code&gt; and &lt;code&gt;guessAlltimeGuesses&lt;/code&gt; among the trigger arguments, and says that the
-number is kept across restarts (it is not drawn anew at every start).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.2&quot;&gt;Download v2.3.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/high-low-game/&quot;&gt;High-Low Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

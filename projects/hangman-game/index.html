@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/hangman-game/">
-  <meta property="og:title" content="Hangman Game  •  v13.3.3">
+  <meta property="og:title" content="Hangman Game  •  v13.4.0">
   <meta property="og:description" content="Hangman for the whole chat, with an OBS overlay. A free Streamer.bot extension for Twitch, YouTube and Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/hangman-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v13.3.3">
+  <meta name="twitter:data1" content="v13.4.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"13.3.3","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!HMP","!HangmanPersonal","!HMS","!HangmanScoreboard","!HMLookUp","!HML","!Hangman","!HM","!KillHangman","!KillHM","!Guess","!G","!HangmanRepeat","!HMR","!HangmanAddict","!HMA","!SetFreeHangman","!EndFreeHangman"],"words":[],"timers":1,"sites":["github.com","igdb.com","pokeapi.co","raw.githubusercontent.com","twitch.tv","wikidata.org"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"13.4.0","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!HMP","!HangmanPersonal","!HMS","!HangmanScoreboard","!HMLookUp","!HML","!Hangman","!HM","!KillHangman","!KillHM","!Guess","!G","!HangmanRepeat","!HMR","!HangmanAddict","!HMA","!SetFreeHangman","!EndFreeHangman"],"words":[],"timers":1,"sites":["github.com","igdb.com","pokeapi.co","raw.githubusercontent.com","twitch.tv","wikidata.org"],"updateCheck":false}</script>
 </head>
-<body data-repo="Hangman-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v13.3.3">
+<body data-repo="Hangman-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v13.4.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -101,15 +101,20 @@ round ends when someone solves it, the lives run out or the clock does.</p>
 <h2>✨ Highlights</h2>
 <ul>
 <li>⚡ <strong>Twists to switch on.</strong> Blitz rounds bring less time, fewer lives and multiplied points. Evil Hangman
-swaps the word mid-round and keeps one revealed letter. Win streaks can pay a bonus.</li>
-<li>📺 <strong>An overlay that plays along.</strong> The gallows fills in with every wrong guess and adapts to the number of
-lives. Evil Hangman&#39;s swap plays as a glitch, and chat only hears about it once the glitch is over. After
+swaps the word mid-round and keeps one revealed letter, and can make wrong guesses cost points. Win streaks can
+pay a bonus.</li>
+<li>🔁 <strong>Several rounds in a row.</strong> <code>!hm 3</code> plays three rounds back to back, from chat or from a channel point reward
+of their own. A jackpot fed by every lost round goes to the best letter finder or word solver of a run.</li>
+<li>📺 <strong>An overlay that plays along.</strong> Three designs: the classic gallows that fills in with every wrong guess, a
+lower third, or letters on lines with nothing behind them. A clock shows how long the round has left, and stands
+still while Evil Hangman&#39;s swap plays as a glitch; chat only hears about the swap once the glitch is over. After
 an update the game refreshes the browser source in OBS by itself, and a demo or a sample round shows it in place
 before you go live.</li>
 <li>📚 <strong>Wordlists from free sources.</strong> The importer fills the wordlist with hints and difficulty: countries,
-capitals and rivers from Wikidata, German nouns from OdeNet, Pokémon from PokéAPI, video games from IGDB.</li>
+capitals and rivers from Wikidata, German nouns from OdeNet, Pokémon from PokéAPI, video games from IGDB.
+Apostrophes and any other symbol you list are left out of the puzzle.</li>
 <li>💰 <strong>Payouts with a ceiling.</strong> A base reward for the word, optional points per letter, and a bonus for harder
-and longer words, capped so a twenty-letter answer cannot drain your currency. Subscribers and VIPs can
+and longer words, capped so a twenty-letter answer cannot drain your currency playing Evil Hangman. Subscribers and VIPs can
 earn a boost.</li>
 <li>🎫 <strong>Channel Points on Twitch.</strong> A redemption can start the round, with the stake taken from what the viewer
 typed or from the reward&#39;s cost. Wins pay out in your custom currency.</li>
@@ -124,7 +129,10 @@ shared with the other chat games: it downloads itself on the first open and keep
 German, and in part Spanish, French or Brazilian Portuguese, and lets you rename, move or hide pages and fields.</li>
 </ul>
 <p align="center">
-  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/overlay/round.png" alt="A round on the overlay" width="620">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/overlay/round.png" alt="A round on the overlay, classic design" width="620">
+</p><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/overlay/lower-third.png" alt="The same round as a lower third" width="760"><br>
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/overlay/minimal.png" alt="The same round, minimal" width="440">
 </p><hr>
 <h2>Credits</h2>
 <ul>
@@ -155,17 +163,17 @@ German, and in part Spanish, French or Brazilian Portuguese, and lets you rename
 Right-Click on `Test` and click `Test Trigger` in the trigger section of `[HM] - Settings` to open the GUI of the game.<p>The first time, a small dialog asks whether to download <code>UIFramework.dll</code> - the settings window itself, shared by all of these chat games and kept at <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">aaskjer/UIFramework-Streamer.bot</a>. <code>Yes</code> fetches it (checked against its published hash) into <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot; <code>No</code> opens that folder so you can place the file from the <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a> yourself. When a newer window is released, the next open offers it the same way.</p>
 <p>The window has one page per subject, picked from the rail on the left. Every field carries a tooltip, so hovering usually answers the question faster than this page does. The pencil at the bottom left opens the customise mode: rename, reorder, hide or move pages and fields, pick an accent colour and the language (English or German, in part also Spanish, French or Brazilian Portuguese); the window keeps that layout in <code>uiframework.layout.json</code> next to <code>configs.json</code>, through every update of the game.</p>
 <h2>Game</h2>
-<p align="center"><img loading="lazy" alt="Game page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/game.png"></p><p>Lives, round duration and the time reminder, then when hints appear and what a win pays. Word scaling sits here too: harder and longer words earn a percentage on top, capped so a very long word cannot run away with your currency.</p>
-<p>Between the hints and the payout sit the two optional twists. <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-blitz-rounds">Blitz</a> sets how often a round turns into a short, multiplied one and whether mods may call one with <code>!hm blitz</code>. <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-evil-hangman">Evil Hangman</a> sets when the word is swapped, whether lives refill, and how long the overlay glitches.</p>
+<p align="center"><img loading="lazy" alt="Game page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/game.png"></p><p>Lives, round duration and the time reminder, then when hints appear and what a win pays. <em>Several rounds</em> lets <code>!hm 3</code> play three rounds in a row, with a ceiling and a pause between them. Word scaling sits here too: harder and longer words earn a percentage on top, capped so a very long word cannot run away with your currency.</p>
+<p>Between the hints and the payout sit the two optional twists. <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-blitz-rounds">Blitz</a> sets how often a round turns into a short, multiplied one and whether mods may call one with <code>!hm blitz</code>. <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-evil-hangman">Evil Hangman</a> sets when the word is swapped, whether lives refill, how long the overlay glitches, and whether wrong guesses cost points. The <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-several-rounds--jackpot">jackpot</a> grows with every lost round and is won at the end of a run.</p>
 <h2>Words</h2>
-<p align="center"><img loading="lazy" alt="Words page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/words.png"></p><p>Add, edit and delete <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-wordlist">words</a>, one row each with a <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-hints">hint</a>, a category and a difficulty; <code>Add row</code> adds one, <code>×</code> takes one out, <code>Restore defaults</code> brings the built-in list back. The difficulty range and the categories left out sit above the list.</p>
+<p align="center"><img loading="lazy" alt="Words page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/words.png"></p><p>Add, edit and delete <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-wordlist">words</a>, one row each with a <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-hints">hint</a>, a category and a difficulty; <code>Add row</code> adds one, <code>×</code> takes one out, <code>Restore defaults</code> brings the built-in list back. The difficulty range and the categories left out sit above the list, and so do the <em>Symbols left out</em>: characters a word never shows and chat never guesses, apostrophes among them. Type a symbol and press Enter, and it is listed by its name.</p>
 <p><em>Import words</em> <a href="https://github.com/aaskjer/Hangman-Game/blob/main/FAQ.md#-importing-words">fetches words</a> with hints from Wikidata, OdeNet, PokéAPI or IGDB: pick a source, a topic and the limits, then <em>Import now</em>. Words the list already holds are skipped, the rest lands in <code>Hangman-Wordlist.json</code> in the category you named - reopen the window to see them in the list.</p>
 <h2>Overlay</h2>
-<p align="center"><img loading="lazy" alt="Overlay page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/overlay.png"></p><p>A local HTML file that OBS loads as a browser source and that repaints itself as the round runs. <em>Create the browser source in OBS</em> creates the scene and the source over your existing Streamer.bot OBS connection. The gallows, the colours, the scale and what is shown next to the word are all set here.</p>
+<p align="center"><img loading="lazy" alt="Overlay page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/overlay.png"></p><p>A local HTML file that OBS loads as a browser source and that repaints itself as the round runs. <em>Create the browser source in OBS</em> creates the scene and the source over your existing Streamer.bot OBS connection. The design (classic, lower third or minimal), the gallows, the colours, the scale and what is shown next to the word, the time left included, are all set here.</p>
 <p>OBS keeps showing the overlay it loaded until the browser source is refreshed. The game does that by itself after an update; <em>Refresh the overlay in OBS</em> does it on demand.</p>
 <p><em>Try the demo</em> opens the overlay in your browser and plays made-up rounds with your saved look, no Streamer.bot needed; <code>&amp;demo=1</code> at the end of the browser source&#39;s address in OBS does the same, so you can place and size the source. <em>Show a sample round</em> plays one made-up round on the overlay that is open, the one in OBS included, then puts it back; it waits for no one, so if you are live your viewers see it too, and it refuses while a real round runs.</p>
 <h2>Access</h2>
-<p align="center"><img loading="lazy" alt="Access page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/access.png"></p><p>Who may start a round and who may not play at all, the start cooldowns, the guess rate limit, and the addicted list for regulars who should earn less and pace themselves. Channel Points live here as well.</p>
+<p align="center"><img loading="lazy" alt="Access page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/access.png"></p><p>Who may start a round and who may not play at all, the start cooldowns, the guess rate limit, and the addicted list for regulars who should earn less and pace themselves. Channel Points live here as well, with an optional second reward that plays several rounds.</p>
 <p>Channel Points are a work in progress. The code came from another game and the author is not an affiliate, so it is not properly tested — if something misbehaves, please report it <a href="https://github.com/aaskjer/Hangman-Game/issues">here</a>.</p>
 <h2>Messages</h2>
 <p align="center"><img loading="lazy" alt="Messages page" src="https://raw.githubusercontent.com/aaskjer/Hangman-Game/main/Assets/screenshots/messages.png"></p><p>Every line the game posts, in one place. Pick a message, edit it, and the preview shows how it will read in chat; the chips under the box insert the placeholders that message accepts. The bot account and <code>/me</code> switches apply to the game&#39;s messages and to the cooldown replies separately. The Free mode messages are here too.</p>
@@ -269,6 +277,11 @@ UIFramework/lib/&lt;version&gt;/UIFramework.dll       ← the settings window, d
 <td>Start a <a href="#-blitz-rounds">blitz round</a></td>
 </tr>
 <tr>
+<td><code>!hm 3</code> / <code>!hm blitz 3</code></td>
+<td>Mod / Broadcaster</td>
+<td>Start <a href="#-several-rounds--jackpot">three rounds in a row</a></td>
+</tr>
+<tr>
 <td><code>!killhm</code> / <code>!killhangman</code></td>
 <td>Mod / Broadcaster</td>
 <td>Stop the current round</td>
@@ -322,6 +335,8 @@ UIFramework/lib/&lt;version&gt;/UIFramework.dll       ← the settings window, d
 <p>No. A duplicate letter guess sends <code>MsgAlreadyGuessed</code> and is ignored — it does not cost lives or count toward the rate limit.</p>
 <p><strong>Q: What about words with a hyphen or a digit in them?</strong></p>
 <p>Only letters are hidden. Hyphens, digits and other signs in a word show from the start, so <em>R2-D2</em> is played as <code>R 2 - D 2</code> with the two letters to find. A guess that is not a letter or a word is answered with <code>MsgInvalidGuess</code> and does not make you a player of the round.</p>
+<p><strong>Q: And apostrophes?</strong></p>
+<p>They are left out: neither shown nor masked, and nobody has to guess them, so <em>don&#39;t</em> plays as <code>_ _ _ _</code>. <strong>Symbols left out</strong> on the <strong>Words</strong> page holds them from the start, and takes any other character the same way: type it and press Enter, and it is listed by its name, a comma as <em>Comma</em>. Take <em>Apostrophe</em> off the list to show apostrophes from the start like the other signs. A word guess ignores them either way.</p>
 <hr>
 <h2>💰 Points &amp; Currency</h2>
 <p><strong>Q: What points system does the game use?</strong></p>
@@ -386,6 +401,20 @@ paid   = (base + stake) × roleMultiplier
 <p>One from the same category when <strong>Prefer Same Category</strong> is on and a word fits, otherwise from any category in play — always within your difficulty range and always containing the surviving letter. If no other word contains that letter, nothing survives.</p>
 <p><strong>Q: Why is chat quiet while the overlay glitches?</strong></p>
 <p>The swap message waits until the glitch has played out on the overlay (<strong>Glitch Duration</strong> plus half a second), and guesses, <code>!hmr</code> and the &quot;already running&quot; reply are ignored until then — any reply would show the new word before the overlay does. If the round ends during the glitch, the message is dropped. With the duration at <code>0</code>, or the overlay switched off, the swap is announced at once.</p>
+<p><strong>Q: Does the glitch eat into the round&#39;s time?</strong></p>
+<p>No. From v13.4.0 the round&#39;s clock stands still while the glitch plays, on the overlay and in the game, and runs on from where it stopped once chat can guess the new word. The time reminder waits for the glitch as well.</p>
+<p><strong>Q: Can wrong guesses cost points?</strong></p>
+<p>With <strong>Wrong guesses cost points</strong> on, and only while Evil Hangman is on: a wrong guess takes what a right letter would have paid, <strong>Penalty</strong> percent of <strong>Points per letter</strong> (100 = exactly that), once for every life it costs, so twice for a wrong whole word, and times the blitz multiplier in a blitz round. Nobody loses more than they have, and nothing is taken in Free mode or while letters pay nothing.</p>
+<hr>
+<h2>🔁 Several Rounds &amp; Jackpot</h2>
+<p><strong>Q: How do I play several rounds in a row?</strong></p>
+<p>Add the number to the start command: <code>!hm 3</code> plays three rounds one after the other, <code>!hm blitz 3</code> three blitz rounds. <strong>Max per command</strong> caps the number (a higher one plays the maximum and says so), and <strong>Pause between rounds</strong> is the gap between them. Chat gets a line as the run starts, <code>Round 2 of 3</code> before each round and one more at the end. Switch <strong>Allow several rounds in a row</strong> off on the <strong>Game</strong> page and every start plays one round.</p>
+<p><strong>Q: What ends a run early?</strong></p>
+<p><code>!killhm</code>, during a round or in the pause between two; a round that runs out without a single guess, since nobody seems to be playing; and running out of words. Chat hears how many rounds were dropped.</p>
+<p><strong>Q: Can a channel point reward start several rounds?</strong></p>
+<p>Yes, a second reward beside the one for single rounds: paste its ID into <strong>Reward ID (several rounds)</strong> on the <strong>Access</strong> page. With <em>Require Viewer to Enter Text</em> on the Twitch reward, viewers type the number of rounds, capped by <strong>Max per redeem</strong>; without it every redemption plays that maximum. Its stake is the fixed stake or the reward&#39;s cost, spread over the rounds. <code>StartRound</code> from your own action takes the number as <code>hangmanRounds</code>.</p>
+<p><strong>Q: How does the jackpot work?</strong></p>
+<p>Every round chat loses or lets run out, with at least one guess in it, adds <strong>Grows per lost round by</strong> percent of what its win would have paid (word scaling, blitz and stake included) to a pot. Keep that below 100, so losing on purpose fills the pot more slowly than winning pays. The pot is only won at the end of a run of at least <strong>Only from this many rounds</strong>, by whoever found the most letters or solved the most words in it, as <strong>The pot goes to</strong> says; a tie shares it, and what does not split evenly stays in. A single round never wins it, Free mode neither fills nor pays it, and each platform has its own pot, kept across restarts. The overlay shows it during a run that can win it.</p>
 <hr>
 <h2>🛡️ Anti-Cheat &amp; Cooldowns</h2>
 <p><strong>Q: What does the rate limit do?</strong></p>
@@ -462,7 +491,7 @@ paid   = (base + stake) × roleMultiplier
 <p><strong>Q: Which custom triggers are there?</strong></p>
 <p>Custom &gt; Chat Game &gt; Hangman Game: <code>Hangman: Game Start</code>, <code>Game Win</code>, <code>Game Loss</code>, <code>Game Stopped</code>, <code>Timeout</code>, <code>Free Game Start</code> and <code>Free Game End</code>. A settled round carries <code>roundOutcome</code> (WIN, BLITZ-WIN, LOSS, TIMEOUT, STOPPED), <code>roundWord</code>, <code>roundCategory</code>, <code>roundDifficulty</code>, <code>roundLetters</code>, <code>roundPlatform</code>, <code>roundWinner</code>, <code>roundWinnerId</code>, <code>roundPoints</code>, <code>roundWrongGuesses</code>, <code>roundMaxWrong</code>, <code>roundBlitz</code>, <code>roundFree</code>, <code>roundCurrency</code> and <code>roundParticipants</code>; the same values sit in the globals <code>hm_last…</code>, and <code>GetLastRoundResult</code>, run with an Execute C# Method sub-action on the game action, hands them to any other action. From v13.3.0 the Help page of the settings lists the triggers and their arguments too, and <strong>Fire with sample values</strong> under each fires it once with made-up values, so an action of yours runs without a round being played.</p>
 <p><strong>Q: Can one of my own actions start a round?</strong></p>
-<p>Yes, from v13.3.0: add an <strong>Execute C# Method</strong> sub-action to any action, pick the <code>Hangman Game</code> action&#39;s code and the method <code>StartRound</code>. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then starts a round, with no cooldown and no moderator check. Two optional arguments, set before it: <code>hangmanPlatform</code> (<code>twitch</code>, <code>youtube</code>, <code>kick</code> or <code>all</code>) and <code>hangmanBlitz</code> (<code>true</code> forces a blitz round while blitz rounds are on). Without <code>hangmanPlatform</code> the round goes to the chat the event came from, or, when the event came from no chat, to every platform with an account in Streamer.bot. Afterwards <code>hangmanStarted</code> says whether a round began and <code>hangmanStartedOn</code> where. A round already running is left alone, and the method then returns false, which stops the rest of your action.</p>
+<p>Yes, from v13.3.0: add an <strong>Execute C# Method</strong> sub-action to any action, pick the <code>Hangman Game</code> action&#39;s code and the method <code>StartRound</code>. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then starts a round, with no cooldown and no moderator check. Optional arguments, set before it: <code>hangmanPlatform</code> (<code>twitch</code>, <code>youtube</code>, <code>kick</code> or <code>all</code>), <code>hangmanBlitz</code> (<code>true</code> forces a blitz round while blitz rounds are on) and, from v13.4.0, <code>hangmanRounds</code> (a number of rounds to play in a row). Without <code>hangmanPlatform</code> the round goes to the chat the event came from, or, when the event came from no chat, to every platform with an account in Streamer.bot. Afterwards <code>hangmanStarted</code> says whether a round began and <code>hangmanStartedOn</code> where. A round already running is left alone, and the method then returns false, which stops the rest of your action.</p>
 <p><strong>Q: Can a round start when Twitch runs ads?</strong></p>
 <p>Yes, from v13.3.0, under <strong>Ad breaks</strong> on the Automation page. Viewers cannot see the stream while ads run, but chat works as ever, so that is a good moment for a round. <strong>Start a round when ads start</strong> starts one with the ad break, as a blitz round with <strong>Make it a blitz round</strong> (blitz rounds have to be on). <strong>Announce it before the ads</strong> sends one line ahead of the break, 1 to 5 <strong>Minutes before</strong>. <strong>Bonus during ads</strong> makes the letters and the win of a Twitch round started during an ad break pay that much more. <strong>Rounds only during ads</strong> lets viewers start a round only while ads run; moderators and the broadcaster always can. It is Twitch only and needs the two triggers the import brings on the game action (Twitch, Ads: <em>Ad Run</em> and <em>Upcoming Ad</em>), so import the new file once when updating. Streamer.bot tells when ads start and how long they run but not when they end; the game takes the break as over once that time has passed. Your own actions can listen to <code>Hangman: Ad Break Started</code> and <code>Hangman: Ad Break Ended</code>.</p>
 <p><strong>Q: Can rounds start by themselves?</strong></p>
@@ -492,7 +521,9 @@ paid   = (base + stake) × roleMultiplier
 <hr>
 <h2>📺 OBS Overlay</h2>
 <p><strong>Q: What does the overlay show?</strong></p>
-<p>A local HTML file that OBS loads as a browser source and that repaints itself while the round runs: the gallows filling in with every wrong guess, the masked word, and whichever of category, lives, guessed letters, wrong letters, wrong words and hint you switch on. When the round ends it shows the answer and fades out after the delay you set — <code>0</code> makes it disappear at once. A round that has faded out stays gone when OBS reloads the page or you save the settings.</p>
+<p>A local HTML file that OBS loads as a browser source and that repaints itself while the round runs: the gallows filling in with every wrong guess, the masked word, and whichever of category, lives, guessed letters, wrong letters, wrong words, hint, time left, round of a run and jackpot you switch on. The time left runs as a bar that turns red for the last seconds and stands still while Evil Hangman&#39;s glitch plays.</p>
+<p><strong>Q: Which designs are there?</strong></p>
+<p><strong>Design</strong> on the <strong>Overlay</strong> page: <em>Classic</em> puts the gallows beside the word; <em>Lower third</em> lays a bar along the bottom edge of the source, in the background colour (85 % opaque while the background opacity is 0); <em>Minimal</em> sets the letters on lines with nothing behind them. Lower third and Minimal leave the figure out, the hearts count the lives. Colours, scale and the switches under <em>Show on overlay</em> apply to all three. When the round ends it shows the answer and fades out after the delay you set — <code>0</code> makes it disappear at once. A round that has faded out stays gone when OBS reloads the page or you save the settings.</p>
 <p><strong>Q: How do I get it into OBS?</strong></p>
 <p><em>Setup Overlay in OBS</em> on the <strong>Overlay</strong> page creates the scene and the browser source over the Streamer.bot OBS connection you already have. By hand works too: the folder button opens the directory, and <code>hangman_overlay.html</code> is a plain local file.</p>
 <p><strong>Q: How do I see the overlay without starting a round?</strong></p>
@@ -543,7 +574,47 @@ If you still find bugs or have something to say, please let me hear it :)</p>
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><h1>v13.3.3 - 2026-11-17</h1>
+        <div class="doc-body"><h1>v13.4.0 - 2026-12-06</h1>
+<h3>Added</h3>
+<ul>
+<li><strong>Several rounds in a row.</strong> <code>!hm 3</code> plays three rounds one after the other, <code>!hm blitz 3</code> three blitz rounds.
+<em>Max per command</em> (5) caps the number and <em>Pause between rounds</em> (10 s) sets the gap; chat gets a line as the run
+starts, a header before each round and one at the end. The rest of a run is dropped when a moderator stops it, when
+a round runs out without a single guess, or when no word is left. Switch it off with <em>Allow several rounds in a row</em>
+on the Game page and every start plays one round, as before. <code>StartRound</code> takes the number as <code>hangmanRounds</code>.</li>
+<li><strong>A second channel point reward for several rounds</strong> (Twitch), beside the one that starts a single round: <em>Reward ID
+(several rounds)</em> and <em>Max per redeem</em> on the Access page. With <em>Require Viewer to Enter Text</em> on the reward, viewers
+type the number of rounds; without it every redemption plays the maximum. The stake is spread over the rounds.</li>
+<li><strong>A jackpot.</strong> Every round chat loses or lets run out, with at least one guess in it, adds a share of what its win
+would have paid (<em>Grows per lost round by</em>, 50 %). It is won only at the end of a run of at least <em>Only from this
+many rounds</em> (3), by whoever found the most letters or solved the most words in it (<em>The pot goes to</em>); a tie
+shares it. A single round never wins it, and Free mode leaves it alone. Each platform has its own pot, kept across
+restarts of Streamer.bot.</li>
+<li><strong>Wrong guesses can cost points in Evil Hangman.</strong> With <em>Wrong guesses cost points</em> on, a wrong guess takes what a
+right letter would have paid, <em>Penalty</em> percent of it (100 %), once per life it costs, times the blitz multiplier
+in a blitz round, and never more than the viewer has.</li>
+<li><strong>Symbols left out</strong> on the Words page: characters chat never sees in a word, neither masked nor in clear, and
+never has to guess. Apostrophes are on the list from the start, so <em>don&#39;t</em> plays as <code>_ _ _ _</code>. Type a symbol and
+press Enter, and it is listed by its name: a comma becomes <em>Comma</em> (UIFramework 2.10.0, which the window fetches by
+itself).</li>
+<li><strong>Three designs for the overlay,</strong> under <em>Design</em> on the Overlay page: <em>Classic</em> is the figure beside the word, as
+before; <em>Lower third</em> is a bar along the bottom edge of the source; <em>Minimal</em> sets the letters on lines with nothing
+behind them. Lower third and Minimal leave the figure out, the hearts count the lives.</li>
+<li><strong>The overlay shows the time left</strong> with a bar that turns red for the last seconds (those of the time reminder,
+else 10), which round of a run is on, and the jackpot while it can be won. Each has its own switch under <em>Show on overlay</em>.</li>
+<li><strong>The check before saving asks about</strong> one reward ID used for both rewards, a jackpot while several rounds are off,
+runs too short for the jackpot to be won, and a penalty while letters pay nothing.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The round&#39;s clock stands still while Evil Hangman&#39;s glitch plays,</strong> on the overlay and in the game, so chat has
+the time it had left for the new word. The time reminder waits for the glitch too.</li>
+<li><strong>The demo and the sample round give the swapped word its own hint,</strong> instead of keeping the one of the word before.</li>
+<li><strong>Only letters count as a word&#39;s length.</strong> Apostrophes, hyphens and digits no longer add to the length bonus, hold
+back the hint threshold or raise the length in the log.</li>
+<li>The overlay is version 13 and replaces an older copy on the next round.</li>
+</ul>
+<h1>v13.3.3 - 2026-11-17</h1>
 <h3>Changed</h3>
 <ul>
 <li><strong>The Log page colours a lost round and a wrong guess.</strong> <code>GAME-OVER</code> shows grey, and a wrong letter or word
