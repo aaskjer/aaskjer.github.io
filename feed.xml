@@ -5,9 +5,40 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-06T20:28:09Z</updated>
+  <updated>2026-12-08T20:23:08Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v2.11.0: UIFramework v2.11.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0</id>
+    <published>2026-12-08T20:23:08Z</published>
+    <updated>2026-12-08T20:23:08Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The window works with a screen reader (Narrator, NVDA): the rail, the update pills, the status line, the search and
+a slider over stops say what they are and what changes. It comes with the DLL: the host block and the settings
+action stay as they are (0.4.0), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The rail for a screen reader.&lt;/strong&gt; A page&amp;#39;s item is read as a list item, &lt;em&gt;selected&lt;/em&gt; while its page is shown; a
+group&amp;#39;s heading as a button that expands and collapses. Before, neither was there for a screen reader at all:
+Tab and the arrows reached them, but it heard only the window&amp;#39;s title.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;What changes is read out.&lt;/strong&gt; The status line says a new text when it appears (&lt;em&gt;Saved&lt;/em&gt;, a failure, a count of
+changes); the one the window opens with it does not. While the cursor stays in the search box, the result Up and
+Down select is read with where it is, and so is &lt;em&gt;Nothing found&lt;/em&gt;; a letter more that leaves the same result first
+is not read again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A slider over stops says the stop.&lt;/strong&gt; Its value is the stop&amp;#39;s caption (&lt;em&gt;Gentle&lt;/em&gt;), not its index.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The update pills in the header are buttons.&lt;/strong&gt; Tab reaches them, Enter and Space open the releases page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A page found by the search takes the keyboard to its item in the rail.&lt;/strong&gt; Before, the keyboard was nowhere.&lt;/li&gt;
+&lt;li&gt;The project&amp;#39;s logo on About and the emote pictures beside their codes are passed over by a screen reader. Icon
+buttons are named by their tooltip, without their glyph read on its own. The colour picker&amp;#39;s presets are buttons.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;cb72c223cc5b0ba1e888630ca16bf77cf969fda9a473a67b4d7b86f1f95b8a76&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0&quot;&gt;Download v2.11.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Hangman Game v13.4.0: Several rounds in a row, a jackpot, three overlay designs</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0"/>
@@ -635,24 +666,6 @@ says the picker&amp;#39;s colour again once the cursor leaves it.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;8428e1dda27765dbd0059cb6eb6e1a0a88e434caf6499ccb90b1c51d0cfe83c8&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.2&quot;&gt;Download v2.2.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.2.1: UIFramework v2.2.1 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.1"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.1</id>
-    <published>2026-11-19T18:36:58Z</published>
-    <updated>2026-11-19T18:36:58Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A closed dropdown no longer changes when the mouse wheel turns over it.&lt;/strong&gt; A dropdown that had just been used
-stepped through its entries while the page was scrolled with the pointer over it, so a setting changed unseen: a
-country, among 250 of them, most easily. The wheel now scrolls the page there, and the list while the dropdown is
-open. This holds for every dropdown of the window, the message picker included; the arrow keys still step through
-a closed one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;2468df284c97370dbfaa765a5931ee5b0bbca39e8968ebb602915d78db348588&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.2.1&quot;&gt;Download v2.2.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Hangman Game v13.3.3: The Log page colours a lost round and a wrong guess</title>
