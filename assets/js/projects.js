@@ -545,7 +545,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!hangman', '!guess', '!g'] }],
       },
-      version: 'v13.4.0', stars: 2, downloads: 49,
+      version: 'v13.4.0', stars: 2, downloads: 50,
     },
     {
       repo: 'Battleship-Game',
