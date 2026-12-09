@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.11.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.12.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -230,7 +230,8 @@ with the .NET SDK 10.0.x.
 <code>src/UIFramework.Preview/bin/Debug/net48/UIFramework.Preview.exe</code> opens a Blackjack-shaped sample window, or with
 <code>-schema hosts/&lt;game&gt;/schema.json</code> the window a game declares. <code>-theme dark</code> or <code>light</code> sets the theme, and
 <code>-customize</code> opens the window in the customise mode. <code>-shots &lt;folder&gt;</code> renders every page to PNG,
-<code>-windowshots &lt;folder&gt;</code> the whole window per page at the page&#39;s full height (<code>-pages</code>, <code>-names</code>); <code>-settle 3000</code>
+<code>-windowshots &lt;folder&gt;</code> the whole window per page at the page&#39;s full height (<code>-pages</code>, <code>-names</code>), each tab of a page
+with tabs under its own name (<code>broadcaster-online.png</code>); <code>-settle 3000</code>
 waits that long for emote pictures, and <code>-pick 1</code> picks the first row of every grid. With <code>-windowshots</code>, <code>-tour</code>
 photographs every stop of the tour, <code>-problems</code> the panel behind the red <strong>i</strong> and <code>-search &lt;text&gt;</code> the search bar.</p>
 <p>A tag <code>vX.Y.Z</code> with its section in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">CHANGELOG.md</a> publishes the DLL and updates the <code>latest.json</code> of
@@ -245,6 +246,7 @@ stub/                     Stub.cs, the generic settings action (loader + bridge)
                           instead, to read the settings
 examples/DemoGame/        the smallest game with a window: DemoGame.cs, DemoGame.sb (the import), schema.json,
                           a README
+examples/Tabs/            a window with tabs and preview buttons, as its host block writes it (schema.json)
 hosts/&lt;name&gt;/             for each of the eight games: schema.json, what it answers, with the window (read by the
                           tests and the screenshots), and HostBlock.cs, the game&#39;s table and window in the current host
                           block (a game takes it over with its next release); hosts/gamecheck has the schema.json alone
@@ -287,6 +289,36 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.12.0] - 2026-12-09</h2>
+<p>A page can hold tabs, and a page or a tab a preview button. Both come with the DLL and the host block: the settings
+action stays as it is (0.4.0), and <code>MinHostStub</code> stays 0.1.0. A project that declares tabs refreshes its host block
+(<code>tools/update-host-block.ps1</code>); one that does not need not.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Tabs inside a page.</strong> <code>P(&quot;broadcaster&quot;, …).Tabs(T(&quot;platform&quot;, &quot;Platform&quot;, &quot;twitchChannel&quot;, &quot;announce*&quot;), T(&quot;online&quot;, &quot;Online&quot;), T(&quot;offline&quot;, &quot;Offline&quot;))</code>, and <code>tab: &quot;online&quot;</code> on a setting. The tabs sit in a strip under
+the page&#39;s title, the first open; a tab that claims a setting wins over the tab it names, and a setting that names
+none is on the first. Each tab has its own sections. Left and Right (Home, End) move along the strip, Ctrl+Tab and
+Ctrl+PageDown (with Shift, Ctrl+PageUp) go through the tabs from anywhere; a screen reader meets a tab list and its
+tabs, the open one selected. A tab with unsaved changes has a dot. Every tab is built with the page, so conditions,
+the count of unsaved changes and the values the window asks with reach across tabs. The search finds a setting on
+any tab, says <em>Page › Tab › Section</em> and opens its tab, and it finds a tab by its title. The tab the user picked
+stays open through a rebuild (the customise mode, a theme). In the schema <code>&quot;tabs&quot;</code> on a page and <code>&quot;tab&quot;</code> on a
+setting; what a declaration gets wrong (a tab without an id or nothing on it, a setting naming a tab its page does
+not have, tabs on a page the framework draws) is named behind the red <strong>i</strong>. A UIFramework before 2.12.0 shows
+the page without tabs: set <code>requires: &quot;2.12.0&quot;</code> on the window where they matter.</li>
+<li><strong>A preview button.</strong> <code>.Preview(name, title, help)</code> on a page or a tab puts a button on the right of the strip
+(an eye, the title, the sign for &quot;opens outside&quot;). A click asks the project with the values as they stand in the
+window, saved or not; <code>preview: (name, s) =&gt; …</code> in <code>UiHost.Handle</code> writes the page and answers its path or a web
+address, which the window opens in the browser. A page&#39;s preview shows on each of its tabs that has none of its
+own; a page with a preview and no tabs gets the strip with the button alone. The request is a <code>test</code> named
+<code>uiframework.preview:&lt;name&gt;</code>, so no settings action has to change for it.</li>
+<li><strong><code>open</code> in an action&#39;s answer</strong> opens a web address, a file or a folder the same way. The window opens <code>http</code> and
+<code>https</code> addresses, files and folders (a path that is not rooted from the Streamer.bot folder), never a program or
+a script, and no other kind of address.</li>
+<li><strong>The preview app renders tabs.</strong> <code>-shots</code> and <code>-windowshots</code> take each tab of a page, the first under the page&#39;s
+name and the others with the tab&#39;s id behind it (<code>broadcaster-online.png</code>). <code>examples/Tabs/schema.json</code> is a
+window with tabs and preview buttons, written by the host block (a test keeps it so).</li>
+</ul>
 <h2>[2.11.0] - 2026-12-08</h2>
 <p>The window works with a screen reader (Narrator, NVDA): the rail, the update pills, the status line, the search and
 a slider over stops say what they are and what changes. It comes with the DLL: the host block and the settings
@@ -2643,6 +2675,11 @@ conventions cannot know.</p>
 <td>a heading; where it changes, a new section of the page begins</td>
 </tr>
 <tr>
+<td><code>tab</code></td>
+<td>no</td>
+<td>on a page with tabs, the id of the tab the setting is on; without it, the page&#39;s first tab. A tab that claims the key (<code>T(id, title, fields…)</code>) wins over it (see <em>Tabs inside a page</em>)</td>
+</tr>
+<tr>
 <td><code>group</code></td>
 <td>no</td>
 <td>for <code>template</code>: the group in the message picker (host block: <code>group:</code> on <code>S()</code> as well as <code>Msg()</code>)</td>
@@ -3055,6 +3092,11 @@ a secret, which reaches the project only as <code>&quot;&quot;</code> or <code>&
 <li><p><code>clipboard</code> is text the window puts on the clipboard (an overlay URL). Your action runs on Streamer.bot&#39;s thread,
 which has no clipboard; the window&#39;s thread has one.</p>
 </li>
+<li><p><code>open</code> is a web address (<code>http</code>, <code>https</code>), a file or a folder the window opens, as a preview button does (see
+<em>Tabs inside a page</em>): a page the action wrote, in the browser. A path that is not rooted is read from the
+Streamer.bot folder. Programs and scripts (<code>.exe</code>, <code>.bat</code>, <code>.ps1</code>, <code>.lnk</code>, …) and other kinds of addresses
+(<code>mailto:</code>, <code>ms-settings:</code>) are not opened; the footer says so. A UIFramework before 2.12.0 ignores it.</p>
+</li>
 </ul>
 <h2>The window</h2>
 <p>The window declaration says what the window is called and how it is laid out. Everything is optional. A page a setting names but the window does not is made up on the way;
@@ -3085,7 +3127,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </tr>
 <tr>
 <td><code>Pages(…)</code></td>
-<td>the pages in order: <code>P(id, title, icon, fields…)</code> or the id of a standard page (<code>messages</code>, <code>log</code>, <code>sblog</code>, <code>help</code>, <code>about</code>). <code>icon</code> is an emoji or a conventions name (<code>gear</code>, <code>dice</code>, <code>coins</code>, <code>clock</code>, <code>shield</code>, <code>chat</code>, <code>trophy</code>, <code>monitor</code>, <code>list</code>, <code>book</code>, <code>info</code>, <code>cards</code>, <code>chart</code>, <code>gift</code>). <code>fields</code> are keys or patterns like <code>overlay*</code> the page claims ahead of their own page; a pattern never takes a template off the Messages page, a full key does (it is then that page&#39;s field, not an entry of the Messages picker); a field the user moved to another page in the customise mode stays there. <code>P(...).AtBottom()</code> puts a page of the project&#39;s own at the foot of the rail, above How to play, Log and About (in the schema <code>&quot;bottom&quot;: true</code>)</td>
+<td>the pages in order: <code>P(id, title, icon, fields…)</code> or the id of a standard page (<code>messages</code>, <code>log</code>, <code>sblog</code>, <code>help</code>, <code>about</code>). <code>P(...).Tabs(T(id, title, fields…), …)</code> gives a page tabs and <code>P(...).Preview(name, title, help)</code> a preview button (see <em>Tabs inside a page</em> below). <code>icon</code> is an emoji or a conventions name (<code>gear</code>, <code>dice</code>, <code>coins</code>, <code>clock</code>, <code>shield</code>, <code>chat</code>, <code>trophy</code>, <code>monitor</code>, <code>list</code>, <code>book</code>, <code>info</code>, <code>cards</code>, <code>chart</code>, <code>gift</code>). <code>fields</code> are keys or patterns like <code>overlay*</code> the page claims ahead of their own page; a pattern never takes a template off the Messages page, a full key does (it is then that page&#39;s field, not an entry of the Messages picker); a field the user moved to another page in the customise mode stays there. <code>P(...).AtBottom()</code> puts a page of the project&#39;s own at the foot of the rail, above How to play, Log and About (in the schema <code>&quot;bottom&quot;: true</code>)</td>
 </tr>
 <tr>
 <td><code>InLanguage(code)</code></td>
@@ -3179,12 +3221,72 @@ style that names <code>WIN</code> then colours it too.</li>
 <p>In the schema both are objects, in order: <code>&quot;log&quot;: { &quot;styles&quot;: { &quot;GAME-OVER&quot;: &quot;muted&quot;, &quot;WIN-*&quot;: &quot;success&quot; }, &quot;outcome&quot;: { &quot;DUEL WIN&quot;: &quot;WIN&quot; } }</code>; a list of the builder&#39;s <code>&quot;GAME-OVER|muted&quot;</code> is read as well. A style the
 framework does not have is named behind the red <strong>i</strong> and not applied. A DLL before 1.9.0 ignores both and
 colours by the words.</p>
+<h3>Tabs inside a page</h3>
+<p>A page with many settings can hold tabs, each with sections of its own. The tabs sit in a strip under the page&#39;s
+title; the first is open when the window opens, and the one the user picks stays open while the window is (also
+through the customise mode or a theme switch).</p>
+<pre><code class="language-csharp">    .Pages(P(&quot;general&quot;, &quot;General&quot;, &quot;gear&quot;),
+        P(&quot;broadcaster&quot;, &quot;Broadcaster&quot;, &quot;📣&quot;)
+            .Tabs(T(&quot;platform&quot;, &quot;Platform&quot;, &quot;twitchChannel&quot;, &quot;youtubeChannel&quot;, &quot;announce*&quot;),
+                  T(&quot;online&quot;, &quot;Online&quot;),
+                  T(&quot;offline&quot;, &quot;Offline&quot;))
+            .Preview(&quot;broadcaster&quot;, &quot;Preview in Browser&quot;, &quot;Builds the card from what the window shows and opens it.&quot;),
+        P(&quot;friends&quot;, &quot;Streamer Friends&quot;, &quot;👥&quot;)
+            .Tabs(T(&quot;list&quot;, &quot;Friends&quot;), T(&quot;card&quot;, &quot;Card&quot;).Preview(&quot;friend&quot;, &quot;Preview friend card&quot;)),
+        P(&quot;overlay&quot;, &quot;Overlay&quot;, &quot;monitor&quot;).Preview(&quot;overlay&quot;, &quot;Open overlay&quot;),
+        &quot;about&quot;)
+// and on the settings: S(&quot;onlineTitle&quot;, &quot;{user} is live&quot;, page: &quot;broadcaster&quot;, tab: &quot;online&quot;, section: &quot;Card&quot;, …)
+</code></pre>
+<ul>
+<li><strong>Which tab a setting is on</strong>: the first tab whose <code>fields</code> name it (keys, or patterns like <code>announce*</code>; they claim
+the setting for the page too, as a page&#39;s own <code>fields</code> do), else the tab its <code>tab:</code> names, else the page&#39;s first.
+A tab nothing ends up on is left out, unless it has a preview button of its own.</li>
+<li><strong>Sections</strong> are each tab&#39;s own: the same heading on two tabs is two sections, not one split by another.</li>
+<li><strong>Keys</strong>: Tab reaches the strip on the tab that is open; Left and Right (Home, End) move along it and open the tab
+they land on. <strong>Ctrl+Tab</strong> and <strong>Ctrl+PageDown</strong> open the next tab of the page in front, <strong>Ctrl+Shift+Tab</strong> and
+<strong>Ctrl+PageUp</strong> the one before, from anywhere in the window.</li>
+<li><strong>A screen reader</strong> meets a tab list named after the page, with its tabs as tab items, the open one selected; a tab
+with unsaved changes says so.</li>
+<li><strong>Unsaved changes</strong>: a tab that holds some has a dot beside its title, besides the count in the footer.</li>
+<li><strong>Conditions</strong> (<code>requires</code>, <code>showWhen</code>, <code>action:</code>, <code>followsAction</code>, <code>setsAction</code>) work across tabs as across
+pages: every tab is built with the page, only the ones not open are hidden.</li>
+<li><strong>The search</strong> finds a setting on any tab and opens its tab; the result says where (<em>Broadcaster › Online ›
+Card</em>). A tab is found by its title too.</li>
+<li><strong>The customise mode</strong> shows the tabs; a field moves within its tab, and to another page by its menu.</li>
+<li><strong>Screenshots</strong> from the preview (<code>-shots</code>, <code>-windowshots</code>) take each tab: the first under the page&#39;s name, the
+others with the tab&#39;s id behind it (<code>broadcaster-online.png</code>).</li>
+</ul>
+<p><strong>The preview button.</strong> <code>.Preview(name, title, help)</code> on a page or on a tab puts a button on the right of the strip:
+an eye, the title and the sign for &quot;opens outside&quot;. A page&#39;s preview shows on each of its tabs that has none of its
+own; a page with a preview and no tabs gets a strip with only the button. A click asks the project with the values
+as they stand in the window, saved or not, as a <code>test</code> request named <code>uiframework.preview:&lt;name&gt;</code>; the host block
+hands it to <code>preview: (name, s) =&gt; …</code> in <code>UiHost.Handle</code>, which writes the page (an HTML file in the temp folder)
+and answers its full path or a web address. The window opens it in the browser (the rules of <code>open</code> above), and the
+footer says it did, or why not: a handler that throws, answers nothing, or names a program. A project without the
+host block answers the request itself, <code>{&quot;open&quot;: &quot;…&quot;}</code> with an optional <code>status</code>. Declare the title without an
+emoji; the framework draws the eye.</p>
+<pre><code class="language-csharp">if (UiHost.Handle(args, CPH, ActionName, &quot;announcer&quot;, CurrentVersion, SettingsFile,
+        preview: (name, s) =&gt;
+        {
+            string file = Path.Combine(Path.GetTempPath(), &quot;Announcer-Preview.html&quot;);
+            File.WriteAllText(file, BuildCard(s.String(&quot;onlineTitle&quot;), s.String(&quot;onlineColour&quot;)));
+            return file;
+        }))
+    return true;
+</code></pre>
+<p>In the schema: <code>&quot;tabs&quot;: [ { &quot;id&quot;, &quot;title&quot;, &quot;fields&quot;: [ … ], &quot;preview&quot;: { &quot;name&quot;, &quot;title&quot;, &quot;help&quot; } } ]</code> and
+<code>&quot;preview&quot;: { &quot;name&quot;, &quot;title&quot;, &quot;help&quot; }</code> on a page, <code>&quot;tab&quot;: &quot;online&quot;</code> on a setting. <code>examples/Tabs/schema.json</code> is a
+window with all of it, for the preview app. A UIFramework before 2.12.0 shows such a page without tabs (every
+setting under the other) and no preview button: set <code>requires: &quot;2.12.0&quot;</code> on the window when the tabs matter. Tabs on
+a page the framework draws (Messages, Help, Log, About) or the project builds (<code>custom</code>) are left out, and the red
+<strong>i</strong> says so; so are a tab without an id, a second tab with the same id, a setting that names a tab its page does
+not have, and a tab nothing is on.</p>
 <h3>The search</h3>
 <p>Every window can be searched: <strong>Ctrl+F</strong>, or the magnifier at the top right, opens a bar under the header. It finds</p>
 <ul>
-<li><strong>settings</strong>, by their label, their help, their section, their page and their key;</li>
+<li><strong>settings</strong>, by their label, their help, their section, their page (and tab) and their key;</li>
 <li><strong>messages</strong>, by their label, their group and their help;</li>
-<li><strong>pages</strong>, by their title.</li>
+<li><strong>pages</strong> and the <strong>tabs</strong> of a page, by their title.</li>
 </ul>
 <p>Every word typed has to occur, in any order, whatever the case and the accents (<code>uber</code> finds <em>Über</em>, <code>grosse</code>
 finds <em>Größe</em>). A word that starts the label ranks before one inside it, before one in the section or the key,
@@ -3193,7 +3295,8 @@ the front, the field scrolls into view, is ringed in the accent colour for a mom
 is selected on the Messages page. Esc or a click beside the bar closes it. Nothing needs declaring for this. A
 setting the project hides, or one a condition hides right now, is not found. <code>Tip(&quot;search&quot;)</code> puts the magnifier into
 the window&#39;s tour.</p>
-<p>Other keys of the window: <strong>Ctrl+S</strong> saves, <strong>Ctrl+1</strong> to <strong>Ctrl+9</strong> and <strong>Ctrl+0</strong> go to the first ten pages.</p>
+<p>Other keys of the window: <strong>Ctrl+S</strong> saves, <strong>Ctrl+1</strong> to <strong>Ctrl+9</strong> and <strong>Ctrl+0</strong> go to the first ten pages,
+<strong>Ctrl+Tab</strong> and <strong>Ctrl+Shift+Tab</strong> (or <strong>Ctrl+PageDown</strong> and <strong>Ctrl+PageUp</strong>) go through the tabs of the page in front.</p>
 <h3>The tour</h3>
 <p>A window can explain itself: on its first open the tour dims the window, rings one part at a time and says what it
 does beside it, with <em>Back</em>, <em>Next</em> and <em>End tour</em> (Esc ends it, the arrow keys and Enter step through it). Afterwards
@@ -3375,6 +3478,11 @@ describe answer leaves a line in Streamer.bot&#39;s log.</p>
 <td><code>test</code></td>
 <td>a Try button, a field with <code>ask</code>, an auto action</td>
 <td><code>test: (name, s) =&gt; …</code> answers by the setting&#39;s key, with the saved values, or with the values as they stand in the window for <code>live</code>, <code>ask</code> and <code>auto</code>; null for &quot;no answer&quot;</td>
+</tr>
+<tr>
+<td><code>test</code> named <code>uiframework.preview:&lt;name&gt;</code></td>
+<td>a preview button (UIFramework 2.12.0 and on)</td>
+<td><code>preview: (name, s) =&gt; …</code> answers by the preview&#39;s name, with the values as they stand in the window: the full path of the page it wrote, or a web address; null for nothing to open. The host block answers <code>{&quot;open&quot;: &quot;…&quot;}</code> with it</td>
 </tr>
 <tr>
 <td><code>validate</code></td>
