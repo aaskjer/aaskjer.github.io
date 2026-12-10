@@ -216,7 +216,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v2.0.0', stars: 0, downloads: 178,
+      version: 'v2.0.0', stars: 0, downloads: 179,
     },
     {
       repo: 'SuTo',
@@ -447,7 +447,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v25.2.3', stars: 1, downloads: 171,
+      version: 'v25.2.3', stars: 1, downloads: 172,
     },
     {
       repo: 'Trivia-Game',
@@ -512,7 +512,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!spin', '!slots'] }],
       },
-      version: 'v16.4.3', stars: 3, downloads: 80,
+      version: 'v16.4.3', stars: 3, downloads: 81,
     },
     {
       repo: 'Hangman-Game',
