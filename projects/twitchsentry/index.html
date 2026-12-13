@@ -2337,16 +2337,11 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/TwitchSentry/releases">releases on GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.4 — (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock</h2><p class="release__date">December 12, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
-<h5>⚠️ Older versions</h5>
-<ul>
-<li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
-</ul>
-<h5>⚠️ Import again</h5>
-<ul>
-<li>The <code>[TS] - User History</code> action has five more triggers, sixteen in all, for what moderators do by hand. Import <code>TwitchSentry-pre-release.sb</code> again; replacing the scripts alone is not enough.</li>
-</ul>
 <h5>✨ Added</h5>
 <ul>
+<li>User History: &#39;Log Moderators&#39; Actions&#39;, on by default, writes what moderators do by hand into the Action Log
+under &#39;Moderators&#39;, with the moderator&#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
+messages.</li>
 <li>Backup &amp; Restore: the User History (<code>user-history.jsonl</code> and <code>.bak</code>) is an area of its own, ticked by default.</li>
 <li>Report...: the area dropdown offers User History.<ul>
 <li>A bug or an idea opens GitHub&#39;s form with every answer in its own field, so its labels arrive on every ticket.</li>
@@ -2386,11 +2381,6 @@ restriction, monitoring or block of the selected line, one account out of a wave
 <li>A line about a chat message says which role the viewer had (<code>Role: vip</code>, <code>subscriber</code>, <code>moderator</code>, <code>viewer</code>), in
 the filters&#39; lines of AutoMod, Check Link, Hate Raid Protection, Link Filter, Message Filter, Raid Protection, Spam
 Filter, Twitch Warn and Word Filter. Details shows it for everyone but an ordinary viewer, and a ticket keeps it.</li>
-</ul>
-</li>
-<li>User History: &#39;Log Moderators&#39; Actions&#39;, on by default, writes what moderators do by hand into the Action Log
-under &#39;Moderators&#39;, with the moderator&#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
-messages.<ul>
 <li>With &#39;Shared Chat Guests&#39; on anything but Leave Alone, what the moderators of a Shared Chat&#39;s other channels do is logged too, with the
 channel it happened in.</li>
 <li>Notifications: &#39;On Moderators&#39; Actions&#39; on every tab, off by default, sends the same as an alert.</li>
@@ -2560,6 +2550,14 @@ Action Log and in the viewer&#39;s User History. Files already written stay in t
 <li>Fixed window texts: the Commands tab names the Link Filter for the whitelist, the Deck Buttons tab lists <code>tsNotify</code>
 in the order a key runs it and <code>{until}</code> includes the follow wave window, ntfy&#39;s High priority includes viewer
 spikes, &#39;On New Releases&#39; says translations are checked every ten minutes.</li>
+</ul>
+<h5>⚠️ Older versions</h5>
+<ul>
+<li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
+</ul>
+<h5>⚠️ Import again</h5>
+<ul>
+<li>The <code>[TS] - User History</code> action has five more triggers, sixteen in all, for what moderators do by hand. Import <code>TwitchSentry-pre-release.sb</code> again; replacing the scripts alone is not enough.</li>
 </ul>
 <h2 data-prerelease>v4.1.0-beta.3 — (TESTERS NEEDED) User History and user lists as Streamer.bot groups</h2><p class="release__date">November 28, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>

@@ -5,9 +5,62 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-12T23:15:01Z</updated>
+  <updated>2026-12-13T12:31:39Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Better Stream Announcements v3.0.0: A New Settings Window and Components V2 Cards</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0</id>
+    <published>2026-12-13T12:31:39Z</published>
+    <updated>2026-12-13T12:31:39Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;A new Settings window, and Discord announcements drawn as Components V2 cards: the streamer&amp;#39;s picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and the go-live time in each reader&amp;#39;s own time zone. The classic embed is one switch away.&lt;/p&gt;
+&lt;p&gt;Import the new version over the old one; your settings stay as they are. &lt;strong&gt;The first time you open &lt;code&gt;[BsA] - .Settings&lt;/code&gt;, it asks to download &lt;code&gt;UIFramework.dll&lt;/code&gt; (2.13.0) from GitHub&lt;/strong&gt; into Streamer.bot&amp;#39;s folder: answer &lt;strong&gt;Yes&lt;/strong&gt; once. Two actions join: &lt;code&gt;[BsA] - .Settings Host&lt;/code&gt; builds the window (leave it enabled), and &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; with its timer announces your own Picarto, Owncast, Rumble and TikTok stream (switched off until you switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Owncast, Rumble, Picarto and TikTok come switched off&lt;/strong&gt;, and an import over an existing install switches them off too. If you announce friends there, switch them on again with &lt;strong&gt;Check Owncast&lt;/strong&gt; and so on under &lt;strong&gt;Streamer Friends → Platforms&lt;/strong&gt;. &lt;strong&gt;Components V2 Layout&lt;/strong&gt; comes switched on, so your announcements take the new look by themselves: switch it off on &lt;strong&gt;Broadcaster → Online&lt;/strong&gt; and &lt;strong&gt;Streamer Friends → Online&lt;/strong&gt; to keep the classic embed. An announcement that is live while you import becomes a card on its next update, and Discord can&amp;#39;t turn a card back into an embed. Ended messages keep the one color they had: it becomes &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, which wins over the new per-platform colors until you empty it. &lt;strong&gt;Afterwards, check that &lt;code&gt;Broadcaster Online&lt;/code&gt; and &lt;code&gt;Broadcaster Offline&lt;/code&gt; are enabled&lt;/strong&gt; if BsA announces your own stream (&lt;strong&gt;Announce My Stream&lt;/strong&gt; on Broadcaster → Online, &lt;strong&gt;Edit Or Post When I End&lt;/strong&gt; on Broadcaster → Offline): both come switched off in the import.&lt;/p&gt;
+&lt;h2&gt;Added&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A new Settings window&lt;/strong&gt;, built with &lt;a href=&quot;https://github.com/aaskjer/UIFramework&quot;&gt;UIFramework&lt;/a&gt;. Home, Broadcaster, Streamer Friends and Discord Bot in a sidebar, each with its tabs along the top, and Backup &amp;amp; Restore, Status Log and About at the bottom. Switches such as &lt;strong&gt;Announce My Stream&lt;/strong&gt;, &lt;strong&gt;Check Twitch&lt;/strong&gt; and &lt;strong&gt;Run The Bot&lt;/strong&gt; turn their action on or off in Streamer.bot right away, and a Streamer Friends platform&amp;#39;s timer follows its switch. &lt;code&gt;Ctrl+F&lt;/code&gt; finds any setting, note or page; the footer counts unsaved changes and a dot marks the tabs that hold some. Reset everything or the page in view, switch the theme, or rearrange the window in the customise mode. Tokens, keys and webhook URLs show as dots until you click 👁. Long explanations, such as how to make a webhook, a bot or a platform&amp;#39;s keys, fold under a question you click to open.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A tour of the window.&lt;/strong&gt; The first time it opens, ten short stops show you around. The &lt;strong&gt;?&lt;/strong&gt; at the top right starts it again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Announcements as Components V2 cards&lt;/strong&gt;, for your own stream and for Streamer Friends, through the bot and through a webhook alike. Updates, the connection-trouble notice, the revive window, &lt;strong&gt;Remove Old Message&lt;/strong&gt; and the frozen Twitch preview all work on cards. Streamer Friends cards get a &lt;strong&gt;Watch Stream&lt;/strong&gt; button. GameVox and Stoat keep the classic embed. Stream titles with emoji stay clickable.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One card for multistreams.&lt;/strong&gt; Going live on Twitch, YouTube and Kick at once can make one announcement instead of three: &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Broadcaster → Online, off by default. Each platform gets a line with its logo, a viewer count and a &lt;strong&gt;Watch&lt;/strong&gt; button on the card, and the mentions go out once. The logos are three emojis BsA gives your bot; a webhook, GameVox and Stoat show colored dots instead.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your own stream on Picarto, Owncast, Rumble and TikTok.&lt;/strong&gt; Streamer.bot only has stream events for Twitch, YouTube and Kick. The new action &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; checks the other four every 2 minutes and hands them to Broadcaster Online and Offline: the same places, texts, mentions and multistream card. Fill in your channel under Broadcaster → Platforms and switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;. No Streamer Friends needed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Game From Title.&lt;/strong&gt; For YouTube, Picarto, Owncast, Rumble and TikTok, which report no game, Broadcaster → Online → &lt;strong&gt;Game From Title&lt;/strong&gt; takes it from your stream title, e.g. &lt;code&gt;Hardcore day 3 [Minecraft]&lt;/code&gt;, and with a SteamGridDB key brings its box art. Streamer Friends → Online has the same switch for your friends, with its own SteamGridDB key under Streamer Friends → Platforms. Off by default.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One card for a friend&amp;#39;s multistream.&lt;/strong&gt; &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Streamer Friends → Online, off by default, does the same for a friend live on several platforms. &lt;strong&gt;Multistream Friends&lt;/strong&gt; says which names belong to one friend: &lt;code&gt;twitch:foo|kick:foo_tv; picarto:bar|tiktok:bar&lt;/code&gt;. A friend who isn&amp;#39;t listed keeps one post per platform.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Switch Discord, GameVox or Stoat off.&lt;/strong&gt; Broadcaster → Platforms and Streamer Friends → Platforms have a &lt;strong&gt;Post To …&lt;/strong&gt; switch for each target. Switched off, BsA leaves that target out as if it weren&amp;#39;t set up, and keeps what you entered. All start on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A color per platform on the ended message&lt;/strong&gt;, on Broadcaster → Offline and Streamer Friends → Offline (all seven platforms each), as on Online. &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, the single color from before, wins over them while it holds one; profile color and &lt;strong&gt;Random Embed Color&lt;/strong&gt; (new on Broadcaster → Offline) go over both.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Promotion shows which platforms are off:&lt;/strong&gt; a platform that is switched off is greyed out there, with a line saying so.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stream length on the ended message:&lt;/strong&gt; &amp;quot;⏱️ Live for &lt;strong&gt;3h 12m&lt;/strong&gt;&amp;quot;. &lt;strong&gt;Show Stream Length&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline, on by default. It counts from when the platform says the stream started, not from the announcement; a multistream card shows the platform that ended last.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A description for a friend&amp;#39;s ended message:&lt;/strong&gt; Streamer Friends → Offline → &lt;strong&gt;Generic Description&lt;/strong&gt;, with the same placeholders as on Online. It starts as &amp;quot;&lt;em&gt;Catch them next time!&lt;/em&gt; 👋&amp;quot;; empty means no text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The same messages on Online and Offline:&lt;/strong&gt; &lt;strong&gt;Custom Stream Title&lt;/strong&gt; on Broadcaster → Online and Streamer Friends → Online, &lt;strong&gt;Hypeline Message&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline. An edited ended message gets the hypeline without mentions, since an edit pings no one. All start empty.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profile color on the ended message:&lt;/strong&gt; &lt;strong&gt;Use My Profile Color&lt;/strong&gt; on Broadcaster → Offline and &lt;strong&gt;Use Streamer&amp;#39;s Profile Color&lt;/strong&gt; on Streamer Friends → Offline (Twitch, YouTube, Kick, Owncast and Picarto). Both start off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Placeholders in your own announcements:&lt;/strong&gt; Hypeline Message, Custom Stream Title and Stream Description on Broadcaster → Online and Offline take &lt;code&gt;{user}&lt;/code&gt;, &lt;code&gt;{title}&lt;/code&gt;, &lt;code&gt;{game}&lt;/code&gt; and &lt;code&gt;{url}&lt;/code&gt; (Online also &lt;code&gt;{viewers}&lt;/code&gt;). A multistream card fills them with the details of Twitch, else Kick, else YouTube.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom Crosspost layouts.&lt;/strong&gt; &lt;code&gt;/crosspost setup&lt;/code&gt; asks for &lt;strong&gt;Normal&lt;/strong&gt; (the full announcement) or &lt;strong&gt;Compact&lt;/strong&gt; (one small card per stream with a &lt;strong&gt;Watch&lt;/strong&gt; button on the side) and shows a preview of each. Existing subscriptions stay &lt;strong&gt;Normal&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;See an announcement before it goes out.&lt;/strong&gt; &lt;strong&gt;Preview in Browser&lt;/strong&gt; at the top right of Broadcaster → Online and Offline and Streamer Friends → Online and Offline opens your browser with your announcement and a friend&amp;#39;s, live and ended, as Discord shows them, with the settings as they are in the window and your real channels. Nothing is posted.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backup &amp;amp; Restore&lt;/strong&gt; copies &lt;code&gt;settings.json&lt;/code&gt;, and if you like the Custom Crosspost subscriptions with their key, into a dated folder. &lt;strong&gt;Restore This Backup&lt;/strong&gt; puts one back after backing up what is in use, so a restore can be undone too.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Buttons through webhooks.&lt;/strong&gt; The &lt;strong&gt;Watch&lt;/strong&gt; and &lt;strong&gt;VOD/Channel&lt;/strong&gt; buttons now come through a webhook too, on cards and on classic embeds, and on Custom Crosspost deliveries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;/crosspost&lt;/code&gt; replies are cards&lt;/strong&gt; as well.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A platform with nobody to check stays quiet.&lt;/strong&gt; An empty Streamer Friends list used to write a warning to the log on every timer run; it now says so once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your YouTube API key stays out of the log:&lt;/strong&gt; it goes to YouTube in a header, not in the address.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Fixed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A friend&amp;#39;s own text wins again.&lt;/strong&gt; &lt;code&gt;%NameMessage%&lt;/code&gt; in a Streamer Friends action&amp;#39;s &lt;code&gt;Custom Messages&lt;/code&gt; group now finds the friend whatever the case (&lt;code&gt;%MauriceWeberMessage%&lt;/code&gt; for &lt;code&gt;mauriceweber&lt;/code&gt;), and the ended message uses it too instead of &lt;strong&gt;Generic Description&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Viewer count on your own Twitch announcement.&lt;/strong&gt; It always said 0, and title, category and tags came from the channel info. BsA now reads the running stream.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Two platforms going live at the same moment&lt;/strong&gt; no longer skip one of the announcements.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Documentation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt;:&lt;/strong&gt; rewritten for the new Settings window, with new screenshots of every page and tab, the tour, which actions and platforms come switched off, the messages and their placeholders, Preview in Browser, Backup &amp;amp; Restore and a friend&amp;#39;s own text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt;:&lt;/strong&gt; the tour, downloading UIFramework, resetting and restoring, the Components V2 layout, the Custom Crosspost layouts, the multistream card, the placeholders, which Streamer Friends platforms come switched on and how to give one friend a text of their own.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/README.md&quot;&gt;README&lt;/a&gt;:&lt;/strong&gt; the highlights name the new Settings window and its tour.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0&quot;&gt;Download v3.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>TwitchSentry v4.1.0-beta.4: (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4"/>
@@ -17,16 +70,11 @@
     <category term="TwitchSentry" label="TwitchSentry"/>
     <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
 &lt;hr&gt;
-&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;⚠️ Import again&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The &lt;code&gt;[TS] - User History&lt;/code&gt; action has five more triggers, sixteen in all, for what moderators do by hand. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
-&lt;/ul&gt;
 &lt;h3&gt;✨ Added&lt;/h3&gt;
 &lt;ul&gt;
+&lt;li&gt;User History: &amp;#39;Log Moderators&amp;#39; Actions&amp;#39;, on by default, writes what moderators do by hand into the Action Log
+under &amp;#39;Moderators&amp;#39;, with the moderator&amp;#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
+messages.&lt;/li&gt;
 &lt;li&gt;Backup &amp;amp; Restore: the User History (&lt;code&gt;user-history.jsonl&lt;/code&gt; and &lt;code&gt;.bak&lt;/code&gt;) is an area of its own, ticked by default.&lt;/li&gt;
 &lt;li&gt;Report...: the area dropdown offers User History.&lt;ul&gt;
 &lt;li&gt;A bug or an idea opens GitHub&amp;#39;s form with every answer in its own field, so its labels arrive on every ticket.&lt;/li&gt;
@@ -66,11 +114,6 @@ restriction, monitoring or block of the selected line, one account out of a wave
 &lt;li&gt;A line about a chat message says which role the viewer had (&lt;code&gt;Role: vip&lt;/code&gt;, &lt;code&gt;subscriber&lt;/code&gt;, &lt;code&gt;moderator&lt;/code&gt;, &lt;code&gt;viewer&lt;/code&gt;), in
 the filters&amp;#39; lines of AutoMod, Check Link, Hate Raid Protection, Link Filter, Message Filter, Raid Protection, Spam
 Filter, Twitch Warn and Word Filter. Details shows it for everyone but an ordinary viewer, and a ticket keeps it.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;User History: &amp;#39;Log Moderators&amp;#39; Actions&amp;#39;, on by default, writes what moderators do by hand into the Action Log
-under &amp;#39;Moderators&amp;#39;, with the moderator&amp;#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
-messages.&lt;ul&gt;
 &lt;li&gt;With &amp;#39;Shared Chat Guests&amp;#39; on anything but Leave Alone, what the moderators of a Shared Chat&amp;#39;s other channels do is logged too, with the
 channel it happened in.&lt;/li&gt;
 &lt;li&gt;Notifications: &amp;#39;On Moderators&amp;#39; Actions&amp;#39; on every tab, off by default, sends the same as an alert.&lt;/li&gt;
@@ -241,59 +284,15 @@ Action Log and in the viewer&amp;#39;s User History. Files already written stay 
 in the order a key runs it and &lt;code&gt;{until}&lt;/code&gt; includes the follow wave window, ntfy&amp;#39;s High priority includes viewer
 spikes, &amp;#39;On New Releases&amp;#39; says translations are checked every ten minutes.&lt;/li&gt;
 &lt;/ul&gt;
+&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;⚠️ Import again&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The &lt;code&gt;[TS] - User History&lt;/code&gt; action has five more triggers, sixteen in all, for what moderators do by hand. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4&quot;&gt;Download v4.1.0-beta.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Better Stream Announcements v3.0.0: A New Settings Window and Components V2 Cards</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0"/>
-    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0</id>
-    <published>2026-12-12T21:54:12Z</published>
-    <updated>2026-12-12T21:54:12Z</updated>
-    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
-    <content type="html">&lt;p&gt;A new Settings window, and Discord announcements drawn as &lt;code&gt;Components V2&lt;/code&gt; cards: the streamer&amp;#39;s picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and the go-live time in each reader&amp;#39;s own time zone. The classic embed is also still available.&lt;/p&gt;
-&lt;p&gt;Import the new version over the old one; your settings stay as they are. &lt;strong&gt;The first time you open &lt;code&gt;[BsA] - .Settings&lt;/code&gt;, it asks to download &lt;code&gt;UIFramework.dll&lt;/code&gt; (2.13.0) from GitHub&lt;/strong&gt; into Streamer.bot&amp;#39;s folder: answer &lt;strong&gt;Yes&lt;/strong&gt; once. Two actions join: &lt;code&gt;[BsA] - .Settings Host&lt;/code&gt; builds the window (leave it enabled), and &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; with its timer announces your own Picarto, Owncast, Rumble and TikTok stream (switched off until you switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;).&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Owncast, Rumble, Picarto and TikTok come switched off&lt;/strong&gt;, and an import over an existing install switches them off too. If you announce friends there, switch them on again with &lt;strong&gt;Check Owncast&lt;/strong&gt; and so on under &lt;strong&gt;Streamer Friends → Platforms&lt;/strong&gt;. &lt;strong&gt;Components V2 Layout&lt;/strong&gt; comes switched on, so your announcements take the new look by themselves: switch it off on &lt;strong&gt;Broadcaster → Online&lt;/strong&gt; and &lt;strong&gt;Streamer Friends → Online&lt;/strong&gt; to keep the classic embed. An announcement that is live while you import becomes a card on its next update, but Discord can&amp;#39;t turn a card back into an embed. The once only available default Ended messages embed colour becomes &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, which wins over the new per-platform colors until you empty it. &lt;strong&gt;Afterwards, check that &lt;code&gt;Broadcaster Online&lt;/code&gt; and &lt;code&gt;Broadcaster Offline&lt;/code&gt; are enabled&lt;/strong&gt; if BsA announces your own stream (&lt;strong&gt;Announce My Stream&lt;/strong&gt; on Broadcaster → Online, &lt;strong&gt;Edit Or Post When I End&lt;/strong&gt; on Broadcaster → Offline): both come switched off in the import.&lt;/p&gt;
-&lt;h2&gt;Added&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A new Settings window&lt;/strong&gt;, built with &lt;a href=&quot;https://github.com/aaskjer/UIFramework&quot;&gt;UIFramework&lt;/a&gt;. Home, Broadcaster, Streamer Friends and Discord Bot in a sidebar, each with its tabs along the top, and Backup &amp;amp; Restore, Status Log and About at the bottom. Everything else should be the same as you had before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A tour of the GUI&lt;/strong&gt; The first time it opens, ten short stops show you around. The &lt;strong&gt;?&lt;/strong&gt; at the top right starts it again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Announcements as Components V2 cards&lt;/strong&gt;, discords new way for your own stream and for Streamer Friends, through the bot and through a webhook alike. Updates, the connection-trouble notice, the revive window, &lt;strong&gt;Remove Old Message&lt;/strong&gt; and the frozen Twitch preview all work on cards. Streamer Friends cards get a &lt;strong&gt;Watch Stream&lt;/strong&gt; button. GameVox and Stoat keep the classic embed.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;One card for multistreams.&lt;/strong&gt; Going live on Twitch, YouTube and Kick at once can make one announcement instead of three: &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Broadcaster → Online, off by default. Each platform gets a line with its logo, a viewer count and a &lt;strong&gt;Watch&lt;/strong&gt; button on the card, and the mentions go out once. The logos are three emojis BsA gives your bot; a webhook, GameVox and Stoat show colored dots instead. &lt;strong&gt;Add other streamer.bot unsupported platforms to the card is currently not possible.&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Your own stream on Picarto, Owncast, Rumble and TikTok.&lt;/strong&gt; Streamer.bot only has stream events for Twitch, YouTube and Kick. The new action &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; checks the other four every 2 minutes and hands them to Broadcaster Online and Offline: the same places, texts, mentions and multistream card. Fill in your channel under Broadcaster → Platforms and switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Game From Title.&lt;/strong&gt; For YouTube, Picarto, Owncast, Rumble and TikTok, which report no game, Broadcaster → Online → &lt;strong&gt;Game From Title&lt;/strong&gt; takes it from your stream title, e.g. &lt;code&gt;Hardcore day 3 [Minecraft]&lt;/code&gt;, and with a SteamGridDB key brings its box art. Streamer Friends → Online has the same switch for your friends, with its own SteamGridDB key under Streamer Friends → Platforms. Off by default.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;One card for a friend&amp;#39;s multistream.&lt;/strong&gt; &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Streamer Friends → Online, off by default, does the same for a friend live on several platforms. &lt;strong&gt;Multistream Friends&lt;/strong&gt; says which names belong to one friend: &lt;code&gt;twitch:foo|kick:foo_tv; picarto:bar|tiktok:bar&lt;/code&gt;. A friend who isn&amp;#39;t listed keeps one post per platform.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Switch Discord, GameVox or Stoat off.&lt;/strong&gt; Broadcaster → Platforms and Streamer Friends → Platforms have a &lt;strong&gt;Post To …&lt;/strong&gt; switch for each target. Switched off, BsA leaves that target out as if it weren&amp;#39;t set up, and keeps what you entered. All start on.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A color per platform on the ended message&lt;/strong&gt;, on Broadcaster → Offline and Streamer Friends → Offline (all seven platforms each), as on Online. &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, the single color from before, wins over them while it holds one; profile color and &lt;strong&gt;Random Embed Color&lt;/strong&gt; (new on Broadcaster → Offline) go over both.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Promotion shows which platforms are off:&lt;/strong&gt; a platform that is switched off is greyed out there, with a line saying so.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Stream length on the ended message:&lt;/strong&gt; &amp;quot;⏱️ Live for &lt;strong&gt;3h 12m&lt;/strong&gt;&amp;quot;. &lt;strong&gt;Show Stream Length&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline, on by default. It counts from when the platform says the stream started, not from the announcement; a multistream card shows the platform that ended last.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A description for a friend&amp;#39;s ended message:&lt;/strong&gt; Streamer Friends → Offline → &lt;strong&gt;Generic Description&lt;/strong&gt;, with the same placeholders as on Online. It starts as &amp;quot;&lt;em&gt;Catch them next time!&lt;/em&gt; 👋&amp;quot;; empty means no text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The same messages on Online and Offline:&lt;/strong&gt; &lt;strong&gt;Custom Stream Title&lt;/strong&gt; on Broadcaster → Online and Streamer Friends → Online, &lt;strong&gt;Hypeline Message&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline. An edited ended message gets the hypeline without mentions, since an edit pings no one. All start empty.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Profile color on the ended message:&lt;/strong&gt; &lt;strong&gt;Use My Profile Color&lt;/strong&gt; on Broadcaster → Offline and &lt;strong&gt;Use Streamer&amp;#39;s Profile Color&lt;/strong&gt; on Streamer Friends → Offline (Twitch, YouTube, Kick, Owncast and Picarto). Both start off.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Placeholders in your own announcements:&lt;/strong&gt; Hypeline Message, Custom Stream Title and Stream Description on Broadcaster → Online and Offline take &lt;code&gt;{user}&lt;/code&gt;, &lt;code&gt;{title}&lt;/code&gt;, &lt;code&gt;{game}&lt;/code&gt; and &lt;code&gt;{url}&lt;/code&gt; (Online also &lt;code&gt;{viewers}&lt;/code&gt;). A multistream card fills them with the details of Twitch, else Kick, else YouTube.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Custom Crosspost layouts.&lt;/strong&gt; &lt;code&gt;/crosspost setup&lt;/code&gt; asks for &lt;strong&gt;Normal&lt;/strong&gt; (the full announcement) or &lt;strong&gt;Compact&lt;/strong&gt; (one small card per stream with a &lt;strong&gt;Watch&lt;/strong&gt; button on the side) and shows a preview of each. Existing subscriptions stay &lt;strong&gt;Normal&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;See an announcement before it goes out.&lt;/strong&gt; &lt;strong&gt;Preview in Browser&lt;/strong&gt; at the top right of Broadcaster → Online and Offline and Streamer Friends → Online and Offline opens your browser with your announcement and a friend&amp;#39;s, live and ended, as Discord shows them, with the settings as they are in the window and your real channels. Nothing is posted.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Backup &amp;amp; Restore&lt;/strong&gt; copies &lt;code&gt;settings.json&lt;/code&gt;, and if you like the Custom Crosspost subscriptions with their key, into a dated folder. &lt;strong&gt;Restore This Backup&lt;/strong&gt; puts one back after backing up what is in use, so a restore can be undone too.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Changed&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Buttons through webhooks.&lt;/strong&gt; The &lt;strong&gt;Watch&lt;/strong&gt; and &lt;strong&gt;VOD/Channel&lt;/strong&gt; buttons now come through a webhook too, on cards and on classic embeds, and on Custom Crosspost deliveries.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;/crosspost&lt;/code&gt; replies are cards&lt;/strong&gt; as well.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A platform with nobody to check stays quiet.&lt;/strong&gt; An empty Streamer Friends list used to write a warning to the log on every timer run; it now says so once.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Your YouTube API key stays out of the log:&lt;/strong&gt; it goes to YouTube in a header, not in the address.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Fixed&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A friend&amp;#39;s own text wins again.&lt;/strong&gt; &lt;code&gt;%NameMessage%&lt;/code&gt; in a Streamer Friends action&amp;#39;s &lt;code&gt;Custom Messages&lt;/code&gt; group now finds the friend whatever the case (&lt;code&gt;%MauriceWeberMessage%&lt;/code&gt; for &lt;code&gt;mauriceweber&lt;/code&gt;), and the ended message uses it too instead of &lt;strong&gt;Generic Description&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Viewer count on your own Twitch announcement.&lt;/strong&gt; It always said 0, and title, category and tags came from the channel info. BsA now reads the running stream.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Documentation&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt;:&lt;/strong&gt; rewritten for the new Settings window, with new screenshots of every page and tab, the tour, which actions and platforms come switched off, the messages and their placeholders, Preview in Browser, Backup &amp;amp; Restore and a friend&amp;#39;s own text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt;:&lt;/strong&gt; the tour, downloading UIFramework, resetting and restoring, the Components V2 layout, the Custom Crosspost layouts, the multistream card, the placeholders, which Streamer Friends platforms come switched on and how to give one friend a text of their own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/README.md&quot;&gt;README&lt;/a&gt;:&lt;/strong&gt; the highlights name the new Settings window and its tour.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0&quot;&gt;Download v3.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>UIFramework v2.13.2: UIFramework v2.13.2 (pre-release)</title>
