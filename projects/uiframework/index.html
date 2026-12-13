@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.12.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v2.13.2">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -289,6 +289,56 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.0.0 and what
 follows it go to <code>lib/v2/latest.json</code>.</p>
+<h2>[2.13.2] - 2026-12-12</h2>
+<p>A save takes the unsaved dots off a page&#39;s tabs. It comes with the DLL alone: the settings action stays as it is
+(0.4.0), <code>MinHostStub</code> stays 0.1.0, and the host block needs no refresh.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The dots on a page&#39;s tabs after Save.</strong> A tab that held unsaved changes kept its dot after a save while the
+footer said <em>Saved</em>, until a field changed again. A save now draws the dots anew, so no tab keeps one for what was
+just written; a change that reached the fields while the project checked the save is still unsaved and keeps its
+dot. The header pills are drawn anew with the saved values as well.</li>
+</ul>
+<h2>[2.13.1] - 2026-12-12</h2>
+<p>Fields that share a line wrap in a narrow window, the window keeps the width its header needs, long page names in
+the rail end in an ellipsis, and the update notice&#39;s lines in the log carry their links. It comes with the DLL alone: the settings action stays as it is (0.4.0),
+<code>MinHostStub</code> stays 0.1.0, and the host block needs no refresh.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Fields side by side in a narrow window.</strong> The fields of one line (a <code>row</code>, three numbers, two switches) ran into
+each other or out of the window when it was too narrow for them: four colour fields covered each other&#39;s picker
+buttons, and the last one went under the scrollbar. Now they go on as many lines as they need, each at least as
+wide as its control (a colour box with its swatch and button, a dropdown&#39;s longest choice), two and two rather
+than three and one; with room again they come back onto one line. A label longer than its field still ends in an
+ellipsis, and a button beside fields keeps its width. The text a field holds does not count: a long value in a
+text box scrolls and a paragraph wraps, so typing never moves the fields to other lines.</li>
+<li><strong>The window&#39;s least width.</strong> The window is never narrower than its header and footer need: every pill whole
+beside the buttons with some of the page title, the footer&#39;s buttons on one line. With few pills that is the 560
+pixels it was; more pills make it wider, also one that comes later (an update). A page title too long for the
+room that is left ends in an ellipsis instead of being cut off.</li>
+<li><strong>Long page names in the rail.</strong> A name breaks only between words. A word too long for the rail even in the
+smaller font ends in an ellipsis instead of being split (&quot;Announcement / s&quot;); the whole name is in the tooltip and
+is what a screen reader says.</li>
+<li><strong>The update notice in Streamer.bot&#39;s log.</strong> Each line starts as the notice that names the update does: with the
+words before the list, in the project&#39;s language and its own <code>chatText</code> (<em>🔔 Updates are out:</em> unless the project
+says otherwise), then the update as the notice names it. A search for the chat line&#39;s words finds the lines
+beside Streamer.bot&#39;s copy of the message. What a line adds (the version that runs, what to do) stays in English,
+as the rest of the log. UIFramework&#39;s line has the link to its release now, and a project&#39;s <em>import it again</em>
+line the link to the project&#39;s newest release. &quot;Open the settings of any game&quot; became &quot;any extension&quot;.</li>
+</ul>
+<h2>[2.13.0] - 2026-12-12</h2>
+<p>A note can fold. It comes with the DLL alone: the settings action stays as it is (0.4.0), <code>MinHostStub</code> stays 0.1.0,
+and the host block needs no refresh, since <code>label</code> on a setting is declared already.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>A note that folds.</strong> A <code>note</code> with a <code>label</code> of its own shows the label as a heading with an arrow and keeps its
+text hidden until the heading is clicked, or Enter or Space is pressed on it; a second click folds it again. For
+an explanation only some users need, such as how to make a webhook, which would otherwise push the fields apart.
+The text keeps its links, a fold starts closed each time the page is built, and a screen reader meets a button
+that expands and collapses. A note without a label stands open as before; the label the conventions make up
+from a key does not count. A UIFramework before 2.13.0 shows the text open and leaves the label out: set
+<code>requires: &quot;2.13.0&quot;</code> on the window where the heading matters.</li>
+</ul>
 <h2>[2.12.0] - 2026-12-09</h2>
 <p>A page can hold tabs, and a page or a tab a preview button. Both come with the DLL and the host block: the settings
 action stays as it is (0.4.0), and <code>MinHostStub</code> stays 0.1.0. A project that declares tabs refreshes its host block
@@ -2717,7 +2767,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>row</code></td>
 <td>no</td>
-<td>the name of a row: settings that name the same row one after the other share one line of the page, whatever their kind (a bet, a role and a Try button; a button takes the width it needs, an answer <code>panel</code> goes under the row); without it numbers sit three to a line, switches two, everything else alone</td>
+<td>the name of a row: settings that name the same row one after the other share one line of the page, whatever their kind (a bet, a role and a Try button; a button takes the width it needs, an answer <code>panel</code> goes under the row); without it numbers sit three to a line, switches two, everything else alone. A window too narrow for the fields of a line puts them on more lines, each at least as wide as its control (a colour box with its swatch and button), instead of letting them run into each other; a UIFramework before 2.13.1 cut them off</td>
 </tr>
 <tr>
 <td><code>requires</code></td>
@@ -3041,8 +3091,8 @@ settings action passes itself.</p>
 <tr>
 <td><code>note</code></td>
 <td>–</td>
-<td>a paragraph on the page (<code>help</code>, else a text <code>default</code>)</td>
-<td>no value; explains what follows; http(s) addresses are links, and <code>[words](https://…)</code> is a link that reads as the words</td>
+<td>a paragraph on the page (<code>help</code>, else a text <code>default</code>); with a <code>label</code>, a fold: the label as a heading with an arrow, the text hidden until it is clicked</td>
+<td>no value; explains what follows; http(s) addresses are links, and <code>[words](https://…)</code> is a link that reads as the words. A fold suits an explanation only some users need (how to make a webhook); it starts closed each time the page is built, and Enter or Space on its heading opens it too. A UIFramework before 2.13.0 shows the text open, without the label</td>
 </tr>
 <tr>
 <td><code>action</code></td>
@@ -3639,7 +3689,9 @@ save.</p>
 <h2>Update notice</h2>
 <p>Streamers who do not open the settings every day still hear of updates: once per Streamer.bot start, one notice
 names what is new, for example <em>🔔 Updates are out: Hangman Game v13.2.0, UIFramework v1.4.0. Details are in
-Streamer.bot&#39;s log.</em> The log has one line per update with its link.</p>
+Streamer.bot&#39;s log.</em> The log has one line per update with its link. Each starts as the notice that names it does
+(the words before <code>{updates}</code> in the project&#39;s <code>chatText</code>, in its language, then the update), so a search for the
+chat line&#39;s words finds the lines beside Streamer.bot&#39;s copy of the message.</p>
 <ul>
 <li><p><strong>Start it from <code>Init()</code>.</strong> Call <code>UiUpdateNotice.Startup(CPH, ActionName, &quot;mygame&quot;, CurrentVersion, SettingsFile)</code>
 in your action&#39;s <code>Init()</code> and tick <em>Precompile on Application Start</em> on its Execute Code sub-action:

@@ -5,9 +5,373 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-09T21:27:37Z</updated>
+  <updated>2026-12-12T23:15:01Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>TwitchSentry v4.1.0-beta.4: (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4"/>
+    <id>https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4</id>
+    <published>2026-12-12T23:15:01Z</published>
+    <updated>2026-12-12T23:15:01Z</updated>
+    <category term="TwitchSentry" label="TwitchSentry"/>
+    <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
+&lt;hr&gt;
+&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;⚠️ Import again&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The &lt;code&gt;[TS] - User History&lt;/code&gt; action has five more triggers, sixteen in all, for what moderators do by hand. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;✨ Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Backup &amp;amp; Restore: the User History (&lt;code&gt;user-history.jsonl&lt;/code&gt; and &lt;code&gt;.bak&lt;/code&gt;) is an area of its own, ticked by default.&lt;/li&gt;
+&lt;li&gt;Report...: the area dropdown offers User History.&lt;ul&gt;
+&lt;li&gt;A bug or an idea opens GitHub&amp;#39;s form with every answer in its own field, so its labels arrive on every ticket.&lt;/li&gt;
+&lt;li&gt;A missing summary is named in the window instead of a message box.&lt;/li&gt;
+&lt;li&gt;A bug carries the Status Log&amp;#39;s latest errors and failure warnings along, each kind once, without file paths and
+with addresses cut to their host. They show before sending, can be edited and unticked.&lt;/li&gt;
+&lt;li&gt;&amp;#39;Send Without Account&amp;#39; sends a bug or an idea as it stands, for whoever has no GitHub account: it becomes a public
+ticket marked as sent that way, at most ten a day from one installation. The window names its number, opens its
+page and lists the tickets sent before.&lt;/li&gt;
+&lt;li&gt;&amp;#39;Save As File...&amp;#39; writes the ticket into a text file in the &lt;code&gt;Reports&lt;/code&gt; folder instead. Nothing is sent.&lt;/li&gt;
+&lt;li&gt;The setup says whether VIPs, subscribers and followers are excluded and how many names and groups the exemption
+lists hold.&lt;/li&gt;
+&lt;li&gt;The window starts with what it is about, as four choices: something broken, an idea, an account on the list that
+is not a bot, a better translation. Only a bug or an idea asks which part of TwitchSentry it concerns.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Improve A Translation: a window of its own for texts that read badly, from &amp;#39;Improve This Translation...&amp;#39; under
+Change Language, from &amp;#39;A better translation&amp;#39; in Report... and from a right-click on a text in the window.&lt;ul&gt;
+&lt;li&gt;The texts stand page by page as in the sidebar, then the windows of their own and what shows in several places;
+a chat message stands under the page it is set on. Each page lists its texts from the top, the English above a
+box to write the better wording into.&lt;/li&gt;
+&lt;li&gt;Each page counts its texts marked to check, still in English and changed here; a search goes through every page.&lt;/li&gt;
+&lt;li&gt;Any number of texts go out together, &amp;#39;Send Without Account&amp;#39; included. &amp;#39;It Is Right As It Is&amp;#39; sends a text marked
+to check (its English was reworded) back as it stands.&lt;/li&gt;
+&lt;li&gt;A text that loses a placeholder or a line break of its English is named under its box at once and never goes
+out. Changes not sent yet wait for the next time the window opens.&lt;/li&gt;
+&lt;li&gt;An accepted translation reaches every install within about ten minutes, without waiting for a release.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Action Log: &amp;#39;Report As Wrong...&amp;#39; opens the ticket window for the selected line, with the module chosen and viewer
+and moderator names left out.&lt;ul&gt;
+&lt;li&gt;&amp;#39;Fix It Here&amp;#39; and a right click on a line change the settings for that entry at once: trust the viewer or never
+act on them, allow the removed link, trust the raiding channel. &amp;#39;Show It&amp;#39; goes to the changed setting.&lt;/li&gt;
+&lt;li&gt;The same menu takes the action itself back while it is on the undo list, as &lt;code&gt;!tsundo&lt;/code&gt; does: the timeout, ban,
+restriction, monitoring or block of the selected line, one account out of a wave, or a whole nuke.&lt;/li&gt;
+&lt;li&gt;The same menu shows the viewer in the User History, goes to the module&amp;#39;s page and copies the line.&lt;/li&gt;
+&lt;li&gt;A line about a chat message says which role the viewer had (&lt;code&gt;Role: vip&lt;/code&gt;, &lt;code&gt;subscriber&lt;/code&gt;, &lt;code&gt;moderator&lt;/code&gt;, &lt;code&gt;viewer&lt;/code&gt;), in
+the filters&amp;#39; lines of AutoMod, Check Link, Hate Raid Protection, Link Filter, Message Filter, Raid Protection, Spam
+Filter, Twitch Warn and Word Filter. Details shows it for everyone but an ordinary viewer, and a ticket keeps it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;User History: &amp;#39;Log Moderators&amp;#39; Actions&amp;#39;, on by default, writes what moderators do by hand into the Action Log
+under &amp;#39;Moderators&amp;#39;, with the moderator&amp;#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
+messages.&lt;ul&gt;
+&lt;li&gt;With &amp;#39;Shared Chat Guests&amp;#39; on anything but Leave Alone, what the moderators of a Shared Chat&amp;#39;s other channels do is logged too, with the
+channel it happened in.&lt;/li&gt;
+&lt;li&gt;Notifications: &amp;#39;On Moderators&amp;#39; Actions&amp;#39; on every tab, off by default, sends the same as an alert.&lt;/li&gt;
+&lt;li&gt;The Action Log shows these lines with a Moderator column and offers no &amp;#39;Report As Wrong...&amp;#39; for them.&lt;/li&gt;
+&lt;li&gt;Streamer.bot does not pass on who deleted a message, so a message deleted by hand reads &amp;#39;Moderator&amp;#39; in place of
+a name, in the Action Log, in the alert and in the viewer&amp;#39;s history: somebody other than TwitchSentry deleted it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Sidebar: a page whose tabs have switches of their own (Notifications, Message Filter, Silent Bot Protection) carries
+a ◐ while some of them are off and the ○ once all are. Hovering over the ◐ names what is off.&lt;/li&gt;
+&lt;li&gt;OBS dock: five tabs instead of one long page: Buttons, Chat, Viewer, Log and Settings. Above them, whatever tab is
+open, stand the chat modes that are on, with the module holding each and the time it has left, and today&amp;#39;s
+counts.&lt;ul&gt;
+&lt;li&gt;&amp;#39;Lift All&amp;#39; switches every chat mode off, Shield Mode too, and the modules let go of what they held.&lt;/li&gt;
+&lt;li&gt;Chat: Twitch&amp;#39;s chat modes with their steps, &amp;#39;Clear Chat&amp;#39; and a nuke, as &lt;code&gt;!nuke&lt;/code&gt; does it.&lt;/li&gt;
+&lt;li&gt;Viewer: a name looked up in the User History, with Timeout 10 min, Ban, Unban, Grant Permit, Trust and Never
+Act On. A name in the Log opens it.&lt;/li&gt;
+&lt;li&gt;Log: TwitchSentry&amp;#39;s actions with Undo, removed links, the moderators&amp;#39; actions by hand and the permits, with a
+filter for each.&lt;/li&gt;
+&lt;li&gt;Alerts across the top: test mode, a hate raid lockdown and a viewbot alarm.&lt;/li&gt;
+&lt;li&gt;Settings carries Viewbot Alarm and User History as modules; a deck button switches them with &lt;code&gt;tsModule&lt;/code&gt; too.&lt;/li&gt;
+&lt;li&gt;Clear Chat, Nuke, Timeout and Ban ask for a second click.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Deck buttons: new arguments &lt;code&gt;tsChatMode&lt;/code&gt;, &lt;code&gt;tsClearChat&lt;/code&gt;, &lt;code&gt;tsNuke&lt;/code&gt;, &lt;code&gt;tsTimeout&lt;/code&gt;, &lt;code&gt;tsBan&lt;/code&gt;, &lt;code&gt;tsUnban&lt;/code&gt;, &lt;code&gt;tsTrust&lt;/code&gt; and
+&lt;code&gt;tsNeverAct&lt;/code&gt;. A timeout or ban from a key goes on the undo list.&lt;/li&gt;
+&lt;li&gt;Spam Log: &amp;#39;Fix It Here&amp;#39; and a right click on a line offer what the Action Log offers for the action behind that
+message, and &amp;#39;Show In Action Log&amp;#39; opens its entry.&lt;/li&gt;
+&lt;li&gt;Clean Chat Log: the same two buttons the other way round, for a message that was let through and should not have
+been. &amp;#39;Mark As Spam&amp;#39; moves it to the Spam Log for the Spam Learner, a viewer on Trusted Users or Exclude Single
+Users can be taken off that list, and &amp;#39;Report As Wrong...&amp;#39; opens a ticket for it.&lt;/li&gt;
+&lt;li&gt;Language: until one is saved, the window follows the language of Windows where TwitchSentry has it. Chat messages
+stay English.&lt;/li&gt;
+&lt;li&gt;Welcome questions: the first time the window opens, five questions come before it, one page each: how busy the
+chat is (a built-in profile), who is left alone, whether bot or hate raids have hit the channel, which links may
+always be posted and whether &lt;code&gt;!permit&lt;/code&gt; is on, and the language of the window and the chat messages, with a tick
+for test mode. &amp;#39;Done&amp;#39; saves the answers at once, &amp;#39;Skip&amp;#39; saves nothing.&lt;ul&gt;
+&lt;li&gt;Options → Notices: &amp;#39;Show The Questions Again&amp;#39; asks them again, each page starting on what is set.&lt;/li&gt;
+&lt;li&gt;Home&amp;#39;s Start Here card is gone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Keyboard and screen readers: every tick, switch, tab, sidebar row, &amp;#39;?&amp;#39; mark, &amp;#39;How does this work?&amp;#39;, placeholder and
+Home tile is reached with Tab and pressed with Space or Enter, with a ring around the one in focus. A screen reader
+reads each by its name, the search boxes, day pickers and filters of the logs included.&lt;ul&gt;
+&lt;li&gt;A message&amp;#39;s placeholders are one Tab stop; the arrow keys go from one to the next.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Expert mode per page: a click on the note under a page&amp;#39;s last card (&amp;#39;+5 more under ☰ → Expert Mode.&amp;#39;) shows that
+page&amp;#39;s expert rows, or that tab&amp;#39;s, until the window closes. ☰ → &amp;#39;Expert Mode&amp;#39; still shows them on every page.&lt;ul&gt;
+&lt;li&gt;The note then reads &amp;#39;Click here to hide Expert Mode on this page.&amp;#39;&lt;/li&gt;
+&lt;li&gt;General Settings in Easy mode keeps the main switches, the Default Action and the exemptions. &amp;#39;Send As Action&amp;#39;,
+&amp;#39;Use Viewer Pronouns&amp;#39;, &amp;#39;Allow Whisper Commands&amp;#39;, &amp;#39;Shared Chat Guests&amp;#39;, the Chat Bot Badge card and &amp;#39;Exclude Groups
+(SB)&amp;#39; are expert rows.&lt;/li&gt;
+&lt;li&gt;A search result or a notice that leads to a hidden row or card shows that page&amp;#39;s expert rows first, for as long.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Right-click menu: the same menu on every setting, its name and its card. What does not apply there is greyed out.&lt;ul&gt;
+&lt;li&gt;&amp;#39;Restore Last Saved Value&amp;#39; and &amp;#39;Discard This Card&amp;#39;s Changes&amp;#39; put back what was saved last; a slider takes the
+numbers it moved along.&lt;/li&gt;
+&lt;li&gt;&amp;#39;Open Manual&amp;#39;, &amp;#39;Copy This Path&amp;#39; (&lt;code&gt;Page → Card: &amp;#39;Label&amp;#39;&lt;/code&gt;) and &amp;#39;Report A Problem With This Setting...&amp;#39; with the
+place written in and the value left out.&lt;/li&gt;
+&lt;li&gt;In the name lists &amp;#39;Show In User History&amp;#39; shows the viewer whose name was clicked.&lt;/li&gt;
+&lt;li&gt;In a text box Cut, Copy and Paste come first.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Unsaved changes: an orange dot marks the page in the sidebar, a collapsed group and the tab that hold one.&lt;ul&gt;
+&lt;li&gt;Each click on the unsaved count goes to the next unsaved change and lights it up, and starts over after the last.&lt;/li&gt;
+&lt;li&gt;The note under a page&amp;#39;s last card counts unsaved changes in the rows Easy mode hides, in orange, instead of the
+rows that differ from the default.&lt;/li&gt;
+&lt;li&gt;Hovering over the count at the bottom, or over a dot, names each changed setting with its page, tab and card.&lt;/li&gt;
+&lt;li&gt;A page&amp;#39;s own switch at the top carries the dot beside it while it is changed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;General Settings → Behavior: &amp;#39;Shared Chat Guests&amp;#39; replaces the tick &amp;#39;Ignore Shared Chat&amp;#39; and says what happens to
+the viewers of the other channels in a Twitch Shared Chat: Leave Alone (default), Delete Only (a hit deletes the
+message in your chat, no timeout, ban or warning) or Like My Own Viewers. A ticked &amp;#39;Ignore Shared Chat&amp;#39; becomes
+Leave Alone, an unticked one Like My Own Viewers.&lt;ul&gt;
+&lt;li&gt;Whatever it says, guests are never reported to the Shared Bot List, never answered in chat, never learned from
+and never counted for waves, rotating accounts, the Message Filter&amp;#39;s escalation or Hate Raid Protection. Their
+chat commands do nothing, and &lt;code&gt;!nuke&lt;/code&gt; takes them along only as the setting says.&lt;/li&gt;
+&lt;li&gt;An Action Log line and an alert about a guest name their channel (&amp;#39;Shared Chat: …&amp;#39;).&lt;/li&gt;
+&lt;li&gt;A guest&amp;#39;s link to the Twitch channel it wrote from (its page or its clips) counts as your own for Always Allowed,
+so that channel&amp;#39;s bots are not filtered for it.&lt;/li&gt;
+&lt;li&gt;As a guest in another streamer&amp;#39;s Shared Chat, Raid, Hate Raid and Follow Wave Protection leave Shield Mode off,
+since it would end your part in it, and say so in the Action Log and the alert.&lt;/li&gt;
+&lt;li&gt;The Viewbot Alarm pauses while a Shared Chat runs.&lt;/li&gt;
+&lt;li&gt;OBS dock: a line above the tabs names the other channels of a Shared Chat.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🔧 Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Link Filter: an alert no longer gives &amp;#39;The whitelist is empty, so every link counts&amp;#39; as a reason.&lt;ul&gt;
+&lt;li&gt;When the removed link&amp;#39;s site is also on the spam lists Spam Scoring reads, the alert and the Action Log say so
+and name the source: the TwitchSentry Feed, TwitchSentry&amp;#39;s built-in list or your Known Patterns list.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Alerts: every alert about an action has a &amp;#39;Moderator&amp;#39; entry beside &amp;#39;Action&amp;#39;. It names the moderator behind a nuke,
+a permit, an armed Raid Protection or Follow Wave Protection, a chat command or an undo, and reads TwitchSentry for
+what TwitchSentry did by itself.&lt;ul&gt;
+&lt;li&gt;An alert&amp;#39;s title names the module and nothing else: &amp;#39;— Action Taken&amp;#39;, &amp;#39;— Armed&amp;#39;, &amp;#39;— Held Link Denied&amp;#39; and the
+like are gone, since the Action entry says what happened. Spam Scoring&amp;#39;s alerts for a conversation scam, a
+rotating account, a text wave and a bot wave name it in a &amp;#39;Check&amp;#39; line instead.&lt;/li&gt;
+&lt;li&gt;On Discord an alert is laid out with divider lines: the title with User, Action and Moderator in one line, a
+line, the details with the Why, a line, and the footer with the time in each reader&amp;#39;s own time zone. A burst
+carries up to five alerts in a message. A chat message quoted in an alert pings nobody.&lt;/li&gt;
+&lt;li&gt;Where Discord turns that layout down, the alert arrives as the embed it was before, and the Status Log says so.
+&amp;#39;Send A Test Message&amp;#39; on the Discord tab sends the layout and says when only the embed was taken.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;User History: &amp;#39;By&amp;#39; names TwitchSentry&amp;#39;s own actions by the module alone, &lt;code&gt;MessageFilter&lt;/code&gt; instead of
+&lt;code&gt;TwitchSentry (MessageFilter)&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;User History: a switch at the top of the page, as a module has, in place of &amp;#39;Keep A User History&amp;#39; in the Recording
+card.&lt;/li&gt;
+&lt;li&gt;Shared Bot List: the three ticks of &amp;#39;What It Bans&amp;#39; stand side by side.&lt;/li&gt;
+&lt;li&gt;Chat commands follow their switches: TwitchSentry switches each command on and off in Streamer.bot&amp;#39;s Commands tab
+with what it belongs to, when the window opens or saves, when a deck button changes a switch and when Streamer.bot
+starts. The list commands follow &amp;#39;Allow Chat Commands&amp;#39; and &amp;#39;Allow Whisper Commands&amp;#39;, &lt;code&gt;!permitme&lt;/code&gt; Permit and
+&amp;#39;Accept !permitme&amp;#39;, every other one its module.&lt;ul&gt;
+&lt;li&gt;New switches, both on by default: &amp;#39;Use !nuke&amp;#39; on Word Filter and &amp;#39;Use !tsundo&amp;#39; on General Settings. Off, the
+command does nothing and is switched off in Streamer.bot; undo on a deck button and in the OBS dock keeps working.&lt;/li&gt;
+&lt;li&gt;A command switched off by hand in Streamer.bot comes back on while its switch is on.&lt;/li&gt;
+&lt;li&gt;The notice about commands that stayed off in Streamer.bot has &amp;#39;Switch Them On&amp;#39;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Home: one &amp;#39;Modules&amp;#39; row in the sidebar&amp;#39;s order instead of &amp;#39;Modules On&amp;#39; and &amp;#39;Modules Off&amp;#39;; a chip lights up in its
+place when its switch flips. &amp;#39;Always On&amp;#39; is gone.&lt;/li&gt;
+&lt;li&gt;Cards: where a card&amp;#39;s first tick said what its heading says, it is now a switch in the heading, on 26 cards such
+as Emote Spam, Bot Wave, Nuke and Pause Queues. The whole card greys out while it is off. The setting keeps its
+name in the search, in notices and in the list of unsaved changes.&lt;ul&gt;
+&lt;li&gt;General Settings → Chat Bot Badge and Permit → Channel Points have no switch any more: the badge is on while
+&amp;#39;Client ID&amp;#39; and &amp;#39;Client Secret&amp;#39; both hold something, self-permits while &amp;#39;Self-Permit Reward ID&amp;#39; names a reward.
+An install that had filled the boxes in but left the switch off is switched on by this: empty a box to switch
+it off. The reward id&amp;#39;s box no longer ships holding a row of x.&lt;/li&gt;
+&lt;li&gt;Fixed: on a page with tabs the &amp;#39;?&amp;#39; in the title bar stood further from the switch than on other pages.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Lengths of time are picked from a list instead of typed as a number: 50 rows such as Timeout Duration, Permit
+Duration, Lift After and Test Duration, with Twitch&amp;#39;s own steps where Twitch has some (timeouts, follower-only, slow
+mode). &amp;#39;Custom...&amp;#39; at the end of each list takes any other number, and a number that is no step is never rounded.&lt;ul&gt;
+&lt;li&gt;These rows lost the unit in their name: &amp;#39;Timeout Duration (Seconds)&amp;#39; is &amp;#39;Timeout Duration&amp;#39;. &amp;#39;Window (Seconds)&amp;#39;
+and &amp;#39;Window (Minutes)&amp;#39; are &amp;#39;Time Window&amp;#39;, &amp;#39;Mention Known Chatter Hours&amp;#39; is &amp;#39;Mention Known Chatter Time&amp;#39; and
+&amp;#39;Scan Cache Minutes&amp;#39; is &amp;#39;Scan Cache Duration&amp;#39;.&lt;/li&gt;
+&lt;li&gt;A notice about a permit longer than the maximum names both as times (&amp;#39;15 Minutes&amp;#39;), not as seconds.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Search: what fits is listed under the search box, settings with the page, tab and card they are on, and the
+sidebar keeps every page. A click, or ↑ ↓ and Enter, opens the page and tab and lands on the setting.&lt;ul&gt;
+&lt;li&gt;A glow in the page&amp;#39;s colour pulses for a few seconds around where the window landed, on greyed-out pages too.
+Links from Home, the Manual and a notice light their card the same way.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Silent Bot Protection: the first tab is called Lurk Bot, after what it looks for.&lt;ul&gt;
+&lt;li&gt;&amp;#39;Same Day Accounts&amp;#39; is a row of Expert mode.&lt;/li&gt;
+&lt;li&gt;The &amp;#39;Found Accounts&amp;#39; card and &lt;code&gt;silentbot-finds.txt&lt;/code&gt; are gone: every find stands in the Action Log, and every ban
+in the viewer&amp;#39;s User History as well. Files already written stay in the Logs folder.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Follow Wave Protection: the &amp;#39;Blocked Accounts&amp;#39; card and &lt;code&gt;followbot-blocks.txt&lt;/code&gt; are gone: every block stands in the
+Action Log and in the viewer&amp;#39;s User History. Files already written stay in the Logs folder.&lt;ul&gt;
+&lt;li&gt;Home&amp;#39;s &amp;#39;Blocked Followers&amp;#39; counts this month&amp;#39;s blocks in the Action Log and opens it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed window texts: the Commands tab names the Link Filter for the whitelist, the Deck Buttons tab lists &lt;code&gt;tsNotify&lt;/code&gt;
+in the order a key runs it and &lt;code&gt;{until}&lt;/code&gt; includes the follow wave window, ntfy&amp;#39;s High priority includes viewer
+spikes, &amp;#39;On New Releases&amp;#39; says translations are checked every ten minutes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4&quot;&gt;Download v4.1.0-beta.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Better Stream Announcements v3.0.0: A New Settings Window and Components V2 Cards</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0</id>
+    <published>2026-12-12T21:54:12Z</published>
+    <updated>2026-12-12T21:54:12Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;A new Settings window, and Discord announcements drawn as &lt;code&gt;Components V2&lt;/code&gt; cards: the streamer&amp;#39;s picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and the go-live time in each reader&amp;#39;s own time zone. The classic embed is also still available.&lt;/p&gt;
+&lt;p&gt;Import the new version over the old one; your settings stay as they are. &lt;strong&gt;The first time you open &lt;code&gt;[BsA] - .Settings&lt;/code&gt;, it asks to download &lt;code&gt;UIFramework.dll&lt;/code&gt; (2.13.0) from GitHub&lt;/strong&gt; into Streamer.bot&amp;#39;s folder: answer &lt;strong&gt;Yes&lt;/strong&gt; once. Two actions join: &lt;code&gt;[BsA] - .Settings Host&lt;/code&gt; builds the window (leave it enabled), and &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; with its timer announces your own Picarto, Owncast, Rumble and TikTok stream (switched off until you switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Owncast, Rumble, Picarto and TikTok come switched off&lt;/strong&gt;, and an import over an existing install switches them off too. If you announce friends there, switch them on again with &lt;strong&gt;Check Owncast&lt;/strong&gt; and so on under &lt;strong&gt;Streamer Friends → Platforms&lt;/strong&gt;. &lt;strong&gt;Components V2 Layout&lt;/strong&gt; comes switched on, so your announcements take the new look by themselves: switch it off on &lt;strong&gt;Broadcaster → Online&lt;/strong&gt; and &lt;strong&gt;Streamer Friends → Online&lt;/strong&gt; to keep the classic embed. An announcement that is live while you import becomes a card on its next update, but Discord can&amp;#39;t turn a card back into an embed. The once only available default Ended messages embed colour becomes &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, which wins over the new per-platform colors until you empty it. &lt;strong&gt;Afterwards, check that &lt;code&gt;Broadcaster Online&lt;/code&gt; and &lt;code&gt;Broadcaster Offline&lt;/code&gt; are enabled&lt;/strong&gt; if BsA announces your own stream (&lt;strong&gt;Announce My Stream&lt;/strong&gt; on Broadcaster → Online, &lt;strong&gt;Edit Or Post When I End&lt;/strong&gt; on Broadcaster → Offline): both come switched off in the import.&lt;/p&gt;
+&lt;h2&gt;Added&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A new Settings window&lt;/strong&gt;, built with &lt;a href=&quot;https://github.com/aaskjer/UIFramework&quot;&gt;UIFramework&lt;/a&gt;. Home, Broadcaster, Streamer Friends and Discord Bot in a sidebar, each with its tabs along the top, and Backup &amp;amp; Restore, Status Log and About at the bottom. Everything else should be the same as you had before.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A tour of the GUI&lt;/strong&gt; The first time it opens, ten short stops show you around. The &lt;strong&gt;?&lt;/strong&gt; at the top right starts it again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Announcements as Components V2 cards&lt;/strong&gt;, discords new way for your own stream and for Streamer Friends, through the bot and through a webhook alike. Updates, the connection-trouble notice, the revive window, &lt;strong&gt;Remove Old Message&lt;/strong&gt; and the frozen Twitch preview all work on cards. Streamer Friends cards get a &lt;strong&gt;Watch Stream&lt;/strong&gt; button. GameVox and Stoat keep the classic embed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One card for multistreams.&lt;/strong&gt; Going live on Twitch, YouTube and Kick at once can make one announcement instead of three: &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Broadcaster → Online, off by default. Each platform gets a line with its logo, a viewer count and a &lt;strong&gt;Watch&lt;/strong&gt; button on the card, and the mentions go out once. The logos are three emojis BsA gives your bot; a webhook, GameVox and Stoat show colored dots instead. &lt;strong&gt;Add other streamer.bot unsupported platforms to the card is currently not possible.&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your own stream on Picarto, Owncast, Rumble and TikTok.&lt;/strong&gt; Streamer.bot only has stream events for Twitch, YouTube and Kick. The new action &lt;code&gt;Broadcaster (Other Platforms)&lt;/code&gt; checks the other four every 2 minutes and hands them to Broadcaster Online and Offline: the same places, texts, mentions and multistream card. Fill in your channel under Broadcaster → Platforms and switch on &lt;strong&gt;Check My Other Platforms&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Game From Title.&lt;/strong&gt; For YouTube, Picarto, Owncast, Rumble and TikTok, which report no game, Broadcaster → Online → &lt;strong&gt;Game From Title&lt;/strong&gt; takes it from your stream title, e.g. &lt;code&gt;Hardcore day 3 [Minecraft]&lt;/code&gt;, and with a SteamGridDB key brings its box art. Streamer Friends → Online has the same switch for your friends, with its own SteamGridDB key under Streamer Friends → Platforms. Off by default.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One card for a friend&amp;#39;s multistream.&lt;/strong&gt; &lt;strong&gt;One Card for Multistreams&lt;/strong&gt; on Streamer Friends → Online, off by default, does the same for a friend live on several platforms. &lt;strong&gt;Multistream Friends&lt;/strong&gt; says which names belong to one friend: &lt;code&gt;twitch:foo|kick:foo_tv; picarto:bar|tiktok:bar&lt;/code&gt;. A friend who isn&amp;#39;t listed keeps one post per platform.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Switch Discord, GameVox or Stoat off.&lt;/strong&gt; Broadcaster → Platforms and Streamer Friends → Platforms have a &lt;strong&gt;Post To …&lt;/strong&gt; switch for each target. Switched off, BsA leaves that target out as if it weren&amp;#39;t set up, and keeps what you entered. All start on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A color per platform on the ended message&lt;/strong&gt;, on Broadcaster → Offline and Streamer Friends → Offline (all seven platforms each), as on Online. &lt;strong&gt;Fallback Embed Color&lt;/strong&gt;, the single color from before, wins over them while it holds one; profile color and &lt;strong&gt;Random Embed Color&lt;/strong&gt; (new on Broadcaster → Offline) go over both.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Promotion shows which platforms are off:&lt;/strong&gt; a platform that is switched off is greyed out there, with a line saying so.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stream length on the ended message:&lt;/strong&gt; &amp;quot;⏱️ Live for &lt;strong&gt;3h 12m&lt;/strong&gt;&amp;quot;. &lt;strong&gt;Show Stream Length&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline, on by default. It counts from when the platform says the stream started, not from the announcement; a multistream card shows the platform that ended last.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A description for a friend&amp;#39;s ended message:&lt;/strong&gt; Streamer Friends → Offline → &lt;strong&gt;Generic Description&lt;/strong&gt;, with the same placeholders as on Online. It starts as &amp;quot;&lt;em&gt;Catch them next time!&lt;/em&gt; 👋&amp;quot;; empty means no text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The same messages on Online and Offline:&lt;/strong&gt; &lt;strong&gt;Custom Stream Title&lt;/strong&gt; on Broadcaster → Online and Streamer Friends → Online, &lt;strong&gt;Hypeline Message&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline. An edited ended message gets the hypeline without mentions, since an edit pings no one. All start empty.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profile color on the ended message:&lt;/strong&gt; &lt;strong&gt;Use My Profile Color&lt;/strong&gt; on Broadcaster → Offline and &lt;strong&gt;Use Streamer&amp;#39;s Profile Color&lt;/strong&gt; on Streamer Friends → Offline (Twitch, YouTube, Kick, Owncast and Picarto). Both start off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Placeholders in your own announcements:&lt;/strong&gt; Hypeline Message, Custom Stream Title and Stream Description on Broadcaster → Online and Offline take &lt;code&gt;{user}&lt;/code&gt;, &lt;code&gt;{title}&lt;/code&gt;, &lt;code&gt;{game}&lt;/code&gt; and &lt;code&gt;{url}&lt;/code&gt; (Online also &lt;code&gt;{viewers}&lt;/code&gt;). A multistream card fills them with the details of Twitch, else Kick, else YouTube.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom Crosspost layouts.&lt;/strong&gt; &lt;code&gt;/crosspost setup&lt;/code&gt; asks for &lt;strong&gt;Normal&lt;/strong&gt; (the full announcement) or &lt;strong&gt;Compact&lt;/strong&gt; (one small card per stream with a &lt;strong&gt;Watch&lt;/strong&gt; button on the side) and shows a preview of each. Existing subscriptions stay &lt;strong&gt;Normal&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;See an announcement before it goes out.&lt;/strong&gt; &lt;strong&gt;Preview in Browser&lt;/strong&gt; at the top right of Broadcaster → Online and Offline and Streamer Friends → Online and Offline opens your browser with your announcement and a friend&amp;#39;s, live and ended, as Discord shows them, with the settings as they are in the window and your real channels. Nothing is posted.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backup &amp;amp; Restore&lt;/strong&gt; copies &lt;code&gt;settings.json&lt;/code&gt;, and if you like the Custom Crosspost subscriptions with their key, into a dated folder. &lt;strong&gt;Restore This Backup&lt;/strong&gt; puts one back after backing up what is in use, so a restore can be undone too.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Buttons through webhooks.&lt;/strong&gt; The &lt;strong&gt;Watch&lt;/strong&gt; and &lt;strong&gt;VOD/Channel&lt;/strong&gt; buttons now come through a webhook too, on cards and on classic embeds, and on Custom Crosspost deliveries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;/crosspost&lt;/code&gt; replies are cards&lt;/strong&gt; as well.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A platform with nobody to check stays quiet.&lt;/strong&gt; An empty Streamer Friends list used to write a warning to the log on every timer run; it now says so once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your YouTube API key stays out of the log:&lt;/strong&gt; it goes to YouTube in a header, not in the address.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Fixed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A friend&amp;#39;s own text wins again.&lt;/strong&gt; &lt;code&gt;%NameMessage%&lt;/code&gt; in a Streamer Friends action&amp;#39;s &lt;code&gt;Custom Messages&lt;/code&gt; group now finds the friend whatever the case (&lt;code&gt;%MauriceWeberMessage%&lt;/code&gt; for &lt;code&gt;mauriceweber&lt;/code&gt;), and the ended message uses it too instead of &lt;strong&gt;Generic Description&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Viewer count on your own Twitch announcement.&lt;/strong&gt; It always said 0, and title, category and tags came from the channel info. BsA now reads the running stream.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Documentation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt;:&lt;/strong&gt; rewritten for the new Settings window, with new screenshots of every page and tab, the tour, which actions and platforms come switched off, the messages and their placeholders, Preview in Browser, Backup &amp;amp; Restore and a friend&amp;#39;s own text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt;:&lt;/strong&gt; the tour, downloading UIFramework, resetting and restoring, the Components V2 layout, the Custom Crosspost layouts, the multistream card, the placeholders, which Streamer Friends platforms come switched on and how to give one friend a text of their own.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/README.md&quot;&gt;README&lt;/a&gt;:&lt;/strong&gt; the highlights name the new Settings window and its tour.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0&quot;&gt;Download v3.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v2.13.2: UIFramework v2.13.2 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.2"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.2</id>
+    <published>2026-12-12T18:29:34Z</published>
+    <updated>2026-12-12T18:29:34Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A save takes the unsaved dots off a page&amp;#39;s tabs. It comes with the DLL alone: the settings action stays as it is
+(0.4.0), &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, and the host block needs no refresh.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The dots on a page&amp;#39;s tabs after Save.&lt;/strong&gt; A tab that held unsaved changes kept its dot after a save while the
+footer said &lt;em&gt;Saved&lt;/em&gt;, until a field changed again. A save now draws the dots anew, so no tab keeps one for what was
+just written; a change that reached the fields while the project checked the save is still unsaved and keeps its
+dot. The header pills are drawn anew with the saved values as well.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;f9d7820c47b17d1448d470ce115e5f50490648cc2ee2d9b147446d1ca24629b6&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.2&quot;&gt;Download v2.13.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v2.13.1: UIFramework v2.13.1 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.1</id>
+    <published>2026-12-12T16:45:17Z</published>
+    <updated>2026-12-12T16:45:17Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;Fields that share a line wrap in a narrow window, the window keeps the width its header needs, long page names in
+the rail end in an ellipsis, and the update notice&amp;#39;s lines in the log carry their links. It comes with the DLL alone: the settings action stays as it is (0.4.0),
+&lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, and the host block needs no refresh.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fields side by side in a narrow window.&lt;/strong&gt; The fields of one line (a &lt;code&gt;row&lt;/code&gt;, three numbers, two switches) ran into
+each other or out of the window when it was too narrow for them: four colour fields covered each other&amp;#39;s picker
+buttons, and the last one went under the scrollbar. Now they go on as many lines as they need, each at least as
+wide as its control (a colour box with its swatch and button, a dropdown&amp;#39;s longest choice), two and two rather
+than three and one; with room again they come back onto one line. A label longer than its field still ends in an
+ellipsis, and a button beside fields keeps its width. The text a field holds does not count: a long value in a
+text box scrolls and a paragraph wraps, so typing never moves the fields to other lines.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s least width.&lt;/strong&gt; The window is never narrower than its header and footer need: every pill whole
+beside the buttons with some of the page title, the footer&amp;#39;s buttons on one line. With few pills that is the 560
+pixels it was; more pills make it wider, also one that comes later (an update). A page title too long for the
+room that is left ends in an ellipsis instead of being cut off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Long page names in the rail.&lt;/strong&gt; A name breaks only between words. A word too long for the rail even in the
+smaller font ends in an ellipsis instead of being split (&amp;quot;Announcement / s&amp;quot;); the whole name is in the tooltip and
+is what a screen reader says.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The update notice in Streamer.bot&amp;#39;s log.&lt;/strong&gt; Each line starts as the notice that names the update does: with the
+words before the list, in the project&amp;#39;s language and its own &lt;code&gt;chatText&lt;/code&gt; (&lt;em&gt;🔔 Updates are out:&lt;/em&gt; unless the project
+says otherwise), then the update as the notice names it. A search for the chat line&amp;#39;s words finds the lines
+beside Streamer.bot&amp;#39;s copy of the message. What a line adds (the version that runs, what to do) stays in English,
+as the rest of the log. UIFramework&amp;#39;s line has the link to its release now, and a project&amp;#39;s &lt;em&gt;import it again&lt;/em&gt;
+line the link to the project&amp;#39;s newest release. &amp;quot;Open the settings of any game&amp;quot; became &amp;quot;any extension&amp;quot;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;d07c79fe43ae1a025f9703f4ec5d72407ebff6afbc6c023b01c5fd1b8712dd48&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.1&quot;&gt;Download v2.13.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v2.13.0: UIFramework v2.13.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.0</id>
+    <published>2026-12-12T15:28:13Z</published>
+    <updated>2026-12-12T15:28:13Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A note can fold. It comes with the DLL alone: the settings action stays as it is (0.4.0), &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0,
+and the host block needs no refresh, since &lt;code&gt;label&lt;/code&gt; on a setting is declared already.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A note that folds.&lt;/strong&gt; A &lt;code&gt;note&lt;/code&gt; with a &lt;code&gt;label&lt;/code&gt; of its own shows the label as a heading with an arrow and keeps its
+text hidden until the heading is clicked, or Enter or Space is pressed on it; a second click folds it again. For
+an explanation only some users need, such as how to make a webhook, which would otherwise push the fields apart.
+The text keeps its links, a fold starts closed each time the page is built, and a screen reader meets a button
+that expands and collapses. A note without a label stands open as before; the label the conventions make up
+from a key does not count. A UIFramework before 2.13.0 shows the text open and leaves the label out: set
+&lt;code&gt;requires: &amp;quot;2.13.0&amp;quot;&lt;/code&gt; on the window where the heading matters.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;9689915716b18398bd31b9b4c23379cb0c72c68937b536c9161186d5f4ae7ef8&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.13.0&quot;&gt;Download v2.13.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v2.12.0: UIFramework v2.12.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.12.0"/>
@@ -528,61 +892,6 @@ and the &lt;a href=&quot;https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md&qu
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/OBSNotes/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/obsnotes/&quot;&gt;OBS Notes on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v2.5.0: UIFramework v2.5.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.5.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.5.0</id>
-    <published>2026-11-26T20:22:20Z</published>
-    <updated>2026-11-26T20:22:20Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A table says how it meets its width: kept within it, or free to run past it under a horizontal scrollbar. Declaring
-&lt;code&gt;fitWidth&lt;/code&gt; needs the host block of this release; the settings action stays 0.3.3.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;fitWidth&lt;/code&gt; for a table: on a &lt;code&gt;list&lt;/code&gt;, a &lt;code&gt;table&lt;/code&gt;, &lt;code&gt;Log(…)&lt;/code&gt; and &lt;code&gt;StreamerBotLog(…)&lt;/code&gt;.&lt;/strong&gt; &lt;code&gt;true&lt;/code&gt; keeps the columns
-within the table&amp;#39;s width: no horizontal scrollbar, and a text too long for its column ends in an ellipsis.
-&lt;code&gt;false&lt;/code&gt; lets them run past it, each column as wide as its contents, under a horizontal scrollbar. Left out, every
-table does what it did: a list and Streamer.bot&amp;#39;s log are kept within, the Log page and a &lt;code&gt;table&lt;/code&gt; run past.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A column the user drags wider no longer pushes the others out of a table that is kept within its width.&lt;/strong&gt; The
-columns to its right share what is left, and the table keeps what the user set when the window&amp;#39;s width changes.
-Before, they slid past the table&amp;#39;s edge, with no scrollbar to reach them. The column that counts the rows is not
-dragged at all.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A line of Streamer.bot&amp;#39;s log too long for the table ends in an ellipsis.&lt;/strong&gt; It was cut off at the table&amp;#39;s edge.
-The box under the list shows the whole entry, as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;3362a8b38892c06b63ca46b53e15d409cd30ffabaadf44ce11648db92a372278&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.5.0&quot;&gt;Download v2.5.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.4.0: UIFramework v2.4.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.4.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.4.0</id>
-    <published>2026-11-25T22:38:13Z</published>
-    <updated>2026-11-25T22:38:13Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A table can do without the column that counts its rows, and rows a project hands over late no longer replace what
-the footer says. Declaring &lt;code&gt;rowNumbers&lt;/code&gt; needs the host block of this release; the settings action stays 0.3.3.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A table without row numbers: &lt;code&gt;rowNumbers: false&lt;/code&gt; on a &lt;code&gt;list&lt;/code&gt;.&lt;/strong&gt; A list shown as a table counts its rows in a
-first column. Rows that carry a number of their own in a column (a note&amp;#39;s number, a rank) showed two columns of
-numbers side by side; &lt;code&gt;rowNumbers: false&lt;/code&gt; leaves the counting one out. Nothing else changes, and a list that
-does not say so keeps its numbers. An older UIFramework shows the column.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Rows a project hands over late no longer replace what the footer says.&lt;/strong&gt; A list the project keeps itself
-(&lt;code&gt;rowsFrom&lt;/code&gt;) gets its rows when the project answers, which can be after the window is built. The footer then said
-&amp;quot;3 unsaved changes&amp;quot; where it had just said that three values were taken over from the version before. Rows that
-are handed over are no change of the user&amp;#39;s: the footer is written anew only where the count of unsaved changes
-moved, or where it still said that the rows could not be read.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;8c611cf576982aa7fced09112a19020c5c00389a4677f285a30a9a4cdd3382e8&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.4.0&quot;&gt;Download v2.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>GameCheck v2.1.1: GameCheck 2.1.1: Check now no longer makes the settings window open every hour</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.1.1"/>
     <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.1.1</id>
@@ -621,41 +930,6 @@ moved, or where it still said that the rows could not be read.&lt;/li&gt;
 &lt;hr&gt;
 &lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.1.0&quot;&gt;Download v2.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.3.0: UIFramework v2.3.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.3.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.3.0</id>
-    <published>2026-11-25T18:24:29Z</published>
-    <updated>2026-11-25T18:24:29Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Streamer.bot&amp;#39;s own log as a page of the window, a list whose rows the project keeps itself, and a list that is
-stored as one line of text. All three come with the DLL; declaring them needs the host block of this release. The
-settings action stays 0.3.3.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Streamer.bot&amp;#39;s log as a page: &lt;code&gt;.StreamerBotLog(&amp;quot;[My Project&amp;quot;, …)&lt;/code&gt;.&lt;/strong&gt; For a project that logs with
-&lt;code&gt;CPH.LogInfo&lt;/code&gt; and writes no log file of its own. The page shows the lines of one day that hold one of the texts
-it is given, newest first, with a search, a filter by level and by source, and the day to pick. A stack trace
-goes with the entry it follows, and the box under the list shows the whole entry. The page follows the file
-while Streamer.bot writes it. It comes by itself, at the foot of the rail; without a text, it shows every line.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A list the project keeps itself: &lt;code&gt;rowsFrom&lt;/code&gt; on a &lt;code&gt;list&lt;/code&gt;, with &lt;code&gt;rows:&lt;/code&gt; and &lt;code&gt;saveRows:&lt;/code&gt; in &lt;code&gt;UiHost.Handle&lt;/code&gt;.&lt;/strong&gt;
-For rows the window must not write behind the project&amp;#39;s back: notes in a file per category that chat commands
-write under a lock of their own. The window asks the project for the rows, again when the field named in
-&lt;code&gt;rowsFrom&lt;/code&gt; changes (a dropdown that picks the category), shows them to edit and counts an edit as an unsaved
-change. Save hands the project the rows as they are with the rows the window was given, so the project can tell
-what the user changed from what changed on its own side meanwhile, and the project answers the rows as it keeps
-them. Nothing of such a list is in the settings file, an export or a reset. While it has unsaved changes, the
-field it depends on does not move on.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A list stored as pairs of text: &lt;code&gt;format: &amp;quot;pairs&amp;quot;&lt;/code&gt; on a &lt;code&gt;list&lt;/code&gt; of two columns.&lt;/strong&gt; The file holds &lt;code&gt;a:b,c:d&lt;/code&gt; where a
-list is otherwise an array of rows, for a project that has always read its pairs so. The window shows rows to
-edit as for any list. It reads commas, semicolons or lines between the entries and &lt;code&gt;:&lt;/code&gt; or &lt;code&gt;=&lt;/code&gt; between a key and
-its value, and writes &lt;code&gt;key:value&lt;/code&gt; between commas. The cells do not take what would part the pairs anew. The
-project gets the text in every request, and &lt;code&gt;UiSettings.Pairs(key)&lt;/code&gt; reads it (&lt;code&gt;Pairs(key, fallback)&lt;/code&gt; in the
-host reader).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;f173eb8240e88ed119889230d053706d74de85c79962e050bbd9190006c64dfe&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.3.0&quot;&gt;Download v2.3.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>GameCheck v2.0.0: GameCheck 2.0.0: the settings window is built with UIFramework</title>
@@ -1152,142 +1426,5 @@ loaded it as Streamer.bot started, and the settings window then would not open; 
 one that fits. A damaged &lt;code&gt;UIFramework.dll&lt;/code&gt; is passed over and set aside, so its version is offered again.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.2&quot;&gt;Download v2.4.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/rhymetime/&quot;&gt;RhymeTime on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>High-Low Game v2.3.3: The settings window in French and Brazilian Portuguese</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.3"/>
-    <id>https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.3</id>
-    <published>2026-11-15T00:57:53Z</published>
-    <updated>2026-11-15T00:57:53Z</updated>
-    <category term="High-Low-Game" label="High-Low Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The settings window in French and Brazilian Portuguese,&lt;/strong&gt; beside English, German and Spanish: pick it in the
-window&amp;#39;s language list. No native speaker has read the two yet; a wording that reads wrong can be reported with
-&lt;em&gt;Fix a translation&lt;/em&gt; on &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/issues/new/choose&quot;&gt;UIFramework&amp;#39;s issues&lt;/a&gt;.
-Your chat messages stay as you wrote them.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;UIFramework 2.0.0.&lt;/strong&gt; The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s, and opening the window
-offers UIFramework 2.0.0. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;The window&amp;#39;s English, German and Spanish texts read plainer.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The game reads your settings also while the window saves them.&lt;/strong&gt; For a moment during a save there is no
-settings file, and a guess at that moment went by the defaults. When only &lt;code&gt;HLG-Settings.json.bak&lt;/code&gt; is left, the
-game and the window both read that.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A UIFramework another game installed for a newer settings action no longer locks this game&amp;#39;s window.&lt;/strong&gt; The
-update notice at Streamer.bot&amp;#39;s start takes the newest UIFramework that fits, and passes over a damaged one to the
-next older.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice no longer names a UIFramework release you skipped,&lt;/strong&gt; or any while the release check is off.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A download that breaks off is tried again,&lt;/strong&gt; and a damaged &lt;code&gt;UIFramework\loader.json&lt;/code&gt; is no longer written over
-when you skip a version.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s folder button opens the log folder beside Streamer.bot.&lt;/strong&gt; After an export to the Desktop it
-opened an empty folder there. Lines written in the same second show newest first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customise mode moves the fields of the Cooldowns page.&lt;/strong&gt; &lt;em&gt;Move up&lt;/em&gt; and &lt;em&gt;Move down&lt;/em&gt; went past the sender
-switches there, and nothing moved.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/High-Low-Game/releases/tag/v2.3.3&quot;&gt;Download v2.3.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/high-low-game/&quot;&gt;High-Low Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Blackjack Game v17.5.4: Points that stay where they belong</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.4"/>
-    <id>https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.4</id>
-    <published>2026-11-15T00:57:51Z</published>
-    <updated>2026-11-15T00:57:51Z</updated>
-    <category term="Blackjack-Game" label="Blackjack Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The settings window in French and Brazilian Portuguese.&lt;/strong&gt; Its language picker offers English, German, Spanish,
-French and Brazilian Portuguese. The window&amp;#39;s own texts and the settings every chat game shares come in all five,
-the game&amp;#39;s own settings in English and German.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s. The window offers UIFramework 2.0.0 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;p&gt;Points that were lost or made up:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;quit&lt;/code&gt; and the timeout after a split hand back only what is still open.&lt;/strong&gt; Both used to return every hand&amp;#39;s
-stake, the ones already settled included: a busted first hand came back in full, a won one was paid twice.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The payout cut takes from the winnings only.&lt;/strong&gt; It took its share of the whole return, stake included, so at
-50% a win only gave the stake back and above that a win was a loss. The House table did the same; duels were
-right.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Switching Free Game mid-hand no longer moves points.&lt;/strong&gt; A hand, a duel and a challenge keep the mode they started
-in: a duel played for points pays out after &lt;code&gt;!SetFreeBlackjack&lt;/code&gt;, a challenge&amp;#39;s stake comes back after it, and a
-free hand quit after &lt;code&gt;!EndFreeBlackjack&lt;/code&gt; returns nothing it never took. Closing Streamer.bot hands back what was
-taken the same way.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Closing Streamer.bot while a House table takes seats returns the seats&amp;#39; bets.&lt;/strong&gt; They used to be lost.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;!SetFreeBlackjack&lt;/code&gt; leaves a settings file it cannot read alone.&lt;/strong&gt; It used to write the switch alone over it,
-resetting every other setting and pushing the last good save out of the &lt;code&gt;.bak&lt;/code&gt;. It now says so in the log, and
-saving once in the window repairs the file.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A payout landing while &lt;code&gt;!blackjack&lt;/code&gt; deals is kept.&lt;/strong&gt; The balance is read again just before the stake is taken.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;quit&lt;/code&gt; is for everyone.&lt;/strong&gt; The import gave the command to moderators only.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Duel raises check the raiser too.&lt;/strong&gt; Points spent elsewhere after asking to double or split could be staked
-without being there; the same goes for sudden death.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A hand that cannot be dealt returns its stake.&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The rules:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Without a peek the dealer&amp;#39;s blackjack counts.&lt;/strong&gt; A natural against an Ace or a ten waits for the dealer&amp;#39;s second
-card and pushes on a dealer blackjack; a 21 from more cards loses to one instead of going to a tie-break. In House
-Mode the European table does the same.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Insurance is always settled.&lt;/strong&gt; Without a peek a hand that ended in a bust or a 5-card Charlie kept the insurance
-stake without a word; it is now paid or lost on the dealer&amp;#39;s second card. Once the dealer has peeked it is no longer
-offered.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Split hands that tie are settled last.&lt;/strong&gt; A tie-break&amp;#39;s extra dealer cards changed what the other hands were
-compared with.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A split A+10 in a duel is 21, not blackjack.&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Surrender keeps the odd point for the house&lt;/strong&gt;: a bet of 1 no longer surrenders for free.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;1,5k&lt;/code&gt; is 1,500 and &lt;code&gt;0,5k&lt;/code&gt; is 500 (the comma read as a thousands separator: 15,000). &lt;code&gt;1,500&lt;/code&gt; stays 1,500.&lt;/li&gt;
-&lt;li&gt;Free Game lets a viewer without points play, &lt;code&gt;!blackjack all&lt;/code&gt; included.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Accepting a duel checks the House table and your own challenge&lt;/strong&gt;, and a challenged player cannot take a seat
-meanwhile. A second duel used to overwrite the first, which then could not be played. Accepting your own challenge
-is refused too.&lt;/li&gt;
-&lt;li&gt;The games-per-hour limit follows &lt;em&gt;Duels count toward Games per hour&lt;/em&gt; for both players.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Stats and triggers:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A push counts its stake as returned.&lt;/strong&gt; &lt;code&gt;netProfit&lt;/code&gt; dropped by the stake on every push.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A split round counts once&lt;/strong&gt; in &lt;code&gt;gamesPlayed&lt;/code&gt;, and &lt;code&gt;!stats&lt;/code&gt; gives the win rate over hands: it could pass 100%.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Free Game records no amounts&lt;/strong&gt;, losses included; a free duel moves no duel points.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A House surrender counts as a lost hand&lt;/strong&gt;, and House insurance and quit fire &lt;em&gt;BJG: Hand Settled&lt;/em&gt; and &lt;em&gt;BJG: House
-Hand Settled&lt;/em&gt; like everything else.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;bjg_userName&lt;/code&gt; is no longer overwritten with the name of whoever settled the table.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The weekly reset follows ISO weeks&lt;/strong&gt;: around New Year it fired up to three times in eight days.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The rest:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The cooldown replies cannot break&lt;/strong&gt;: a &lt;code&gt;{user}&lt;/code&gt; or a brace in them made them fail silently. &lt;code&gt;{user}&lt;/code&gt; now works
-there too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The overlay clears a finished hand.&lt;/strong&gt; The next hand&amp;#39;s cards deal in again, a refreshed source no longer replays
-an old result, and a House table picking its rules waits behind a running hand instead of an empty table.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The demo explains how to place it in OBS&lt;/strong&gt;: untick Local file and use the overlay&amp;#39;s &lt;code&gt;file:///&lt;/code&gt; address with
-&lt;code&gt;?demo=1&lt;/code&gt;; &lt;code&gt;&amp;amp;demo=1&lt;/code&gt; did nothing.&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;Create the browser source in OBS&lt;/em&gt; and &lt;em&gt;Reset the leaderboard now&lt;/em&gt; use the values in the window, saved or not, and
-the OBS setup writes the overlay into the folder it points the source at.&lt;/li&gt;
-&lt;li&gt;The shoe keeps its size after a rare emergency reshuffle; settings that could not be read are logged; the shared
-tables are read under the lock.&lt;/li&gt;
-&lt;li&gt;The &lt;em&gt;Resplit&lt;/em&gt; help no longer says split Aces can be split again.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The settings window:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The cooldown replies&amp;#39; &lt;em&gt;Bot account&lt;/em&gt; and &lt;em&gt;Send as /me&lt;/em&gt; have their switches&lt;/strong&gt;, on the Messages page. The window
-showed none for them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A hand dealt while you save reads the saved settings.&lt;/strong&gt; For the moment the window swapped the new file in, the
-game read the defaults.&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;Fire with sample values&lt;/em&gt; on the Help page no longer freezes the window while the game answers something else.&lt;/li&gt;
-&lt;li&gt;The Log page&amp;#39;s folder button opens &lt;code&gt;Chat Games\Logs&lt;/code&gt; beside Streamer.bot, and lines written in the same second
-show newest first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A UIFramework installed for a newer game no longer locks this window.&lt;/strong&gt; The update notice at Streamer.bot&amp;#39;s
-start loads only a UIFramework this settings action fits and passes over a damaged one, and the settings action
-leaves a running one alone that needs a newer settings action. A download that breaks off midway is tried again
-too.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.4&quot;&gt;Download v17.5.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>
