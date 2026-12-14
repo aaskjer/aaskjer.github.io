@@ -5,9 +5,94 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-13T12:31:39Z</updated>
+  <updated>2026-12-13T23:23:16Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.0.0: UIFramework v3.0.0</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.0</id>
+    <published>2026-12-13T23:23:16Z</published>
+    <updated>2026-12-13T23:23:16Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The v3 line. It brings the settings action 1.0.0 and needs it: &lt;code&gt;MinHostStub&lt;/code&gt; goes from 0.1.0 to 1.0.0, so an
+older settings action passes 3.0.0 over and gets no window from it. With that, what the DLL and the settings action
+kept for older partners is gone, and so are two readers of older files and what nothing used any more. A handful of
+small faults are fixed.&lt;/p&gt;
+&lt;p&gt;To move a project to v3, take the new settings action (&lt;code&gt;stub/Stub.cs&lt;/code&gt;) and refresh its host block
+(&lt;code&gt;tools/update-host-block.ps1&lt;/code&gt;). A project that has not moved keeps the v2 line. Only one UIFramework runs in a
+Streamer.bot: where one project has loaded 3.x, the settings of a project on an older settings action do not open,
+and its dialog says to update it; where the older project loaded its 2.x first, a project on the new settings
+action uses that one until the next start. So move the projects a streamer runs together at the same time.&lt;/p&gt;
+&lt;h3&gt;Removed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;What the DLL kept for older settings actions.&lt;/strong&gt; The layout file, the declared layout and the user&amp;#39;s own
+languages next to the settings file for a settings action before 0.4.0 (&lt;code&gt;ProjectFolder.Beside&lt;/code&gt;,
+&lt;code&gt;WindowSpec.FilesBeside&lt;/code&gt;, the &lt;code&gt;beside&lt;/code&gt; parameters of &lt;code&gt;LayoutFile&lt;/code&gt; and &lt;code&gt;OwnLanguage&lt;/code&gt;); what a version before
+2.9.0 left there is still moved into the folder &lt;code&gt;UIFramework&lt;/code&gt;. The lock on a field with &lt;code&gt;global&lt;/code&gt; for a host
+without globals (&lt;code&gt;IHostHooks.HasGlobals&lt;/code&gt;, &lt;code&gt;WindowSpec.HostHasGlobals&lt;/code&gt;, the text &lt;code&gt;field.global.locked&lt;/code&gt;). A
+settings action that names no version (one before 0.2.1) is refused like any other older one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The theme from a project&amp;#39;s settings file&lt;/strong&gt; (&lt;code&gt;LayoutFile.AdoptFromHost&lt;/code&gt;). At the first open the window took
+&lt;code&gt;darkMode&lt;/code&gt; or &lt;code&gt;DarkMode&lt;/code&gt; from a settings file written before the project used the framework, and removed it
+there with &lt;code&gt;Egg&lt;/code&gt;, &lt;code&gt;egg&lt;/code&gt; and &lt;code&gt;rainbow&lt;/code&gt;. These keys now stay where they are, and the window starts dark until the
+user picks a theme.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Log lines in columns&lt;/strong&gt; (&lt;code&gt;LogEntry.ParseColumns&lt;/code&gt;). The Log page read the lines projects wrote before the
+format in brackets (&lt;code&gt;2026-10-25 11:26:50 START   user   [R1] Word: …&lt;/code&gt;). Such a line is now shown as it is,
+without a time, a result or a user of its own.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Settings action: the answer under the old name.&lt;/strong&gt; A request&amp;#39;s answer is read from the variable the request
+names (&lt;code&gt;uiframework.var&lt;/code&gt;), which every host block since 1.0.0 answers into. The second variable, under the
+action&amp;#39;s name alone, was for a host block from before that; it is no longer set or read.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Settings action: the check for a UIFramework before 1.9.0.&lt;/strong&gt; &amp;quot;The project did not answer&amp;quot; now reaches the window
+as that for a Try button, a table and the check before a save, whatever DLL runs. One before 1.9.0 (0.9.13 for the
+check) shows the marker as text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The update notice for the host block of 1.3.0&lt;/strong&gt; (&lt;code&gt;UpdateNotices.Due&lt;/code&gt;). Every host block from 1.4.0 on, nine
+minutes younger, asks through &lt;code&gt;DueJson&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A window passed by the settings action is not looked at.&lt;/strong&gt; No settings action has passed one since 0.9.3. The
+line behind the red &lt;strong&gt;i&lt;/strong&gt; about it is gone, and with it the case where a first argument that was no JSON object
+kept the window from opening.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;What had no effect, or was there twice.&lt;/strong&gt; The &lt;code&gt;framework&lt;/code&gt; section of the language files and of
+&lt;code&gt;conventions/keys.json&lt;/code&gt; with &lt;code&gt;Lang.Framework&lt;/code&gt;: labels for the theme, the language and the accent that no part of
+the window showed (it takes them from &lt;code&gt;ui&lt;/code&gt;). &lt;code&gt;LayoutGroup.Folded&lt;/code&gt; (&lt;code&gt;LayoutFile.GroupFolded&lt;/code&gt; says it),
+&lt;code&gt;LayoutFile.ParseVersion&lt;/code&gt; (&lt;code&gt;Web.ParseVersion&lt;/code&gt; reads all it read, and more) and &lt;code&gt;FieldBinding.ResetToDefaults&lt;/code&gt;
+(&lt;code&gt;FieldBinding.Apply(page, defaults, false)&lt;/code&gt;). What a host in code can use stays, also where the window itself
+does not: &lt;code&gt;LogSpec.ResultStyle&lt;/code&gt; and &lt;code&gt;Outcome&lt;/code&gt;, &lt;code&gt;PageContext.RefreshPage&lt;/code&gt;, &lt;code&gt;Ui.Banner&lt;/code&gt;, &lt;code&gt;Icons.Pin&lt;/code&gt;,
+&lt;code&gt;PageTabs.IndexOf&lt;/code&gt; and &lt;code&gt;SelectionChanged&lt;/code&gt;, &lt;code&gt;Conventions.KnownPlaceholders&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A table asks for its rows when its page is shown&lt;/strong&gt;, as a field with &lt;code&gt;auto&lt;/code&gt; does, and no longer when the window
+opens (see &lt;em&gt;Fixed&lt;/em&gt;). A project&amp;#39;s &lt;code&gt;table&lt;/code&gt; handler is not run for a page nobody looks at.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tools: a project&amp;#39;s scripts without the framework&amp;#39;s comments.&lt;/strong&gt; The comments in &lt;code&gt;stub/&lt;/code&gt; explain the framework,
+not the project that carries the code. &lt;code&gt;tools/update-host-block.ps1 -NoComments&lt;/code&gt; writes the host block without
+them (the two markers stay, and so does every comment in the project&amp;#39;s Window and Table; a block without
+comments is refreshed and checked that way from then on), and &lt;code&gt;tools/strip-comments.ps1&lt;/code&gt; writes the settings
+action without them. The copies in &lt;code&gt;hosts/&lt;/code&gt; carry the block that way; &lt;code&gt;stub/&lt;/code&gt; and the example keep the comments.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A table asked the project too often.&lt;/strong&gt; Every table of a window asked for its rows at every open, whatever page
+it was on, and the one on the page shown first asked twice.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A null under an old key.&lt;/strong&gt; An old key (&lt;code&gt;aliases&lt;/code&gt;) that held &lt;code&gt;null&lt;/code&gt; in the settings file went over the default
+as null, so the field showed 0, an empty box or a switch that was off, where the project reads the default. It
+counts as no value now, like a null under the key itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Country names in a language Windows has none for.&lt;/strong&gt; A &lt;code&gt;country&lt;/code&gt; field in such a language listed the countries
+in the language of Windows instead of in English.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Add row in a table without row numbers&lt;/strong&gt; (&lt;code&gt;rowNumbers: false&lt;/code&gt;) started in the second column. In a short list it
+put the caret into a first cell that is read-only.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A minus in a number cell of a short list.&lt;/strong&gt; The row editor took digits only, where the table form of the same
+list takes a minus. Both do now.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Streamer.bot&amp;#39;s log with a large day.&lt;/strong&gt; The page put a day&amp;#39;s lines in one by one before it cut them down to the
+5,000 it keeps, which held the window on a page without &lt;code&gt;match&lt;/code&gt;. It takes only the lines that stay.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The log pages after a change of the Windows theme.&lt;/strong&gt; Windows unloads a window&amp;#39;s contents and loads them again
+then, and both log pages stopped following their folder for good. They go on, and read once for what was written
+meanwhile.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The row cap under Streamer.bot&amp;#39;s log&lt;/strong&gt; was written with the thousands mark of Windows, not of the window&amp;#39;s
+language.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&amp;quot;The project&amp;#39;s handler failed&amp;quot;&lt;/strong&gt; behind the red &lt;strong&gt;i&lt;/strong&gt;, where it said &amp;quot;game&amp;quot;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;bae51749b2660a3c7de87314be9382c04f11dcb7003be7f7adbb9c12ee720180&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.0&quot;&gt;Download v3.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.0.0: A New Settings Window and Components V2 Cards</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.0"/>
@@ -739,39 +824,6 @@ in Streamer.bot at once. It holds no value and is never saved.&lt;/li&gt;
 &lt;p&gt;Download &lt;strong&gt;&lt;code&gt;SuggestionsTo.sb&lt;/code&gt;&lt;/strong&gt; below and drag it into Streamer.bot&amp;#39;s &lt;strong&gt;Import&lt;/strong&gt; window, or paste the string from &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Import-String.md&quot;&gt;Import-String.md&lt;/a&gt;. Then enable the command of your server, open &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; and switch the server on, as in the &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install&quot;&gt;Setup Guide&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;The window needs UIFramework 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.6.0: UIFramework v2.6.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.6.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.6.0</id>
-    <published>2026-11-28T12:46:32Z</published>
-    <updated>2026-11-28T12:46:32Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A window that takes over the values of the version before can leave out what that version shipped in place of a
-value, and the settings action can ask the first of several actions. Declaring &lt;code&gt;AdoptExcept&lt;/code&gt; needs the host block
-of this release; several ids need its settings action, which is 0.3.4 now. &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0: a project on
-an older settings action goes on as it is.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Several actions can answer the settings window: &lt;code&gt;GameActionId&lt;/code&gt; takes their ids, with commas between them.&lt;/strong&gt; The
-settings action asks the first that is there and switched on, and looks again when that one stops running. A
-project whose actions stand side by side gives each the host block and names them all; the settings then still
-open after one of them was deleted or disabled. Before, the settings action knew one action, and such a project
-needed an action of its own that did nothing but answer the window.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;AdoptExcept(&amp;quot;&amp;lt;&amp;lt; YOUR_* &amp;gt;&amp;gt;&amp;quot;)&lt;/code&gt; on the window, &lt;code&gt;adoptExcept&lt;/code&gt; in the schema.&lt;/strong&gt; A Set Argument or a Send Message text
-of the old action that still reads like one of the named texts is not taken over, and the field keeps its
-default. &lt;code&gt;*&lt;/code&gt; stands for any text; neither capitals nor the spaces around the value count. Before, a webhook the
-user never set came into its field as &lt;code&gt;&amp;lt;&amp;lt; YOUR_WEBHOOK &amp;gt;&amp;gt;&lt;/code&gt;. A DLL before 2.6.0 takes such a value over, as it did.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A field the project locks no longer puts a line behind the red i of a window that takes over old values.&lt;/strong&gt; With
-&lt;code&gt;locked:&lt;/code&gt; in &lt;code&gt;UiHost.Handle&lt;/code&gt; (or a Set Argument that sets the field) and an &lt;code&gt;Adopt&lt;/code&gt; mapping to the same field, the
-window said that the mapping leads to a field it never saves. The field takes no old value while it is locked, as
-before; the declaration is not at fault.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;04c3ff2dae6dc4b2877ebeab9c88d2ba13bc1ccc2f287dd13df2583a18df5302&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.6.0&quot;&gt;Download v2.6.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>TwitchSentry v4.1.0-beta.2: (TESTERS NEEDED) Live spam feed, held links and stream summary (pre-release)</title>
