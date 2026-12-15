@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- The German of go/index.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site may load anything. No statistics on this page: it only hands a link on. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Im Launcher öffnen · aaskjer</title>
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/go/">
+  <meta name="theme-color" content="#0f0f10">
+  <link rel="icon" href="/assets/img/avatar.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/de.js" defer></script>
+  <script src="/assets/js/go.js" defer></script>
+</head>
+<body class="launch">
+  <main class="wrap">
+    <p class="kicker" id="launch-kicker">GameCheck</p>
+    <h1 id="launch-title">Der <span class="grad">Store</span> wird geöffnet</h1>
+    <p class="lead" id="launch-lead">Diese Seite gibt einen Store-Link aus Discord an den Launcher auf deinem Computer weiter.</p>
+    <div class="launch__cta" id="launch-cta" hidden>
+      <a class="btn btn--primary" id="launch-app" href="/de/">Im Launcher öffnen</a>
+      <a class="btn btn--ghost" id="launch-web" href="/de/" rel="noopener noreferrer">Im Browser öffnen</a>
+    </div>
+    <p class="launch__hint" id="launch-hint" hidden>Nichts passiert? Vielleicht fragt dein Browser, ob er den Launcher öffnen darf, oder der Launcher ist nicht installiert. Der Browser-Link funktioniert immer.</p>
+    <a class="btn btn--ghost" id="launch-home" href="/de/" hidden>Zurück zu den Projekten</a>
+  </main>
+  <footer class="launch__footer">
+    <p>Diese Seite zählt nichts, speichert nichts und schickt nichts irgendwohin: Sie gibt nur den Link an den Launcher auf deinem Computer weiter.</p>
+    <p><a href="/de/">aaskjer.github.io</a> · <a href="/de/privacy.html#gamecheck">Datenschutz</a> · Keine Verbindung zu Valve oder Epic Games.</p>
+  </footer>
+</body>
+</html>

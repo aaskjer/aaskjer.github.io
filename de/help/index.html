@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- The German of _tools/help-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Hilfe · aaskjer</title>
+  <meta name="description" content="Häufige Probleme mit den Streamer.bot-Erweiterungen von aaskjer und wie du sie löst, und welche Streamer.bot-Version jedes Projekt braucht.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/help/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/help/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/help/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/help/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/help/">
+  <meta property="og:title" content="Etwas klappt nicht? Häufige Probleme und Lösungen">
+  <meta property="og:description" content="Häufige Probleme bei den Streamer.bot-Erweiterungen von aaskjer, und welche Streamer.bot-Version jede braucht.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/og-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../feed.xml">
+  <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/de.js" defer></script>
+  <script src="../../assets/js/projects.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../">
+        <img src="../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../#tools">Tools</a>
+        <a class="nav__more" href="../#games">Spiele</a>
+        <a href="../commands/">Befehle</a>
+        <a class="nav__more" href="../#start">Einrichtung</a>
+        <a class="is-active" href="./" aria-current="page">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../help/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="kicker">Hilfe</p>
+        <h1>Etwas klappt nicht?</h1>
+        <p class="lead">Die Probleme, die bei allen Projekten vorkommen, und wie du sie löst. Die FAQ jedes Projekts geht tiefer.</p>
+      </header>
+
+      <div class="help">
+        <nav class="help__toc" aria-label="Auf dieser Seite">
+          <p class="help__toc-title">Auf dieser Seite</p>
+          <ol>
+            <li><a href="#problems">Häufige Probleme</a>
+              <ol><li><a href="#ein-befehl-bekommt-im-chat-keine-antwort">Ein Befehl bekommt im Chat keine Antwort</a></li><li><a href="#fehler-wegen-fehlender-verweise-nach-einem-import">Fehler wegen fehlender Verweise nach einem Import</a></li><li><a href="#das-obs-overlay-bleibt-leer">Das OBS-Overlay bleibt leer</a></li><li><a href="#zuschauer-gewinnen-oder-verlieren-keine-punkte">Zuschauer gewinnen oder verlieren keine Punkte</a></li><li><a href="#wo-sind-die-einstellungen">Wo sind die Einstellungen?</a></li><li><a href="#woher-weiß-ich-dass-es-eine-neue-version-gibt-und-wie-aktualisiere-ich">Woher weiß ich, dass es eine neue Version gibt, und wie aktualisiere ich?</a></li><li><a href="#der-kick--oder-youtube-chat-bekommt-keine-antwort">Der Kick- oder YouTube-Chat bekommt keine Antwort</a></li><li><a href="#posts-an-discord-stoat-oder-gamevox-kommen-nicht-an">Posts an Discord, Stoat oder GameVox kommen nicht an</a></li></ol>
+            </li>
+            <li><a href="#compatibility">Streamer.bot-Versionen</a></li>
+            <li><a href="#stuck">Kommst du nicht weiter?</a></li>
+          </ol>
+        </nav>
+
+        <div class="help__main">
+          <section class="help__section" id="problems" aria-labelledby="problems-title">
+            <h2 id="problems-title">Häufige Probleme</h2>
+            <div class="problems">
+          <details class="problem" id="ein-befehl-bekommt-im-chat-keine-antwort">
+            <summary><span class="problem__title">Ein Befehl bekommt im Chat keine Antwort</span><span class="problem__for">jedes Projekt mit Chat-Befehlen</span></summary>
+            <div class="problem__body md"><ul>
+<li><strong>Ausgeschaltet.</strong> Die Befehle jedes Projekts werden ausgeschaltet importiert. Öffne in Streamer.bot den Tab <strong>Commands</strong>, klicke mit rechts auf die Gruppe des Projekts und dann auf <strong>Enable All</strong>. Schritt 3 von <a href="../#start">Erste Schritte</a> zeigt es.</li>
+<li><strong>Nicht für alle.</strong> Manche Befehle sind nur für Moderatoren oder VIPs. Auf der <a href="../commands/">Befehlsseite</a> steht, wer welchen benutzen darf.</li>
+<li><strong>Plattform ausgelassen.</strong> Eine Plattform, die in den <strong>Sources</strong> des Befehls nicht angehakt ist, bekommt dort keine Antwort, und Streamer.bot muss mit dem Chat dieser Plattform verbunden sein.</li>
+<li><strong>Cooldown.</strong> Viele Befehle warten ein paar Sekunden, bevor sie demselben Zuschauer wieder antworten.</li>
+</ul>
+</div>
+          </details>
+          <details class="problem" id="fehler-wegen-fehlender-verweise-nach-einem-import">
+            <summary><span class="problem__title">Fehler wegen fehlender Verweise nach einem Import</span><span class="problem__for">alles, was aus Streamer.bot 1.0.7 exportiert wurde, egal von wem</span></summary>
+            <div class="problem__body md"><p>Streamer.bot zeigt Compilerfehler wie <em>The type or namespace name … could not be found</em> oder <em>are you missing an assembly reference?</em>, und <strong>Find Refs</strong> behebt sie nicht.</p>
+<p>Ein Export aus Streamer.bot 1.0.7 speichert seine .NET-Verweise relativ zu dem Ordner, in dem Streamer.bot auf dem PC lag, der ihn erstellt hat. Liegt Streamer.bot woanders, zeigen diese Verweise ins Leere. <a href="../projects/sbreffix/">SBRefFix</a> schreibt sie so um, dass sie auf jedem PC stimmen: Lass es über die <code>.sb</code>-Datei oder den Import-String laufen, bevor du importierst, oder bitte den, der sie geteilt hat, darum. Passiert es bei einem der Projekte hier, melde es bitte auf der GitHub-Seite des Projekts.</p>
+</div>
+          </details>
+          <details class="problem" id="das-obs-overlay-bleibt-leer">
+            <summary><span class="problem__title">Das OBS-Overlay bleibt leer</span><span class="problem__for">Blackjack, Battleship, Hangman, Trivia, RhymeTime, OBS Notes</span></summary>
+            <div class="problem__body md"><ul>
+<li><strong>Die richtige Datei.</strong> Die Browserquelle muss die Overlay-Datei zeigen, die die Einrichtungsanleitung des Projekts nennt, aus dem Ordner, den sein Einstellungsfenster anzeigt.</li>
+<li><strong>Noch nichts zu zeigen.</strong> Die meisten Spiel-Overlays zeichnen nur, während ein Spiel läuft, und sind dazwischen unsichtbar.</li>
+<li><strong>Die Verbindung.</strong> Je nach Projekt erreicht Streamer.bot das Overlay über seine Verbindung zu OBS oder über seinen eigenen WebSocket-Server. Die Einrichtungsanleitung sagt, welche; prüfe in Streamer.bot, ob sie verbunden bzw. gestartet ist.</li>
+<li><strong>Nach einem Update.</strong> OBS behält die Seite, die es geladen hat. Rechtsklick auf die Browserquelle, <strong>Eigenschaften</strong>, <strong>Cache der aktuellen Seite aktualisieren</strong>.</li>
+</ul>
+<p>Die FAQ jedes Spiels hat dazu einen Abschnitt <em>OBS Overlay</em> mit mehr.</p>
+</div>
+          </details>
+          <details class="problem" id="zuschauer-gewinnen-oder-verlieren-keine-punkte">
+            <summary><span class="problem__title">Zuschauer gewinnen oder verlieren keine Punkte</span><span class="problem__for">die Chat-Spiele</span></summary>
+            <div class="problem__body md"><ul>
+<li><strong>Die Punkte-Variable.</strong> Die Spiele zahlen in die Variable aus, die dein Punktesystem benutzt. Ihr Name in den Einstellungen des Spiels muss genau stimmen.</li>
+<li><strong>Gratis-Modus.</strong> Ist ein Gratis-Modus an, zahlt und gewinnt niemand; das Einstellungsfenster zeigt, wann er an ist.</li>
+<li><strong>Kanalpunkte.</strong> Wo ein Spiel Twitch-Kanalpunkte nimmt, ziehen manche Modi bei einer Niederlage absichtlich keine Punkte ab.</li>
+</ul>
+<p>Der Abschnitt <em>Points</em> in der FAQ des Spiels listet seine eigenen Einstellungen: <a href="../projects/blackjack-game/?tab=faq">Blackjack</a>, <a href="../projects/classic-chat-gamble/?tab=faq">Classic Chat Gamble</a>, <a href="../projects/slot-machine-game/?tab=faq">Slot Machine</a>, <a href="../projects/trivia-game/?tab=faq">Trivia</a>, <a href="../projects/hangman-game/?tab=faq">Hangman</a>, <a href="../projects/battleship-game/?tab=faq">Battleship</a>, <a href="../projects/rhymetime/?tab=faq">RhymeTime</a>.</p>
+</div>
+          </details>
+          <details class="problem" id="wo-sind-die-einstellungen">
+            <summary><span class="problem__title">Wo sind die Einstellungen?</span><span class="problem__for">jedes Projekt mit Einstellungsfenster</span></summary>
+            <div class="problem__body md"><p>Jedes Projekt hat eine Aktion, die sein Einstellungsfenster öffnet. Öffne in Streamer.bot <strong>Actions</strong>, such die Gruppe des Projekts und darin seine Settings-Aktion, klicke mit rechts auf ihren Trigger und dann auf <strong>Test Trigger</strong>. Schritt 3 von <a href="../#start">Erste Schritte</a> zeigt es. Die Einstellungen selbst sind Dateien in deinem Streamer.bot-Ordner, du kannst sie also mit ihm sichern.</p>
+</div>
+          </details>
+          <details class="problem" id="woher-weiß-ich-dass-es-eine-neue-version-gibt-und-wie-aktualisiere-ich">
+            <summary><span class="problem__title">Woher weiß ich, dass es eine neue Version gibt, und wie aktualisiere ich?</span></summary>
+            <div class="problem__body md"><ul>
+<li><strong>Das Einstellungsfenster sagt es dir.</strong> Die meisten Projekte fragen GitHub nach dem neuesten Release, sobald sich ihr Einstellungsfenster öffnet, und zeigen darin einen <strong>Update</strong>-Hinweis.</li>
+<li><strong>Der Release-Feed.</strong> Der <a href="../../feed.xml">Release-Feed</a> listet jede neue Version jedes Projekts, für jeden Feed-Reader.</li>
+<li><strong>Aktualisieren.</strong> Lade das neue Release herunter und importiere es wie beim ersten Mal, über das alte. Die Einstellungen sind eigene Dateien und bleiben. Der Changelog des Projekts sagt, wenn eine Version mehr braucht.</li>
+</ul>
+</div>
+          </details>
+          <details class="problem" id="der-kick--oder-youtube-chat-bekommt-keine-antwort">
+            <summary><span class="problem__title">Der Kick- oder YouTube-Chat bekommt keine Antwort</span><span class="problem__for">Projekte, die nicht nur auf Twitch laufen</span></summary>
+            <div class="problem__body md"><p>Streamer.bot muss mit der Plattform verbunden sein, und die Plattform muss in den <strong>Sources</strong> des Befehls angehakt sein. Manche Funktionen gibt es nur auf Twitch, zum Beispiel <code>/me</code>-Nachrichten; die Seite jedes Projekts zeigt, mit welchen Plattformen es läuft.</p>
+</div>
+          </details>
+          <details class="problem" id="posts-an-discord-stoat-oder-gamevox-kommen-nicht-an">
+            <summary><span class="problem__title">Posts an Discord, Stoat oder GameVox kommen nicht an</span><span class="problem__for">Suggestions To, Better Stream Announcements, TwitchSentry</span></summary>
+            <div class="problem__body md"><ul>
+<li><strong>Die ganze Webhook-URL.</strong> Kopiere sie noch einmal aus den Webhook-Einstellungen des Kanals; eine abgeschnittene URL oder ein gelöschter Webhook lässt nichts durch.</li>
+<li><strong>Die richtige Einstellung.</strong> Jeder Dienst hat seine eigene Einstellung für seinen Webhook. Die Einrichtungsanleitung des Projekts nennt sie.</li>
+<li><strong>Das Log.</strong> Im Log von Streamer.bot steht, was der Dienst geantwortet hat, und das nennt meist das Problem.</li>
+</ul>
+</div>
+          </details>
+            </div>
+          </section>
+
+          <section class="help__section" id="compatibility" aria-labelledby="compat-title">
+            <h2 id="compat-title">Welche Streamer.bot-Version jedes Projekt braucht</h2>
+            <p>Jedes Projekt ist ein Import-String, der aus Streamer.bot exportiert wurde. <b>Zuletzt exportiert aus</b> ist die Streamer.bot-Version, in der das Projekt zuletzt gebaut und getestet wurde, und <b>Braucht</b> die älteste Version, in der es läuft: Streamer.bot kompiliert den C#-Code des Projekts beim Import, und eine ältere Version kann ihn nicht kompilieren. Jede Version ab <b>Braucht</b> importiert es problemlos.</p>
+            <div class="table-scroll">
+              <table class="compat">
+                <thead>
+                  <tr><th scope="col">Projekt</th><th scope="col">Neuestes Release</th><th scope="col">Zuletzt exportiert aus Streamer.bot</th><th scope="col">Braucht Streamer.bot</th></tr>
+                </thead>
+                <tbody>
+            <tr><th scope="row"><a href="../projects/twitchsentry/">TwitchSentry</a></th><td>v4.0.1<small><time datetime="2026-10-23">23.10.2026</time></small></td><td>1.0.7<small><time datetime="2026-10-28">28.10.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/better-stream-announcements/">Better Stream Announcements</a></th><td>v3.0.1<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/sbreffix/">SBRefFix</a></th><td>v1.0.0<small><time datetime="2026-10-28">28.10.2026</time></small></td><td colspan="2" class="compat__none">Läuft eigenständig, außerhalb von Streamer.bot</td></tr>
+            <tr><th scope="row"><a href="../projects/uiframework/">UIFramework</a></th><td>v3.0.1<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>–<small>–</small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/suto/">Suggestions To</a></th><td>v2.2.1<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.4 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/obsnotes/">OBS Notes</a></th><td>v2.0.1<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/gamecheck/">GameCheck</a></th><td>v2.1.2<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/chatcalendar/">Chat Calendar</a></th><td>v1.0.1<small><time datetime="2026-10-29">29.10.2026</time></small></td><td>1.0.7<small><time datetime="2026-10-29">29.10.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/autobotcheck/">AutoBotCheck</a></th><td>v1.1.0<small><time datetime="2026-10-31">31.10.2026</time></small></td><td>1.0.7<small><time datetime="2026-10-31">31.10.2026</time></small></td><td>1.0.4 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/blackjack-game/">Blackjack Game</a></th><td>v17.5.5<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/classic-chat-gamble/">Classic Chat Gamble</a></th><td>v25.2.4<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.4 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/trivia-game/">Trivia Game</a></th><td>v9.3.4<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/slot-machine-game/">Slot Machine Game</a></th><td>v16.4.4<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.4 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/hangman-game/">Hangman Game</a></th><td>v13.4.1<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/battleship-game/">Battleship Game</a></th><td>v2.4.3<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/rhymetime/">RhymeTime</a></th><td>v2.4.3<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7<small><time datetime="2026-12-14">14.12.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+            <tr><th scope="row"><a href="../projects/high-low-game/">High-Low Game</a></th><td>v2.3.3<small><time datetime="2026-11-15">15.11.2026</time></small></td><td>1.0.7<small><time datetime="2026-11-15">15.11.2026</time></small></td><td>1.0.7 oder neuer</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="help__note">Die Releases und Exportdaten werden stündlich aus dem Import-String jedes Projekts und seinem Verlauf auf GitHub gelesen.</p>
+          </section>
+
+          <section class="help__section" id="stuck" aria-labelledby="stuck-title">
+            <h2 id="stuck-title">Kommst du nicht weiter?</h2>
+            <p>Jedes Projekt hat eine eigene FAQ mit den Fragen, die nur dort aufkommen:</p>
+            <ul class="help__faqs">
+            <li><a href="../projects/twitchsentry/?tab=faq">TwitchSentry</a></li>
+            <li><a href="../projects/better-stream-announcements/?tab=faq">Better Stream Announcements</a></li>
+            <li><a href="../projects/sbreffix/?tab=faq">SBRefFix</a></li>
+            <li><a href="../projects/uiframework/?tab=faq">UIFramework</a></li>
+            <li><a href="../projects/suto/?tab=faq">Suggestions To</a></li>
+            <li><a href="../projects/obsnotes/?tab=faq">OBS Notes</a></li>
+            <li><a href="../projects/gamecheck/?tab=faq">GameCheck</a></li>
+            <li><a href="../projects/chatcalendar/?tab=faq">Chat Calendar</a></li>
+            <li><a href="../projects/autobotcheck/?tab=faq">AutoBotCheck</a></li>
+            <li><a href="../projects/blackjack-game/?tab=faq">Blackjack Game</a></li>
+            <li><a href="../projects/classic-chat-gamble/?tab=faq">Classic Chat Gamble</a></li>
+            <li><a href="../projects/trivia-game/?tab=faq">Trivia Game</a></li>
+            <li><a href="../projects/slot-machine-game/?tab=faq">Slot Machine Game</a></li>
+            <li><a href="../projects/hangman-game/?tab=faq">Hangman Game</a></li>
+            <li><a href="../projects/battleship-game/?tab=faq">Battleship Game</a></li>
+            <li><a href="../projects/rhymetime/?tab=faq">RhymeTime</a></li>
+            <li><a href="../projects/high-low-game/?tab=faq">High-Low Game</a></li>
+            </ul>
+            <p>Auch dort nichts gefunden? Öffne ein Issue auf der GitHub-Seite des Projekts: <b>Problem melden</b> auf seiner Seite hier führt dorthin. Schreib dazu, welche Version des Projekts und von Streamer.bot du nutzt und was im Streamer.bot-Log steht.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../">
+          <img src="../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../commands/">Befehle</a> · <a href="../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

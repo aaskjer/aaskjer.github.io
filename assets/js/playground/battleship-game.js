@@ -589,7 +589,7 @@
     function whisperFleet(m) {
       if (!RULES.whisperOwnFleet) return;
       const parts = byLength(m.player.ships).map(s => `${s.def.name} ${s.cells.map(coordText).join('-')}`);
-      api.note(`StreamBot whispers to you: ${fill(MSG.whisperFleet, { user: m.user, fleet: parts.join(', ') })}`);
+      api.note('StreamBot whispers to you: {text}', { text: fill(MSG.whisperFleet, { user: m.user, fleet: parts.join(', ') }) });
     }
 
     /* ---------- !fire, !fleet, !board ---------- */
@@ -934,11 +934,11 @@
       else if (command === '!fleet') fleet(user);
       else if (command === '!board') board(user);
       else if (DUEL.includes(command)) {
-        api.note(`${word} is for the team duel, two teams of chatters taking turns, so it is not in the playground. On your own: !battleship, or !seeschlacht for the chat's battle.`);
+        api.note('{word} is for the team duel, two teams of chatters taking turns, so it is not in the playground. On your own: !battleship, or !seeschlacht for the chat\'s battle.', { word });
       } else if (STATS.includes(command)) {
-        api.note(`${word} reads the stats Streamer.bot saves for every chatter, so it is not in the playground.`);
+        api.note('{word} reads the stats Streamer.bot saves for every chatter, so it is not in the playground.', { word });
       } else if (command === '!stopbattle') {
-        api.note(`${word} is the moderators' stop, so it is not in the playground. "Start over" clears the waters here.`);
+        api.note('{word} is the moderators\' stop, so it is not in the playground. "Start over" clears the waters here.', { word });
       }
     }
 

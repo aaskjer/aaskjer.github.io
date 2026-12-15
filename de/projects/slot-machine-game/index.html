@@ -1,0 +1,705 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Slot Machine Game · aaskjer</title>
+  <meta name="description" content="Der Chat dreht die Walzen mit Emotes: einstellbare Gewinnchancen, drei bis sechs Walzen, seltene Emotes zahlen mehr, und ein optionaler Jackpot-Pool. Eine Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/slot-machine-game/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/slot-machine-game/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/slot-machine-game/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/slot-machine-game/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/slot-machine-game/">
+  <meta property="og:title" content="Slot Machine Game  •  v16.4.4">
+  <meta property="og:description" content="Ein Spielautomat im Chat, mit Emote-Walzen und Jackpot-Pool. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/slot-machine-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v16.4.4">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"16.4.4","made":"1.0.7","min":"1.0.4","actions":2,"code":2,"commands":["!spin","!slots","!SetFreeSlots","!EndFreeSlots"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+</head>
+<body data-repo="Slot-Machine-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v16.4.4">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/slot-machine-game/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>Slot Machine Game</h1>
+        <p class="project-hero__lead">Wer braucht ein Casino, wenn die Slots direkt hier im Chat laufen? Dreh die Walzen und greif nach dem Jackpot!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/logo-small.png" alt="Slot Machine Game" width="400" height="400">
+</p><h1 align="center">Slot Machine Game</h1><p align="center">
+  <b>Slots for your chat — on Twitch, YouTube and Kick.</b><br>
+  Emotes on the reels, rare ones pay more.
+</p><p align="center">
+  
+  
+  
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/Slot-Machine-Game/releases"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Slot-Machine-Game/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Slot-Machine-Game/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Slot-Machine-Game/blob/main/Import-String.md"><b>Import String</b></a>
+</p><hr>
+<h2>📖 Overview</h2>
+<p>Slot Machine Game is a chat game for Streamer.bot. Chat spins with <code>!slots</code> and a bet, the reels roll, and
+the game settles on the spot: two or more matching slots win, all of them hit the jackpot, anything else
+loses the bet.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>🎲 <strong>Odds you can see.</strong> Set the match chance, the jackpot chance and the rerolls that control how often
+accidental matches slip through. The settings window shows the odds your settings actually produce and
+plays test spins with the exact chat message.</li>
+<li>💎 <strong>Rare emotes pay more.</strong> Payouts scale by match tier, from two alike up to the jackpot, and by each
+emote&#39;s weight. Three to six reels, an adjustable emote pool, and emotes edited per platform.</li>
+<li>🎰 <strong>A Jackpot Pool.</strong> Lost bets feed it, and it pays out on top of a jackpot once the bet reaches a minimum.</li>
+<li>🎫 <strong>Channel Points on Twitch.</strong> A reward can replace the chat command, with four bet modes: cost, typed
+input, fixed or free. YouTube and Kick keep the chat command.</li>
+<li>⚖️ <strong>Boosts and limits.</strong> Subscriber and VIP boosts on Twitch add up for viewers who are both. Blocked
+groups cannot play, viewers on the Addicted list lose a cut of every win, and Free Mode spins without a
+stake.</li>
+<li>💬 <strong>Messages that adapt.</strong> Every chat message is editable. Wording inside <code>{jackpot}…{/jackpot}</code> only
+reaches chat while the pool is on.</li>
+<li>🆓 <strong>Free mode from chat.</strong> <code>!SetFreeSlots</code> and <code>!EndFreeSlots</code> (moderators) switch Free mode, with a message
+to chat and a custom trigger each.</li>
+<li>🔔 <strong>Hooks for your own actions.</strong> Custom triggers for every win, loss and jackpot with the spin as arguments,
+and per-viewer stats (spins, wins, jackpots, net profit, streaks, …) in Streamer.bot&#39;s user variables for a
+leaderboard of your own.</li>
+<li>⚙️ <strong>One settings window.</strong> Built on <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>
+and downloaded on first open: light and dark themes, every message with a live preview, and a customise mode
+that lets you rename, reorder and hide pages and fields.</li>
+</ul>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/readme/settings-game.png" alt="The Game page of the settings window" height="460">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/readme/settings-emotes.png" alt="The reels' emotes with their pictures and weights" height="460">
+</p><hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Works with:</strong> <a href="https://streamup.tips/product/currency-core">Currency Core by StreamUP</a> · <a href="https://tawmae.xyz/loyalty-points">LOYALTY POINTS by tawmae</a></li>
+<li><strong>Community:</strong> <a href="https://discord.com/channels/834650675224248362/1446889756297527530/1446889756297527530">Slot Machine Game on the Streamer.bot Discord</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>Import</h1>
+<p align="center"><img loading="lazy" alt="Import in Streamer.bot" src="https://github.com/user-attachments/assets/2c17f5a0-15f3-4396-a277-a66638017fb3"></p><p>In <a href="https://streamer.bot/">streamer.bot</a>, click <code>Import</code> and drag the <a href="https://github.com/aaskjer/Slot-Machine-Game/releases">SlotMachineGame.sb</a> file into the window, or paste the <a href="https://github.com/aaskjer/Slot-Machine-Game/blob/main/Import-String.md">import string</a>.</p>
+<p align="center"><img loading="lazy" alt="Import window" src="https://github.com/user-attachments/assets/cd761fe1-bc20-4d0e-be24-1b00dc4bc529"></p><p>Click <code>Import</code>, then <code>Yes</code> in both popups that follow.</p>
+<h2>Enable the command</h2>
+<p align="center"><img loading="lazy" alt="Enable the command" src="https://github.com/user-attachments/assets/c4d780df-3f55-4215-a485-4b23ff8263be"></p><p>The command <code>[SMG] - Play Slots</code> arrives switched off. In the <code>Commands</code> tab, right-click the group <code>[SMG] Slot Machine Game</code> and click <code>Enable All</code>.</p>
+<p>Viewers play with <code>!slots</code> or <code>!spin</code>, on Twitch, YouTube and Kick alike. To leave a platform out, open the command and untick its source, for example <code>Kick Message</code>. <code>!SetFreeSlots</code> and <code>!EndFreeSlots</code> switch Free mode from chat, for Moderators. They are in the same group, so <code>Enable All</code> switches them on too; disable them again if you don&#39;t want them.</p>
+<h1>Setup</h1>
+<p align="center"><img loading="lazy" alt="Open the settings" src="https://github.com/user-attachments/assets/71ddb888-73fb-47bd-81eb-ec314d5d69f0"></p><p>In the <code>Actions</code> tab, select <code>[SMG] - Settings</code>, right-click <code>Test</code> in its trigger list and click <code>Test Trigger</code>. The settings window opens.</p>
+<p>The first time, a small dialog asks whether to download <code>UIFramework.dll</code> — the settings window itself, shared by
+all of these chat games and kept at
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot">aaskjer/UIFramework-Streamer.bot</a>. <code>Yes</code> fetches it (about
+200 KB, checked against its published hash) into <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot and opens the
+window. <code>No</code> opens that folder instead, for when you would rather drop the file in by hand from the
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a>. When a newer window is released a dialog
+offers it: <code>No</code> skips that version, <code>Cancel</code> asks again at the next open. The dialog also says whether
+Streamer.bot has to be restarted for the new window.</p>
+<p>Hover over an option for a tooltip with the details. <code>Save</code> or <code>Ctrl+S</code> keeps your changes, <code>Save &amp; Exit</code> also closes the window, and <code>Ctrl+1</code> to <code>Ctrl+7</code> jump between the pages. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game. When a new version of the game is out, a pill shows up in the header.</p>
+<h2>Game</h2>
+<p align="center"><img loading="lazy" alt="Game page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/game.png"></p><ul>
+<li><strong>Slots and odds</strong>: how many slots spin (3 to 6), the match and jackpot chances, rerolls, and which emotes play. <code>What really comes out</code> works out the odds these settings give.</li>
+<li><strong>Bets and points</strong>: default, minimum and maximum bet, Free mode, and the points variable. Currency Core by StreamUP and LOYALTY POINTS by tawmae are found on their own.</li>
+<li><strong>Payouts</strong>: what 2, 3, 4 and 5 alike and the jackpot pay (tiers the chosen number of slots can&#39;t land are hidden), the Subscriber and VIP boosts, and the Addicted cut.</li>
+<li><strong>Jackpot pool</strong>: lost bets go into the Jackpool, and a jackpot with a big enough bet wins it on top.</li>
+<li><strong>Try a spin</strong>: pick the platform whose emotes spin (a Twitch emote only exists on Twitch), a bet and who spins, then click <code>Spin</code> to see the slots as pictures and exactly what chat would get, with the settings as they stand on the page. Nothing is saved, and nobody&#39;s points change.</li>
+</ul>
+<h2>Emotes</h2>
+<p align="center"><img loading="lazy" alt="Emotes page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/emotes.png"></p><p>Each platform has its own list: one row per emote with the emote as chat types it, its picture beside it once it is known, and its weight. A low weight comes up often and pays little, a high one is rare and pays a lot. <code>Add row</code> adds an emote, <code>×</code> takes one out, and <code>Restore defaults</code> brings back the original set of that platform.</p>
+<p>On Twitch the emote is its name, as typed in chat (case-sensitive); emotes from BTTV, 7TV and FFZ work too, the window shows their picture and names the extension in its tooltip, and in chat only viewers with that extension see them as emotes. On YouTube the row takes one of YouTube&#39;s own emojis as chat types it, <code>:face-purple-rain-drops:</code>; a Unicode emoji works too. On Kick the row takes the emote&#39;s ID and name as <code>ID:name</code>, <code>1730803:emojiRich</code>; the game sends it as <code>[emote:1730803:emojiRich]</code>, which Kick renders as the emote. The ID is the number in the address of the emote&#39;s picture.</p>
+<h2>Access</h2>
+<p align="center"><img loading="lazy" alt="Access page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/access.png"></p><ul>
+<li><strong>Blocked groups, addicted viewers and groups</strong>: type a name and press <code>Enter</code>; <code>×</code> removes it again. Addicted viewers win less and get messages of their own.</li>
+<li><strong>Channel points (Twitch)</strong>: with the chat command, or on Twitch with a channel point reward.</li>
+<li><strong>Cooldowns</strong>: one for everyone, one per viewer. Saving writes them straight into the command.</li>
+</ul>
+<h3>Twitch Channel Points</h3>
+<p align="center"><img loading="lazy" alt="Channel points" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/access--channel-points.png"></p><ol>
+<li>Switch on <code>Channel points start a spin</code>. The chat command is then off on Twitch, while YouTube and Kick keep using it.</li>
+<li>Paste the ID of your reward into <code>Reward ID</code>; the tooltip names a page that lists your rewards with their IDs. Without one, no redemption starts a spin.</li>
+<li>Pick what is bet: <code>Reward cost</code>, <code>Typed amount</code>, <code>Fixed</code> or <code>Free</code>.</li>
+</ol>
+<p>With <code>Refund redemptions that don&#39;t end in a spin</code> on, as it is by default, a redemption that doesn&#39;t end in a spin is refunded, as long as the reward doesn&#39;t skip the reward requests queue.</p>
+<p>WIP - May not work as intended because it was taken from another game and i&#39;m still not an affiliate so i can&#39;t properly test it. Please report <a href="https://github.com/aaskjer/Slot-Machine-Game/issues">here</a> on issues.</p>
+<h2>Messages</h2>
+<p align="center"><img loading="lazy" alt="Messages page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/messages.png"></p><p>Edit any message or translate it into your language. Pick one from the list and click a placeholder to insert it; the chat preview shows the result the way chat will read it. Words about the Jackpool wrapped in <code>{jackpot}…{/jackpot}</code> stay out of chat while the jackpot pool is off. <code>Numbers</code> sets how chat writes numbers, like 12.345 or 12,345.</p>
+<p>Below the preview you choose the sender, your bot account or your own, and <code>Send as /me</code>, which only exists on Twitch. Game messages and cooldown messages are set separately.</p>
+<h2>Log</h2>
+<p align="center"><img loading="lazy" alt="Log page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/log.png"></p><p>Every spin, day by day. Search for names or amounts, filter by result, platform or day, and click a line to read all of it. <code>Write a log file per day</code> turns logging on or off.</p>
+<h2>About</h2>
+<p align="center"><img loading="lazy" alt="About page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/about.png"></p><p>The version of the game and of UIFramework, links, and the points systems supported out of the box.</p>
+<hr>
+<p><a href="https://github.com/aaskjer/Slot-Machine-Game/blob/main/FAQ.md">Frequently Asked Questions</a> · <a href="https://github.com/aaskjer/Slot-Machine-Game/issues">Report an issue</a></p>
+</div>
+      </section>
+      <section class="md" data-doc="faq" data-label="FAQ" data-file="FAQ.md">
+        <h2 class="doc-label">FAQ</h2>
+        <div class="doc-body" lang="en"><h1>❓ Slot Machine Game — FAQ</h1>
+<hr>
+<h2>🛠️ Setup &amp; Configuration</h2>
+<p><strong>Q: Where are the config files stored?</strong></p>
+<p>In your Streamer.bot folder:</p>
+<pre><code>Chat Games/Slot Machine Game/SMG-Settings.json                   ← all settings, messages &amp; emotes
+Chat Games/Slot Machine Game/SMG-Settings.json.bak               ← automatic backup, written before every save
+Chat Games/Slot Machine Game/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+Chat Games/Logs/SMG-log-yyyy-MM-dd.txt                           ← action log, one file per day
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                        ← the settings window, downloaded on first open
+</code></pre>
+<p>There&#39;s no need to edit any of them by hand; the settings window covers all of it.</p>
+<p><strong>Q: What is UIFramework.dll, and why does the window want to download something?</strong></p>
+<p>The settings window is no longer part of the import. It lives in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>,
+one window shared by all of these chat games, so a fix or a new feature there reaches every game at once. The
+<code>[SMG] - Settings</code> action only loads that DLL and hands it the game&#39;s settings table.</p>
+<p>The first open asks before fetching anything. <code>Yes</code> downloads the file from the UIFramework releases, checks it
+against the SHA-256 published next to it and puts it in <code>UIFramework\lib\&lt;version&gt;\</code> under your Streamer.bot
+folder. <code>No</code> opens that folder so you can place the file yourself. Later releases are offered in a dialog of their
+own: <code>Yes</code> takes one, <code>No</code> skips it, <code>Cancel</code> asks again at the next open, and the dialog says whether
+Streamer.bot has to be restarted for it. A <code>UIFramework\loader.json</code> under your Streamer.bot folder holding
+<code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game on settings action 0.3.0 or newer (this one has 1.0.0);
+a game on an older one only reads its own <code>uiframework.layout.json</code>. If the log says <code>UIFramework.dll was not found</code>, open
+the window again and answer <code>Yes</code>, or put the DLL from the
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a> into that folder by hand.</p>
+<p><strong>Q: The settings window won&#39;t open or closes right away. What do I do?</strong></p>
+<ul>
+<li>Check the Streamer.bot log for the error and report it <a href="https://github.com/aaskjer/Slot-Machine-Game/issues">here</a>.</li>
+<li>A damaged <code>SMG-Settings.json</code> doesn&#39;t keep the window shut. It opens with the settings from <code>SMG-Settings.json.bak</code>, or with the defaults if there&#39;s no readable backup, and keeps the damaged file as <code>SMG-Settings.json.broken</code>. Save writes a working file again.</li>
+</ul>
+<p><strong>Q: Can I rearrange the window?</strong></p>
+<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a
+page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed,
+reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em>
+puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>SMG-Settings.json</code>, so an
+update of the game never undoes it. A hidden field keeps its value.</p>
+<p><strong>Q: How do I reset all settings to defaults?</strong></p>
+<p>The circular arrow at the bottom left resets every page, the half arrow only the page in front of you; both ask
+first and write nothing until you save. A reset of everything puts the default emotes back on every platform and,
+once saved, takes the command&#39;s cooldowns back to 0. Your theme and your layout of the window stay.</p>
+<p><strong>Q: I saved my settings, but nothing changed in the game. Why?</strong></p>
+<p><strong>Save</strong> and <strong>Save &amp; Exit</strong> write to <code>SMG-Settings.json</code> at once, and the game reads that file fresh on every spin. The very next <code>!slots</code> uses the new settings, with no Streamer.bot restart. Cooldowns reach the command the moment you save. <strong>Cancel</strong> closes the window and drops anything unsaved.</p>
+<p><strong>Q: What does the ☀️/🌙 button at the bottom left do?</strong></p>
+<p>It switches the settings window between dark and light. The choice is saved in <code>uiframework.layout.json</code> and shared with every other window built on UIFramework; the page is rebuilt in place, and your unsaved changes stay.</p>
+<hr>
+<h2>🎮 Starting &amp; Betting</h2>
+<p><strong>Q: How is the bet chosen?</strong></p>
+<p>By what the player types after the command:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Bet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>(nothing)</em></td>
+<td>The <strong>Default bet</strong></td>
+</tr>
+<tr>
+<td><code>all</code> / <code>alles</code> / <code>all in</code></td>
+<td>The whole balance</td>
+</tr>
+<tr>
+<td><code>half</code> / <code>hälfte</code> / <code>50%</code></td>
+<td>Half the balance</td>
+</tr>
+<tr>
+<td><code>third</code> / <code>drittel</code> / <code>33%</code></td>
+<td>A third of the balance</td>
+</tr>
+<tr>
+<td><code>quarter</code> / <code>viertel</code> / <code>25%</code></td>
+<td>A quarter of the balance</td>
+</tr>
+<tr>
+<td><code>random</code> / <code>zufall</code> / <code>rnd</code></td>
+<td>A random amount between Minimum and Maximum bet, capped at what the player can afford</td>
+</tr>
+<tr>
+<td>any number</td>
+<td>Exactly that amount</td>
+</tr>
+</tbody></table>
+<p>Upper or lower case doesn&#39;t matter, and the German words work just like the English ones.</p>
+<p><strong>Q: My bet got rejected. Why?</strong></p>
+<p>A bet is refused, with the matching error message, if it isn&#39;t a whole positive number, is more than the balance, or lies below the <strong>Minimum</strong> or above the <strong>Maximum</strong> bet. Set Minimum or Maximum to <code>0</code> to switch that limit off.</p>
+<p><strong>Q: How do I block specific users or groups from playing entirely?</strong></p>
+<p>Add their Streamer.bot user groups under <strong>Blocked groups</strong> on the Access page: type a group name and press Enter. Members can&#39;t play and get no message for the chat command; a channel point redemption of theirs is refunded while refunds are on, and chat gets the Refunded message. That&#39;s different from the <strong>Addicted</strong> list (see below), whose members still play, with penalties.</p>
+<hr>
+<h2>💰 Points &amp; Payouts</h2>
+<p><strong>Q: Which points system does the game use?</strong></p>
+<p>It checks in this order:</p>
+<ol>
+<li><strong>StreamUP Currency Core</strong>, through the <code>currency_ProductSettings</code> global.</li>
+<li><strong>tawmae LOYALTY POINTS</strong>, through the <code>tawmae_Settings_LOYALTY POINTS</code> global.</li>
+<li><strong>Its own settings</strong>: <strong>Points variable</strong> and <strong>Shown in chat as</strong> on the Game page.</li>
+</ol>
+<p>On a custom currency with a different variable name, enter that name there.</p>
+<p><strong>Q: How exactly is a win calculated?</strong></p>
+<pre><code>rawPayout   = bet × MatchPayout% × emoteWeight ÷ 100
+basePayout  = max(round(rawPayout), bet)
+payout      = basePayout × RoleBoostMultiplier          (Subscriber/VIP, if applicable)
+payout     += JackpotPool                                (only on a jackpot win, if eligible)
+payout      = round(payout × (1 − AddictedPayoutCut))    (only if the user is on the Addicted list)
+</code></pre>
+<p><code>MatchPayout%</code> comes from the payout row for the number of matching slots, 2 to 5 alike. When every slot matches, the jackpot row applies instead, whatever the number of slots. Higher-weight emotes pay proportionally more.</p>
+<p><strong>Q: What determines whether a spin wins at all?</strong></p>
+<p>The jackpot comes first: <strong>Jackpot chance %</strong> of all spins land it, every slot alike. Of the other spins, <strong>Match chance %</strong> may land matching slots. Their slots are drawn freely, so a match is likely but not certain. Every remaining spin rerolls repeats to avoid a match, and <strong>Rerolls</strong> sets how hard it tries; with a small <strong>Emote pool</strong>, an accidental match can still slip through after every reroll. Free draws can land all alike too, so jackpots come a little more often than Jackpot chance % says.</p>
+<p>So the two chances aren&#39;t the win rate itself. The surest way to see what your settings do is <strong>Try a spin</strong> on the Game page: it plays a round with the game&#39;s own engine and the values as they stand in the window, and shows the slots and the exact chat message.</p>
+<hr>
+<h2>🎰 Slots &amp; Emotes</h2>
+<p><strong>Q: What does an emote&#39;s weight actually do?</strong></p>
+<p>Weight works in reverse for how often an emote comes up: low-weight emotes appear often and pay less per match, high-weight ones are rarer and pay more. Only emotes with a weight between <strong>Min weight</strong> and <strong>Max weight</strong> can appear at all, which lets you leave out the cheapest or the most valuable ones. If no emote is within them, all of them play.</p>
+<p><strong>Q: How do I edit the emotes?</strong></p>
+<p>On the Emotes page, each platform has its own list: one row per emote with the emote as chat types it, its picture beside it once it is known, and its weight. <strong>Add row</strong> adds one, <strong>×</strong> takes one out, and <strong>Restore defaults</strong> puts the built-in set of 10 back for that platform. Rows without an emote are dropped when you save.</p>
+<p><strong>Q: How do I enter a Kick emote?</strong></p>
+<p>As <code>ID:name</code>, e.g. <code>1730803:emojiRich</code>; the game sends it as <code>[emote:1730803:emojiRich]</code>, which Kick&#39;s chat renders as the emote (that full form works in the row too). To find the ID, open the emote&#39;s picture in a new browser tab: it&#39;s the number in the address (<code>https://files.kick.com/emotes/1730803/fullsize</code>).</p>
+<p><strong>Q: How do I enter a YouTube emoji?</strong></p>
+<p>As chat types it: one of YouTube&#39;s own emojis as <code>:name:</code>, e.g. <code>:face-purple-rain-drops:</code> (the window shows its picture), or a Unicode emoji like 🍒. Emotes from BTTV or 7TV only show as emotes to viewers with that extension.</p>
+<hr>
+<h2>💎 Jackpot Pool</h2>
+<p><strong>Q: How does the Jackpot Pool grow?</strong></p>
+<p>Every bet lost in points goes in, unless the player is addicted or the spin is free. Channel point redemptions in <code>cost</code> or <code>fixed</code> mode stake channel points and add nothing. Chat calls the pool the <strong>Jackpool</strong>, and each platform has its own. A player wins it on top of the normal jackpot payout only by hitting the jackpot with a bet of at least <strong>Bet to win the pool</strong>; the pool then starts again at 0.</p>
+<p><strong>Q: I turned the Jackpot Pool off, but my messages still mention it. Why?</strong></p>
+<p>Wrap anything about the pool in <code>{jackpot}...{/jackpot}</code> in your own messages. While <strong>Jackpot pool</strong> is off, the game drops that whole part, so chat never sees broken leftovers like &quot;got added to the pool of now Points!&quot;.</p>
+<hr>
+<h2>⭐ Role Boosts (Subscriber / VIP)</h2>
+<p><strong>Q: How do Subscriber and VIP boosts stack?</strong></p>
+<p>They add up:</p>
+<pre><code>RoleBoostMultiplier = 1.0 + (SubBoost% if subscribed) + (VipBoost% if VIP)
+</code></pre>
+<p>With a 10% subscriber and a 20% VIP boost, a 500-point win pays <code>500 × 1.30 = 650</code>. Both boosts are <strong>Twitch only</strong>: on YouTube and Kick the game doesn&#39;t check for subscribers or VIPs, so they have no effect there.</p>
+<hr>
+<h2>🚫 Addicted List</h2>
+<p><strong>Q: What does putting someone on the Addicted list actually do?</strong></p>
+<p>Three things:</p>
+<ul>
+<li>Their win, including any Jackpool, shrinks by the <strong>Addicted cut</strong> on the Game page: 50% by default and capped at 99%, so a win always pays something, even if that&#39;s less than the bet.</li>
+<li>If a <strong>Per viewer</strong> cooldown is set, it also holds them on channel point redemptions, which Streamer.bot&#39;s command cooldown doesn&#39;t cover.</li>
+<li>Their losses <strong>never</strong> go into the Jackpot Pool, so they can&#39;t grow it on purpose and hope to win it back later.</li>
+</ul>
+<p><strong>Q: Individual users or whole groups?</strong></p>
+<p>Both. Add names under <strong>Addicted viewers</strong> and Streamer.bot groups under <strong>Addicted groups</strong> on the Access page; a match in either one counts.</p>
+<p><strong>Q: Do addicted users get different chat messages?</strong></p>
+<p>Yes. <strong>Addicted Win</strong>, <strong>Addicted Loss</strong> and <strong>Addicted Jackpot</strong> on the Messages page replace the normal ones. The default Addicted Win and Jackpot messages spell out the penalty with <code>{addictedCutPercent}</code>, e.g. <em>&quot;Addiction Fee: your win was cut by 50%&quot;</em>. Free spins always get the Free messages instead, since no points change hands there.</p>
+<p><strong>Q: Can I preview the effect before saving?</strong></p>
+<p>Yes. Under <strong>Try a spin</strong> on the Game page, pick <strong>Addicted</strong> as the one who spins and click <strong>Spin</strong>: it plays a round with the settings as they stand in the window, saved or not, and shows the slots and the exact message with their cut applied.</p>
+<hr>
+<h2>🆓 Free Mode</h2>
+<p><strong>Q: How do I let people play without risking points?</strong></p>
+<p>Switch on <strong>Free mode</strong> on the Game page. No points change hands, and the <strong>Free Win</strong>, <strong>Free Loss</strong> and <strong>Free Jackpot</strong> messages replace the normal ones.</p>
+<p><strong>Q: Can a moderator switch Free mode from chat?</strong></p>
+<p>Yes: <code>!SetFreeSlots</code> turns it on and <code>!EndFreeSlots</code> turns it off. The two commands come with the import, disabled and for Moderators; enable them in Streamer.bot&#39;s Commands tab. The switch is written into the settings file, so the window&#39;s pill shows it, chat gets the <strong>Started</strong> or <strong>Ended</strong> message, and your own actions can listen to <code>SMG: Free Game Start</code> and <code>SMG: Free Game End</code>. An action of your own can do the same with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code> of the game action.</p>
+<hr>
+<h2>💬 Messages &amp; Customization</h2>
+<p><strong>Q: Which placeholders are available?</strong></p>
+<p>That depends on the message. On the Messages page, the placeholders of the selected message sit as buttons below its text: click one to insert it, hover over it to see what it stands for (e.g. <code>{user}</code>, <code>{amount}</code>, <code>{currency}</code>, <code>{newBalance}</code>, <code>{jackpotPoolCurrent}</code>, <code>{addictedCutPercent}</code>). Every message can be rewritten there.</p>
+<p><strong>Q: A number in chat shows as <code>52467</code> instead of <code>52,467</code>. How do I fix that?</strong></p>
+<p>Pick the format under <strong>Numbers</strong> on the Messages page, e.g. <code>12.345</code> or <code>12,345</code>.</p>
+<hr>
+<h2>⏱️ Cooldowns</h2>
+<p><strong>Q: How are cooldowns enforced?</strong></p>
+<p><strong>Everyone</strong> and <strong>Per viewer</strong> under <strong>Cooldowns</strong> on the Access page go straight into the Streamer.bot command&#39;s own cooldowns when you save. The game itself holds nothing up; it only answers in chat when Streamer.bot reports a running cooldown. For addicted players it applies the per-viewer cooldown itself, so it holds them on channel point redemptions too (see Addicted List above).</p>
+<hr>
+<h2>🎟️ Twitch Channel Points</h2>
+<p><strong>Q: How do I let a Channel Points reward trigger a spin?</strong></p>
+<ol>
+<li>Switch on <strong>Channel points start a spin</strong> on the Access page. On Twitch this turns the chat command off, so only the reward starts a spin there.</li>
+<li>Paste your <strong>Reward ID</strong>. Other rewards are left alone, and without a Reward ID no redemption starts a spin.</li>
+<li>Pick what is bet: <strong>Reward cost</strong>, <strong>Typed amount</strong>, <strong>Fixed</strong> or <strong>Free</strong>.</li>
+</ol>
+<p>The slot machine takes channel point redemptions from Twitch only, so on YouTube and Kick the chat command keeps working in this mode.</p>
+<p><strong>Q: What does each bet mode do?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cost</code></td>
+<td>The reward&#39;s channel point cost is the bet, and the channel points are the stake: a loss doesn&#39;t touch the viewer&#39;s points, a win is paid in points</td>
+</tr>
+<tr>
+<td><code>fixed</code></td>
+<td>Every redemption bets the exact <strong>Fixed bet</strong>, staked in channel points like <code>cost</code></td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>The viewer types a bet in their own points into the reward&#39;s text field; it&#39;s checked against their balance, and a loss takes it off</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>The bet is 0: free play, nothing wagered, and the Free messages are used</td>
+</tr>
+</tbody></table>
+<p>Minimum and Maximum bet only apply to <code>input</code> and <code>fixed</code>. <code>cost</code> has no cap, since you already set the reward&#39;s price.</p>
+<hr>
+<h2>📜 Action Log</h2>
+<p><strong>Q: Where do I review past spins?</strong></p>
+<p>On the Log page. It merges every day&#39;s log file into one table: search it for names, platforms or amounts, filter by result or date, and click a row to see its full log line below. <strong>Write a log file per day</strong>, under the table, switches logging on or off.</p>
+<hr>
+<h2>🌐 Multi-Platform</h2>
+<p><strong>Q: Which platforms are supported?</strong></p>
+<p>Twitch, YouTube and Kick, all at once: the game plays on every platform its chat command listens to. To leave a platform out, untick it in the command in Streamer.bot (for example <strong>Kick Message</strong>). The platform is detected from the incoming event, and each platform keeps its own Jackpot Pool and points balances. The cooldowns are the command&#39;s own in Streamer.bot.</p>
+<p><strong>Q: Does &quot;Send as /me&quot; work on YouTube and Kick?</strong></p>
+<p>No, /me exists on Twitch only. On YouTube and Kick the messages always go out as plain chat, whatever the switch says, and the settings window marks both /me switches <strong>Twitch only</strong>.</p>
+<hr>
+<h2>🔔 Updates</h2>
+<p><strong>Q: How do I know if a new version is out?</strong></p>
+<p>Every time the settings window opens, it asks GitHub&#39;s releases API in the background (offline, it stays silent). If a newer version of the game exists, a pill appears in the header; click it to open the <a href="https://github.com/aaskjer/Slot-Machine-Game/releases">releases page</a>. A newer UIFramework is offered in a dialog instead, and shows as a pill only after you answered <code>Cancel</code> to it.</p>
+<hr>
+<h1>Is Slot Machine Game an AI Slop?</h1>
+<p>Partially it is. This script has been developed with input from the streamer.bot community and is supported by AI.
+But I spent a lot of time putting heart and soul into it, and my goal was to create a robust, fair, and easy-to-use gambling minigame for everyone.
+I understand that people, especially IT-savvy people, will dislike the project because of the use of AI, and I absolutely understand and support their point of view.
+But I had a lot of fun making it, as with all my other projects, so I used it to &quot;learn&quot; coding and used AI for something valuable.</p>
+<p>AI can create bugs, and I am not a developer in classical terms. But I spend a reasonable amount of time fixing any bugs that occur while testing.
+If you still find bugs or have something to say, please let me hear it :)</p>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><h1>Changelog</h1>
+<p>Releases are in the <a href="https://github.com/aaskjer/Slot-Machine-Game/releases">release notes</a>.
+The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[16.4.4] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>SMG-Settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v16.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.3">16.4.3</a> - 2026-11-15</h2>
+<h3>Changed</h3>
+<ul>
+<li><strong>The settings window speaks French and Brazilian Portuguese too,</strong> beside English, German and Spanish: its
+pages, buttons and dialogs and the settings this game shares with the other chat games. The settings only the
+slot machine has stay in English, or German.</li>
+<li><strong>Blocked groups and Addicted groups suggest your Streamer.bot groups.</strong> Click into the field and a list shows
+the groups not added yet, narrowed as you type.</li>
+<li>The settings action is 0.3.2, the host block UIFramework 2.0.0&#39;s. The window is offered UIFramework 2.0.0 from
+now on; a game on an older settings action stays on 1.9.0. Nothing in your settings changes.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The emote pictures no longer hold the window still.</strong> The window asked the game for them on its own thread and
+froze for up to five seconds when the game was busy. Each picture now shows once it has come.</li>
+<li><strong>The question after the check before saving belongs to the window.</strong> Switched to another window meanwhile, the
+settings window could be clicked and closed with the question still open, and didn&#39;t open again until it was
+answered.</li>
+<li><strong>The Log page&#39;s folder button opens <code>Chat Games\Logs</code> beside Streamer.bot,</strong> also after an export or import
+in the window. Spins logged in the same second show newest first.</li>
+<li><strong>The update notice at Streamer.bot&#39;s start</strong> takes the next older UIFramework when the newest is damaged, and
+no longer names a UIFramework release you skipped.</li>
+<li><strong>A UIFramework another game loaded for a newer settings action no longer stops this window,</strong> and a damaged
+download is set aside and offered again also while an older UIFramework runs.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.2">16.4.2</a> - 2026-11-12</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>aaskjer on Twitch</strong> is back among the links of the About page.</li>
+<li><strong>What really comes out is back on the Game page.</strong> Its button works out the odds of the settings as they stand,
+from 30,000 test spins: jackpot, win and loss as a bar, and what a bet of 100 comes back as. It went missing
+with 16.1.0.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The update question says when Streamer.bot needs a restart.</strong> A newer UIFramework can be used at once only
+while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
+of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
+as before until then.</li>
+<li><strong>No and Cancel swap places in the update question.</strong> <em>Yes</em> takes the new UIFramework, <em>No</em> now skips that
+version, and <em>Cancel</em>, the X and Esc ask again at the next open. Up to 16.4.1, <em>No</em> asked again, and <em>Cancel</em> or
+closing the dialog skipped the version for good.</li>
+<li><strong>A skipped version is skipped in every game</strong> on settings action 0.3.0 or newer. It is kept once, in
+<code>UIFramework\loader.json</code> beside Streamer.bot, and so is <code>&quot;autoUpdate&quot;: false</code>. What a game&#39;s
+<code>uiframework.layout.json</code> holds is still read, and it is all a game on an older settings action reads.</li>
+<li><strong>The game action is precompiled on application start</strong>, as 16.4.0 meant it to be: the update notice and the
+custom triggers now come with Streamer.bot&#39;s start instead of with the first spin or the first open of the window.</li>
+<li>The settings action is 0.3.1, the host block UIFramework 1.9.0&#39;s with the fixes below. Nothing in your settings
+changes.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A download GitHub does not deliver is tried three times</strong> before the settings action gives up, also when the
+connection breaks off while the file comes in. Only after the last try does the dialog say the file doesn&#39;t match.</li>
+<li><strong>No answer from the game shows as no answer.</strong> A Try button said &quot;done&quot; and a table showed as empty when the
+game action did not answer, and a game action that ran without answering counted as an empty answer, so a save
+went on as checked.</li>
+<li><strong>A UIFramework that needs a newer settings action no longer locks the window.</strong> When another game had installed
+one, the update notice loaded it at Streamer.bot&#39;s start, and since only one UIFramework runs in a Streamer.bot,
+this window then failed on every open. The game now loads the newest one its settings action fits.</li>
+<li><strong>A list where a version belongs no longer breaks every open.</strong> <code>skipVersion</code> in <code>loader.json</code> or the layout
+file, or <code>minHostStub</code> in <code>latest.json</code>, made the window fail; such a value now counts as missing.</li>
+<li><strong>An unreadable <code>UIFramework\loader.json</code> is not written over.</strong> <em>No</em> replaced it with a file holding only the
+skip; now the log says it can&#39;t be read, and the skip goes into this game&#39;s layout file.</li>
+<li><strong>A run that a later one took over ends there.</strong> When the game had hung for a minute and answered after all, the
+first run went on to the update dialog and opened the window a second time.</li>
+<li><strong>Two runs that end together leave the window free.</strong> Neither handed it back, and the next open showed the old
+window without asking the game.</li>
+<li><strong>A late answer is not taken for the next one.</strong> Every request to the game has a variable of its own.</li>
+<li><strong><code>!SetFreeSlots</code> and <code>!EndFreeSlots</code> leave a damaged settings file alone.</strong> They wrote a file with nothing but
+the Free mode switch in its place, and the damaged one over the <code>.bak</code>, so every setting was gone. Now Free mode
+stays as it is and the log says why.</li>
+<li><strong>The check before saving names the Default bet again</strong>: 0, or below the Minimum or above the Maximum, so that a
+spin without an amount is refused. It also names a Fixed bet outside Minimum and Maximum.</li>
+<li><strong>Nobody spins for 0.</strong> A viewer with no points could bet 0 with <code>all</code>, <code>random</code> or a typed 0 while the Minimum
+was 0, and with no bet needed for the Jackpool, win the whole pool. Now they hear that they don&#39;t have enough.</li>
+<li><strong>Free mode spins a &quot;Typed amount&quot; redemption for free.</strong> It was refused and refunded when the viewer had fewer
+points than they typed.</li>
+<li><strong>Points another action credits during a spin are kept.</strong> The spin now settles on the balance as it is when it
+writes, not as it was when it started; the Jackpool is taken and filled one spin at a time.</li>
+<li><strong><code>StartFreeGame</code> and <code>EndFreeGame</code> from an action of your own read the settings again.</strong> They used those of the
+last spin and could take Free mode for on when the window had turned it off since, or answer in the wrong chat.</li>
+<li><strong>The log keeps its time on every Windows.</strong> On a system whose time separator is not a colon (Finnish, Danish,
+Indonesian) the Log page found no time in the lines.</li>
+<li><strong>A message of exactly 500 characters goes out as one</strong> (200 on YouTube); it was cut in two.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.1">16.4.1</a> - 2026-11-12</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The settings action passes over a UIFramework it is too old for.</strong> Every game in a Streamer.bot shares the
+installed UIFramework.dll. Should a later one need a newer settings action than this game&#39;s, the action now
+leaves that file alone and opens the window with an older one that fits, with a line in the log; it used to
+load whatever was newest. (Settings action 0.2.1.)</li>
+<li><strong>The update notice works with a UIFramework.dll you put in by hand.</strong> A file saved from the browser carries
+Windows&#39; &quot;downloaded from the internet&quot; mark, and the game did not load it: the notice at Streamer.bot&#39;s start
+never came. A file damaged since its download is no longer loaded for it.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The host block is UIFramework 1.8.4&#39;s. Nothing in your settings changes.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.0">16.4.0</a> - 2026-11-08</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Tells you about updates.</strong> Once per Streamer.bot start, about 20 seconds in, one notice names new releases of
+this game, of the other UIFramework games and of UIFramework: in every chat whose broadcaster account is
+connected (Twitch, YouTube, Kick), or as a Windows notification while none is. The links are in Streamer.bot&#39;s
+log. <em>Tell me about updates</em> on the About page turns it off for this game. The game action is precompiled on
+application start, so the notice starts with Streamer.bot.</li>
+<li>The host block is UIFramework 1.4.0&#39;s; the settings window offers the newest UIFramework on its next open.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.3.0">16.3.0</a> - 2026-11-07</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>A tour of the settings window.</strong> The first time the window opens, a short tour rings one part after the other
+(the pages, saving, the customise mode) and says what it does; the <strong>?</strong> at the top right shows it again.</li>
+<li><strong>UIFramework 1.0.0.</strong> Problems the window finds sit behind a red <strong>i</strong> in its header instead of on the About or
+Log page, and <em>How to play</em>, <em>Log</em> and <em>About</em> sit together at the foot of the page list. The settings action
+offers the new framework on its next open.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Only the fields your setup uses.</strong> <em>Fixed bet</em> shows while the channel point bet mode is <em>Fixed</em>, and the
+<em>3 alike</em>, <em>4 alike</em> and <em>5 alike</em> payouts only with enough slots to pay them (4, 5, 6); before, they stood
+there greyed out.</li>
+<li><strong>The settings action is UIFramework&#39;s stub 0.2.0.</strong> When the game action hangs, the settings window waits 30
+seconds for its answer, then carries on and can be closed; before, it waited for good. A game that has not
+described itself for a minute no longer locks the settings until Streamer.bot restarts: the next run opens the
+window.</li>
+<li>The host block is UIFramework&#39;s current one (1.0.0). It names every type in full, so it no longer depends on the
+action&#39;s <code>using</code> lines, and it can declare a tour of the window. Nothing changes in the window.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.2.0">16.2.0</a> - 2026-11-06</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Free mode from chat.</strong> <code>!SetFreeSlots</code> turns Free mode on and <code>!EndFreeSlots</code> turns it off (moderators; two
+new commands in the import, disabled until you enable them). The switch is written into the settings file, so the
+window&#39;s pill shows it, and chat gets the new Started and Ended messages (Messages page, Free mode). An action of
+your own can do the same with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code>.</li>
+<li><strong>Three more custom triggers.</strong> <code>SMG: Free Game Start</code> and <code>SMG: Free Game End</code> fire when Free mode is switched;
+<code>SMG: Spin Free</code> fires on every free spin, on top of its Win, Loss or Jackpot trigger.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Emote lists without a name column.</strong> The name of an emote is in its code: a Twitch emote is its name, a Kick
+emote&#39;s name follows its ID, a YouTube emoji&#39;s name sits between its colons. The weight column is last.</li>
+<li><strong>YouTube&#39;s own emojis.</strong> The YouTube list takes the emojis YouTube&#39;s chat has (typed as <code>:name:</code>, like
+<code>:face-purple-rain-drops:</code>), shows their pictures and starts with ten of them; the fruit emoji of earlier versions
+were only emotes to viewers with BetterTTV. A Unicode emoji still works and shows itself.</li>
+<li><strong>Kick emotes typed short.</strong> <code>1730803:emojiRich</code> is enough; the game sends it as <code>[emote:1730803:emojiRich]</code>, the
+form Kick&#39;s chat renders (that form still works in the list too). The defaults are the short form.</li>
+<li>Needs UIFramework 0.9.4 or newer for the pictures of YouTube&#39;s emojis and of short Kick codes in the window; an
+older DLL shows the lists without those pictures.</li>
+<li>The host block is UIFramework&#39;s current one (0.9.10); nothing changes in the window. The window itself, with
+UIFramework 0.9.10, puts the weight column at half width and lets the customise mode place fields side by side.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.2.0">16.1.0</a> - 2026-11-06</h2>
+<p>Not released on its own: it went out with 16.2.0.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Custom triggers.</strong> Every settled spin fires <code>SMG: Spin Win</code>, <code>SMG: Spin Loss</code> or <code>SMG: Spin Jackpot</code> (Custom &gt;
+Chat Game &gt; Slot Machine Game) with the spin as arguments: <code>spinOutcome</code>, <code>spinUser</code>, <code>spinPlatform</code>, <code>spinSlots</code>,
+<code>spinBet</code>, <code>spinAmount</code>, <code>spinPreviousPoints</code>, <code>spinNewPoints</code>, <code>spinCurrency</code>, <code>spinJackpotPoolWon</code>, <code>spinFree</code>.
+<code>GetLastSpinResult</code>, run with an Execute C# Method sub-action on the game action, hands the same arguments to any
+other action.</li>
+<li><strong>Stats per viewer, for a leaderboard of your own.</strong> Every spin updates the viewer&#39;s user variables on the platform
+it was made on: <code>smg_spins</code>, <code>smg_wins</code>, <code>smg_losses</code>, <code>smg_jackpots</code>, <code>smg_totalBet</code>, <code>smg_totalWon</code>,
+<code>smg_totalLost</code>, <code>smg_netProfit</code>, <code>smg_biggestWin</code>, <code>smg_biggestBet</code>, <code>smg_poolWon</code>, <code>smg_currentStreak</code>,
+<code>smg_bestStreak</code>, <code>smg_userName</code>, <code>smg_firstPlayed</code>, <code>smg_lastPlayed</code>. Free spins count as spins, wins and jackpots
+but move no points.</li>
+<li><strong>German.</strong> With the window&#39;s language set to <code>de</code> (the pencil, then <em>Sprache</em>), every setting, section, page
+and message of the window reads in German. The help and about pages stay English.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The settings action is UIFramework&#39;s generic stub.</strong> <code>[SMG] - Settings</code> carries no layout and no copy of the
+engine any more: the game action declares its window (pages, pills, the log, help and about, the <code>!slots</code>
+cooldowns) beside its settings table and answers the window itself (the test spin with the very engine that spins
+in chat, the check before saving, the emote pictures&#39; sources). Needs UIFramework 0.9.2 or newer; the stub
+fetches it.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.0.0">16.0.0</a> - 2026-11-05</h2>
+<p>The settings window moved into <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>,
+one window shared by all of these chat games. The spin plays exactly as before; what changed is how the settings
+are shown and stored.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>One DLL, downloaded on first open.</strong> <code>[SMG] - Settings</code> is now a small stub. The first time you open the window
+it asks whether to download <code>UIFramework.dll</code> from GitHub (about 200 KB, checked against its published SHA-256)
+or to show the folder it belongs in, <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot. Nothing is fetched
+without that click. When a newer UIFramework is published, opening the window offers it once: <em>Yes</em> downloads,
+<em>No</em> asks again next time and shows a pill in the header, <em>Cancel</em> skips that version.</li>
+<li><strong>The window is built from the game&#39;s own settings table.</strong> The game declares every setting once and answers the
+window&#39;s request with it, so the window and the game can never disagree about a key, a default or a range again.</li>
+<li><strong>The test spin comes out of the game&#39;s own engine.</strong> <em>Try a spin</em> on the Game page plays one round with the very
+code that spins in chat, from the values as they stand in the window, saved or not: the slots as pictures, and the
+exact chat message. The platform whose emotes spin is picked right there, since a Twitch emote only exists on
+Twitch and a Kick emote only on Kick.</li>
+<li><strong>The emotes are three lists.</strong> Twitch, YouTube and Kick sit one under the other on the Emotes page, each row an
+emote with its picture, its weight and a name, with <em>Add row</em> and <em>Restore defaults</em>. Kick emotes are typed as
+<code>[emote:ID:name]</code>; Twitch pictures come from Twitch, 7TV, BTTV and FFZ as before.</li>
+<li><strong>Customise mode.</strong> The pencil at the bottom left lets you rename, reorder, hide and move pages and fields by drag
+and drop or from the context menu, and pick the accent colour. It lives in <code>uiframework.layout.json</code> next to
+<code>SMG-Settings.json</code> and survives every import of the game.</li>
+<li><code>SMG-Settings.json</code> keys are camelCase now (<code>useBot</code>, <code>minBet</code>, <code>matchChance</code>, <code>emotesTwitch</code>), the chances and
+the Addicted cut are stored in percent, and the emotes moved from <code>PlatformEmotes</code> to <code>emotesTwitch</code>,
+<code>emotesYoutube</code> and <code>emotesKick</code>. An existing file keeps working: the old names are read through aliases, and the
+first save writes the new ones.</li>
+<li>The cooldown messages use <code>{seconds}</code> and <code>{user}</code> instead of <code>{0}</code> and <code>{1}</code>; a text that still has the numbers
+keeps working.</li>
+<li>Light/dark and the rainbow mode live in <code>uiframework.layout.json</code> and are shared with every other window built on
+UIFramework. An existing <code>DarkMode</code> is taken over on the first open.</li>
+<li>Values typed out of range are pulled back into range when the game reads them, not only when the window saves.</li>
+<li>The footer counts what is unsaved; <em>Reset page</em> puts the defaults back on the page in front only; closing the
+window with unsaved changes asks first, from Cancel and from the title bar&#39;s X alike; a recompile or shutdown in
+Streamer.bot closes it without asking.</li>
+<li>A save that would not do what it looks like - a minimum bet above the maximum, Free mode off without a points
+variable, the jackpot pool on with a bet of 0 to win it, a smallest emote weight above the largest, channel
+points without a reward ID or with a fixed bet of 0 - lists the problem and asks before saving.</li>
+<li>Payout tiers that cannot come up with the chosen number of slots are greyed out, and the fixed bet only while
+channel points bet a fixed amount.</li>
+<li>A fresh install no longer writes <code>SMG-Settings.json</code> on the first spin; the game plays on the defaults until the
+window saves.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>The window&#39;s own WPF code and update check (about 4,500 lines) left the import; the DLL carries them now.</li>
+</ul>
+<h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v15.0.1">15.0.1</a> - 2026-10-25</h2>
+<p>See the <a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v15.0.1">release notes</a>.</p>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

@@ -340,6 +340,15 @@ code {
   transition: border-color 0.15s ease;
 }
 
+/* the language switch in the header: "DE" on the English pages, "EN" on the German ones */
+.lang-switch {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
 .icon-btn:hover {
   border-color: var(--accent);
 }
@@ -3668,6 +3677,15 @@ main > .section::before {
 .doc-status {
   padding: 2rem 0;
   color: var(--muted);
+}
+
+/* German commands page: above the commands, whose descriptions come from English documents */
+.cmds__note {
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.85rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* the documents as the page holds them, read without JavaScript: one after the other */

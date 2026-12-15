@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- The German of /index.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (its API and the download counts on the stats branch) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>aaskjer · Streamer.bot-Erweiterungen</title>
+  <meta name="description" content="Kostenlose Open-Source-Erweiterungen für Streamer.bot von aaskjer: Moderation, Live-Ankündigungen, Vorschläge aus dem Chat, OBS-Overlays und eine ganze Spielhalle voller Chat-Spiele für Twitch, YouTube und Kick.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/">
+  <meta name="theme-color" content="#0f0f10">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/">
+  <meta property="og:title" content="aaskjer · Streamer.bot-Erweiterungen">
+  <meta property="og:description" content="Moderation, Live-Ankündigungen, Vorschläge aus dem Chat, OBS-Overlays und eine ganze Spielhalle voller Chat-Spiele für Twitch, YouTube und Kick. Kostenlos und Open Source.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chat-Spiele und Stream-Tools für Streamer.bot, mit den Logos der Projekte von aaskjer.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../feed.xml">
+  <link rel="icon" href="../assets/img/avatar.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/avatar.png">
+  <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/de.js" defer></script>
+  <script src="../assets/js/projects.js" defer></script>
+  <script src="../assets/js/milestones.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/search.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top">
+        <img src="../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="#tools">Tools</a>
+        <a class="nav__more" href="#games">Spiele</a>
+        <a href="commands/">Befehle</a>
+        <a class="nav__more" href="#start">Einrichtung</a>
+        <a href="help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <h1>Chat-Spiele und Stream-Tools für <span class="grad">Streamer.bot</span></h1>
+          <p class="lead">Moderation, Live-Ankündigungen, Vorschläge aus dem Chat, OBS-Overlays und eine ganze Spielhalle voller Chat-Spiele für Twitch, YouTube und Kick. Kostenlos und Open Source.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#tools" data-track="browse-projects">Projekte ansehen <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="https://github.com/aaskjer?tab=repositories" data-track="github-profile-hero"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> GitHub-Profil</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Projekte</dt><dd data-stat="projects">–</dd></div>
+            <div><dt>Downloads</dt><dd data-stat="downloads">–</dd></div>
+            <div><dt>GitHub-Sterne</dt><dd data-stat="stars">–</dd></div>
+          </dl>
+        </div>
+        <div class="hero__art">
+          <div class="collage" id="collage"></div>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="wrap">Die Projektliste braucht JavaScript. Alle Projekte findest du auch auf <a href="https://github.com/aaskjer?tab=repositories">GitHub</a>.</p>
+    </noscript>
+
+    <!-- filled by main.js: projects with a new release, a new status or many downloads, the newest one big -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <h2 id="featured-title">Im Fokus</h2>
+          <a class="section__link" href="../feed.xml" data-track="feed"><svg class="i" aria-hidden="true"><use href="../assets/img/icons.svg#i-rss"/></svg>Release-Feed</a>
+        </div>
+        <div class="featured is-pending" id="spotlight"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <!-- filled by main.js: narrows the stream tools, chat games and "More on GitHub" below -->
+        <div class="filters" id="filters" role="group" aria-label="Nur Projekte zeigen für" hidden></div>
+        <div class="section__head">
+          <h2 id="tools-title">Stream-Tools</h2>
+        </div>
+        <div class="grid" id="tools-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="games-title">Chat-Spiele</h2>
+        </div>
+        <div class="grid" id="games-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="more" aria-labelledby="more-title" hidden>
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="more-title">Mehr auf GitHub</h2>
+        </div>
+        <div class="grid" id="more-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="start-title">Erste Schritte</h2>
+        </div>
+        <ol class="steps">
+          <li tabindex="0">
+            <span class="steps__n" aria-hidden="true">1</span>
+            <span class="steps__hint" aria-hidden="true">So geht’s</span>
+            <h3>Hol es dir</h3>
+            <p>Lade die <code>.sb</code>-Datei aus dem neuesten Release des Projekts herunter oder kopiere seinen Import-String.</p>
+            <!-- each step plays on a made-up page while its card is hovered, focused or tapped -->
+            <div class="demo demo--grab" aria-hidden="true">
+              <div class="demo__window" translate="no">
+                <div class="demo__bar"><i></i><i></i><i></i><span class="demo__url"><span>github.com/aaskjer/ChatCalendar/releases</span><span>github.com/aaskjer/ChatCalendar/blob/main/Import-String.md</span></span></div>
+                <div class="demo__page demo__page--release">
+                  <div class="demo__title"><b>v1.0.0</b><em>Latest</em></div>
+                  <span class="demo__line"></span>
+                  <span class="demo__line demo__line--short"></span>
+                  <div class="demo__assets">Assets <small>3</small></div>
+                  <ul>
+                    <li class="demo__sb"><svg class="i"><use href="../assets/img/icons.svg#i-download"/></svg>ChatCalendar.sb<small>215 KB</small></li>
+                    <li><svg class="i"><use href="../assets/img/icons.svg#i-download"/></svg>Source code (zip)</li>
+                    <li><svg class="i"><use href="../assets/img/icons.svg#i-download"/></svg>Source code (tar.gz)</li>
+                  </ul>
+                </div>
+                <div class="demo__page demo__page--string">
+                  <div class="demo__title"><b>Import-String.md</b></div>
+                  <div class="demo__code">
+                    <code>U0JBRR+LCAAAAAAABADtvQdgHEmWJiYvbcp7<br>iT09fU2kuICbDjeARJ+yNiwUARJcStwEtvU<br>zzTvMk113jwAQ6Lh8IbsO5vXq+kq7pL5E1<br>…</code>
+                    <span class="demo__copy"><svg class="i"><use href="../assets/img/icons.svg#i-copy"/></svg></span>
+                    <span class="demo__copied"><svg class="i"><use href="../assets/img/icons.svg#i-check"/></svg>Copied!</span>
+                  </div>
+                </div>
+                <div class="demo__toast">
+                  <svg class="i"><use href="../assets/img/icons.svg#i-download"/></svg>
+                  <span><b>ChatCalendar.sb</b><span class="demo__progress"></span></span>
+                  <svg class="i demo__done"><use href="../assets/img/icons.svg#i-check"/></svg>
+                </div>
+                <svg class="demo__cursor" viewBox="0 0 24 24"><path d="M5 2.5 19.5 13l-6.6 1.2 3.7 6.8-2.6 1.4-3.7-6.9L5 20Z"/></svg>
+              </div>
+              <div class="demo__caption"><span>Lade die <code>.sb</code> aus dem neuesten Release</span><span>… oder kopiere den Import-String</span></div>
+            </div>
+          </li>
+          <li tabindex="0">
+            <span class="steps__n" aria-hidden="true">2</span>
+            <span class="steps__hint" aria-hidden="true">So geht’s</span>
+            <h3>Importiere es</h3>
+            <p>Klicke in <a href="https://streamer.bot/" data-track="streamerbot">Streamer.bot</a> auf <strong>Import</strong>, zieh die Datei hinein oder füge den String ein und bestätige.</p>
+            <div class="demo demo--import" aria-hidden="true">
+              <div class="demo__window demo__window--shot">
+                <div class="demo__shot">
+                  <div class="demo__stage">
+                    <img src="../assets/img/get-started/sb-actions.webp" width="1280" height="720" alt="" loading="lazy">
+                    <img class="demo__sb-group" src="../assets/img/get-started/sb-actions-chatcalendar.webp" width="500" height="560" alt="" loading="lazy">
+                    <img class="demo__sb-import" src="../assets/img/get-started/sb-import.webp" width="900" height="674" alt="" loading="lazy">
+                    <img class="demo__sb-loaded" src="../assets/img/get-started/sb-import-chatcalendar.webp" width="900" height="674" alt="" loading="lazy">
+                    <span class="demo__target"></span>
+                    <img class="demo__sb-code" src="../assets/img/get-started/sb-execute-code.webp" width="460" height="198" alt="" loading="lazy">
+                    <img class="demo__sb-note" src="../assets/img/get-started/sb-command-import.webp" width="460" height="161" alt="" loading="lazy">
+                  </div>
+                  <div class="demo__file"><svg class="i"><use href="../assets/img/icons.svg#i-download"/></svg>ChatCalendar.sb</div>
+                  <svg class="demo__cursor" viewBox="0 0 24 24"><path d="M5 2.5 19.5 13l-6.6 1.2 3.7 6.8-2.6 1.4-3.7-6.9L5 20Z"/></svg>
+                </div>
+              </div>
+              <div class="demo__caption"><span>Klicke auf <b>Import</b></span><span>Zieh die <code>.sb</code> hinein oder füge den Import-String ein</span><span>Klicke auf <b>Import</b>, dann auf <b>Yes</b> und <b>Ok</b></span><span>Die Aktionen sind drin, die Befehle noch ausgeschaltet</span></div>
+            </div>
+          </li>
+          <li tabindex="0">
+            <span class="steps__n" aria-hidden="true">3</span>
+            <span class="steps__hint" aria-hidden="true">So geht’s</span>
+            <h3>Richte es ein</h3>
+            <p>Schalte die Befehle ein, öffne das Einstellungsfenster und folge der Einrichtungsanleitung des Projekts.</p>
+            <div class="demo demo--setup" aria-hidden="true">
+              <div class="demo__window demo__window--shot">
+                <div class="demo__shot">
+                  <div class="demo__stage">
+                    <img src="../assets/img/get-started/setup-commands.webp" width="1280" height="720" alt="" loading="lazy">
+                    <img class="demo__sb-enabled" src="../assets/img/get-started/setup-commands-enabled.webp" width="780" height="362" alt="" loading="lazy">
+                    <img class="demo__sb-commands-menu" src="../assets/img/get-started/setup-commands-menu.webp" width="152" height="232" alt="" loading="lazy">
+                    <img class="demo__sb-queues" src="../assets/img/get-started/setup-actions-queues.webp" width="1280" height="720" alt="" loading="lazy">
+                    <img class="demo__sb-actions" src="../assets/img/get-started/setup-actions.webp" width="1280" height="720" alt="" loading="lazy">
+                    <img class="demo__sb-selected" src="../assets/img/get-started/setup-actions-settings.webp" width="962" height="416" alt="" loading="lazy">
+                    <img class="demo__sb-trigger-menu" src="../assets/img/get-started/setup-trigger-menu.webp" width="170" height="470" alt="" loading="lazy">
+                    <img class="demo__sb-chat" src="../assets/img/get-started/setup-settings-chat.webp" width="746" height="693" alt="" loading="lazy">
+                    <img class="demo__sb-calendar" src="../assets/img/get-started/setup-settings-calendar.webp" width="746" height="693" alt="" loading="lazy">
+                    <img class="demo__sb-country" src="../assets/img/get-started/setup-country-dk.webp" width="302" height="32" alt="" loading="lazy">
+                    <img class="demo__sb-badge" src="../assets/img/get-started/setup-badge-dk.webp" width="36" height="30" alt="" loading="lazy">
+                    <img class="demo__sb-unsaved" src="../assets/img/get-started/setup-unsaved.webp" width="136" height="26" alt="" loading="lazy">
+                    <img class="demo__sb-downloading" src="../assets/img/get-started/setup-downloading.webp" width="616" height="128" alt="" loading="lazy">
+                    <img class="demo__sb-downloaded" src="../assets/img/get-started/setup-downloaded.webp" width="616" height="128" alt="" loading="lazy">
+                    <img class="demo__sb-list" src="../assets/img/get-started/setup-country-open.webp" width="350" height="376" alt="" loading="lazy">
+                    <img class="demo__sb-list-dk" src="../assets/img/get-started/setup-country-denmark.webp" width="350" height="400" alt="" loading="lazy">
+                  </div>
+                  <svg class="demo__cursor" viewBox="0 0 24 24"><path d="M5 2.5 19.5 13l-6.6 1.2 3.7 6.8-2.6 1.4-3.7-6.9L5 20Z"/></svg>
+                </div>
+              </div>
+              <div class="demo__caption"><span>Rechtsklick auf die Gruppe, dann <b>Enable All</b></span><span>Öffne <b>Actions</b> und klicke auf <b>[CC] - .Settings</b></span><span>Rechtsklick auf den Trigger, dann <b>Test Trigger</b></span><span>Wähle auf der Seite <b>Calendar</b> dein Land</span><span><b>Save and download now</b> lädt die Feiertage</span></div>
+            </div>
+          </li>
+        </ol>
+        <ul class="start-help">
+          <li><a href="help/#problems" data-track="help-problems">Etwas klappt nicht? Häufige Probleme und Lösungen<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="help/#compatibility" data-track="help-versions">Welche Streamer.bot-Version brauche ich?<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="commands/" data-track="commands">Alle Chat-Befehle und ein Twitch-Panel dazu<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="#top">
+          <img src="../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="commands/">Befehle</a> · <a href="help/">Hilfe</a> · <a href="../feed.xml" data-track="feed">Release-Feed</a> · <a href="privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

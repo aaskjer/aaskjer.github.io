@@ -1,0 +1,346 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SBRefFix · aaskjer</title>
+  <meta name="description" content="Repariert die .NET-Verweise in einem Streamer.bot-Export, damit der Import auf jedem PC kompiliert, egal wo Streamer.bot installiert ist. Ein kleines PowerShell-Tool für Windows.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/sbreffix/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/sbreffix/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/sbreffix/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/sbreffix/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/sbreffix/">
+  <meta property="og:title" content="SBRefFix  •  v1.0.0">
+  <meta property="og:description" content="Repariert die .NET-Verweise in Streamer.bot-Exporten, damit Importe auf jedem PC kompilieren. Ein kostenloses PowerShell-Tool.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/sbreffix.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v1.0.0">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+</head>
+<body data-repo="SBRefFix" data-files="README.md|Setup-Guide.md" data-release="v1.0.0">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/sbreffix/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>SBRefFix</h1>
+        <p class="project-hero__lead">Repariert die C#-Assembly-Verweise in Exporten aus Streamer.bot 1.0.7, die brechen, wenn Streamer.bot beim Importieren in einem anderen Ordner liegt. Verarbeitet .sb-Dateien, Import-Strings und die Zwischenablage.</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><h1 align="center">SBRefFix</h1><p align="center">
+  <b>Rewrites the C# assembly references in a Streamer.bot export so they resolve on any PC.</b>
+</p><p align="center">
+  
+  
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/SBRefFix/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/SBRefFix/blob/main/Setup-Guide.md"><b>Setup Guide</b></a>
+</p><hr>
+<h2>Problem</h2>
+<p>Streamer.bot 1.0.7 stores the references of C# sub-actions relative to its own folder. Exported from
+<code>C:\Users\you\Desktop\Streamer.bot</code>, a framework reference reads:</p>
+<pre><code>..\..\..\..\Windows\Microsoft.NET\Framework64\v4.0.30319\System.dll
+</code></pre>
+<p>The importing Streamer.bot resolves the <code>..\</code> against its own folder. A <code>..</code> above the drive root is dropped:</p>
+<table>
+<thead>
+<tr>
+<th>Importer&#39;s folder</th>
+<th>Resolves to</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>C:\Streamer.bot</code></td>
+<td><code>C:\Windows\...\System.dll</code></td>
+<td>found, by accident</td>
+</tr>
+<tr>
+<td><code>D:\Streamer.bot</code></td>
+<td><code>D:\Windows\...\System.dll</code></td>
+<td>missing</td>
+</tr>
+<tr>
+<td><code>C:\Users\you\Documents\Tools\Streamer.bot</code></td>
+<td><code>C:\Users\Windows\...\System.dll</code></td>
+<td>missing</td>
+</tr>
+</tbody></table>
+<p>A missing reference is dropped. <strong>Find Refs</strong> adds absolute <code>C:\Windows\...</code> entries but keeps the broken
+relative ones, which go on producing errors.</p>
+<h2>Rules</h2>
+<p>SBRefFix judges every string in a <code>references</code> list and rewrites only paths that depend on the exporting
+PC&#39;s folder layout:</p>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Foo.dll</code>, <code>.\Foo.dll</code>, <code>lib\Foo.dll</code></td>
+<td>kept: relative inside the Streamer.bot folder, portable as is</td>
+</tr>
+<tr>
+<td><code>C:\Windows\...</code> on the local Windows drive</td>
+<td>kept</td>
+</tr>
+<tr>
+<td><code>..\..\Windows\...</code>, <code>\Windows\...</code>, <code>X:\Windows\...</code> on another drive</td>
+<td><code>%SystemRoot%\...</code></td>
+</tr>
+<tr>
+<td><code>..\...\Foo.dll</code> or <code>X:\...\Foo.dll</code>, where <code>Foo.dll</code> is a local DLL</td>
+<td><code>.\Foo.dll</code></td>
+</tr>
+<tr>
+<td>any other path that is rooted or climbs out of the folder</td>
+<td><code>FAIL</code>, unchanged</td>
+</tr>
+<tr>
+<td><code>\\server\...</code>, a <code>..</code> midway, an empty string</td>
+<td><code>FAIL</code>, unchanged</td>
+</tr>
+</tbody></table>
+<p><code>%SystemRoot%</code> is taken from the PC running SBRefFix, normally <code>C:\Windows</code>. A local DLL is one of
+<code>Streamer.bot.Plugin.Interface.dll</code>, <code>Streamer.bot.Common.dll</code>, <code>Newtonsoft.Json.dll</code>, <code>Twitch.Common.dll</code>,
+any DLL the same export references by bare file name, and with <code>-SbFolder</code> every <code>*.dll</code> in that folder.</p>
+<h2>Processing</h2>
+<ol>
+<li><strong>Decode.</strong> An export is Base64 over the 4-byte magic <code>SBAE</code> (Base64 <code>U0JBR...</code>), followed by a gzip
+stream of UTF-8 JSON, optionally with BOM. The gzip trailer&#39;s length field must match the unpacked size;
+a truncated string or trailing text fails here.</li>
+<li><strong>Collect.</strong> The JSON is parsed; each string in a <code>references</code> array is recorded with the name of the
+action it belongs to.</li>
+<li><strong>Rewrite.</strong> Each affected reference is replaced as a JSON string literal in the original JSON text. The
+JSON is not re-serialized, so key order, formatting and all other values stay byte-identical.</li>
+<li><strong>Encode.</strong> Magic, gzip and BOM as in the input.</li>
+</ol>
+<p>Nothing is written if one of these checks fails:</p>
+<ul>
+<li>an affected string occurs in the JSON more often than in <code>references</code> lists, e.g. inside C# code</li>
+<li>the rewritten JSON yields a different number of references, or one differs from its expected value</li>
+<li>a rewritten reference does not pass the rules as kept</li>
+<li>the re-encoded export does not decode back to the rewritten JSON</li>
+<li>the written text file or clipboard does not read back as the repaired string</li>
+</ul>
+<h2>Not handled</h2>
+<ul>
+<li>Rooted paths outside Windows (<code>D:\Libs\Foo.dll</code>) to DLLs that are not local: no path on another PC can be
+derived from them. They are reported and left as they are.</li>
+<li>Absolute paths in other fields, such as file paths in sub-actions, are listed as <code>note:</code> and not changed.</li>
+<li>A rewritten Windows path missing on the PC running SBRefFix is listed as <code>note: not on this PC</code>.</li>
+</ul>
+<hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>SBRefFix: Setup Guide</h1>
+<p>Download <strong><a href="https://github.com/aaskjer/SBRefFix/releases/latest/download/SBRefFix.zip"><code>SBRefFix.zip</code></a></strong> from the <a href="https://github.com/aaskjer/SBRefFix/releases/latest">latest release</a>, extract it somewhere, double-click or drag files onto:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Fix-Clipboard.cmd</code></td>
+<td>copy an import string, double-click, paste the repaired one into Streamer.bot</td>
+</tr>
+<tr>
+<td><code>Fix-Export.cmd</code></td>
+<td>drag <code>.sb</code>, <code>.txt</code> or <code>.md</code> files onto it, or double-click to do everything lying in <code>Inbox\</code></td>
+</tr>
+<tr>
+<td><code>Check-Export.cmd</code></td>
+<td>the same, but reports only and writes nothing</td>
+</tr>
+<tr>
+<td><code>Watch-Inbox.cmd</code></td>
+<td>keeps watching <code>Inbox\</code>: repaired files land in <code>Fixed\</code>, the originals in <code>Originals\</code></td>
+</tr>
+</tbody></table>
+<p>It takes an export in any of these forms:</p>
+<ul>
+<li>a <code>.sb</code> file, as Streamer.bot exports it</li>
+<li>a <code>.txt</code> or <code>.md</code> file holding an import string, such as an <code>Import-String.md</code> with a heading, badges and
+the string in a code block. The string is the block of text starting with <code>U0JBR</code>, on one line or wrapped
+over many. Only that block is replaced: the text around it stays as it was, and a wrapped string is
+wrapped again at the same width.</li>
+<li>the clipboard, with <code>Fix-Clipboard.cmd</code> or <code>-Clipboard</code>. The repaired string goes back onto the clipboard
+on one line; when nothing needs repairing, the clipboard is left alone.</li>
+</ul>
+<p>Or from a shell:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File Fix-SBExport.ps1 &lt;file.sb&gt; [&lt;Import-String.md&gt; ...]
+powershell -ExecutionPolicy Bypass -File Fix-SBExport.ps1 &lt;folder&gt; -Recurse
+powershell -ExecutionPolicy Bypass -File Fix-SBExport.ps1 -Clipboard
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>switch</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-Check</code></td>
+<td>report only, write nothing</td>
+</tr>
+<tr>
+<td><code>-OutDir &lt;dir&gt;</code></td>
+<td>write the result there instead of over the input</td>
+</tr>
+<tr>
+<td><code>-NoBackup</code></td>
+<td>do not keep a <code>.bak</code> next to an overwritten file</td>
+</tr>
+<tr>
+<td><code>-Strict</code></td>
+<td>write nothing unless every reference can be repaired</td>
+</tr>
+<tr>
+<td><code>-ImportString</code></td>
+<td>also write the repaired export as an import string on one line, <code>&lt;name&gt;.import.txt</code>, next to the repaired file</td>
+</tr>
+<tr>
+<td><code>-Clipboard</code></td>
+<td>repair the import string on the clipboard instead of files</td>
+</tr>
+<tr>
+<td><code>-SbFolder &lt;dir&gt;</code></td>
+<td>a Streamer.bot folder, so rooted paths into it can be made relative</td>
+</tr>
+<tr>
+<td><code>-Recurse</code></td>
+<td>with a folder: its subfolders too</td>
+</tr>
+<tr>
+<td><code>-Watch</code></td>
+<td>keep watching <code>Inbox\</code></td>
+</tr>
+</tbody></table>
+<p>A folder, <code>Inbox\</code> and <code>-Watch</code> take every <code>.sb</code> file, and every <code>.txt</code> or <code>.md</code> file that holds an import
+string; other text files are skipped.</p>
+<p>Exit code 0 means every reference now holds wherever Streamer.bot is installed. Exit code 1 means something
+is still broken, and the lines starting with <code>FAIL</code> say what. By default the repairable references are
+fixed even when one of them cannot be; <code>-Strict</code> turns that into all or nothing.</p>
+<p>Run it on the export you are about to publish, not on the one you just imported.</p>
+<h2>Checking a change</h2>
+<p>After changing <code>Fix-SBExport.ps1</code>, run the tests:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File Test-FixSBExport.ps1
+</code></pre>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><p>Aus den <a href="https://github.com/aaskjer/SBRefFix/releases">Releases auf GitHub</a>.</p><h2>v1.0.0 — SBRefFix v1.0.0</h2><p class="release__date">28. Oktober 2026</p><p>First release.</p>
+<ul>
+<li>Rewrites the .NET references in a Streamer.bot v1.0.7 export that only work on the exporting PC, so the actions compile on everyone else&#39;s. References inside the Streamer.bot folder stay relative, because that is what keeps them portable.</li>
+<li>Takes a <code>.sb</code> file, a <code>.txt</code> or <code>.md</code> file holding an import string (such as an <code>Import-String.md</code>), or the import string on the clipboard.</li>
+<li>Double-click tools: <code>Fix-Clipboard.cmd</code>, <code>Fix-Export.cmd</code>, <code>Check-Export.cmd</code> (report only) and <code>Watch-Inbox.cmd</code>.</li>
+<li>From a shell, <code>Fix-SBExport.ps1</code> with <code>-Check</code>, <code>-OutDir</code>, <code>-NoBackup</code>, <code>-Strict</code>, <code>-ImportString</code> and <code>-Clipboard</code>.</li>
+</ul>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SBRefFix.zip</code></strong> below, extract it somewhere, then double-click or drag files onto the <code>.cmd</code> files, as in the <a href="https://github.com/aaskjer/SBRefFix#how-to-use-it">README</a>.</p>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

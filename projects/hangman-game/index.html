@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- Every project page is written from this file by _tools/update-pages.js: change this file or projects.js
-     and run it, never the pages in projects/. -->
+     and run it, never the pages in projects/. The German pages in de/projects/ come from it too, with the
+     texts in assets/js/de.js and _tools/de-pages.js (see _tools/german.js). -->
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
@@ -10,9 +11,14 @@
   <title>Hangman Game · aaskjer</title>
   <meta name="description" content="Hangman for the whole chat: one word, a row of blanks and everyone guessing at once, while the OBS overlay draws the gallows. A Streamer.bot extension for Twitch, YouTube and Kick.">
   <link rel="canonical" href="https://aaskjer.github.io/projects/hangman-game/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/hangman-game/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/hangman-game/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/hangman-game/">
   <meta name="theme-color" content="#0f0f10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/projects/hangman-game/">
   <meta property="og:title" content="Hangman Game  •  v13.4.1">
   <meta property="og:description" content="Hangman for the whole chat, with an OBS overlay. A free Streamer.bot extension for Twitch, YouTube and Kick.">
@@ -25,6 +31,7 @@
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/style.css">
   <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/projects.js" defer></script>
   <script src="../../assets/js/vendor/marked.umd.js" defer></script>
   <script src="../../assets/js/vendor/purify.min.js" defer></script>
@@ -56,6 +63,7 @@
         <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer on GitHub" data-track="github-profile-header">
           <svg class="i" aria-hidden="true"><use href="../../assets/img/icons.svg#i-github"/></svg>
         </a>
+        <a class="icon-btn lang-switch" href="../../de/projects/hangman-game/" hreflang="de" lang="de" data-lang-switch="de" aria-label="Deutsch" title="Deutsch" data-track="language">DE</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
           <svg class="i i-sun" aria-hidden="true"><use href="../../assets/img/icons.svg#i-sun"/></svg>
           <svg class="i i-moon" aria-hidden="true"><use href="../../assets/img/icons.svg#i-moon"/></svg>

@@ -1,0 +1,699 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Suggestions To · aaskjer</title>
+  <meta name="description" content="SuTo für Streamer.bot: Zuschauer tippen !suggestion in den Twitch-, YouTube- oder Kick-Chat, und die Idee landet mit Name, Plattform und Uhrzeit auf deinem Discord-, Stoat- oder GameVox-Server.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/suto/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/suto/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/suto/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/suto/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/suto/">
+  <meta property="og:title" content="Suggestions To  •  v2.2.1">
+  <meta property="og:description" content="Vorschläge aus dem Twitch-, YouTube- und Kick-Chat, direkt auf deinen Discord-, Stoat- oder GameVox-Server. Ein kostenloser Streamer.bot-Import.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/suto.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v2.2.1">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"2.2.1","made":"1.0.7","min":"1.0.4","actions":5,"code":5,"commands":["!suggestion","!vorschlag"],"words":[],"timers":0,"sites":["discord.com","gamevox.com","github.com","raw.githubusercontent.com","stoat.chat"],"updateCheck":false}</script>
+</head>
+<body data-repo="SuTo" data-files="Import-String.md|README.md|Setup-Guide.md" data-release="v2.2.1">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/suto/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>Suggestions To</h1>
+        <p class="project-hero__lead">Dein Chat hat gute Ideen, aber du kannst sie dir nie merken? Jetzt schreibt dein Chat sie für dich auf!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/example.jpg" alt="Viewers type !suggestion in Twitch, YouTube and Kick chat; each suggestion appears as an embed in a Discord channel, with the viewer's name, platform and time" width="800">
+</p><h1 align="center">SuTo — Suggestions To</h1><p align="center">
+  <b>Suggestions from your chat, straight into your server.</b><br>
+  From Twitch, YouTube and Kick to Discord, Stoat or GameVox.
+</p><p align="center">
+  
+  
+  
+  <br>
+  <a href="https://opensource.org/licenses/MIT"></a>
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/SuTo/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md"><b>Import String</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/SuTo/issues"><b>Report a problem</b></a>
+</p><hr>
+<h2>📖 Overview</h2>
+<p>SuTo is an import for Streamer.bot. A viewer types <code>!suggestion Play the new farming game on Sunday</code> in
+chat, and a moment later the idea sits in your server: who sent it, where from and when. The viewer gets a
+short confirmation in chat. <code>!vorschlag</code> works the same way.</p>
+<p>Everything is set in one window: which servers you post to, their webhooks, the look of the post and the answer
+in chat.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>💬 <strong>Three chats in.</strong> Twitch, YouTube and Kick. The action works out by itself which platform a message
+came from.</li>
+<li>📬 <strong>Three servers out.</strong> Discord, Stoat and GameVox. Switch on one, two or all three.</li>
+<li>⚙️ <strong>A settings window.</strong> A page per server, with a button that sends a test suggestion and says whether it
+arrived. Your settings survive every update.</li>
+<li>🎨 <strong>A tidy post.</strong> An embed coloured per platform, with the viewer&#39;s avatar, name, platform, date and time.
+Discord shows the time in each reader&#39;s own time zone.</li>
+<li>🧵 <strong>Discord forums.</strong> A new forum post for every suggestion, or all of them in one thread.</li>
+<li>📡 <strong>Several channels at once.</strong> Enter more than one webhook URL, separated by commas.</li>
+<li>✏️ <strong>Your wording.</strong> The text of the post, the colours, the footer and the chat reply are all yours to
+change.</li>
+<li>✅ <strong>Confirmed only when it arrived.</strong> The chat reply goes out on the platform the suggestion came from, once
+per suggestion, and only when the post went through.</li>
+<li>🔒 <strong>No webhook token in your logs.</strong> When something fails, the log says what and why, with the secret part
+of the URL masked.</li>
+</ul>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/screenshots/discord-dark.png" alt="The Discord page of SuTo's settings window: the server is switched on, the webhook URL shows as dots, and the test suggestion arrived" width="720">
+</p><hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Settings window:</strong> <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+<p>Not affiliated with Streamer.bot, Twitch, YouTube, Kick, Discord, Stoat or GameVox. All names and trademarks
+belong to their respective owners.</p>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>📝 SuTo — Setup Guide</h1>
+<p>How to install SuTo, then every setting of its window: what it does and what it starts as. What SuTo is and does is on the <strong><a href="https://github.com/aaskjer/SuTo/blob/main/README.md">overview page</a></strong>.</p>
+<p><strong><a href="https://github.com/aaskjer/SuTo/blob/main/README.md">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import string</a></strong> · <strong><a href="https://github.com/aaskjer/SuTo/releases">Changelog</a></strong> · <strong><a href="https://github.com/aaskjer/SuTo/issues">Report a problem</a></strong></p>
+<hr>
+<h1>Install</h1>
+<h3>1. Import</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> from the <a href="https://github.com/aaskjer/SuTo/releases/latest">latest release</a>, or copy the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. In Streamer.bot (1.0 or newer) click <strong>Import</strong> and drag the file in, or paste the string. The window lists the five actions and, on its second tab, the three commands; click <strong>Import</strong> and answer <strong>Yes</strong> to the question about C# code.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/sb-import.png" alt="Streamer.bot's Import window with the pasted string: it lists the five SuTo actions" width="720"></p><h3>2. Enable the command</h3>
+<p>Streamer.bot switches every imported command off, and says so in a notice. Open <strong>Commands</strong>, find the group <strong>[SuTo] Suggestions To</strong>, right-click the command of each server you post to and tick <strong>Enabled</strong>.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/sb-commands.png" alt="The Commands page in Streamer.bot after the import: the three SuTo commands, each on !suggestion and !vorschlag, are off, and the right-click menu of the first is open on Enabled" width="800"></p><h3>3. Open the settings</h3>
+<p>Open <strong>Actions &amp; Queues → Actions</strong>, select the action <strong>[SuTo] Settings</strong>, right-click its trigger <strong>Test</strong> and choose <strong>Test Trigger</strong>. The first time, a dialog asks whether to download <code>UIFramework.dll</code>, the window itself. Click <strong>Yes</strong>.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/sb-action-settings.png" alt="The Actions page in Streamer.bot: the action [SuTo] Settings is selected, and the right-click menu of its trigger Test is open on Test Trigger" width="800"></p><h3>4. Switch on your server</h3>
+<p>Every server has a page of its own: <strong>Discord</strong>, <strong>Stoat</strong>, <strong>GameVox</strong>. On the page of the one you post to:</p>
+<ol>
+<li>Switch on <strong>Post suggestions to …</strong>.</li>
+<li>Paste the channel&#39;s webhook URL into <strong>Webhook URL</strong>.</li>
+<li>Press <strong>Send a test suggestion</strong>. It posts a test under your name, and the box under the button says whether it arrived, or why not.</li>
+<li>Press <strong>Save</strong>.</li>
+</ol>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/screenshots/discord-dark.png" alt="The Discord page of the settings window: the switch Post suggestions to Discord is on, the webhook URL shows as dots, and the box under Send a test suggestion says Arrived" width="720"></p><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Where the URL comes from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Discord</td>
+<td>Channel settings → Integrations → Webhooks → New Webhook → Copy Webhook URL</td>
+</tr>
+<tr>
+<td>Stoat</td>
+<td>The channel&#39;s webhook settings; the URL looks like <code>https://api.stoat.chat/webhooks/{id}/{token}</code></td>
+</tr>
+<tr>
+<td>GameVox</td>
+<td><a href="https://developers.gamevox.com/docs/webhooks">GameVox Developer Portal</a> → your application → Webhooks → New Webhook. The URL is shown only once.</td>
+</tr>
+</tbody></table>
+<p>That is it. Type <code>!suggestion test</code> in your chat.</p>
+<p>Everything else (text, colours, footer, time format, Discord forums, the answer in chat) is optional and explained below.</p>
+<h3>Updating from 1.0.0</h3>
+<p>Import the new version over the old one, then open the settings.</p>
+<ul>
+<li><strong>Your settings come along.</strong> They were <strong>Set Argument</strong> sub-actions of the three actions, which the import replaces. The first time the window opens, it takes their values (webhooks, texts, colours, the chat confirmation) from Streamer.bot&#39;s own backup of your actions (the folder <code>backup</code>) and shows them as unsaved changes. Without such a backup the window opens with the defaults.</li>
+<li><strong>Switch on the servers you post to, look the values over, and press Save.</strong> Until then nothing is posted.</li>
+<li>A webhook you never set stays empty: the <code>&lt;&lt; YOUR_… &gt;&gt;</code> of version 1 only said what goes there.</li>
+<li>The chat confirmation is now one text per platform for all three servers. The texts of the Discord action are taken over; if you had changed them only in the Stoat or the GameVox action, type them in again on the <strong>Messages</strong> page.</li>
+<li><strong>Enable the commands again.</strong> Streamer.bot switches them off with every import, also with one over commands that were on: right-click each one you use → <strong>Enabled</strong>.</li>
+</ul>
+<hr>
+<h1>What lands where</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Discord</th>
+<th>Stoat</th>
+<th>GameVox</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Suggestion text</td>
+<td>Embed, with Markdown</td>
+<td>Embed, with Markdown</td>
+<td>Embed, plain text (GameVox shows no Markdown)</td>
+</tr>
+<tr>
+<td>Colour per platform</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Viewer&#39;s avatar</td>
+<td>Twitch, Kick; YouTube when Streamer.bot passes one</td>
+<td>Twitch, Kick</td>
+<td>Twitch, Kick; YouTube when Streamer.bot passes one</td>
+</tr>
+<tr>
+<td>Name and platform</td>
+<td>Footer</td>
+<td>Under the text</td>
+<td>Footer</td>
+</tr>
+<tr>
+<td>Date and time</td>
+<td>Discord&#39;s own timestamp, in each reader&#39;s time zone</td>
+<td>Your PC&#39;s time, in your format</td>
+<td>Your PC&#39;s time, in your format</td>
+</tr>
+<tr>
+<td>Forum posts and threads</td>
+<td>✅</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>The chat confirmation (<code>@user has made a suggestion!</code>) is sent on the platform the suggestion came from, once per suggestion, and only when the post went through.</p>
+<hr>
+<h1>Good to know</h1>
+<ul>
+<li><strong>Webhooks are secrets.</strong> Anyone with the URL can post to that channel. The window shows them as dots; do not reveal them on stream, do not share <code>Suggestions To\SuTo-Settings.json</code>, and create a new webhook if one leaks.</li>
+<li><strong>GameVox webhooks only reach cloud-hosted GameVox servers.</strong> A self-hosted server answers with &quot;not found&quot;.</li>
+<li><strong>The commands</strong> are in Streamer.bot&#39;s <strong>Commands</strong> tab, group <strong>[SuTo] Suggestions To</strong>: one per server, all three on <code>!suggestion</code> and <code>!vorschlag</code>. Change the command words, cooldowns and permissions there, the same for all three. Streamer.bot switches them off with every import; enable the ones you use again after an update.</li>
+<li><strong>Leave the actions as they are.</strong> The <strong>No Touchy!</strong> group looks up Kick avatars and runs the code, and <strong>[SuTo] Settings Host</strong> answers the settings window: do not delete or disable it, the window does not open without it. Nothing in them is a setting.</li>
+<li><strong>A server&#39;s action that is disabled or deleted</strong> cannot post. The window shows it within a moment, also while it is open: the server&#39;s page is greyed out, the switch at its top shows off and says why, and its pill in the header reads <strong>action off</strong> or <strong>action missing</strong>. Enable the action again, or import SuTo again; the page is back as you had it, and your settings are not touched.</li>
+</ul>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/screenshots/stoat-action-off.png" alt="The Stoat page of the settings window while the action for Stoat is disabled: every field is greyed out, the switch Post suggestions to Stoat shows off with the reason under it, and the pill in the header reads Stoat: action off" width="720"></p><ul>
+<li><strong>Something not posting?</strong> The <strong>Log</strong> page of the window shows what SuTo wrote into Streamer.bot&#39;s log: lines starting with <code>[SuTo/Discord]</code>, <code>[SuTo/Stoat]</code> or <code>[SuTo/GameVox]</code> say why. <a href="#when-nothing-arrives">When nothing arrives</a> lists the usual ones.</li>
+</ul>
+<hr>
+<h1>Settings</h1>
+<p>The settings are in a window: in the action <strong>[SuTo] Settings</strong>, right-click the trigger <strong>Test</strong> → <strong>Test Trigger</strong>. <strong>Save</strong> writes them to <code>Suggestions To\SuTo-Settings.json</code> in the Streamer.bot folder, and the next suggestion uses them. No import touches that file, so an update keeps your settings.</p>
+<p>The pills in the window&#39;s header say which servers are switched on.</p>
+<hr>
+<h1>What every server page shares</h1>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Starts as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Post suggestions to …</strong></td>
+<td>off</td>
+<td>Off: <code>!suggestion</code> does nothing for this server, and everything else on the page stays as it is.</td>
+</tr>
+<tr>
+<td><strong>Webhook URL</strong></td>
+<td>empty</td>
+<td>The channel&#39;s webhook. <strong>Several URLs separated by commas</strong> post the same suggestion to every one of them.</td>
+</tr>
+<tr>
+<td><strong>Send a test suggestion</strong></td>
+<td></td>
+<td>Saves unsaved changes, posts a test under your name through the server&#39;s own action and says in the box below whether it arrived. Works while the server is switched off, and sends nothing to chat.</td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>Discord: <code>📝 **__Suggestion__**: %suggestion%</code><br>Stoat: <code>📝 suggests: %suggestion%</code><br>GameVox: <code>📝 Suggestion: %suggestion%</code></td>
+<td>The text of the post. Placeholders: <code>%suggestion%</code> (what the viewer wrote), <code>%user%</code> (their name), <code>%platform%</code> (<code>TWITCH</code>, <code>YOUTUBE</code> or <code>KICK</code>).</td>
+</tr>
+<tr>
+<td><strong>Date and time</strong></td>
+<td>on</td>
+<td>Date and time of the suggestion next to name and platform. See <a href="#date-and-time">Date and time</a>.</td>
+</tr>
+<tr>
+<td><strong>A random colour for every post</strong></td>
+<td>off</td>
+<td>On: every post gets a random colour, and the three below are not used.</td>
+</tr>
+<tr>
+<td><strong>Twitch</strong>, <strong>YouTube</strong>, <strong>Kick</strong></td>
+<td><code>#9146FF</code>, <code>#FF0000</code>, <code>#53FC18</code></td>
+<td>Colour of the bar beside a suggestion from that platform.</td>
+</tr>
+</tbody></table>
+<h2>Date and time</h2>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>What shows</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Discord</td>
+<td>Discord&#39;s own timestamp beside the footer, e.g. <em>Today at 20:21</em></td>
+<td>Each reader sees their own time zone and language; nothing to set</td>
+</tr>
+<tr>
+<td>Stoat, GameVox</td>
+<td>Your PC&#39;s time as text, e.g. <code>aaskjer (TWITCH) • 2026-10-25 20:21</code></td>
+<td><strong>Time format</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Time format</strong> takes a <a href="https://learn.microsoft.com/dotnet/standard/base-types/custom-date-and-time-format-strings">.NET date format</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Time format</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>yyyy-MM-dd HH:mm</code> (default)</td>
+<td>2026-10-25 20:21</td>
+</tr>
+<tr>
+<td><code>dd.MM.yyyy HH:mm</code></td>
+<td>25.10.2026 20:21</td>
+</tr>
+<tr>
+<td><code>MMM d, h:mm tt</code></td>
+<td>Oct 25, 8:21 PM</td>
+</tr>
+<tr>
+<td><code>HH:mm</code></td>
+<td>20:21</td>
+</tr>
+</tbody></table>
+<p>The window names an invalid format before it saves.</p>
+<hr>
+<h1>Discord</h1>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Starts as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Avatar and name under the post</strong></td>
+<td>on</td>
+<td>The viewer&#39;s avatar and name in the post&#39;s footer.</td>
+</tr>
+<tr>
+<td><strong>Platform after the name</strong></td>
+<td>on</td>
+<td><code>(TWITCH)</code>, <code>(YOUTUBE)</code> or <code>(KICK)</code> after the name.</td>
+</tr>
+<tr>
+<td><strong>Pictures (optional)</strong>: From Twitch, From YouTube, From Kick</td>
+<td>empty</td>
+<td>The web address of a fixed picture instead of the viewer&#39;s avatar, for every suggestion from that platform. Greyed out while <strong>Avatar and name under the post</strong> is off.</td>
+</tr>
+</tbody></table>
+<p><strong>Text</strong> takes Discord Markdown: <code>**bold**</code>, <code>__underline__</code>, <code>*italic*</code>.</p>
+<h2>Forum or thread (optional)</h2>
+<p>For a forum channel, or for one thread. Leave all three empty to post into the channel of the webhook above.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Forum webhook URL</strong></td>
+<td>A webhook of the forum channel. While it is set, it is used instead of the webhook URL above.</td>
+</tr>
+<tr>
+<td><strong>A new thread per suggestion, named</strong></td>
+<td>Every suggestion opens a new forum post with this title. <code>%user%</code> becomes the viewer&#39;s name, e.g. <code>Suggested by %user%</code>. Longer than 100 characters is cut.</td>
+</tr>
+<tr>
+<td><strong>Or all into one thread, with the ID</strong></td>
+<td>Every suggestion goes into this existing thread or forum post. Right-click the thread in Discord → <strong>Copy Thread ID</strong> (needs Developer Mode under Settings → Advanced). Only digits.</td>
+</tr>
+</tbody></table>
+<p>Use one of the two: with both filled in, the thread ID wins. A forum webhook needs one of them, or Discord refuses the post; the window says so before it saves.</p>
+<hr>
+<h1>Stoat</h1>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Starts as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Line under the text</strong></td>
+<td><code>%user% (%platform%)</code></td>
+<td>The line under the suggestion, after the viewer&#39;s avatar (Twitch and Kick). <code>%user%</code> and <code>%platform%</code> work here too.</td>
+</tr>
+<tr>
+<td><strong>Time format</strong></td>
+<td><code>yyyy-MM-dd HH:mm</code></td>
+<td>See <a href="#date-and-time">Date and time</a>.</td>
+</tr>
+<tr>
+<td><strong>Pictures (optional)</strong>: From Twitch, From YouTube, From Kick</td>
+<td>empty</td>
+<td>The web address of a fixed picture instead of the viewer&#39;s avatar, for every suggestion from that platform.</td>
+</tr>
+</tbody></table>
+<p><strong>Text</strong> takes Markdown. The URL is always sent to <code>api.stoat.chat</code>, whatever host it names.</p>
+<hr>
+<h1>GameVox</h1>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Starts as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Avatar and name under the post</strong></td>
+<td>on</td>
+<td>The viewer&#39;s avatar and name in the post&#39;s footer.</td>
+</tr>
+<tr>
+<td><strong>Platform after the name</strong></td>
+<td>on</td>
+<td><code>(TWITCH)</code>, <code>(YOUTUBE)</code> or <code>(KICK)</code> after the name.</td>
+</tr>
+<tr>
+<td><strong>Time format</strong></td>
+<td><code>yyyy-MM-dd HH:mm</code></td>
+<td>See <a href="#date-and-time">Date and time</a>.</td>
+</tr>
+<tr>
+<td><strong>Pictures (optional)</strong>: From Twitch, From YouTube, From Kick</td>
+<td>empty</td>
+<td>The web address of a fixed picture instead of the viewer&#39;s avatar, for every suggestion from that platform. Greyed out while <strong>Avatar and name under the post</strong> is off.</td>
+</tr>
+</tbody></table>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/gamevox-example.png" alt="Two suggestions in a GameVox channel, from Twitch and from Kick, each with the viewer's avatar, name and platform under the text" width="608"></p><ul>
+<li>The webhook is the execute URL of an app webhook: <a href="https://developers.gamevox.com/docs/webhooks">GameVox Developer Portal</a> → your application → <strong>Webhooks</strong> → <strong>New Webhook</strong>. Copy it right away; GameVox shows it only once.</li>
+<li>GameVox shows no Markdown in embeds, so the text is plain.</li>
+<li>The post comes from your GameVox application&#39;s bot, with its name and picture. GameVox does not let a webhook change them.</li>
+<li>With <strong>Avatar and name</strong> off and <strong>Date and time</strong> on, the footer shows only the time.</li>
+</ul>
+<hr>
+<h1>Messages</h1>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/SuTo/main/Assets/screenshots/messages-dark.png" alt="The Messages page of the settings window: the confirmation text for Twitch, its placeholders as chips, a preview of the chat line, and the switches Bot account and Send as /me" width="720"></p><p>The confirmation in chat, one text per platform: <strong>On Twitch</strong>, <strong>On YouTube</strong>, <strong>On Kick</strong>. Each starts as <code>@%user% has made a suggestion!</code>.</p>
+<ul>
+<li>It goes into the chat the suggestion came from, and only when the post reached every webhook of a server. If something failed, the viewer gets no confirmation and the log says why.</li>
+<li>A suggestion that went to several servers is confirmed once.</li>
+<li><code>%user%</code> is the viewer&#39;s name, <code>%platform%</code> and <code>%suggestion%</code> as in the post. Any other <code>%argument%</code> of the chat message works as it does in Streamer.bot&#39;s own Send Message.</li>
+<li>An empty text sends no confirmation on that platform.</li>
+<li><strong>Bot account</strong> sends it from your bot. Off, or without a bot account, the broadcaster account sends it.</li>
+<li><strong>Send as /me</strong> sends it as a <code>/me</code> action. Twitch only: YouTube and Kick get the text as a message. Off at first.</li>
+</ul>
+<hr>
+<h1>A second channel with its own command</h1>
+<p>The three actions read the settings file. A <strong>Set Argument</strong> sub-action named like a setting&#39;s key wins over the file, so a copy of an action can post somewhere else:</p>
+<ol>
+<li>Duplicate the action, for example <strong>[SuTo] ... Discord</strong>, and give the copy a command of its own (<code>!feedback</code>).</li>
+<li>In the copy, add <strong>Set Argument</strong> sub-actions above the <strong>No Touchy!</strong> group: <code>discordWebhookUrl</code> with the other channel&#39;s webhook, and whatever else should differ (<code>discordSuggestionTemplate</code>, <code>discordColourTwitch</code> …).</li>
+</ol>
+<p>The keys are the names in <code>Suggestions To\SuTo-Settings.json</code>. The window does not show such an argument; it only counts for the action it is in.</p>
+<hr>
+<h1>When nothing arrives</h1>
+<p>Open the <strong>Log</strong> page of the settings window, or Streamer.bot&#39;s <strong>Logs</strong> tab, and look for the line from the action:</p>
+<table>
+<thead>
+<tr>
+<th>The log says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Nothing is set up yet. Run the action &#39;[SuTo] Settings&#39; ...</code></td>
+<td>Nothing has been saved in the settings window yet. Open it, switch on a server, save.</td>
+</tr>
+<tr>
+<td><code>Discord is switched off in the settings.</code> (a debug line)</td>
+<td>Switch the server on at the top of its page.</td>
+</tr>
+<tr>
+<td>nothing at all</td>
+<td>The server&#39;s command is off in Streamer.bot&#39;s <strong>Commands</strong> tab, as it is after every import. Right-click it → <strong>Enabled</strong>.</td>
+</tr>
+<tr>
+<td>nothing at all, and the server&#39;s page in the window is greyed out</td>
+<td>The server&#39;s action is disabled or deleted in Streamer.bot. The pill in the window&#39;s header says which. Enable it, or import SuTo again.</td>
+</tr>
+<tr>
+<td><code>No webhook URL is set. ...</code></td>
+<td>The server is switched on, but <strong>Webhook URL</strong> is empty.</td>
+</tr>
+<tr>
+<td><code>... is not a webhook URL. ...</code></td>
+<td>The URL is cut off, or the field holds something else. Paste the full URL.</td>
+</tr>
+<tr>
+<td><code>The forum webhook needs a thread name ... or a thread ID</code></td>
+<td>Fill in one of the two (Discord forums).</td>
+</tr>
+<tr>
+<td><code>The thread ID must be the numeric ID ...</code></td>
+<td>The thread ID holds more than digits.</td>
+</tr>
+<tr>
+<td><code>Could not parse webhook id/token ...</code> (Stoat)</td>
+<td>The URL is not <code>https://api.stoat.chat/webhooks/{id}/{token}</code>.</td>
+</tr>
+<tr>
+<td><code>GameVox error (401 ...)</code></td>
+<td>The token in the URL is wrong. GameVox shows it only once: create a new webhook if it is lost.</td>
+</tr>
+<tr>
+<td><code>GameVox error (404 ...)</code></td>
+<td>The webhook or its channel was deleted, or the server is self-hosted.</td>
+</tr>
+<tr>
+<td><code>Discord error (...)</code></td>
+<td>Discord&#39;s own answer follows; most often the webhook was deleted.</td>
+</tr>
+<tr>
+<td><code>The colour for Twitch is not a hex colour ...</code></td>
+<td>Only a warning: the post went out in the default colour.</td>
+</tr>
+<tr>
+<td><code>Suggestion message is missing or empty</code></td>
+<td>The viewer typed the command without a text. Nothing to fix.</td>
+</tr>
+</tbody></table>
+<p>A webhook URL never appears in full in the log: the secret token is replaced by <code>***</code>.</p>
+<p><strong>The settings window does not open?</strong> Its log lines start with <code>[SuTo/Settings]</code>. The first time, it needs the internet once, to download <code>UIFramework.dll</code>.</p>
+<p>If none of this helps, <a href="https://github.com/aaskjer/SuTo/issues">open an issue</a> with the log line.</p>
+<hr>
+<h1>The files</h1>
+<p>In the Streamer.bot folder:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Suggestions To\SuTo-Settings.json</code></td>
+<td>Everything the window saves, the webhook URLs included. Keep it to yourself.</td>
+</tr>
+<tr>
+<td><code>Suggestions To\SuTo-Settings.json.bak</code></td>
+<td>The settings before the last save.</td>
+</tr>
+<tr>
+<td><code>Suggestions To\UIFramework\uiframework.layout.json</code></td>
+<td>Your layout of the window: theme, language, renamed or hidden pages and fields.</td>
+</tr>
+<tr>
+<td><code>UIFramework\lib\&lt;version&gt;\UIFramework.dll</code></td>
+<td>The window itself, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a> 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens and offers the update when an older one is there.</td>
+</tr>
+</tbody></table>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><p>Aus den <a href="https://github.com/aaskjer/SuTo/releases">Releases auf GitHub</a>.</p><h2>v2.2.1 — SuTo v2.2.1: the settings action 1.0.0, on UIFramework 3</h2><p class="release__date">14. Dezember 2026</p><h3>🔧 The settings action 1.0.0, on UIFramework 3</h3>
+<p>A maintenance release. What SuTo posts has not changed.</p>
+<h4>Changed</h4>
+<ul>
+<li><strong>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s.</strong> The window offers UIFramework 3.0.1 on its next open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the window, lies in <code>Suggestions To\UIFramework</code> now. The window moves it there by itself.</li>
+</ul>
+<h3>🔄 Updating from 2.2.0</h3>
+<p>Import the new version over the old one. Streamer.bot switches the three commands off with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.</p>
+<h2>v2.2.0 — SuTo v2.2.0: the window follows your actions, live</h2><p class="release__date">28. November 2026</p><h3>🔌 The window follows your actions, live</h3>
+<p>Disable or delete one of SuTo&#39;s actions in Streamer.bot, and the settings window shows it within a moment, also while it is open.</p>
+<h4>New</h4>
+<ul>
+<li><strong>A server&#39;s page is greyed out while its action cannot post.</strong> Nothing disappears: every switch, box and button stays where it is, greyed out. The switch at the top, <em>Post suggestions to …</em>, shows off and says why underneath: the action is disabled in Streamer.bot, or it is not there.</li>
+<li><strong>It follows live.</strong> Enable the action again and the page is back, the switch as you had set it. No need to open the settings again.</li>
+<li><strong>The pill in the header</strong> reads <em>action off</em> or <em>action missing</em> for that server.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li>Your settings are not touched by any of this: a page that is greyed out keeps its values, and nothing counts as an unsaved change.</li>
+<li>The page of such a server is no longer shown as locked text, as in 2.1.0.</li>
+</ul>
+<h3>🔄 Updating from 2.1.0</h3>
+<p>Import the new version over the old one. Streamer.bot switches the three commands off with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.</p>
+<h2>v2.1.0 — SuTo v2.1.0: a fixed picture per platform, on every server</h2><p class="release__date">28. November 2026</p><h3>🖼️ A fixed picture per platform, on every server</h3>
+<p>Discord and GameVox get what only Stoat had: a picture of your choice in place of the viewer&#39;s avatar.</p>
+<h4>New</h4>
+<ul>
+<li><strong>Pictures (optional)</strong> on the Discord and the GameVox page: <em>From Twitch</em>, <em>From YouTube</em>, <em>From Kick</em>. The web address of a picture that stands beside the name of every suggestion from that platform, instead of the viewer&#39;s avatar. Empty, as it starts: the viewer&#39;s own avatar. The three fields are greyed out while <strong>Avatar and name under the post</strong> is off, since no picture is shown then.</li>
+</ul>
+<p>Nothing else changes. Your settings stay as they are.</p>
+<h3>🔄 Updating from 2.0.0</h3>
+<p>Import the new version over the old one. Streamer.bot switches the three commands off with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens.</p>
+<h2>v2.0.0 — SuTo v2.0.0: the settings window</h2><p class="release__date">28. November 2026</p><h3>🪟 The settings are a window now</h3>
+<p>No more Set Argument sub-actions: SuTo has a settings window, built with <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>. Open it from the action <strong>[SuTo] Settings</strong> (right-click its trigger <strong>Test</strong> → <em>Test Trigger</em>).</p>
+<h4>New</h4>
+<ul>
+<li><strong>A settings window</strong>: a page per server, the answer in chat, SuTo&#39;s lines from Streamer.bot&#39;s log, and a help page. The settings live in <code>Suggestions To\SuTo-Settings.json</code>, which no import touches.</li>
+<li><strong>A switch per server.</strong> <em>Post suggestions to Discord / Stoat / GameVox</em> decides where a suggestion goes.</li>
+<li><strong>Send a test suggestion.</strong> A button on every server page posts a test under your name and says whether it arrived, or why not.</li>
+<li><strong>One confirmation per suggestion</strong>, however many servers it went to. The texts are on the <strong>Messages</strong> page, one per platform; an empty text sends none. On Twitch it can go out as a <code>/me</code> action (<strong>Send as /me</strong>).</li>
+<li><strong>A page that says when it cannot work.</strong> A server whose action is disabled or deleted in Streamer.bot shows its page locked, and its pill in the header reads <em>action off</em> or <em>action missing</em>.</li>
+<li><strong>A check before saving</strong>: a server that is switched on without a webhook, a URL that is none, a forum webhook without a thread, a thread ID that is not a number, a time format that is none.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li>The <strong>Set Argument</strong> sub-actions and the switch with the Send Message sub-actions are gone from the three actions. Two actions come with the window: <strong>[SuTo] Settings</strong> opens it, <strong>[SuTo] Settings Host</strong> answers it. Do not delete or disable the second one: the window does not open without it.</li>
+<li>The log names settings by what the window calls them.</li>
+<li>A copy of an action can still post somewhere else: a Set Argument named like a key of the settings file (<code>discordWebhookUrl</code>, <code>discordSuggestionTemplate</code> …) wins over the file. The argument names of 1.0.0 (<code>suggestionTemplate</code>, <code>showFooter</code> …) are no longer read.</li>
+</ul>
+<h3>🔄 Updating from 1.0.0</h3>
+<p>Import the new version over the old one and open the settings. The first time, the window takes the values of your Set Arguments and the chat texts from Streamer.bot&#39;s own backup of your actions and shows them as unsaved changes; a webhook you never set stays empty. Switch on the servers you post to, look the values over and press <strong>Save</strong>; until then nothing is posted.</p>
+<p>Streamer.bot switches the three commands off with the import, as with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>. The <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#updating-from-100">Setup Guide</a> has the details.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens.</p>
+<h2>v1.0.0 — Suggestions to Discord, Stoat and GameVox</h2><p class="release__date">25. Oktober 2026</p><h3>📝 Suggestions from chat, straight to your server</h3>
+<p><code>!suggestion</code> and <code>!vorschlag</code> in Twitch, YouTube and Kick chat post the idea to your <strong>Discord</strong>, <strong>Stoat</strong> or <strong>GameVox</strong> server, with the viewer&#39;s avatar, name, platform and the time. The viewer gets a short confirmation in chat.</p>
+<ul>
+<li>One action per server: turn on one, two or all three.</li>
+<li>Embeds coloured per platform, with your own text, colours and footer.</li>
+<li>Date and time beside name and platform: Discord&#39;s own timestamp, or your PC&#39;s time in your format on Stoat and GameVox.</li>
+<li>Discord forums: a new forum post per suggestion, or all of them in one thread.</li>
+<li>Several webhooks at once, separated by commas.</li>
+<li>Clear log lines when something goes wrong, with the webhook token masked.</li>
+<li>Imports wherever Streamer.bot is installed.</li>
+</ul>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the commands and add your webhook URL, as in the <a href="https://github.com/aaskjer/SuTo#install">README</a>. Every argument is in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md">Setup Guide</a>.</p>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

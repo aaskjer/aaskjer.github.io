@@ -1,0 +1,1565 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Blackjack Game · aaskjer</title>
+  <meta name="description" content="Eine echte Runde Blackjack gegen den Dealer im Chat, mit Split, Double Down und Insurance, oder ein Duell zwischen zwei Chattern. Eine Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/blackjack-game/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/blackjack-game/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/blackjack-game/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/blackjack-game/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/blackjack-game/">
+  <meta property="og:title" content="Blackjack Game  •  v17.5.5">
+  <meta property="og:description" content="Blackjack gegen den Dealer oder einen anderen Chatter, mit OBS-Overlay. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/blackjack-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v17.5.5">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"17.5.5","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+</head>
+<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.5">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/blackjack-game/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>Blackjack Game</h1>
+        <p class="project-hero__lead">Für eine ordentliche Runde Blackjack musst du nicht nach Las Vegas! Spiele gegen die CPU, gegen einen anderen Spieler oder gemeinsam gegen das Haus!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/logo.png" alt="Blackjack Game" width="400" height="400">
+</p><h1 align="center">Blackjack Game</h1><p align="center">
+  <b>Blackjack for your chat — against the dealer, against each other or at a full table.</b><br>
+  On Twitch, YouTube and Kick, drawn live on stream through OBS.
+</p><p align="center">
+  
+  
+  <a href="https://opensource.org/licenses/MIT"></a>
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/Blackjack-Game/releases"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Blackjack-Game/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Blackjack-Game/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Blackjack-Game/blob/main/Import-String.md"><b>Import String</b></a>
+</p><hr>
+<h2>📖 Overview</h2>
+<p>Blackjack Game is a chat game for Streamer.bot with three modes on one set of rules. <code>!blackjack</code> deals a
+hand against the dealer, <code>!bjduel</code> puts two chatters head to head, and <code>!house</code> seats up to six players
+against a single dealer hand. The game answers on whichever platform the command came from.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>🃏 <strong>Real table play.</strong> Hit, stand, double, split with resplits, surrender and insurance. Each platform has
+its own shoe of one to eight decks, and played cards stay out until the reshuffle.</li>
+<li>⚔️ <strong>Duels without the house.</strong> Points move straight from one chatter to the other. A double or a split
+becomes a raise the opponent has to accept, and a tie can go to double-or-nothing sudden death.</li>
+<li>🏠 <strong>Three casino rule sets.</strong> House Mode plays Vegas Strip, Atlantic City or European rules, each with its
+own deck count, peek, doubling, splitting, insurance and surrender.</li>
+<li>🎩 <strong>A dealer you configure.</strong> It stands on anything from 16 to 21, peeks if you want it to and breaks ties
+by your rule. Blackjack pays what you set; a 5-card Charlie pays 1.5x, three sevens pay 2x.</li>
+<li>⏱️ <strong>No hand stays open.</strong> Every deadline runs on its own. An abandoned hand refunds or plays itself out
+instead of waiting for the next chat command.</li>
+<li>📺 <strong>An overlay with real cards.</strong> Card faces, deal animations, a VS layout for duels, seats curved around
+the dealer and countdown rings on open prompts. It runs as a local file or from a web server, OBS 33
+included. <em>Try the demo</em> plays sample hands in your browser, <em>Show a sample round</em> plays one on stream.</li>
+<li>🆓 <strong>Free Game from chat.</strong> <code>!SetFreeBlackjack</code> and <code>!EndFreeBlackjack</code> (moderators) switch Free Game, with a
+line to chat and a custom trigger each.</li>
+<li>🔔 <strong>Hooks for your own actions.</strong> Custom triggers for every settled hand, duel and House seat, with the hand as
+arguments.</li>
+<li>💬 <strong>171 chat lines, 50 stat variables.</strong> Every message is editable with a live preview. Stats live in
+persisted <code>bjg_*</code> user variables, and the leaderboard ranks combined lifetime net from table and duels.</li>
+</ul>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/overlay-house.png" alt="A House table on the overlay" width="49%">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/readme/settings-table.png" alt="The Table page of the settings window" width="49%">
+</p><hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Works with:</strong> <a href="https://streamup.tips/product/currency-core">Currency Core by StreamUP</a> · <a href="https://tawmae.xyz/loyalty-points">LOYALTY POINTS by tawmae</a></li>
+<li><strong>Community:</strong> <a href="https://discord.com/channels/834650675224248362/1447648588694818836/1447648588694818836">Blackjack Game on the Streamer.bot Discord</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>Import</h1>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/2c17f5a0-15f3-4396-a277-a66638017fb3"> </p> <p>Click <code>Import</code> in <a href="https://streamer.bot/">streamer.bot</a> and drag the <a href="https://github.com/aaskjer/Blackjack-Game/releases">BlackjackGame.sb</a> file into the window, or paste the <a href="https://github.com/aaskjer/Blackjack-Game/blob/main/Import-String.md">import string</a> instead.</p>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/a1c731fd-6ef0-4bf2-a312-05e3c95e0feb"> </p> <p><code>Import</code>, then <code>Yes</code> on the popups that follow.</p>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/19cc11ee-647e-401a-aafd-cde610918e6b"> </p><p>Enable the commands in streamer.bot&#39;s <code>Commands</code> tab. They arrive switched off, so nothing answers chat until you do. <code>!SetFreeBlackjack</code> and <code>!EndFreeBlackjack</code> (moderators) switch Free Game from chat; enable them if you want that.</p>
+<h1>Setup</h1>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/8b7c43b3-d9de-4518-94a5-e9d38c8e219d"> </p><p>Right-click <code>Test</code> in the trigger section and choose <code>Test Trigger</code> to open the settings window.</p>
+<p>The first time, a small dialog asks whether to download <code>UIFramework.dll</code> — the settings window itself, shared by
+all of these chat games and kept at
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot">aaskjer/UIFramework-Streamer.bot</a>. <code>Yes</code> fetches it (about
+500 KB, checked against its published hash) into <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot and opens the
+window. <code>No</code> opens that folder instead, for when you would rather drop the file in by hand from the
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a>. When a newer window is released a dialog
+offers it: <code>No</code> skips that version, <code>Cancel</code> asks again at the next open. The dialog also says whether
+Streamer.bot has to be restarted for the new window.</p>
+<p align="center"><img loading="lazy" alt="The Table page of the settings window" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-table.png" width="460"></p><p>Work through the pages in the rail, save, and you are playing. The game reads its settings fresh on every command, so nothing needs restarting.</p>
+<p>Three pages are worth a look before the first hand: <strong>Table</strong> for the stakes and the dealer, <strong>Access</strong> for the points variable and who may play, and <strong>Messages</strong> if you want the game to sound like your channel. Every chat line there comes with a live preview, filled in the way chat will see it.</p>
+<p>The pencil at the bottom left opens the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game.</p>
+<p align="center"><img loading="lazy" alt="The Messages page with its chat preview" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-messages.png" width="460"></p><h1>OBS Overlay</h1>
+<p align="center"><img loading="lazy" alt="The Overlay page of the settings window" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-overlay.png" width="460"></p><p>Connect streamer.bot to OBS, set the connection number, scene and source name on the <strong>Overlay</strong> page, and press <code>Set up in OBS</code>. The game creates the scene and a 1300 × 1080 browser source pointing at the overlay file — move and resize it from there as you like.</p>
+<p>Adding the source by hand works too: a Browser Source with <strong>Local file</strong> ticked, pointing at <code>blackjack_overlay.html</code> in the overlay folder. A source that points at a <code>file:///</code> address works as well, OBS 33 included.</p>
+<p>To see it before anyone plays: <code>Try the demo</code> opens the overlay in your browser and plays sample hands, from a solo hand to a duel and a House table, in the look you saved. To place and size it the same way in OBS, untick <strong>Local file</strong> in the browser source and set its URL to the overlay&#39;s <code>file:///</code> address with <code>?demo=1</code> at the end (the demo&#39;s message in the window names the full address); take <code>?demo=1</code> off again afterwards. <code>Show a sample round</code> plays one made-up hand on the overlay that is live in OBS for about ten seconds; nobody&#39;s points move, and while a game is running the overlay is left to it.</p>
+<h2>Examples</h2>
+<h3>Duel challenge</h3>
+<p align="center"><img loading="lazy" alt="A duel challenge waiting for its answer" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/overlay-duel-challenge.png" width="320"></p>
+The challenged player has a deadline to accept or decline. Let it run out and the duel is off, with the stake returned.<h3>A duel in play</h3>
+<p align="center"><img loading="lazy" alt="A duel in play" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/overlay-duel.png" width="480"></p>
+Every solo command works here except insurance and surrender — those are dealer rules, and a duel has no dealer.<h3>A House table</h3>
+<p align="center">
+  <img loading="lazy" alt="A House lobby with two of five seats taken" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/overlay-house-lobby.png" width="380">
+  <img loading="lazy" alt="A House table with four seats" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/overlay-house.png" width="400">
+</p>
+The seats curve around the dealer. While the join window runs, the open ones show as dashed chips; once the cards are out, every hand plays against the one dealer hand.
+</div>
+      </section>
+      <section class="md" data-doc="faq" data-label="FAQ" data-file="FAQ.md">
+        <h2 class="doc-label">FAQ</h2>
+        <div class="doc-body" lang="en"><h1>❓ Blackjack Game — FAQ</h1>
+<hr>
+<h2>🛠️ Setup</h2>
+<p><strong>Q: Which actions do I import?</strong></p>
+<p>Three:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blackjack Game</strong></td>
+<td>The game. Every gameplay command points here</td>
+</tr>
+<tr>
+<td><strong>[BJG] - Settings</strong></td>
+<td>Opens the settings window; downloads <code>UIFramework.dll</code> on the first open</td>
+</tr>
+<tr>
+<td><strong>Blackjack Leaderboard</strong></td>
+<td>Handles <code>stats</code> and <code>allstats</code></td>
+</tr>
+</tbody></table>
+<p>Point <code>stats</code> and <code>allstats</code> at the Leaderboard action and everything else at the game action. The script matches on command ID, not on the word you type, so the trigger can be anything you like as long as the ID matches.</p>
+<hr>
+<p><strong>Q: Where does everything live?</strong></p>
+<p>Under your Streamer.bot base directory:</p>
+<pre><code>Chat Games/Blackjack Game/BJG-Settings.json                   ← settings and chat messages
+Chat Games/Blackjack Game/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+Chat Games/Blackjack Game/Overlay/blackjack_overlay.html      ← the OBS browser source
+Chat Games/Blackjack Game/Overlay/blackjack_state.json        ← the live state the overlay reads
+Chat Games/Logs/BJG-log-yyyy-MM-dd.txt                        ← one log file per day
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                     ← the settings window, downloaded on first open
+</code></pre>
+<p>The overlay folder is the one piece you can move; see the Overlay section below. Nothing here needs editing by hand — the settings window writes all of it.</p>
+<hr>
+<p><strong>Q: What is UIFramework.dll, and why does the window want to download something?</strong></p>
+<p>The settings window is no longer part of the import. It lives in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>, one window shared by all of these chat games, so a fix or a new feature there reaches every game at once. The <code>[BJG] - Settings</code> action only loads that DLL and hands it the game&#39;s settings table.</p>
+<p>The first open asks before fetching anything. <code>Yes</code> downloads the file from the UIFramework releases, checks it against the SHA-256 published next to it and puts it in <code>UIFramework\lib\&lt;version&gt;\</code> under your Streamer.bot folder. <code>No</code> opens that folder so you can place the file yourself. Later releases are offered in a dialog of their own: <code>Yes</code> takes one, <code>No</code> skips it, <code>Cancel</code> asks again at the next open, and the dialog says whether Streamer.bot has to be restarted for it. A <code>UIFramework\loader.json</code> under your Streamer.bot folder holding <code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game. The running DLL is never overwritten — a new one goes into its own version folder and is used from the next start.</p>
+<hr>
+<p><strong>Q: The settings window will not open.</strong></p>
+<p>Look in the Streamer.bot log for the error, and <a href="https://github.com/aaskjer/Blackjack-Game/issues">report it</a> if it looks like a defect.</p>
+<p>If the log says <code>UIFramework.dll was not found</code>, the download was declined or did not finish: open the window again and answer <code>Yes</code>, or put the DLL from the <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">UIFramework releases</a> into <code>UIFramework\lib\&lt;version&gt;\</code> by hand.</p>
+<p>A damaged <code>BJG-Settings.json</code> does not stop the window: it says so and opens with the defaults instead. Saving from there writes a fresh file — which also means anything that was still readable in the damaged one is overwritten, so move it aside first if you want to pick anything out of it.</p>
+<hr>
+<p><strong>Q: How do I put everything back to defaults?</strong></p>
+<p>The ↺ button at the bottom left of the settings window. It asks first, then rewrites <code>BJG-Settings.json</code> with the factory values and reopens. Your light or dark choice is kept.</p>
+<p>That covers settings and chat messages only. Player statistics live in user variables and are untouched — the Stats page has its own reset for those.</p>
+<p>Next to it, ⟳ resets only the page you are looking at, and writes nothing until you save.</p>
+<hr>
+<p><strong>Q: I saved, but the game still behaves the old way.</strong></p>
+<p>It should not. The game reads its configuration fresh on every command, so the next hand already has your changes. No restart.</p>
+<p>The one exception is a hand that is already on the table: it keeps the rules it was dealt under.</p>
+<hr>
+<p><strong>Q: Where is dark mode?</strong></p>
+<p>The ☀️ / 🌙 button at the bottom left. The window reopens in the other theme, since the whole tree is rebuilt in the new palette rather than recoloured in place. The choice is kept in <code>uiframework.layout.json</code> and shared with every other window built on UIFramework.</p>
+<hr>
+<p><strong>Q: Can I rearrange the window?</strong></p>
+<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed, reordered, given another icon or hidden the same way. The bar on top picks the accent colour and the language of the shared labels, and <em>Reset layout</em> puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>BJG-Settings.json</code>, so an update of the game never undoes it. A hidden field keeps its value.</p>
+<hr>
+<p><strong>Q: Any keyboard shortcuts?</strong></p>
+<p>Ctrl+S saves. Ctrl+1 to Ctrl+9 jump to the first nine pages in the rail&#39;s order.</p>
+<hr>
+<h2>🎮 Playing</h2>
+<p><strong>Q: What are the commands?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!blackjack &lt;bet&gt;</code></td>
+<td>Deals a hand</td>
+</tr>
+<tr>
+<td><code>hit</code></td>
+<td>Draw another card</td>
+</tr>
+<tr>
+<td><code>stand</code></td>
+<td>Stop and keep your total</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>Double the bet, take exactly one card, then stand</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>Split a starting pair into two hands</td>
+</tr>
+<tr>
+<td><code>insurance</code></td>
+<td>Cover half your bet against a dealer blackjack</td>
+</tr>
+<tr>
+<td><code>surrender</code></td>
+<td>Fold and keep half the bet</td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td>Cancel and take the stake back - before your first move</td>
+</tr>
+<tr>
+<td><code>repeat</code></td>
+<td>Post your last game message again</td>
+</tr>
+<tr>
+<td><code>!bjduel @user &lt;bet&gt;</code></td>
+<td>Challenge another chatter</td>
+</tr>
+<tr>
+<td><code>accept</code> / <code>decline</code></td>
+<td>Answer whichever prompt is waiting on you</td>
+</tr>
+<tr>
+<td><code>!house [rules] [bet]</code></td>
+<td>Open a table</td>
+</tr>
+<tr>
+<td><code>join &lt;bet&gt;</code> / <code>deal</code></td>
+<td>Take a seat, or deal the table early</td>
+</tr>
+<tr>
+<td><code>stats</code> / <code>allstats</code></td>
+<td>Your own record, or the leaderboard</td>
+</tr>
+</tbody></table>
+<p>Those are the defaults — your streamer may have bound them to other words.</p>
+<hr>
+<p><strong>Q: What bet shortcuts are there?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Bets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>all</code> / <code>allin</code></td>
+<td>The whole balance</td>
+</tr>
+<tr>
+<td><code>half</code></td>
+<td>Half of it</td>
+</tr>
+<tr>
+<td><code>quarter</code> / <code>25%</code></td>
+<td>A quarter</td>
+</tr>
+<tr>
+<td><code>50%</code>, any percentage</td>
+<td>That much of the balance</td>
+</tr>
+<tr>
+<td><code>double</code> / <code>2x</code></td>
+<td>Twice the minimum bet</td>
+</tr>
+<tr>
+<td><code>random</code> / <code>rand</code></td>
+<td>Somewhere between a tenth of the balance and all of it</td>
+</tr>
+<tr>
+<td><code>max</code> / <code>maximum</code></td>
+<td>As much as the balance and the maximum bet allow</td>
+</tr>
+<tr>
+<td><code>1.5k</code> / <code>2m</code></td>
+<td>1,500 and 2,000,000</td>
+</tr>
+</tbody></table>
+<p><code>!blackjack</code> on its own — or with a word that is not one of these — uses the <strong>default bet</strong>.</p>
+<p>Each shortcut confirms itself in chat with the figure it worked out, already cut to fit the minimum and maximum, so the number chat sees is the number that gets played.</p>
+<hr>
+<p><strong>Q: Someone bet under the minimum, or over the maximum.</strong></p>
+<p>Nothing breaks. Below the minimum is raised to it, and the player still needs the balance to cover it. Above the maximum is cut down.</p>
+<p>Set a maximum of <code>0</code> for no ceiling at all. The same goes for the duel and seat maximums, and for hands per hour.</p>
+<hr>
+<p><strong>Q: Can one player have two hands running?</strong></p>
+<p>No. State is keyed per platform <em>and</em> per viewer, so one hand each — but any number of viewers can be mid-hand at once, and a Twitch hand and a YouTube hand never touch each other.</p>
+<hr>
+<p><strong>Q: Someone dealt in and walked off. Is their stake stuck?</strong></p>
+<p>No. <strong>Turn timeout</strong> on the Table page, 180 seconds by default and <code>0</code> for no limit, closes the hand out without anybody typing anything. The clock restarts on every action, so it only catches someone who really left.</p>
+<table>
+<thead>
+<tr>
+<th>What they had done</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nothing at all</td>
+<td>The hand is cancelled and the stake returned, exactly as <code>quit</code> would. Controlled by <strong>Refund a hand nobody played</strong>, on by default</td>
+</tr>
+<tr>
+<td>Anything at all</td>
+<td>The hand stands and the dealer plays it out. There is a real hand on the table by then</td>
+</tr>
+</tbody></table>
+<p>Every other deadline works the same way: an unanswered challenge, a raise, a sudden-death offer, the rule pick, the join window and a seat&#39;s turn all resolve themselves.</p>
+<hr>
+<p><strong>Q: What if Streamer.bot closes, or I edit the code, mid-hand?</strong></p>
+<p>Everything on the table is handed back. Hands live in the code&#39;s own memory and go with it when Streamer.bot tears it down, so the script settles up on the way out: unsettled solo hands, both sides of a live duel, the escrow behind an unanswered challenge and every occupied seat are credited back, and the overlay is cleared rather than left frozen on a hand nobody can finish.</p>
+<p>Nothing is said in chat about it — the connection may already be gone — but the Streamer.bot log records what went back to whom.</p>
+<hr>
+<p><strong>Q: Is it one deck per hand, or a real shoe?</strong></p>
+<p>A real shoe. One per platform, shared by every hand and duel running there, exactly as a table deals every seat from the same
+shoe. A card that has been played stays out of it until the shoe is reshuffled, so what is left genuinely shifts as the night
+goes on and anyone paying attention can tell.</p>
+<p>Two settings on the Table page run it:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Decks in the shoe</strong></td>
+<td>One to eight 52-card decks shuffled together</td>
+</tr>
+<tr>
+<td><strong>Reshuffle at</strong></td>
+<td>How little may be left before the played cards go back in and it is shuffled. Low means long runs and a count worth keeping; high means it is reshuffled so often that counting gets nobody anywhere</td>
+</tr>
+</tbody></table>
+<p>Changing either starts a fresh shoe on the next hand. A hand already in progress keeps the one it was dealt from, so its cards
+go back where they came from. House tables are the exception: a table&#39;s rule set picks its own deck count, and that shoe lives
+and dies with the table.</p>
+<hr>
+<p><strong>Q: What are the bonus hands?</strong></p>
+<p>Both settle the moment they happen, whatever the dealer is holding:</p>
+<ul>
+<li><strong>5-card Charlie</strong> — a fifth card without busting pays a 1.5x bonus.</li>
+<li><strong>Three sevens</strong> — a third seven without busting pays a 2x bonus.</li>
+</ul>
+<p>Neither waits for you to stand, so a sixth card cannot take one away again.</p>
+<hr>
+<p><strong>Q: Insurance or surrender says it is not available.</strong></p>
+<p>Both are <strong>off by default</strong>. Turn them on under <strong>🃏 Table → Optional rules</strong>. Beyond that:</p>
+<ul>
+<li><strong>Insurance</strong> is only offered against an Ace, and has to be taken before hitting, standing, doubling or splitting.</li>
+<li><strong>Surrender</strong> needs a fresh two-card hand, before any other move and before insurance.</li>
+<li>A <strong>duel</strong> has neither. They are dealer rules, and a duel has no dealer.</li>
+</ul>
+<hr>
+<p><strong>Q: How does the tie rule work?</strong></p>
+<p><strong>Break a tie with one card only</strong>, on the Table page:</p>
+<ul>
+<li><strong>On</strong> — the dealer draws exactly one card, and a tie that survives it goes to the dealer.</li>
+<li><strong>Off</strong> — the dealer keeps drawing until the tie breaks one way or the other.</li>
+</ul>
+<hr>
+<h2>⚔️ Duels</h2>
+<p><strong>Q: How does a duel run?</strong></p>
+<p><code>!bjduel @user &lt;bet&gt;</code> calls someone out. They type <code>accept</code> or <code>decline</code>. Both stakes are held from the moment of the challenge and returned on a decline, a timeout or a draw. Both hands are dealt face up from one shared shoe, the challenger acts first, then the opponent, then the showdown. No dealer and no house: the points move from one viewer to the other.</p>
+<p>The bet takes the same shortcuts as the table, and the order does not matter — <code>!bjduel 500 @user</code> works too.</p>
+<hr>
+<p><strong>Q: Chat has scrolled past the hands. Can players see them again?</strong></p>
+<p><code>repeat</code> works inside a duel. Either player, any time: it posts both hands — listed per hand if someone has split — the pot, and who everyone is waiting on. It is read-only and never touches the turn clock.</p>
+<p>Outside a duel the same command posts your last game message again.</p>
+<hr>
+<p><strong>Q: Why does splitting or doubling in a duel need the opponent&#39;s permission?</strong></p>
+<p>Because it lifts the stake for <em>both</em> of them, not just the one doing it. The opponent gets an accept or decline prompt, and declining refuses the raise only — it never ends the duel. A split that does not add a pot needs no agreement and happens at once.</p>
+<hr>
+<p><strong>Q: What is sudden death?</strong></p>
+<p>Off by default, in which case a tied duel simply returns both stakes. Switched on, a tie goes to double or nothing: both players have to accept, both stake again, and each draws one more card. A decline, a timeout or a shortfall returns everything. It repeats up to the round limit, then splits the pot.</p>
+<p>It is only offered on an unsplit duel with a single pot. Duels with splits always push on a tie.</p>
+<hr>
+<p><strong>Q: Someone walked off mid-duel.</strong></p>
+<p>Set a <strong>turn timeout</strong> on the Duel page and the abandoned player stands automatically, on time, with nobody typing anything. The same goes for an unanswered challenge (stakes returned), an unanswered raise (play continues unchanged) and an unanswered sudden-death offer (everything returned).</p>
+<p>The script runs a one-second clock while anything is live and stops it again once the last hand ends, so nothing ticks while the game is idle.</p>
+<hr>
+<p><strong>Q: Does the addiction cut apply to duel winnings?</strong></p>
+<p>Not by default. The points in a duel come from the other player rather than the house, so the cut would delete them from circulation instead of moving them. <strong>Cut an addicted player&#39;s duel winnings</strong> turns it on anyway.</p>
+<hr>
+<h2>🏠 House Mode</h2>
+<p><strong>Q: How does a table run?</strong></p>
+<p>A moderator opens one with <code>!house</code>. If more than one rule set is on offer they pick from a menu — or name it directly, as in <code>!house vegas</code>. The join window opens, viewers take seats with <code>join &lt;bet&gt;</code>, and the table deals when the last seat fills or the window runs out. Whoever opened it can skip the wait with <code>deal</code>.</p>
+<p>Then it plays like a real table: the dealer shows one card, each seat plays in turn, and once everyone is done the dealer plays a single hand that every seat is settled against.</p>
+<hr>
+<p><strong>Q: Why will my table not open?</strong></p>
+<p>Three reasons, in the order the game checks them:</p>
+<ul>
+<li><strong>House Mode is off</strong> on the House page.</li>
+<li><strong>Free Game is on.</strong> House Mode is played for real currency and refuses to open a table otherwise.</li>
+<li><strong>No rule set is ticked</strong>, so there is nothing to play under.</li>
+</ul>
+<hr>
+<p><strong>Q: What do the three rule sets change?</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Vegas Strip</th>
+<th>Atlantic City</th>
+<th>European</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shoe</td>
+<td>4 decks</td>
+<td>8 decks</td>
+<td>2 decks</td>
+</tr>
+<tr>
+<td>Dealer peeks for blackjack</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Double</td>
+<td>any two cards, after a split too</td>
+<td>any two cards, after a split too</td>
+<td>9, 10 or 11 only, never after a split</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>any two 10-value cards</td>
+<td>any two 10-value cards</td>
+<td>matching ranks only</td>
+</tr>
+<tr>
+<td>Hands from splitting</td>
+<td>up to 4</td>
+<td>up to 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Insurance</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Surrender</td>
+<td>no</td>
+<td>late surrender</td>
+<td>no</td>
+</tr>
+</tbody></table>
+<p>All three stand on soft 17, give split Aces one card each, and pay 3:2 on a blackjack. Click a name on the House page to read the full list.</p>
+<p>The European dealer not peeking is the one that bites: a dealer blackjack there takes everything staked at a seat, money added by doubling or splitting included. That is how the real rule works, and it is why the other two are kinder.</p>
+<hr>
+<p><strong>Q: Can a seat leave once the cards are out?</strong></p>
+<p><code>quit</code> returns the stake while the seat has not acted. After that the hand has to be played out, and the seat&#39;s turn is simply passed over.</p>
+<hr>
+<p><strong>Q: Are House hands in my <code>!stats</code>?</strong></p>
+<p>Yes, twice over. They count towards the hands, wins and net at the front of the line, and they get their own breakdown — <code>house 3W/1L at 4 tables</code> — so a regular at the table can see how much of the record came from there.</p>
+<hr>
+<p><strong>Q: Who can open a table?</strong></p>
+<p>Whoever the Streamer.bot command lets. <code>!house</code> comes with the import for moderators only, <code>deal</code> for everyone; the script does not check for itself, so change the permission on either command in Streamer.bot&#39;s <code>Commands</code> tab if you want it otherwise.</p>
+<hr>
+<h2>💰 Points and currency</h2>
+<p><strong>Q: Which points system does it use?</strong></p>
+<p>It looks for one, in this order:</p>
+<ol>
+<li><strong>StreamUP Currency Core</strong> — reads the <code>currency_ProductSettings</code> global.</li>
+<li><strong>tawmae LOYALTY POINTS</strong> — reads the <code>tawmae_Settings_LOYALTY POINTS</code> global.</li>
+<li><strong>Whatever you named</strong> — the points variable and points name on the Access page.</li>
+</ol>
+<p>Either of the first two overwrites the name on the Access page automatically. For anything else, name its variable there yourself.</p>
+<hr>
+<p><strong>Q: How do people play for nothing?</strong></p>
+<p><strong>Free Game</strong> on the Table page. Nothing is staked and nothing is won, and every line about points switches to its Free Game wording so nothing mentions money that was never on the table — the duel challenge, accept, decline, expiry and sudden-death lines included.</p>
+<p>House Mode stays shut while it is on.</p>
+<p><strong>Q: Can a moderator switch Free Game from chat?</strong></p>
+<p>Yes: <code>!SetFreeBlackjack</code> turns it on and <code>!EndFreeBlackjack</code> turns it off. The two commands come with the import, disabled and for Moderators; enable them in Streamer.bot&#39;s Commands tab. The switch is written into the settings file, so the window&#39;s pill shows it, chat gets the <strong>Started</strong> or <strong>Ended</strong> line, and your own actions can listen to <code>BJG: Free Game Start</code> and <code>BJG: Free Game End</code>. An action of your own can do the same with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code> of the game action.</p>
+<p><strong>Q: Can one of my own actions open a House Mode table?</strong></p>
+<p>Yes, from v17.5.0: add an <strong>Execute C# Method</strong> sub-action to any action, pick the <code>Blackjack Game</code> action&#39;s code and the method <code>StartHouseTable</code>. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then opens a table everybody can sit down at, with no cooldown. Only House Mode is started this way; solo hands and duels stay with their commands. Two optional arguments, set before it: <code>blackjackPlatform</code> (<code>twitch</code>, <code>youtube</code> or <code>kick</code>; without it the chat the event came from, or Twitch) and <code>blackjackRules</code> (a rule set by name or number, or <code>random</code>; without it the first one on offer). The rule menu is never asked, since nobody may be there to answer it. The table is opened in the name of the viewer the event carries, or the broadcaster. Afterwards <code>blackjackTableOpened</code> says whether a table opened and <code>blackjackRulesName</code> which rules it plays. With a table already open, House Mode off, Free Game on or no rule set on offer, nothing opens, nothing is said in chat and the method returns false, which stops the rest of your action.</p>
+<hr>
+<p><strong>Q: What does the blackjack payout change?</strong></p>
+<p>The bonus on a natural blackjack — 21 on the first two cards — paid on top of the returned stake:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>3:2</strong></td>
+<td>Casino standard, the default</td>
+</tr>
+<tr>
+<td><strong>6:5</strong></td>
+<td>House edge</td>
+</tr>
+<tr>
+<td><strong>2:1</strong></td>
+<td>Generous</td>
+</tr>
+<tr>
+<td><strong>1:1</strong></td>
+<td>No bonus</td>
+</tr>
+</tbody></table>
+<p>An ordinary win always pays 1:1, so double the stake comes back.</p>
+<hr>
+<h2>👥 Who can play</h2>
+<p><strong>Q: What is the Addicted list?</strong></p>
+<p>Viewers on it play on, with two strings attached:</p>
+<ul>
+<li><strong>Their winnings are cut</strong> by the payout cut on the Access page. Capped at 99%, so a win can never turn into a loss.</li>
+<li><strong>Their cooldown is doubled</strong> — if a user cooldown is set, they always wait twice as long.</li>
+</ul>
+<p>Add names under <strong>Addicted viewers</strong>, or whole Streamer.bot groups under <strong>Addicted groups</strong>. Either one is enough to flag someone.</p>
+<hr>
+<p><strong>Q: How do I keep someone out entirely?</strong></p>
+<p><strong>Access → Kept out.</strong> Two lists, and being in either is enough:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blocked viewers</strong></td>
+<td>Names, without regard to case. A leading <code>@</code> is ignored, so pasting <code>@someuser</code> works</td>
+</tr>
+<tr>
+<td><strong>Blocked groups</strong></td>
+<td>Streamer.bot user groups, matched exactly</td>
+</tr>
+</tbody></table>
+<p>Unlike the Addicted list, a blocked viewer cannot start a hand, cannot start a duel, cannot accept one and cannot take a seat. Their commands are dropped without a reply, so retrying cannot spam chat.</p>
+<hr>
+<h2>🛡️ Limits and cooldowns</h2>
+<p><strong>Q: What is the difference between the two cooldowns?</strong></p>
+<ul>
+<li><strong>Everyone</strong> — after any hand, nobody can start another until it expires.</li>
+<li><strong>Per player</strong> — applies only to the viewer who just played.</li>
+</ul>
+<p>There is a pair for each mode, six in all, and each mode counts separately: a duel never blocks someone from dealing in at the table. All six are handed to Streamer.bot&#39;s own cooldown system, and <code>0</code> turns one off.</p>
+<hr>
+<p><strong>Q: What does hands per hour do?</strong></p>
+<p>Caps how many hands one viewer may start within a rolling 60 minutes. <code>0</code> for no limit. Whether duels and seats count towards it is a switch on each of their pages.</p>
+<hr>
+<p><strong>Q: The cooldown replies come from the wrong account.</strong></p>
+<p>The Messages page has its own <strong>bot account</strong> and <strong>send as /me</strong> switches for cooldown replies, separate from the game&#39;s own messages. The leaderboard has a third pair, on the Stats page.</p>
+<hr>
+<h2>💬 Messages</h2>
+<p><strong>Q: Can I change what the game says?</strong></p>
+<p>All 171 lines, on the Messages page. Pick one from the list, edit it, and the preview underneath shows how it will read in chat — filled in with sample values, sent from the account and in the style your switches are set to.</p>
+<p>The chips under the editor are that message&#39;s placeholders; clicking one drops it in at the cursor. A placeholder the game does not fill for that particular line is not offered, so the preview cannot promise something chat will never see.</p>
+<hr>
+<p><strong>Q: What happens if I empty a message?</strong></p>
+<p>Nothing is sent for it. The preview says so.</p>
+<hr>
+<p><strong>Q: Why do a couple of messages have <code>{0}</code> instead of a name?</strong></p>
+<p>The two cooldown replies number their placeholders instead of naming them, and the order matters. Every <code>{</code> and <code>}</code> in them has to belong to a placeholder — a stray brace stops the message going out at all.</p>
+<hr>
+<h2>📺 OBS Overlay</h2>
+<p><strong>Q: How do I get it on stream?</strong></p>
+<p>Two ways:</p>
+<ol>
+<li><strong>Automatic</strong> — <strong>Overlay → Set it up in OBS</strong>. Give it your OBS connection number, a scene name and a source name, then press the button. It does nothing if a source of that name is already there.</li>
+<li><strong>By hand</strong> — add a Browser Source in OBS pointing at <code>blackjack_overlay.html</code> as a <strong>Local File</strong>.</li>
+</ol>
+<p>The background is transparent, so it layers over any scene.</p>
+<hr>
+<p><strong>Q: Can the overlay live somewhere else?</strong></p>
+<p>Yes. <strong>Overlay folder</strong> takes either form:</p>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Overlay</code></td>
+<td><code>Chat Games\Blackjack Game\Overlay\</code></td>
+</tr>
+<tr>
+<td><code>D:\Streaming\Overlays\Blackjack</code></td>
+<td>Exactly that, on any drive</td>
+</tr>
+</tbody></table>
+<p>The line under the field shows the full path it resolves to, and the ↗ button opens it. The folder is created if it is missing, and the overlay file is written there the next time the game runs. Repoint your browser source afterwards.</p>
+<hr>
+<p><strong>Q: The overlay is blank, or will not update.</strong></p>
+<p>Start with the OBS log (<strong>Help → Log Files → View Current Log</strong>). When the overlay cannot read the table state it says so there,
+once after ten seconds and then at most once a minute, in a line starting <code>[obs-browser: &#39;Blackjack Overlay&#39;] Error: Blackjack overlay: cannot read the table state</code> — together with the address it was loaded from, which usually shows the problem straight away.</p>
+<ul>
+<li>Check the path under <strong>Overlay folder</strong> against what the browser source points at. If you changed the folder, the old file is still sitting where it was.</li>
+<li>The overlay reads <code>blackjack_state.js</code> out of its own folder, so the files have to sit together. Change the setting rather than moving the HTML by hand.</li>
+<li>Run any Blackjack command once. The state file is written by the game, so a fresh install has nothing to show until the first hand.</li>
+<li>Refresh the browser source cache in OBS after the first install.</li>
+<li>Press <strong>Show a sample round</strong> on the Overlay page: it plays one made-up hand on the overlay for about ten seconds. If that shows, the source and the folder are fine and the overlay is only waiting for a hand.</li>
+</ul>
+<p><strong>Local file</strong> ticked is still the recommended way to add it, but the overlay no longer depends on it: it also works when the
+browser source points at the file through a <code>file:///</code> address, which used to leave it blank.</p>
+<hr>
+<p><strong>Q: The overlay stopped showing after updating OBS to 33.</strong></p>
+<p>OBS 33 tightened how a browser source may read files from disk. The local-file handler that serves a &quot;Local file&quot; source now
+turns away any request unless the page itself was opened through it, and the OBS team has said they may drop that handler
+altogether in a later version.</p>
+<p>The overlay used to fetch its state through exactly that handler. It now loads the state as a small script file instead, which
+works whichever way OBS opened the page, and falls back to the old file where it can still be read. Update the game action
+and the overlay rewrites itself on the next command; your previous file is kept beside it as a <code>.bak</code>.</p>
+<p>With the old overlay, OBS 33.0.0 still shows a source that has <strong>Local file</strong> ticked. A source that points at a <code>file:///</code>
+address stays blank, and the OBS log repeats <code>blocked by CORS policy</code> for <code>blackjack_state.json</code>. Tick <strong>Local file</strong>, or update.</p>
+<hr>
+<p><strong>Q: What size should the browser source be?</strong></p>
+<p><strong>1300 × 1080</strong>, which is what <strong>Set it up in OBS</strong> creates. The overlay sizes everything in proportion to the source, so a
+different width or height changes the proportions as well; the overlay and text scale on the Overlay page adjust the size
+without touching the source.</p>
+<hr>
+<p><strong>Q: Can I hide it during Free Game?</strong></p>
+<p><strong>Hide during Free Game</strong>, on the Overlay page. There are switches for the totals, stakes, outcome badges, insurance line and animations too, plus scale, font scale, card colours, backdrop colour and opacity, and the dealer&#39;s name.</p>
+<hr>
+<p><strong>Q: A new version shipped. Do I lose my overlay changes?</strong></p>
+<p>The overlay file itself is version-stamped and rewritten when a newer one ships, with your previous file kept alongside as a <code>.bak</code>. Your <em>settings</em> live in <code>BJG-Settings.json</code> and an overlay update never touches them.</p>
+<hr>
+<h2>🏆 Statistics and leaderboard</h2>
+<p><strong>Q: Where are the statistics kept?</strong></p>
+<p>In 50 persisted Streamer.bot <strong>user variables</strong>, all named <code>bjg_*</code>. There is no stats file. Any other Streamer.bot action can read a player&#39;s record straight out of them — <code>bjg_duelsWon</code>, <code>bjg_netProfit</code>, <code>bjg_longestWinStreak</code> — without going through this game.</p>
+<hr>
+<p><strong>Q: How is <code>!allstats</code> ranked?</strong></p>
+<p>On <strong>combined lifetime net</strong>: table profit (<code>bjg_netProfit</code>) plus duel winnings (<code>bjg_duelNet</code>), so someone who only ever duels is on the board too. One to ten places, with optional 🥇🥈🥉 for the top three.</p>
+<hr>
+<p><strong>Q: How do I keep myself and my bot off the board?</strong></p>
+<p><strong>Stats → Who shows up</strong>: <strong>hide the broadcaster</strong> and <strong>hide the bot account</strong>. Both are matched by user id on the platform the command came from, so a rename cannot put them back on. Their statistics are still tracked — only the listing leaves them out.</p>
+<hr>
+<p><strong>Q: How do I start a new season?</strong></p>
+<p>Set <strong>a reset clears</strong> first:</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>What goes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>The leaderboard totals only</strong></td>
+<td>Bets, winnings, net, duel points, biggest win and loss. Hands played, blackjacks, busts, streaks and the duel and House records stay</td>
+</tr>
+<tr>
+<td><strong>Every stat there is</strong></td>
+<td>Every <code>bjg_*</code> variable for every viewer, with nothing to recover</td>
+</tr>
+</tbody></table>
+<p>Then either press <strong>reset the leaderboard now</strong>, which spells out exactly what it is about to clear, or set <strong>automatically</strong> to weekly or monthly.</p>
+<hr>
+<p><strong>Q: Does turning on automatic resets wipe everything straight away?</strong></p>
+<p>No. The current period is noted first and the reset waits for the next boundary. Streamer.bot gives the script no scheduler, so the rollover is noticed the first time a Blackjack or stats command runs after it — not on the stroke of midnight.</p>
+<hr>
+<h2>🌐 Platforms</h2>
+<p><strong>Q: Which ones work?</strong></p>
+<p>Twitch, YouTube and Kick. There is nothing to switch on here: the game answers wherever its commands are set to fire, and works out
+which platform that was on its own, so points and statistics land on the right account.</p>
+<p>Which platforms a command fires on is Streamer.bot&#39;s own setting, on the trigger. Leave Kick off there and no Kick viewer can
+deal in — the game never needs to know about it.</p>
+<hr>
+<p><strong>Q: Can it run on several at once?</strong></p>
+<p>Yes. Hands, points, statistics and leaderboards are all tracked per platform, so a Twitch hand and a Kick hand can be live together without touching each other.</p>
+<hr>
+<p><strong>Q: <code>/me</code> is not working on YouTube or Kick.</strong></p>
+<p>Neither has it. <strong>Send as /me</strong> is Twitch only; everywhere else the message goes out as plain chat regardless.</p>
+<hr>
+<h2>📜 Logging</h2>
+<p><strong>Q: What goes in the log?</strong></p>
+<p>Every settled hand — win, loss, blackjack, bust, surrender, insurance, quit, timeout, and the duel and House results — with the time, viewer, platform, trigger, stake, result and the balance before and after. One file per day: <code>Chat Games/Logs/BJG-log-yyyy-MM-dd.txt</code>.</p>
+<p>Turn it off with <strong>write a log file per day</strong>, on the Log page.</p>
+<hr>
+<p><strong>Q: Can I read it without leaving Streamer.bot?</strong></p>
+<p>The <strong>📜 Log</strong> page shows it in a sortable table, with a search box and filters for the result, the mode, the platform and the day. Picking a row shows the whole line it came from, and ↗ opens the folder.</p>
+<hr>
+<h1>Is this AI slop?</h1>
+<p>Partly, and it is easier to say so than to pretend otherwise. The script was written with help from AI and with input from the Streamer.bot community, and I am not a developer by trade.</p>
+<p>What I can say is that I put real time into it. The goal was a chat game that holds up under a live chat rather than a demo that falls over, and I enjoyed building it — I used it to learn, and put the AI to something I actually wanted to exist.</p>
+<p>If the use of AI puts you off the project, I understand that completely, and I would rather be straight about it than hide it.</p>
+<hr>
+<p>AI writes bugs, and so do I. I test and fix what I find, but things get through. If you hit one, or you have something to say about it, I would rather hear it: <a href="https://github.com/aaskjer/Blackjack-Game/issues">report anything that looks wrong</a>.</p>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><h1>Changelog</h1>
+<p>Everything worth knowing about, newest first.</p>
+<h2>[17.5.5] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>BJG-Settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v17.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
+<h2>[17.5.4] - 2026-11-15</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The settings window in French and Brazilian Portuguese.</strong> Its language picker offers English, German, Spanish,
+French and Brazilian Portuguese. The window&#39;s own texts and the settings every chat game shares come in all five,
+the game&#39;s own settings in English and German.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 0.3.2, the host block UIFramework 2.0.0&#39;s. The window offers UIFramework 2.0.0 on its next
+open. Nothing in your settings changes.</li>
+</ul>
+<h3>Fixed</h3>
+<p>Points that were lost or made up:</p>
+<ul>
+<li><strong><code>quit</code> and the timeout after a split hand back only what is still open.</strong> Both used to return every hand&#39;s
+stake, the ones already settled included: a busted first hand came back in full, a won one was paid twice.</li>
+<li><strong>The payout cut takes from the winnings only.</strong> It took its share of the whole return, stake included, so at
+50% a win only gave the stake back and above that a win was a loss. The House table did the same; duels were
+right.</li>
+<li><strong>Switching Free Game mid-hand no longer moves points.</strong> A hand, a duel and a challenge keep the mode they started
+in: a duel played for points pays out after <code>!SetFreeBlackjack</code>, a challenge&#39;s stake comes back after it, and a
+free hand quit after <code>!EndFreeBlackjack</code> returns nothing it never took. Closing Streamer.bot hands back what was
+taken the same way.</li>
+<li><strong>Closing Streamer.bot while a House table takes seats returns the seats&#39; bets.</strong> They used to be lost.</li>
+<li><strong><code>!SetFreeBlackjack</code> leaves a settings file it cannot read alone.</strong> It used to write the switch alone over it,
+resetting every other setting and pushing the last good save out of the <code>.bak</code>. It now says so in the log, and
+saving once in the window repairs the file.</li>
+<li><strong>A payout landing while <code>!blackjack</code> deals is kept.</strong> The balance is read again just before the stake is taken.</li>
+<li><strong><code>quit</code> is for everyone.</strong> The import gave the command to moderators only.</li>
+<li><strong>Duel raises check the raiser too.</strong> Points spent elsewhere after asking to double or split could be staked
+without being there; the same goes for sudden death.</li>
+<li><strong>A hand that cannot be dealt returns its stake.</strong></li>
+</ul>
+<p>The rules:</p>
+<ul>
+<li><strong>Without a peek the dealer&#39;s blackjack counts.</strong> A natural against an Ace or a ten waits for the dealer&#39;s second
+card and pushes on a dealer blackjack; a 21 from more cards loses to one instead of going to a tie-break. In House
+Mode the European table does the same.</li>
+<li><strong>Insurance is always settled.</strong> Without a peek a hand that ended in a bust or a 5-card Charlie kept the insurance
+stake without a word; it is now paid or lost on the dealer&#39;s second card. Once the dealer has peeked it is no longer
+offered.</li>
+<li><strong>Split hands that tie are settled last.</strong> A tie-break&#39;s extra dealer cards changed what the other hands were
+compared with.</li>
+<li><strong>A split A+10 in a duel is 21, not blackjack.</strong></li>
+<li><strong>Surrender keeps the odd point for the house</strong>: a bet of 1 no longer surrenders for free.</li>
+<li><code>1,5k</code> is 1,500 and <code>0,5k</code> is 500 (the comma read as a thousands separator: 15,000). <code>1,500</code> stays 1,500.</li>
+<li>Free Game lets a viewer without points play, <code>!blackjack all</code> included.</li>
+<li><strong>Accepting a duel checks the House table and your own challenge</strong>, and a challenged player cannot take a seat
+meanwhile. A second duel used to overwrite the first, which then could not be played. Accepting your own challenge
+is refused too.</li>
+<li>The games-per-hour limit follows <em>Duels count toward Games per hour</em> for both players.</li>
+</ul>
+<p>Stats and triggers:</p>
+<ul>
+<li><strong>A push counts its stake as returned.</strong> <code>netProfit</code> dropped by the stake on every push.</li>
+<li><strong>A split round counts once</strong> in <code>gamesPlayed</code>, and <code>!stats</code> gives the win rate over hands: it could pass 100%.</li>
+<li><strong>Free Game records no amounts</strong>, losses included; a free duel moves no duel points.</li>
+<li><strong>A House surrender counts as a lost hand</strong>, and House insurance and quit fire <em>BJG: Hand Settled</em> and <em>BJG: House
+Hand Settled</em> like everything else.</li>
+<li><code>bjg_userName</code> is no longer overwritten with the name of whoever settled the table.</li>
+<li><strong>The weekly reset follows ISO weeks</strong>: around New Year it fired up to three times in eight days.</li>
+</ul>
+<p>The rest:</p>
+<ul>
+<li><strong>The cooldown replies cannot break</strong>: a <code>{user}</code> or a brace in them made them fail silently. <code>{user}</code> now works
+there too.</li>
+<li><strong>The overlay clears a finished hand.</strong> The next hand&#39;s cards deal in again, a refreshed source no longer replays
+an old result, and a House table picking its rules waits behind a running hand instead of an empty table.</li>
+<li><strong>The demo explains how to place it in OBS</strong>: untick Local file and use the overlay&#39;s <code>file:///</code> address with
+<code>?demo=1</code>; <code>&amp;demo=1</code> did nothing.</li>
+<li><em>Create the browser source in OBS</em> and <em>Reset the leaderboard now</em> use the values in the window, saved or not, and
+the OBS setup writes the overlay into the folder it points the source at.</li>
+<li>The shoe keeps its size after a rare emergency reshuffle; settings that could not be read are logged; the shared
+tables are read under the lock.</li>
+<li>The <em>Resplit</em> help no longer says split Aces can be split again.</li>
+</ul>
+<p>The settings window:</p>
+<ul>
+<li><strong>The cooldown replies&#39; <em>Bot account</em> and <em>Send as /me</em> have their switches</strong>, on the Messages page. The window
+showed none for them.</li>
+<li><strong>A hand dealt while you save reads the saved settings.</strong> For the moment the window swapped the new file in, the
+game read the defaults.</li>
+<li><em>Fire with sample values</em> on the Help page no longer freezes the window while the game answers something else.</li>
+<li>The Log page&#39;s folder button opens <code>Chat Games\Logs</code> beside Streamer.bot, and lines written in the same second
+show newest first.</li>
+<li><strong>A UIFramework installed for a newer game no longer locks this window.</strong> The update notice at Streamer.bot&#39;s
+start loads only a UIFramework this settings action fits and passes over a damaged one, and the settings action
+leaves a running one alone that needs a newer settings action. A download that breaks off midway is tried again
+too.</li>
+</ul>
+<h2>[17.5.3] - 2026-11-12</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>aaskjer on Twitch</strong> is back among the links of the About page.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The update question says when Streamer.bot needs a restart.</strong> A newer UIFramework can be used at once only
+while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
+of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
+as before until then.</li>
+<li><strong>Closing the update question means &quot;not now&quot;.</strong> <em>Yes</em> takes the new UIFramework, <em>No</em> skips that version, and
+<em>Cancel</em>, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.</li>
+<li><strong>A skipped version is skipped in every game.</strong> It is kept once, in <code>UIFramework\loader.json</code> beside
+Streamer.bot, and so is <code>&quot;autoUpdate&quot;: false</code>. What a game&#39;s <code>uiframework.layout.json</code> holds is still read.</li>
+<li>The settings action is 0.3.1, the host block UIFramework 1.9.0&#39;s. Nothing in your settings changes.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A download GitHub does not deliver is tried three times</strong> before the settings action gives up.</li>
+<li><strong>No answer from the game shows as no answer.</strong> A Try button said &quot;done&quot; and a table showed as empty when the
+game action did not answer.</li>
+<li><strong>A late answer is not taken for the next one.</strong> Every request to the game has a variable of its own.</li>
+</ul>
+<h2>[17.5.2] - 2026-11-12</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The settings action passes over a UIFramework it is too old for.</strong> Every game in a Streamer.bot shares the
+installed UIFramework.dll. Should a later one need a newer settings action than this game&#39;s, the action now
+leaves that file alone and opens the window with an older one that fits, with a line in the log; it used to
+load whatever was newest. (Settings action 0.2.1.)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The host block is UIFramework 1.8.4&#39;s: a setting that holds a number too large for 64 bits is read instead of
+failing.</li>
+</ul>
+<h2>[17.5.1] - 2026-11-11</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Four messages offer the placeholders the game fills.</strong> <em>Everyone</em> and <em>Per player</em> (the cooldown replies),
+<em>Not enough points</em> and <em>No stats yet</em> showed chips the game does not know ({user}, {remaining}, {amount}, ...)
+or none at all, and the chat preview left their real ones as raw braces. A chip clicked into a cooldown reply
+kept that reply from being sent. They now offer {0} and {1}, {points}, {available} and {required}, and {user},
+and the preview fills them. Saved texts stay as they are.</li>
+</ul>
+<h2>[17.5.0] - 2026-11-10</h2>
+<h3>Added</h3>
+<ul>
+<li><strong><code>StartHouseTable</code> for your own actions.</strong> An Execute C# Method sub-action on the game action opens a House
+Mode table from any action: a hotkey, a Stream Deck button, a raid. Optional arguments <code>blackjackPlatform</code> and
+<code>blackjackRules</code> (a rule set by name or number, or <code>random</code>); it sets <code>blackjackTableOpened</code> and
+<code>blackjackRulesName</code>. No cooldown applies and the rule menu is never asked; with a table already open, nothing
+opens and chat hears nothing.</li>
+<li><strong>Triggers and methods on the Help page.</strong> The page now ends with every custom trigger and its arguments, and
+the methods for your own actions. <em>Fire with sample values</em> under a trigger fires it once, so an action of
+yours that listens to it can be tried without playing. Needs UIFramework 1.6.0, which the settings fetch by
+themselves.</li>
+</ul>
+<h2>[17.4.0] - 2026-11-08</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Tells you about updates.</strong> Once per Streamer.bot start, about 20 seconds in, one notice names new releases of
+this game, of the other UIFramework games and of UIFramework: in every chat whose broadcaster account is
+connected (Twitch, YouTube, Kick), or as a Windows notification while none is. The links are in Streamer.bot&#39;s
+log. <em>Tell me about updates</em> on the About page turns it off for this game. The game action is precompiled on
+application start, so the notice starts with Streamer.bot.</li>
+<li>The host block is UIFramework 1.4.0&#39;s; the settings window offers the newest UIFramework on its next open.</li>
+</ul>
+<h2>[17.3.0] — Unreleased</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>A tour of the settings window.</strong> The first time the window opens, a short tour rings one part after the other
+(the pages, saving, the customise mode) and says what it does; the <strong>?</strong> at the top right shows it again.</li>
+<li><strong>UIFramework 1.0.0.</strong> Problems the window finds sit behind a red <strong>i</strong> in its header instead of on the About or
+Log page, and <em>How to play</em>, <em>Log</em> and <em>About</em> sit together at the foot of the page list. The settings action
+offers the new framework on its next open.</li>
+</ul>
+<h3>📺 Try the overlay without playing</h3>
+<ul>
+<li><strong>Try the demo</strong> on the Overlay page opens the overlay in your browser and plays made-up hands by itself, without
+Streamer.bot: a solo hand, a blackjack, a duel challenge with its countdown, a duel and a House table, in the look
+your saved settings give it. In OBS, <code>&amp;demo=1</code> at the end of the source&#39;s URL does the same, to place and size the
+source before anyone plays.</li>
+<li><strong>Show a sample round</strong> plays one made-up hand on the overlay for about ten seconds, the one in OBS included, then
+clears it again. Nobody&#39;s points move, and while a hand, duel or House table is running the overlay is left to it.</li>
+<li>The overlay is version 15 and replaces an older copy on the next command, keeping that one as a <code>.bak</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The settings action is UIFramework&#39;s stub 0.2.0.</strong> When the game action hangs, the settings window waits 30
+seconds for its answer, then carries on and can be closed; before, it waited for good. A game that has not
+described itself for a minute no longer locks the settings until Streamer.bot restarts: the next run opens the
+window.</li>
+<li>The host block is UIFramework&#39;s current one (1.0.0). It names every type in full, so it no longer depends on the
+action&#39;s <code>using</code> lines, and it can declare a tour of the window. Nothing changes in the window.</li>
+</ul>
+<h2>[17.2.0] — 2026-11-06</h2>
+<h3>🆓 Free Game from chat</h3>
+<ul>
+<li><strong><code>!SetFreeBlackjack</code> and <code>!EndFreeBlackjack</code>.</strong> Two new commands in the import (moderators, disabled until you
+enable them) switch Free Game from chat. The switch is written into the settings file, so the window&#39;s pill shows
+it, and chat gets the new Started and Ended lines (Messages page, Free Game). An action of your own can do the same
+with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code> of the game action.</li>
+<li><strong>Two more custom triggers.</strong> <code>BJG: Free Game Start</code> and <code>BJG: Free Game End</code> fire when Free Game is switched,
+from chat or by those methods.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>The Stats page no longer names a <code>statsTable</code> field that no setting matches, which the window reported as a
+schema problem.</li>
+<li>The overlay&#39;s duel prompt names the commands chat types, <code>!accept</code> / <code>!decline</code>, instead of <code>accept</code> / <code>decline</code>.
+The overlay is version 14 and replaces an older copy on the next command, keeping that one as a <code>.bak</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The host block in <code>Blackjack Game</code> and <code>Blackjack Leaderboard</code> is UIFramework&#39;s current one (0.9.7). Nothing
+changes in the window; the block can now declare masked fields and read-only list columns.</li>
+</ul>
+<h2>[17.1.0] — 2026-11-06</h2>
+<h3>🔔 For your own actions</h3>
+<ul>
+<li><strong>Custom triggers.</strong> Every settled hand fires a trigger (Custom &gt; Chat Game &gt; Blackjack Game): <code>BJG: Hand Won</code>,
+<code>BJG: Hand Lost</code> or <code>BJG: Hand Push</code> for a hand at the table, <code>BJG: Blackjack</code> on top of Hand Won for a natural,
+<code>BJG: Duel Settled</code> once per duellist, <code>BJG: House Hand Settled</code> once per seat, and <code>BJG: Hand Settled</code> for every
+one of them, insurance, surrender, quit and timeout included. The trigger carries the hand as arguments:
+<code>handOutcome</code> (the log&#39;s result: WIN, BUST, DUEL PUSH, HOUSE BLACKJACK, …), <code>handUser</code>, <code>handPlatform</code>, <code>handMode</code>
+(table, duel or house), <code>handTrigger</code>, <code>handBet</code>, <code>handChange</code>, <code>handPreviousPoints</code>, <code>handNewPoints</code>,
+<code>handCurrency</code>. <code>GetLastHandResult</code>, run with an Execute C# Method sub-action on the game action, hands the same
+arguments to any other action.</li>
+</ul>
+<h3>🪟 Settings window</h3>
+<ul>
+<li><strong>German.</strong> With the window&#39;s language set to <code>de</code> (the pencil, then <em>Sprache</em>), every setting, section, page
+and message of the window reads in German. The help and about pages stay English.</li>
+<li><strong>The settings action is UIFramework&#39;s generic stub.</strong> <code>[BJG] - Settings</code> carries no layout and no code of its
+own any more: the game action declares its window (pages, the log, help and about, the cooldowns of <code>!blackjack</code>,
+<code>!duel</code> and <code>!house</code>) beside its settings table and answers the window itself. <em>Reset the leaderboard now</em> and
+<em>Set it up in OBS</em> now answer with what happened instead of &quot;queued&quot;. Needs UIFramework 0.9.2 or newer; the
+stub fetches it.</li>
+</ul>
+<h2>[17.0.0] — 2026-11-01</h2>
+<p>The settings window moved into <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>,
+a window shared by all of these chat games. The game plays exactly as before; what changed is how its settings are
+shown and stored.</p>
+<h3>🪟 Settings window</h3>
+<ul>
+<li><strong>One DLL, downloaded on first open.</strong> <code>[BJG] - Settings</code> is now a small stub. The first time you open the
+window it asks whether to download <code>UIFramework.dll</code> from GitHub (about 190 KB, checked against its published
+SHA-256) or to show the folder it belongs in, <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot. Nothing is
+fetched without that click.</li>
+<li><strong>New releases are offered, not forced.</strong> When a newer UIFramework is published, opening the window asks once:
+<em>Yes</em> downloads it (used right away, or from the next start of Streamer.bot if the old one is already loaded),
+<em>No</em> asks again next time, <em>Cancel</em> skips that version. <code>&quot;autoUpdate&quot;: false</code> in <code>uiframework.layout.json</code>
+turns the check off.</li>
+<li><strong>The window is built from the game&#39;s own settings table.</strong> The game declares every setting once and answers
+the window&#39;s <code>uiframework.describe</code> request with it, so the window and the game can never disagree about a key,
+a default or a range again.</li>
+<li><strong>Customise mode.</strong> The pencil at the bottom left lets you rename, reorder, hide and move pages and fields by
+drag and drop or from the context menu, pick the accent colour and the language of the convention labels. All of
+it lives in <code>uiframework.layout.json</code> next to <code>BJG-Settings.json</code> and survives every import of the game.</li>
+<li><strong>Help and About</strong> sit in their own group at the bottom of the rail.</li>
+</ul>
+<h3>⚙️ Settings file</h3>
+<ul>
+<li><code>BJG-Settings.json</code> keys are camelCase now (<code>useBot</code>, <code>minBet</code>, <code>addictedPayoutCut</code> as a percent). An existing
+file keeps working: the old names are read through aliases, and the first save writes the new ones.</li>
+<li>Light/dark and the rainbow mode live in <code>uiframework.layout.json</code> and are shared with every other window built on
+UIFramework. An existing <code>DarkMode</code> is taken over on the first open.</li>
+<li>Values typed out of range are pulled back into range when the game reads them, not only when the window saves.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>The window&#39;s own WPF code and update check (about 4,800 lines) left the import; the DLL carries them now.</li>
+</ul>
+<h2>[16.3.1] — 2026-10-31</h2>
+<h3>💬 Chat</h3>
+<ul>
+<li><strong>A solo win posts its final summary once.</strong> When the dealer bust, when the player&#39;s hand was
+higher, and when the player won a tie-break, chat got &quot;Final - {user}: … vs dealer …&quot; twice in a
+row: once on its own, then again in front of the win message and the balance. Only the second
+line is left, in points mode and in a free game alike. No message text or setting changes.</li>
+</ul>
+<h3>🪟 Closing the window</h3>
+<ul>
+<li><strong>The title bar&#39;s X asks before it discards.</strong> Closing the window with the X threw away every
+unsaved change without a word; only the Cancel button asked. Both now ask the same question,
+&quot;Discard N unsaved changes?&quot;, and No keeps the window open. Save &amp; Exit, Reset all and the theme
+switch close as before.</li>
+<li><strong>A recompile or shutdown closes an open window.</strong> Streamer.bot disposes the action&#39;s code when it
+recompiles or exits; the settings window used to stay up, still writing <code>BJG-Settings.json</code> from a
+build nothing else runs. It is now closed on the way out, without the question - nobody is there
+to answer it.</li>
+</ul>
+<h2>[16.3.0] — 2026-10-27</h2>
+<h3>🎨 A new colour picker</h3>
+<ul>
+<li>A click on the swatch next to an overlay colour, or on the 🎨 button beside it, opens the picker right
+under the field, instead of a separate window with a colour wheel: a field for saturation and
+brightness and a hue bar, both to click or drag, sliders for red, green and blue (the mouse wheel
+nudges them by one), and a row of ready colours. Every change goes straight into the hex box, and
+typing a hex code moves the picker along. Done or a click elsewhere closes it.</li>
+</ul>
+<h2>[16.2.1] — 2026-10-25</h2>
+<h3>💾 The settings file</h3>
+<p><code>BJG-Settings.json</code> was written straight over itself, and a read that failed put up a dialog from
+whatever thread happened to be running. Both are fixed; no setting changes, and the file is read as
+it stands.</p>
+<ul>
+<li><strong>Saving is atomic.</strong> The file is written beside the live one and swapped in, so a crash halfway
+through can no longer leave a truncated <code>BJG-Settings.json</code> behind — the game reads it on every
+hand. Every save also leaves <code>BJG-Settings.json.bak</code>, the file as it was before that save.</li>
+<li><strong>A damaged file is reported in the window</strong> and kept as <code>BJG-Settings.json.broken</code>. The window
+shows the settings from before the last save, or the defaults when there is no readable backup.
+Until now a read error raised an &quot;Error loading settings&quot; box from Streamer.bot&#39;s own thread —
+a modal dialog with no window behind it, holding the action until somebody found it — and then
+carried on with the defaults, which the next save wrote over the damaged file without a word.</li>
+<li><strong>A file that cannot be opened at all no longer opens the window.</strong> It said &quot;damaged&quot; and showed
+the defaults, so a save would overwrite a perfectly good file that was merely locked.</li>
+<li>A settings file the game script is holding open is waited out instead of failing on the first try.</li>
+</ul>
+<h3>⏱️ Cooldowns and the window</h3>
+<ul>
+<li>The cooldowns of <code>!blackjack</code>, <code>!duel</code> and <code>!house</code> were set from the settings window&#39;s own
+thread. All six are now handed to Streamer.bot&#39;s thread while the window is open, as one set, so
+they can never be applied as a mix of two saves.</li>
+<li><strong>Only one settings window opens.</strong> A second trigger while it was up opened another one with its
+own copy of the settings, and whichever was saved last won. It now brings the open window to the
+front.</li>
+<li>Switching pages redraws only the page in front, instead of every control in the window.</li>
+</ul>
+<h2>[16.2.0] — 2026-10-25</h2>
+<h3>📺 The overlay and OBS 33</h3>
+<p>OBS 33 tightened how a browser source may read files from disk. Its local-file handler — the one a
+&quot;Local file&quot; source runs through — now refuses any request unless the page itself was opened
+through it, and the OBS team has said they may remove that handler entirely later on. The overlay
+fetched its table state through exactly that route.</p>
+<ul>
+<li><strong>The state now arrives as a script.</strong> The game writes <code>blackjack_state.js</code> next to the JSON, and
+the overlay loads it with a script tag. That works however OBS opened the page — as a Local File,
+from a <code>file:///</code> address, or off a web server — where <code>fetch()</code> managed only some of those. The
+JSON is still written, and still read as a fallback wherever the script cannot be.</li>
+<li><strong>Both files are written whole.</strong> The game writes beside the file and swaps it in, so OBS never
+catches one half-written; if OBS happens to be holding the old copy open, it writes in place and
+the overlay simply reads again a moment later.</li>
+<li><strong>The overlay catches up the instant it is shown.</strong> OBS slows a hidden source&#39;s timers right
+down; the overlay now listens for OBS telling it the source became visible or went live and
+reads the state straight away.</li>
+<li><strong>When it cannot read the state, the OBS log says so</strong> — once after ten seconds, then at most once
+a minute, with the address the page was loaded from. It is the only kind of message OBS keeps
+from a browser source.</li>
+<li><strong>Set it up in OBS creates a 1300 × 1080 source</strong> instead of 700 × 500.</li>
+<li>The overlay is version 13 and replaces an older copy on the next command, keeping it as a <code>.bak</code>.</li>
+</ul>
+<h3>🃏 A shoe that carries on (new)</h3>
+<p><strong>Decks in the shoe</strong> and <strong>Reshuffle at</strong> have been settings for a long time, and until now neither
+did much: every hand built its own shoe, dealt three or four cards from it and threw it away. Eight
+decks played exactly like one, and the reshuffle threshold never came near being reached.</p>
+<p>Now there is one shoe per platform, shared by every hand and duel running there, the way a table
+deals every seat from the same shoe. A card that has been played goes to the discard pile and stays
+out until the shoe runs down to the threshold, at which point the played cards go back in and it is
+shuffled. What is left genuinely shifts as the night goes on, and anyone paying attention can tell.</p>
+<ul>
+<li>Cards sitting in a hand are in neither pile, so a reshuffle mid-round cannot deal the same card
+twice. A duel hands its cards back the same way a table hand does.</li>
+<li>Change the deck count or the threshold and the next hand starts a fresh shoe. A hand already in
+progress keeps the one it was dealt from, so its cards go back where they came from.</li>
+<li>A House table still has its own shoe: the rule set picks the deck count there, not the Table page.</li>
+<li>The old &quot;the deck couldn&#39;t deal a hand&quot; check is gone. It counted the cards left and refused a
+hand when the shoe was nearly out — which a shoe that reshuffles on demand never is. That message
+now covers the one case it can still describe, a deal that threw.</li>
+</ul>
+<h3>🎨 Settings window, rebuilt</h3>
+<p>Twenty-eight entries in six collapsible groups are now ten pages in a flat rail, the shape Classic
+Chat Gamble, the Slot Machine, Trivia and Hangman all use.</p>
+<ul>
+<li>The fifteen message pages are one <strong>Messages</strong> page: pick a line from a grouped list, edit it, and
+a <strong>live chat preview</strong> shows how it reads — filled in with sample values, from the account and in
+the style your switches are set to. Placeholder chips insert at the cursor, and a placeholder the
+game does not fill for that line is not offered.</li>
+<li>What used to be a General page now sits with the rules, the viewers or the messages it governs.</li>
+<li><strong>How to play</strong> reads the live controls rather than the saved file, so its rule summary matches
+what the window currently says.</li>
+<li>The <strong>Log</strong> page filters by result, mode, platform and day, and shows the raw line behind a row.</li>
+<li>Ctrl+S saves, Ctrl+1 to Ctrl+9 jump between pages, and the footer counts unsaved changes.</li>
+<li>⟳ resets a single page without writing anything.</li>
+</ul>
+<h3>🎨 Settings window and overlay</h3>
+<ul>
+<li><strong>The colour wheel takes a click.</strong> Pick a hue and a saturation straight off it, and drag to keep
+picking; the three sliders follow along instead of sitting on stale numbers.</li>
+<li><strong>The page icons were nearly invisible on the dark theme.</strong> The label beside each one was given a
+colour and the glyph was not, so it fell back to black.</li>
+<li><strong>The overlay groups its amounts</strong> the way chat does, with the separator from the settings window,
+rather than printing <code>1234567</code> next to chat&#39;s <code>1.234.567</code>.</li>
+<li><strong>A display name can no longer break the overlay&#39;s layout.</strong> Names and the currency name end up
+inside the page&#39;s own markup; a YouTube name may hold any character at all, and an unescaped
+angle bracket took the hand apart. The challenge prompt, which names both players while a duel
+waits for its answer, had the same gap.</li>
+<li><strong>The settings window&#39;s rail fits the window again.</strong> Ten entries were a little too tall for the
+default height, so the rail scrolled - with a scroll bar the dark theme does not colour.</li>
+</ul>
+<h3>🔧 Fixed</h3>
+<ul>
+<li><strong>The duel help named a command that does not fire.</strong> The command the import creates is
+<code>!bjduel</code>, but the reply to a challenge without a name and the Duel page both said <code>!duel</code>. A
+saved copy of that reply keeps its wording; reset it on the Messages page to get the new one.</li>
+<li><strong>Stakes no longer vanish when the code is torn down.</strong> Hands live in the script&#39;s own memory, so
+closing Streamer.bot or editing the code used to take every open stake with it. The game now
+settles up on the way out: unsettled solo hands, both sides of a live duel, the escrow behind an
+unanswered challenge and every occupied seat are credited back, the overlay is cleared instead of
+freezing on a hand nobody can finish, and the one-second clock stops rather than being left
+running alongside the new copy&#39;s.</li>
+<li><strong>A maximum bet can be lifted again.</strong> The ceilings showed <code>long.MaxValue</code> as <code>9999999</code>, and
+saving wrote that number back — so &quot;no ceiling&quot; was gone for good after the first save. The three
+maximums and hands per hour now read <code>0</code> as no limit, the way they always should have.</li>
+<li><strong>Three default messages said <code>@@username</code>.</strong> The settings window and the game disagreed on
+whether the text or the code supplies the <code>@</code>. On a fresh install, before anything had been saved,
+the cooldown reply, the failed-refund notice and the no-stats reply all doubled it up.</li>
+<li><strong>House statistics survived a full wipe.</strong> The variable list exists in three places, and two
+copies were missing House Mode&#39;s six, so &quot;every stat there is&quot; quietly left them standing.</li>
+<li><strong><code>!stats</code> ignored House Mode.</strong> A viewer who had only ever taken a seat was told they had never
+played, and none of the House figures were reported.</li>
+<li><strong>Bet shortcuts announced the wrong figure.</strong> <code>all</code> posted the whole balance before the maximum
+bet cut it down, so chat was told a number the hand was never played for.</li>
+<li><strong>Kick fell back to Twitch.</strong> Where Streamer.bot does not supply the command source, the platform
+is worked out from the event — and <code>KickChatMessage</code> was not among the ones it knew, so a Kick
+viewer&#39;s points and statistics were booked against Twitch. The stats action&#39;s version of that
+fallback could never match anything at all.</li>
+<li><strong>A 5-card Charlie could be lost again.</strong> It was only checked when the player stood, so a sixth
+card took the bonus away. Both bonus hands now settle the moment they happen — including three
+sevens made by doubling, which was missed entirely.</li>
+<li><strong>Saving trimmed three messages.</strong> A space at either end of a message is deliberate, because the
+game glues several of them together; opening the window and saving ran two sentences into each other.</li>
+<li><strong>The command IDs in this file were wrong</strong>, so anyone building the duel commands from the setup
+steps below got three triggers that never fired.</li>
+<li><strong>The migration note named the wrong file.</strong> The importer reads <code>CBJG-PlayerStats.json</code>.</li>
+<li><strong>A 5-card Charlie no longer waits for the shoe.</strong> The deal checked for two cards left and then
+drew three or four of them.</li>
+<li><strong>Quitting a seat left the insurance stake behind.</strong> It goes back with the hand it was taken on.</li>
+<li><strong>A player with a challenge still waiting could also take a seat at a table.</strong></li>
+<li><strong>The addiction cut rounded two ways.</strong> A solo win and a House win could differ by a point on the
+same figure.</li>
+<li><strong>The tie-break line named a hand that was never split</strong> - a solo player was told about &quot;Hand 1&quot;.</li>
+<li><strong>The duel log always recorded a balance of 0 before the hand.</strong></li>
+<li><strong><code>{seats}</code> meant two different things.</strong> In the deal line it is the seats actually taken, which
+now has its own <code>{seated}</code>; <code>{seats}</code> still works there for anyone who had already edited the text.</li>
+</ul>
+<h3>💬 Changed</h3>
+<ul>
+<li>Every one of the 169 chat lines has been rewritten. Same meaning, same placeholders, shorter and
+less stilted — <code>(Value: 20)</code> is now <code>(20)</code>, and the handful of lines the game built in code rather
+than from a setting read the same way as the rest.</li>
+<li>The leaderboard and <code>!stats</code> lines were reworded to match.</li>
+<li>The update check compares version numbers instead of strings. Any tag that merely differed from
+this build used to announce itself as an update, an older one included.</li>
+</ul>
+<h3>🗑️ Removed</h3>
+<ul>
+<li><strong>The platform switches.</strong> Twitch, YouTube and Kick had a tick each, and a command arriving from
+an unticked one was answered with a refusal. Streamer.bot already decides which platforms a
+trigger fires on, so the switches only gave the same decision a second, quieter place to live —
+and a mismatch between the two looked like the game ignoring chat. The game now answers wherever
+its commands fire and works out which platform that was on its own, which is what the other chat
+games here do. <code>MsgPlatformDisabled</code> went with them, leaving 169 chat lines.</li>
+</ul>
+<hr>
+<h2>[16.1.1] — 2026-08-11</h2>
+<ul>
+<li>A redesigned settings window.</li>
+<li>Works with Streamer.bot 1.0.7.</li>
+</ul>
+<hr>
+<h2>[16.0.1] — 2026-08-06</h2>
+<ul>
+<li><strong>The overlay hands over instead of going dark.</strong> When a game ends, the next one still running
+takes the screen, in this order: a live House table, a live duel, a pending challenge, a live solo
+hand.</li>
+</ul>
+<hr>
+<h2>[16.0.0] — 2026-08-05</h2>
+<h3>🏠 House Mode (new)</h3>
+<p>One dealer against a row of seats, all playing the same shoe — the shape a real table has, which
+neither the solo game nor a duel does.</p>
+<p>A moderator opens a table with <code>!house</code>, picks the rule set from a menu or names it outright
+(<code>!house vegas 500</code>), and the join window opens. Viewers take seats with <code>join &lt;bet&gt;</code>, each with a
+stake of their own. The table deals when the last seat fills or the window runs out, or at once if
+whoever opened it says <code>deal</code>. Every seat plays in turn, and then the dealer plays one hand that all
+of them are settled against.</p>
+<p><strong>Three rule sets</strong>, each switchable, each a real casino&#39;s:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Vegas Strip</th>
+<th>Atlantic City</th>
+<th>European</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shoe</td>
+<td>4 decks</td>
+<td>8 decks</td>
+<td>2 decks</td>
+</tr>
+<tr>
+<td>Dealer peeks</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Double</td>
+<td>any two cards, after a split too</td>
+<td>any two cards, after a split too</td>
+<td>9, 10 or 11 only, never after a split</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>any two 10-value cards</td>
+<td>any two 10-value cards</td>
+<td>matching ranks only</td>
+</tr>
+<tr>
+<td>Hands from splitting</td>
+<td>up to 4</td>
+<td>up to 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Insurance</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Surrender</td>
+<td>no</td>
+<td>late surrender</td>
+<td>no</td>
+</tr>
+</tbody></table>
+<p>The European dealer not peeking is the one that changes how a hand feels: a dealer blackjack there
+takes everything staked at a seat, money added by doubling or splitting included.</p>
+<p><strong>Also in House Mode</strong></p>
+<ul>
+<li>Two to six seats, with their own minimum and maximum stake.</li>
+<li>Deadlines on the rule pick, the join window, the insurance window and each seat&#39;s turn, all
+resolving themselves.</li>
+<li>Its own cooldown pair, and its own switch for whether a seat counts towards hands per hour.</li>
+<li>Six statistics of its own.</li>
+<li>The overlay curves the seats around the dealer and shows the open ones as dashed chips while the
+join window runs.</li>
+<li>39 chat lines of its own.</li>
+<li>Played for real currency only: with Free Game on, the table refuses to open.</li>
+</ul>
+<h3>🎩 Dealer peeks for blackjack (new)</h3>
+<p>Optional, and off by default so nothing changes unless you want it to. With it on, the dealer takes
+a face-down card at the deal and checks it as soon as the upcard is an Ace or a ten. A dealer
+blackjack then ends the hand on the spot, so the player loses the original stake and nothing more —
+rather than finding out after they have put more on the table by doubling or splitting. Two
+blackjacks push.</p>
+<p>With it off, the dealer&#39;s second card is not drawn until the player has finished, which is how the
+game has always played.</p>
+<h3>📺 Overlay and chat</h3>
+<ul>
+<li><strong>Cards in chat</strong> picks what a hand looks like in chat: cards and numbers, cards only, or numbers
+only. It applies to solo hands, duels and House tables alike.</li>
+<li><strong>Result hold</strong> on the Overlay page sets how long a finished hand stays up (8 seconds by
+default, at least 1), replacing the fixed fade-out.</li>
+<li>Duel and House hands that stood under 21 get a <code>STAND</code> badge.</li>
+<li>Long names wrap and shrink to fit on the duel seats and the hand labels.</li>
+<li>The solo dealer sits in the middle of the screen.</li>
+<li><strong>Set it up in OBS</strong> writes the overlay file straight away rather than on the next command.</li>
+</ul>
+<h3>🗑️ Removed</h3>
+<ul>
+<li><strong>Moderators only can open a table</strong>, and its message. Who may use <code>!house</code> is set on the
+command in Streamer.bot.</li>
+<li>Moderators no longer skip the hands-per-hour limit.</li>
+</ul>
+<hr>
+<h2>[15.0.0] — 2026-08-04</h2>
+<p>The first release in a long time. Alongside the classic single-player game it
+brought three large features: <strong>player-vs-player duels</strong>, a <strong>full OBS browser-source overlay</strong>, and
+a <strong>persistent leaderboard</strong> kept in Streamer.bot user variables rather than a stats file.</p>
+<hr>
+<h3>⚔️ Duel Mode (new)</h3>
+<p>Chat can play <strong>each other</strong> instead of the dealer.</p>
+<p>One player challenges another for a stake, the other accepts or declines, and the winner takes the
+pot. No dealer and no house: the points move straight from one viewer to the other, so the economy
+stays where it was.</p>
+<p><strong>Commands</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!bjduel @user &lt;bet&gt;</code></td>
+<td>Challenges a chatter. Same bet shortcuts as <code>!blackjack</code> (<code>all</code>, <code>half</code>, <code>max</code>, <code>1.5k</code>, <code>50%</code>, …), and the order does not matter — <code>!bjduel 500 @user</code> works too</td>
+</tr>
+<tr>
+<td><code>accept</code></td>
+<td>Answers whichever prompt is waiting on you</td>
+</tr>
+<tr>
+<td><code>decline</code></td>
+<td>Refuses it</td>
+</tr>
+<tr>
+<td><code>hit</code> / <code>stand</code></td>
+<td>Plays your hand, as at the table</td>
+</tr>
+<tr>
+<td><code>double</code> / <code>split</code></td>
+<td>Asks for a raise, see below</td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td>Forfeits, and the opponent takes the whole pot</td>
+</tr>
+</tbody></table>
+<p><strong>How a duel plays</strong></p>
+<ul>
+<li>Both players get two cards face up from one shared shoe.</li>
+<li>The challenger acts first, then the opponent, then the showdown.</li>
+<li>A bust loses at once. A natural blackjack beats a made 21 and <strong>stands by itself</strong>, so a player
+holding one is never asked to act.</li>
+<li>Equal totals push, and both stakes go back.</li>
+<li>Stakes are held from the moment of the challenge, and returned on a decline, a timeout or a push.</li>
+</ul>
+<p><strong>Raises need the opponent&#39;s agreement</strong></p>
+<p>Splitting and doubling lift the stake for <em>both</em> players, so neither can do it alone. The opponent
+gets an accept or decline prompt, and declining refuses the raise only — it never ends the duel.</p>
+<ul>
+<li>Each split hand plays for its own equally funded side pot.</li>
+<li>A player with fewer hands defends every pot with the single one they have.</li>
+<li>A split that does not add a pot needs no agreement and happens at once.</li>
+</ul>
+<p><strong>Sudden death</strong> <em>(optional, off by default)</em></p>
+<p>Switched on, a tied duel goes to double or nothing instead of simply returning the stakes. Both
+players have to accept, both stake again, and each draws one more card. A decline, a timeout or a
+shortfall returns everything. It repeats up to the round limit you set.</p>
+<p><strong>Also included</strong></p>
+<ul>
+<li>Deadlines on accepting a challenge, taking a turn and answering a raise.</li>
+<li>Full Free Game support, so a duel can be pure bragging rights.</li>
+<li>Blocked groups, the Addicted list, cooldowns and hands per hour all apply.</li>
+<li>Insurance and surrender are dealer rules, so a duel has neither.</li>
+<li>51 chat lines of its own.</li>
+</ul>
+<hr>
+<h3>📺 OBS Overlay (new)</h3>
+<p>A self-contained browser source that draws the game live, installed into the overlay folder on its
+own — no copying files about.</p>
+<p><strong>Setting it up:</strong> add a Browser Source in OBS pointing at <code>blackjack_overlay.html</code>. The background
+is transparent, so it sits over any scene.</p>
+<p><strong>What it draws</strong></p>
+<ul>
+<li>Real card faces, suits and colours for the dealer and every hand.</li>
+<li>Deal-in animations, a highlight on the hand in play, totals, stakes, an insurance line and outcome
+badges — win, lose, push, bust, blackjack, 5-card Charlie, three sevens.</li>
+<li><strong>Duels:</strong> the two players either side of a VS badge with the live pot between them. Split hands
+stack per side pot, and each side gets its own result.</li>
+<li><strong>Prompt cards</strong> with a countdown ring for a pending challenge, a raise and a sudden-death offer.
+The card counts itself down and disappears, so the overlay never sits on a dead prompt.</li>
+<li>Fades out a few seconds after a hand ends.</li>
+</ul>
+<p><strong>On the Overlay page</strong></p>
+<p>Scale, font scale, the two card colours, backdrop colour and opacity, the dealer&#39;s name, and
+switches for the totals, stakes, outcome badges, insurance line and animations — or for hiding the
+overlay entirely during Free Game.</p>
+<p><strong>It updates itself</strong> — the file is version-stamped, and a newer one is written out automatically
+with your previous file kept alongside as a <code>.bak</code> rather than silently overwritten.</p>
+<hr>
+<h3>🏆 Leaderboard and statistics (new and reworked)</h3>
+<p><strong>Statistics moved out of the file.</strong> Every tracked value is a persisted Streamer.bot <strong>user
+variable</strong> named <code>bjg_*</code> — 50 of them, covering hands, wins, losses, blackjacks, busts, streaks,
+doubles, splits, surrenders, insurance, and a full separate set of duel and House records.</p>
+<p>Which means any other Streamer.bot action can read a player&#39;s record straight out of them —
+<code>bjg_duelsWon</code>, <code>bjg_netProfit</code> — without going through this game at all.</p>
+<p><strong>The stats commands moved into their own action</strong> (<code>Blackjack Game - Stats</code>), so the leaderboard can
+grow without touching the game.</p>
+<p><strong><code>!allstats</code></strong></p>
+<ul>
+<li>Ranked on <strong>combined lifetime net</strong> — table profit plus duel winnings — so someone who only ever
+duels is on the board too.</li>
+<li>🥇 🥈 🥉 for the top three, switchable, numbers below that.</li>
+<li>One to ten places.</li>
+<li>The <strong>broadcaster</strong> and the <strong>bot account</strong> can be hidden, matched by user id so a rename cannot
+put them back on.</li>
+<li>Its own bot and /me switches, separate from the game&#39;s messages.</li>
+</ul>
+<p><strong>Resets</strong></p>
+<ul>
+<li>A button in the settings window, with a dialog that spells out exactly what is about to go.</li>
+<li><strong>Weekly or monthly</strong> resets for running seasons.</li>
+<li>Two scopes: <em>the leaderboard totals only</em>, which keeps hands played, blackjacks, streaks and the
+duel records, or <em>every stat there is</em>.</li>
+<li>Turning automatic resets on never wipes anything there and then — the current period is noted
+first, and the reset waits for the next boundary.</li>
+</ul>
+<p><strong><code>!stats</code></strong> also reports your duel record, duel blackjacks, duel busts, forfeits and a combined net
+matching the leaderboard ranking.</p>
+<p><strong>Migration</strong> — an existing <code>CBJG-PlayerStats.json</code> is imported into user variables on the first
+run. The old file is left on disk as a backup and never read again. Nothing is lost.</p>
+<hr>
+<h3>🆓 Free Game</h3>
+<p>Free Game has its own lines rather than reusing the ones written for real currency. Wins, blackjack
+wins, losses, quitting, and the duel challenge, expiry and sudden-death lines all have Free Game
+versions, so nothing mentions points that were never on the table.</p>
+<hr>
+<h3>🔧 Changed</h3>
+<ul>
+<li><strong>Statistics storage</strong> moved from <code>BJG-PlayerStats.json</code> to persisted user variables.</li>
+<li><strong><code>stats</code> and <code>allstats</code> moved to their own action.</strong> Point both commands at
+<code>Blackjack Game - Stats</code>; the command IDs themselves did not change.</li>
+<li>Insurance and surrender are routed by command ID only. The older name-matching fallback is gone.</li>
+</ul>
+<h3>🗑️ Removed</h3>
+<ul>
+<li><strong>Maximum payout</strong> and <strong>show payout cap message</strong>, along with the capped-payout line. They
+predated the current payout model and no longer did anything useful.</li>
+</ul>
+<hr>
+<h3>Setting it up</h3>
+<ol>
+<li><p>Import the three actions: <strong>Blackjack Game</strong>, <strong>Blackjack Game - Settings</strong> and
+<strong>Blackjack Game - Stats</strong>.</p>
+</li>
+<li><p>Point <code>stats</code> and <code>allstats</code> at the Stats action, and everything else at the game action.</p>
+</li>
+<li><p>Create the three duel commands and point them at the game action:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Command ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!bjduel</code></td>
+<td><code>8ba7b2b7-f9f9-4b70-8cca-ee2aaebe4892</code></td>
+</tr>
+<tr>
+<td><code>accept</code></td>
+<td><code>4a669793-bd4b-422e-bed5-e9b0054cc7ea</code></td>
+</tr>
+<tr>
+<td><code>decline</code></td>
+<td><code>25d6d4e1-4790-4de4-97c2-33444b948348</code></td>
+</tr>
+</tbody></table>
+</li>
+<li><p>Open the settings window to set it up, then add the overlay to OBS as a Browser Source if you
+want it on stream.</p>
+</li>
+</ol>
+<p><strong>Platforms:</strong> Twitch, YouTube and Kick.</p>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

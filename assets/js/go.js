@@ -34,22 +34,24 @@
   function show(id) { document.getElementById(id).hidden = false; }
   function text(id, value) { document.getElementById(id).textContent = value; }
 
+  // the page's language: German on /de/go/ (see assets/js/i18n.js)
+  var t = window.I18N.t;
   var found = target(location.search);
   if (!found) {
-    text('launch-title', 'This link is not valid');
-    text('launch-lead', 'It does not name a game in a store this page knows.');
+    text('launch-title', t('This link is not valid'));
+    text('launch-lead', t('It does not name a game in a store this page knows.'));
     show('launch-home');
     return;
   }
 
   var title = document.getElementById('launch-title');
-  title.textContent = 'Opening ';
+  title.textContent = t('Opening') + ' ';
   var name = document.createElement('span');
   name.className = 'grad';
   name.textContent = found.name;
   title.appendChild(name);
-  text('launch-lead', 'The game opens in ' + found.name + ' on your computer.');
-  text('launch-app', 'Open in ' + found.name);
+  text('launch-lead', t('The game opens in {store} on your computer.', { store: found.name }));
+  text('launch-app', t('Open in {store}', { store: found.name }));
   document.getElementById('launch-app').href = found.app;
   document.getElementById('launch-web').href = found.web;
   show('launch-cta');

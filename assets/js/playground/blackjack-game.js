@@ -538,7 +538,7 @@
         return;
       }
       if (OTHER_MODES.includes(command)) {
-        api.note(`${word} needs other chatters or saved stats, so it is not in the playground. The solo table is: !blackjack <bet>.`);
+        api.note('{word} needs other chatters or saved stats, so it is not in the playground. The solo table is: !blackjack <bet>.', { word });
       }
     }
 

@@ -3,10 +3,12 @@
  * Twitch panel made from what is ticked: a text for the panel's description and a picture for its
  * image, both made here in the browser. The list itself is in the page, written by
  * _tools/update-pages.js from the import strings. What is ticked is remembered in this browser only.
+ * Every text goes through t() (assets/js/i18n.js), which gives its German on the German page.
  */
 (() => {
   'use strict';
 
+  const { t } = window.I18N;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -17,14 +19,14 @@
   const aside = $('#panel');
   if (!groups.length || !aside) return;
   const STORE = 'commands-panel';
-  const CREDIT = 'Free Streamer.bot extensions by [aaskjer](https://aaskjer.github.io/)';
+  const CREDIT = t('Free Streamer.bot extensions by [aaskjer](https://aaskjer.github.io/)');
   // until the visitor picks something, the panel holds the chat games
   const GAMES = new Set(((window.SITE || {}).projects || []).filter(p => p.section === 'games').map(p => p.repo));
 
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(STORE)); } catch (e) { /* nothing saved */ }
   const state = {
-    title: saved && typeof saved.title === 'string' ? saved.title : 'Chat games',
+    title: saved && typeof saved.title === 'string' ? saved.title : t('Chat games'),
     credit: !saved || saved.credit !== false,
   };
 
@@ -34,9 +36,9 @@
   for (const g of groups) {
     const name = $('h2', g).textContent.trim();
     $('.cmd-group__head', g).insertAdjacentHTML('beforeend',
-      `<label class="cmd-group__pick"><input type="checkbox" data-track="panel-project"> On my panel<span class="sr-only">: ${esc(name)}</span></label>`);
+      `<label class="cmd-group__pick"><input type="checkbox" data-track="panel-project"> ${esc(t('On my panel'))}<span class="sr-only">: ${esc(name)}</span></label>`);
     for (const li of $$('li[data-panel]', g)) {
-      li.insertAdjacentHTML('afterbegin', `<label class="cmd__pick"><input type="checkbox"><span class="sr-only">${esc(li.dataset.trigger)} on my panel</span></label>`);
+      li.insertAdjacentHTML('afterbegin', `<label class="cmd__pick"><input type="checkbox"><span class="sr-only">${esc(t('{command} on my panel', { command: li.dataset.trigger }))}</span></label>`);
     }
   }
   const boxesOf = g => $$('li[data-panel]', g).map(li => ({ li, box: $('.cmd__pick input', li) }));
@@ -90,7 +92,7 @@
       shown += count;
     }
     empty.hidden = shown > 0;
-    empty.textContent = `No command matches “${input.value.trim()}”.`;
+    empty.textContent = t('No command matches “{query}”.', { query: input.value.trim() });
   });
 
   /* ---------- the panel ---------- */
@@ -98,27 +100,27 @@
   aside.innerHTML = `
     <div class="panel-builder__box">
       <div>
-        <h2 class="panel-builder__title" id="panel-title">Twitch panel builder</h2>
+        <h2 class="panel-builder__title" id="panel-title">${esc(t('Twitch panel builder'))}</h2>
         <p class="panel-builder__count" aria-live="polite"></p>
       </div>
       <div class="panel-builder__field">
-        <label for="panel-name">Panel title</label>
+        <label for="panel-name">${esc(t('Panel title'))}</label>
         <input class="input" id="panel-name" maxlength="40" autocomplete="off" spellcheck="false">
       </div>
       <figure class="panel-builder__picture">
-        <canvas width="640" height="240" role="img" aria-label="The panel as a picture"></canvas>
-        <figcaption>The picture, for the panel's image</figcaption>
+        <canvas width="640" height="240" role="img" aria-label="${esc(t('The panel as a picture'))}"></canvas>
+        <figcaption></figcaption>
       </figure>
       <div class="panel-builder__field">
-        <label for="panel-text">The text, for the panel's description</label>
+        <label for="panel-text">${esc(t("The text, for the panel's description"))}</label>
         <textarea class="input" id="panel-text" rows="6" readonly></textarea>
       </div>
-      <label class="check"><input type="checkbox" id="panel-credit"> A line with a link to this site</label>
+      <label class="check"><input type="checkbox" id="panel-credit"> ${esc(t('A line with a link to this site'))}</label>
       <div class="panel-builder__actions">
-        <button class="btn btn--primary" type="button" id="panel-copy" data-track="panel-copy">Copy text</button>
-        <button class="btn btn--ghost" type="button" id="panel-image" data-track="panel-image">Download picture</button>
+        <button class="btn btn--primary" type="button" id="panel-copy" data-track="panel-copy">${esc(t('Copy text'))}</button>
+        <button class="btn btn--ghost" type="button" id="panel-image" data-track="panel-image">${esc(t('Download picture'))}</button>
       </div>
-      <p class="panel-builder__note">Made in your browser; nothing is uploaded. On Twitch: your channel's <b>About</b> page, <b>Edit Panels</b>, <b>Add a Text or Image Panel</b>. Paste the text into its description, or upload the picture as its image.</p>
+      <p class="panel-builder__note">${t("Made in your browser; nothing is uploaded. On Twitch: your channel's <b>About</b> page, <b>Edit Panels</b>, <b>Add a Text or Image Panel</b>. Paste the text into its description, or upload the picture as its image.")}</p>
     </div>`;
   aside.hidden = false;
   const jump = $('.page-head__jump');
@@ -154,7 +156,8 @@
   // `store`: after the visitor changed something, so a first visit keeps following the defaults
   function update(store = true) {
     const list = chosen();
-    count.textContent = `${list.length || 'No'} project${list.length === 1 ? '' : 's'} · changes as you tick them`;
+    count.textContent = !list.length ? t('No projects · changes as you tick them')
+      : list.length === 1 ? t('1 project · changes as you tick them') : t('{n} projects · changes as you tick them', { n: list.length });
     // Twitch reads the description as Markdown: a list keeps one project per line
     text.value = list.map(x => `- **${x.short}**: ${x.commands.join(' · ')}`).join('\n')
       + (state.credit && list.length ? `\n\n${CREDIT}` : '');
@@ -224,7 +227,7 @@
     g.fillRect(0, 0, W, HEAD);
     g.textBaseline = 'middle';
     g.fillStyle = '#111112';
-    const heading = fit(state.title.trim() || 'Chat games', FONTS.title, W - PAD * 2);
+    const heading = fit(state.title.trim() || t('Chat games'), FONTS.title, W - PAD * 2);
     g.font = FONTS.title;
     g.fillText(heading, PAD, HEAD / 2 + 1);
 
@@ -233,7 +236,7 @@
     if (!blocks.length) {
       g.font = FONTS.small;
       g.fillStyle = '#a1a1a6';
-      g.fillText('Tick “On my panel” next to a project.', PAD, y + 2);
+      g.fillText(t('Tick “On my panel” next to a project.'), PAD, y + 2);
     }
     for (const b of blocks) {
       const name = fit(b.name, FONTS.name, W - PAD * 2);
@@ -255,7 +258,7 @@
       g.fillRect(PAD, y, W - PAD * 2, 1);
       g.font = FONTS.small;
       g.fillStyle = '#a1a1a6';
-      g.fillText('Free Streamer.bot extensions by aaskjer.github.io', PAD, y + 10);
+      g.fillText(t('Free Streamer.bot extensions by aaskjer.github.io'), PAD, y + 10);
     }
     return height;
   }
@@ -267,8 +270,8 @@
     const tall = height > MAX_H;
     caption.classList.toggle('is-tall', tall);
     caption.textContent = tall
-      ? `${W} × ${height} px: Twitch takes ${MAX_H} px at most, so untick a few commands`
-      : `${W} × ${height} px, for the panel's image`;
+      ? t('{w} × {h} px: Twitch takes {max} px at most, so untick a few commands', { w: W, h: height, max: MAX_H })
+      : t("{w} × {h} px, for the panel's image", { w: W, h: height });
   }
 
   /* ---------- copy and download ---------- */
@@ -280,8 +283,8 @@
       text.select();
       document.execCommand('copy');
     }
-    copy.textContent = 'Copied';
-    setTimeout(() => { copy.textContent = 'Copy text'; }, 1600);
+    copy.textContent = t('Copied');
+    setTimeout(() => { copy.textContent = t('Copy text'); }, 1600);
   });
 
   $('#panel-image', aside).addEventListener('click', () => {

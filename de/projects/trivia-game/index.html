@@ -1,0 +1,1104 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Trivia Game · aaskjer</title>
+  <meta name="description" content="Quizrunden direkt im Chat, mit Fragen aus der Open Trivia Database, deiner eigenen Liste oder beidem, dazu Blitzrunden und Vorschläge von Zuschauern. Eine Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/trivia-game/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/trivia-game/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/trivia-game/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/trivia-game/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/trivia-game/">
+  <meta property="og:title" content="Trivia Game  •  v9.3.4">
+  <meta property="og:description" content="Quizrunden im Chat, mit Blitzrunden und Vorschlägen von Zuschauern. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/trivia-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v9.3.4">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"9.3.4","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!TriviaScoreboard","!TTB","!TriviaScoreboardSearch","!TSS","!TStats","!Trivia","!SkipTrivia","!TA","!TriviaAddict","!ForceEndTrivia","!FCTrivia","!suggest"],"words":[],"timers":1,"sites":["github.com","igdb.com","opentdb.com","pokeapi.co","raw.githubusercontent.com","twitch.tv","wikidata.org"],"updateCheck":false}</script>
+</head>
+<body data-repo="Trivia-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v9.3.4">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/trivia-game/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>Trivia Game</h1>
+        <p class="project-hero__lead">Bereit, dein Wissen auf die Probe zu stellen? Mal sehen, wie du dich unter Druck schlägst!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/TG/Trivia-Game.png" alt="Trivia Game" width="340" height="340">
+</p><h1 align="center">Trivia Game</h1><p align="center">
+  <b>Quiz rounds straight in your chat — on Twitch, YouTube and Kick.</b><br>
+  Questions from the Open Trivia Database, Wikidata, OdeNet, PokeAPI or IGDB — or from a list you write yourself.
+</p><p align="center">
+  
+  
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/Trivia-Game/releases"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Trivia-Game/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Import-String.md"><b>Import String</b></a>
+</p><hr>
+<h2>📖 Overview</h2>
+<p>Trivia Game is a quiz for Streamer.bot. A round posts a question with numbered options and a countdown.
+In a normal round everyone who answers correctly wins. In a blitz round the first correct answer ends it,
+on a shorter timer and for a bigger payout. Twitch, YouTube and Kick each play their own round.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>📚 <strong>Six question sources.</strong> The Open Trivia Database, Wikidata, German vocabulary from OdeNet, Pokémon from
+PokeAPI, video games from IGDB, or your own list, alone or mixed into any of the others. Viewers can submit
+questions with <code>!Suggest</code>.</li>
+<li>🌟 <strong>Difficulty that means something.</strong> Wikidata, PokeAPI and IGDB rank what they know by how well known it
+is, so <em>easy</em> asks about Japan and Pikachu and <em>hard</em> about Nauru and Garbodor.</li>
+<li>✅ <strong>Lenient answers, strict numbers.</strong> Answers match by option number, exact text, normalized text or a close
+spelling. A number is never &quot;close&quot;: 1995 is not 1994. Only a viewer&#39;s first answer counts.</li>
+<li>🔁 <strong>Rounds that start themselves.</strong> A Streamer.bot timed action can open a round, and one command or
+redemption can play several back to back.</li>
+<li>📺 <strong>An overlay that gives nothing away.</strong> It shows the question, the countdown and how many have answered,
+never what they picked. The answer appears only once the round is over, followed by the winners and the
+leaderboard. One click adds it to OBS, and its colours, size and position are set in the settings window.
+It runs on Streamer.bot&#39;s own WebSocket server and picks a running round back up after a scene switch.</li>
+<li>💰 <strong>Payouts that scale.</strong> Difficulty and blitz rounds raise the reward. Subscribers and VIPs can be boosted,
+viewers on the addicted list docked. Leaderboard and stats can reset monthly per platform.</li>
+<li>🎫 <strong>Channel Points as a start button.</strong> On Twitch a redemption can start a round. Nothing is wagered or paid
+out in channel points.</li>
+<li>⚙️ <strong>One settings window.</strong> Built on <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>,
+the window every chat game of this family shares: English or German (Spanish, French and Brazilian Portuguese in
+part), a chat preview for every message, a difficulty dial, and it keeps itself up to date.</li>
+</ul>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/overlay/round.png" alt="A round running on the overlay" width="49%">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/overlay/result.png" alt="The result of that round on the overlay" width="49%">
+</p><hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Data &amp; services:</strong><ul>
+<li><a href="https://opentdb.com">Open Trivia Database</a>: questions</li>
+<li><a href="https://www.wikidata.org">Wikidata</a> (CC0): generated questions</li>
+<li><a href="https://github.com/hdaSprachtechnologie/odenet">OdeNet</a> by Melanie Siegel &amp; Francis Bond (CC BY-SA 4.0): German vocabulary</li>
+<li><a href="https://pokeapi.co">PokeAPI</a>: Pokémon</li>
+<li><a href="https://www.igdb.com">IGDB.com</a>: video games</li>
+</ul>
+</li>
+<li><strong>Works with:</strong> <a href="https://streamup.tips/product/currency-core">Currency Core by StreamUP</a> · <a href="https://tawmae.xyz/loyalty-points">LOYALTY POINTS by tawmae</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+<p>Pokémon and its names are trademarks of Nintendo, Creatures and GAME FREAK. None of the projects above is
+affiliated with or endorses Trivia Game.</p>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>Import</h1>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/2c17f5a0-15f3-4396-a277-a66638017fb3"> </p><p>Click <code>Import</code> in <a href="https://streamer.bot/">streamer.bot</a> and drag the <a href="https://github.com/aaskjer/Trivia-Game/releases">TriviaGame.sb</a> file into the window, or paste the <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Import-String.md">import string</a>.</p>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/d3d8ecfd-018d-4052-9056-c72438d5c613"></p><p>Click <code>Import</code>, then <code>Yes</code> on both popups that follow.</p>
+<h2>Enable Commands</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/004c325b-8673-430d-91b9-72c9a8931663"></p><p>The commands ship disabled. Enable all of them, or the parts that depend on them stay silent.</p>
+<h1>Setup</h1>
+<p align="center"><img loading="lazy" alt="grafik" src="https://github.com/user-attachments/assets/8452f85a-daf0-4574-a28c-e9fd0c2eeecf"></p><p>Go to <code>Actions</code>, select <code>[TG] - Settings</code>, right-click the <code>Test</code> trigger and choose <code>Test Trigger</code>. That opens the settings window. The first time, it fetches <code>UIFramework.dll</code> from GitHub (the window is <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>&#39;s, shared by every chat game of this family) and keeps it up to date from then on.</p>
+<p>Eleven pages sit on the rail down the left side. The pencil at the bottom switches the theme and the language (English or German; Spanish, French and Brazilian Portuguese in part) and lets you rename, move or hide pages and fields.</p>
+<p>Twitch, YouTube and Kick all play, always — there is nothing to switch on. Restrict the Streamer.bot commands if you want the game off a platform.</p>
+<h2>Game</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/game.png" alt="Game page"></p><p>The round and what it pays. Difficulty, question type, category, how long answers are accepted and when the countdown speaks up; then blitz rounds, how closely an answer has to match, the points a win is worth, and the leaderboard with its monthly reset.</p>
+<h2>Automation</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/automation.png" alt="Automation page"></p><p>Rounds that start without a command. Under <em>Rounds that start themselves</em>: the switch for Streamer.bot&#39;s timed action, how often it fires — a fixed time, or a random one between <strong>Every</strong> and <strong>At most</strong> — how many rounds each turn plays, and whether chat has to have been active, or have written a number of lines, first. A round only goes to a platform you are live on; where that cannot be told, recent chat decides. Under <em>Ad breaks</em>, Twitch only: a round when ads start, a line in chat before them, a bonus for rounds during ads, and rounds only during ads.</p>
+<h2>Questions</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/questions.png" alt="Questions page"></p><p>Your own questions, one row each: the switch that puts it in play, the question, the correct answer, the wrong answers as <code>a | b | c</code>, a category, a difficulty (easy, medium, hard or very hard) and who suggested it from chat. <code>Add row</code> adds one, <code>×</code> takes one out, <code>Restore defaults</code> brings the example questions back. Below the list: which of your own questions may be drawn.</p>
+<h2>Sources</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/sources.png" alt="Sources page"></p><p>Where each round&#39;s question comes from — opentdb, Wikidata, OdeNet, PokeAPI, IGDB or only your own list — and in which language; <code>Check</code> beside them asks the chosen source whether it answers right now. <strong>Mix in my questions</strong> adds your own list to any source, with <strong>Share of mine</strong> setting how often. The IGDB keys only show while IGDB is picked; the Client Secret is shown as dots until you click the eye.</p>
+<p>Wikidata, OdeNet and PokeAPI need nothing from you. OdeNet is German only and downloads its word list (about 4 MB) the first time a round needs it. IGDB needs a key of your own:</p>
+<h3>IGDB</h3>
+<p>IGDB belongs to Twitch and only answers an application registered there.</p>
+<ol>
+<li>Open the <a href="https://dev.twitch.tv/console/apps">Twitch developer console</a> and click <code>Register Your Application</code>.</li>
+<li>Any name, <code>http://localhost</code> as the OAuth Redirect URL, category <code>Application Integration</code>, client type <code>Confidential</code>. Click <code>Create</code>.</li>
+<li>Click <code>Manage</code> on the new application. Copy the <strong>Client ID</strong>, then click <code>New Secret</code> and copy the <strong>Client Secret</strong>.</li>
+<li>In the settings window, pick <strong>IGDB</strong> on the <strong>Sources</strong> page, paste both into <strong>Client ID</strong> and <strong>Client Secret</strong>, and click <code>Check</code>. <em>Twitch accepted the Client ID and Client Secret</em> means you are done — save.</li>
+</ol>
+<p>The secret is stored in <code>configs.json</code> on your PC and only ever sent to Twitch, to fetch IGDB&#39;s access token. The field shows it as dots unless you click the eye, so keep the eye closed while you are live.</p>
+<h2>Suggestions</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/suggestions.png" alt="Suggestions page"></p><p>Whether viewers may suggest questions with <code>!Suggest</code>, who may, and how a suggestion arrives.</p>
+<h2>Access</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/access.png" alt="Access page"></p><p>Who gets in and how. A switch picks whether rounds start from <code>!trivia</code> or from a Twitch channel point reward — Twitch only, since no other platform has rewards, and chat everywhere still answers as usual. Below it: who may start and skip, the two cooldowns, and the blocked and addicted lists as name chips.</p>
+<h2>Messages</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/messages.png" alt="Messages page"></p><p>Every line the game says in chat behind one picker, grouped by when it is sent. Pick one and you get its editor, the placeholders it accepts as clickable chips, and a preview of the finished line. The number format and which account speaks sit here too — <code>/me</code> is Twitch only, as the pill says.</p>
+<h2>Overlay</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/overlay.png" alt="Overlay page"></p><p>The OBS overlay: the running question with its countdown, then the answer, the winners and the leaderboard. It needs Streamer.bot&#39;s WebSocket server and nothing else.</p>
+<ol>
+<li>In Streamer.bot, open <code>Servers/Clients</code> → <code>WebSocket Server</code>. Tick <code>Auto Start</code>, click <code>Start Server</code> and note the port — <code>8080</code> unless you changed it. If you turn on its authentication, put the password into <strong>Password</strong> on the Overlay page.</li>
+<li>Connect OBS to Streamer.bot under <code>Stream Apps</code> → <code>OBS Studio</code>, if it is not already.</li>
+<li>On the <strong>Overlay</strong> page, switch on <strong>Send rounds to the overlay</strong>, save, and click <code>Set it up in OBS</code>. It adds a browser source called <code>Trivia Overlay</code> to the scene <code>Trivia</code> — created if needed — at the size of your canvas. Leave <strong>Scene</strong> empty to use the scene that is live in OBS instead. If OBS already has a source of that name, it is pointed at the overlay again, which is also how a changed port or password reaches OBS.</li>
+<li>Click <code>Show a sample round</code>. One made-up round plays on the overlay in OBS, so you can see where it sits and how it looks. Viewers see it too if you are live.</li>
+</ol>
+<p>Without the button: click <code>Copy URL</code> (it puts the address, port and password included, on the clipboard), add a <code>Browser</code> source in OBS, untick <code>Local file</code>, paste the URL into <code>URL</code> and set the size to your canvas, usually <code>1920</code> × <code>1080</code>. <code>Try the demo</code> opens the overlay in your browser, playing sample rounds the way the page is set.</p>
+<p><strong>What it shows</strong> switches the platform the question went to, the answer count, the category and difficulty, the countdown, the winners and the leaderboard on and off on their own, and sets how long a result stays up and how many places the leaderboard lists. <strong>Look</strong> sets where the question sits, its size, the animations and five colours: accent, right answer, blitz, text and panel, with the panel&#39;s opacity. A save reaches an overlay that is already open in OBS straight away, and the labels follow the question language.</p>
+<table>
+<thead>
+<tr>
+<th>Add to the URL</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&amp;platform=twitch</code></td>
+<td>Only that platform&#39;s rounds — <code>youtube</code> and <code>kick</code> work too. All of them otherwise</td>
+</tr>
+<tr>
+<td><code>&amp;position=top</code></td>
+<td>The question at the top whatever the Overlay page says, or <code>bottom</code></td>
+</tr>
+<tr>
+<td><code>&amp;lang=de</code></td>
+<td>German labels whatever the question language, or <code>en</code></td>
+</tr>
+<tr>
+<td><code>&amp;demo=1</code></td>
+<td>Plays sample rounds until the first real round, with or without Streamer.bot, to place the source</td>
+</tr>
+<tr>
+<td><code>&amp;debug=1</code></td>
+<td>A line in the corner that says whether it reached Streamer.bot</td>
+</tr>
+</tbody></table>
+<p>Anything else goes into the source&#39;s <code>Custom CSS</code> field, which wins over the colours on the Overlay page:</p>
+<pre><code class="language-css">:root { --tg-width: 980px; --tg-radius: 8px; --tg-font: &#39;Bahnschrift&#39;, sans-serif; }
+</code></pre>
+<p><code>--tg-accent</code>, <code>--tg-correct</code>, <code>--tg-blitz</code>, <code>--tg-text</code>, <code>--tg-muted</code>, <code>--tg-card</code>, <code>--tg-scale</code> and <code>--tg-edge</code> (the gap to the edge of the screen) can be set the same way.</p>
+<h2>Log</h2>
+<p align="center"><img loading="lazy" alt="grafik" src="https://raw.githubusercontent.com/aaskjer/Trivia-Game/main/Assets/setup-guide/log.png" alt="Log page"></p><p>Every round, answer and payout, searchable by user, platform or outcome. One file per day, and nothing is deleted automatically.</p>
+</div>
+      </section>
+      <section class="md" data-doc="faq" data-label="FAQ" data-file="FAQ.md">
+        <h2 class="doc-label">FAQ</h2>
+        <div class="doc-body" lang="en"><h1>❓ Trivia Game — FAQ</h1>
+<hr>
+<h2>🛠️ Setup &amp; Configuration</h2>
+<p><strong>Q: Where are the config files stored?</strong></p>
+<p>Everything sits under your Streamer.bot base directory:</p>
+<pre><code>Chat Games/Trivia Game/configs.json                        ← settings and all chat messages
+Chat Games/Trivia Game/Trivia-Questions.json               ← the questions you write yourself
+Chat Games/Trivia Game/Sources/                            ← what Wikidata, OdeNet, PokeAPI and IGDB sent
+Chat Games/Trivia Game/Overlay/                            ← the OBS overlay page, written by the game
+Chat Games/Trivia Game/UIFramework/uiframework.layout.json ← the window&#39;s theme, language and your layout of it
+UIFramework/lib/                                           ← UIFramework.dll, which the settings action fetches and keeps current
+Chat Games/Logs/Trivia-log-YYYY-MM-DD.txt                  ← action log, a fresh file per day
+</code></pre>
+<p>Settings and messages share <code>configs.json</code>. An older <code>messages.json</code> moves into <code>configs.json</code> on the first run of the game or of the settings window and stays as <code>messages.json.migrated</code>. Log files are kept indefinitely — nothing is deleted automatically.</p>
+<p>You should never need to edit these by hand — use the built-in Settings GUI instead.</p>
+<hr>
+<p><strong>Q: The Settings GUI won&#39;t open / crashes immediately. What do I do?</strong></p>
+<ul>
+<li>Check the Streamer.bot log for error details and please report it on the <a href="https://github.com/aaskjer/Trivia-Game/issues">issues page</a>.</li>
+<li>A malformed <code>configs.json</code> opens the window on its defaults with a notice; the file is kept beside it as <code>.broken</code> and the last good copy as <code>.bak</code>. Save to write a fresh one.</li>
+<li>If <code>Trivia-Questions.json</code> cannot be read, the window shows the example questions and says so in Streamer.bot&#39;s log. Fix or move that file before saving, or saving overwrites it.</li>
+<li>The window needs <code>UIFramework.dll</code>, fetched from GitHub on first use into <code>UIFramework\lib</code> next to Streamer.bot. Without a connection the first time, the window cannot open; the Streamer.bot log says so.</li>
+</ul>
+<hr>
+<p><strong>Q: How do I reset all settings to defaults?</strong></p>
+<p>Open the settings window and click the ↺ button at the bottom left. That puts every setting back to its default and saves; the questions you wrote yourself are left alone (<code>Restore defaults</code> on the Questions page brings the examples back, once you save).</p>
+<hr>
+<p><strong>Q: I saved settings but nothing changed in-game. Why?</strong></p>
+<p><strong>Save</strong> writes the JSON files to disk, and the game script re-reads them whenever they change. Your next game command already runs on the new values. No Streamer.bot restart needed.</p>
+<hr>
+<h2>🎮 Starting &amp; Stopping the Game</h2>
+<p><strong>Q: Only moderators can start the game — how do I allow everyone?</strong></p>
+<p>On the <strong>Access</strong> page, under <em>Who may run a round</em>, switch off <strong>Only moderators may start</strong>. Broadcasters can always start, whatever this is set to.</p>
+<hr>
+<p><strong>Q: How do I start with Channel Points instead of a chat command?</strong></p>
+<ol>
+<li>On the <strong>Access</strong> page, under <em>How viewers play</em>, switch on <strong>Channel points start a round</strong>.</li>
+<li>Paste your <strong>Reward ID (single round)</strong> into the field.</li>
+</ol>
+<p>The current import already carries the <strong>Twitch → Channel Point Reward Redemption</strong> trigger on the <code>Trivia Game</code> action. On an older install that updated only the code, check <strong>Actions → Trivia Game → Triggers</strong> and add it — without that trigger a redemption never reaches the script at all.</p>
+<p>Channel Points only control <em>starting</em>. Everyone in chat still answers as usual.</p>
+<hr>
+<p><strong>Q: Are channel points wagered or paid out?</strong></p>
+<p>No. They decide <em>whether</em> a round may start, and nothing else — nothing is staked, deducted or paid out in channel points, and the reward&#39;s cost is purely a matter for Twitch. Winners are paid in your own currency, exactly as they are for a round started from chat.</p>
+<hr>
+<p><strong>Q: Can one redemption play several rounds?</strong></p>
+<p>Yes. Put a second, separate reward under <strong>Reward ID (multi round)</strong> and a ceiling under <strong>Max per redeem</strong>. Switch on <em>Require Viewer to Enter Text</em> on that Twitch reward and viewers type the number themselves, clamped to your ceiling. Leave it off and every redemption simply plays the ceiling.</p>
+<hr>
+<p><strong>Q: What happens to the points when a redemption cannot start a round?</strong></p>
+<p>With <strong>Refund redemptions that don&#39;t start a round</strong> on, the redemption is cancelled and the viewer gets their channel points back — whether a round was already running, the command was on cooldown, or no question could be fetched. This needs the reward to keep its redemptions in the request queue, so leave <em>Skip Reward Requests Queue</em> switched <strong>off</strong> on Twitch. Redemptions that do start a round are marked fulfilled automatically, so the queue does not pile up.</p>
+<hr>
+<p><strong>Q: A round is stuck as active after Streamer.bot restarted. How do I clear it?</strong></p>
+<p>Use the mod command <code>!ForceEndTrivia</code>. Game state lives in memory, so a restart has already cleared it — just start a new round normally. A round that outlives its own countdown is caught and resolved on the next chat message, too.</p>
+<hr>
+<h2>💬 Commands &amp; Answering</h2>
+<p><strong>Q: What are the in-chat commands?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Who</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!Trivia</code></td>
+<td>Mod / Broadcaster / Everyone</td>
+<td>Start a new round</td>
+</tr>
+<tr>
+<td><code>!Trivia &lt;n&gt;</code></td>
+<td>Mod / Broadcaster / Everyone</td>
+<td>Play <code>n</code> rounds back to back, e.g. <code>!Trivia 3</code></td>
+</tr>
+<tr>
+<td><code>!Trivia &lt;category&gt;</code></td>
+<td>Mod / Broadcaster / Everyone</td>
+<td>Start a round on a named category, e.g. <code>!Trivia history</code></td>
+</tr>
+<tr>
+<td><code>!SkipTrivia</code></td>
+<td>Mod / Broadcaster / Everyone</td>
+<td>Skip the current question</td>
+</tr>
+<tr>
+<td><code>!ForceEndTrivia</code> / <code>!FCTrivia</code></td>
+<td>Mod / Broadcaster</td>
+<td>End the round early — answers already given still score</td>
+</tr>
+<tr>
+<td><code>!TStats</code></td>
+<td>Everyone</td>
+<td>Your own stats</td>
+</tr>
+<tr>
+<td><code>!TriviaScoreboardSearch</code> / <code>!TSS</code></td>
+<td>Everyone</td>
+<td>Somebody else&#39;s stats</td>
+</tr>
+<tr>
+<td><code>!TriviaScoreboard</code> / <code>!TTB</code></td>
+<td>Everyone</td>
+<td>Show the top-N leaderboard</td>
+</tr>
+<tr>
+<td><code>!TA</code> / <code>!TriviaAddict</code> <code>add|remove &lt;user&gt;</code></td>
+<td>Mod / Broadcaster</td>
+<td>Manage the addicted list</td>
+</tr>
+<tr>
+<td><code>!Suggest q | correct | wrong | wrong</code></td>
+<td>Reward, group or mod — see the <strong>Suggestions</strong> page</td>
+<td>Add a question of the viewer&#39;s own</td>
+</tr>
+</tbody></table>
+<p>Command names depend on what you configured in Streamer.bot — the above are the defaults from the import string.</p>
+<hr>
+<p><strong>Q: How do players submit answers?</strong></p>
+<p>They type the answer straight into chat. During a round the game checks every message against the correct answer using whichever matching modes you enabled. Answers need no command prefix.</p>
+<hr>
+<p><strong>Q: Can the same answer be submitted twice by the same user?</strong></p>
+<p>No. A second answer gets the <code>AlreadyAnswered</code> message and is ignored — no penalty.</p>
+<hr>
+<p><strong>Q: What is the difference between a normal round and a Blitz round?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Round type</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Normal</td>
+<td>All correct answers are collected until time runs out; all winners are announced together</td>
+</tr>
+<tr>
+<td>Blitz</td>
+<td>First correct answer wins immediately and the round ends</td>
+</tr>
+</tbody></table>
+<p>Which one you get is down to chance: the blitz <strong>Chance (%)</strong> on the <strong>Game</strong> page decides how often a round turns into a blitz.</p>
+<hr>
+<h2>💰 Points &amp; Currency</h2>
+<p><strong>Q: What points system does the game use?</strong></p>
+<p>The game detects your currency itself, in this order:</p>
+<ol>
+<li><strong>StreamUP Currency Core</strong> — reads the <code>currency_ProductSettings</code> global.</li>
+<li><strong>tawmae Loyalty Points</strong> — reads the <code>tawmae_Settings_LOYALTY POINTS</code> global.</li>
+<li><strong>Config fallback</strong> — uses <code>pointsVariable</code> / <code>pointsName</code> from <code>configs.json</code>.</li>
+</ol>
+<p>Running a custom currency under a different variable name? Set <strong>Points variable</strong> and <strong>Shown in chat as</strong> on the <strong>Game</strong> page, under <em>Points</em>.</p>
+<hr>
+<p><strong>Q: How are win points calculated?</strong></p>
+<pre><code>awarded = BaseWinPoints × DifficultyMultiplier × BlitzMultiplier × RoleMultiplier
+</code></pre>
+<p><code>RoleMultiplier</code> starts at 1.0 and is adjusted by subscriber boost, VIP boost, and the addicted penalty. The blitz multiplier only applies during Blitz rounds.</p>
+<hr>
+<p><strong>Q: What difficulty multipliers are available?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>Default multiplier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Easy</td>
+<td>1.0×</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>1.75×</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>2.5×</td>
+</tr>
+<tr>
+<td>Very Hard</td>
+<td>3.0×</td>
+</tr>
+<tr>
+<td>Blitz bonus</td>
+<td>2.0× (stacks on top)</td>
+</tr>
+</tbody></table>
+<p>All of them are configurable on the <strong>Game</strong> page, under <em>Payouts</em>. The online sources only report easy, medium and hard — <em>Very Hard</em> applies to questions you write yourself.</p>
+<hr>
+<h2>👥 Role Management</h2>
+<p><strong>Q: How do Subscriber / VIP boosts work?</strong></p>
+<p>Switch the boost on under <strong>Game → Payouts</strong> and set the percentage. Twitch only. The two stack additively:</p>
+<pre><code>multiplier = 1.0 + (SubBoost%) + (VipBoost%)
+</code></pre>
+<p>So a 10% sub boost plus a 20% VIP boost on a 1,000-pt win pays <code>1,000 × 1.30 = 1,300 pts</code>.</p>
+<hr>
+<p><strong>Q: What is the &quot;Addicted&quot; system?</strong></p>
+<p>Viewers on the addicted list have their winnings cut by the <strong>Addicted cut</strong> on the <strong>Access</strong> page: 50 by default, so they earn half; 20 leaves them four fifths, 0 turns the penalty off, 100 pays them nothing. It is applied last, so it cuts a subscriber or VIP boost too. Up to v9.2.2 the cut was fixed at 50%. Manage the list with <code>!TA add|remove &lt;user&gt;</code> (mods only), or edit <strong>Addicted viewers</strong> on the <strong>Access</strong> page. Both write the same list, and a change made from chat while the window is open survives saving.</p>
+<hr>
+<h2>🧠 Questions &amp; Categories</h2>
+<p><strong>Q: Where do the trivia questions come from?</strong></p>
+<p>The <strong>Question source</strong> dropdown on the <strong>Sources</strong> page decides:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Questions</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>opentdb</strong></td>
+<td>The <a href="https://opentdb.com">Open Trivia Database</a></td>
+<td>English</td>
+</tr>
+<tr>
+<td><strong>Wikidata (SPARQL)</strong></td>
+<td>Built from <a href="https://www.wikidata.org">Wikidata</a> facts: capitals, currencies, continents, cities, World Heritage Sites, chemical symbols, moons, painters, authors, film directors, composers</td>
+<td>English or German</td>
+</tr>
+<tr>
+<td><strong>OdeNet (German WordNet)</strong></td>
+<td>German vocabulary from <a href="https://github.com/hdaSprachtechnologie/odenet">OdeNet</a>: which word fits a definition, which word means the same</td>
+<td>German</td>
+</tr>
+<tr>
+<td><strong>PokeAPI</strong></td>
+<td>Pokémon from <a href="https://pokeapi.co">PokeAPI</a>: types, generations, Pokédex numbers and entries, evolutions</td>
+<td>English or German</td>
+</tr>
+<tr>
+<td><strong>IGDB</strong></td>
+<td>Video games from <a href="https://www.igdb.com">IGDB</a>: release years, studios, platforms, which came out first</td>
+<td>English or German</td>
+</tr>
+<tr>
+<td><strong>Only my questions</strong></td>
+<td>Your list on the Questions page</td>
+<td>as you wrote it</td>
+</tr>
+</tbody></table>
+<p><strong>Mix in my questions</strong> beside it draws a share of the rounds from your own list instead, whichever source is picked; <strong>Share of mine</strong> says how many (50 is roughly every other round). A settings file from before 9.0.0 with <em>Mine + opentdb</em> reads as opentdb with your questions mixed in.</p>
+<p><strong>Question language</strong> beside it picks English or German for Wikidata, PokeAPI and IGDB. The <strong>Difficulty</strong> and <strong>Question type</strong> on the Game page apply to every online source; your own questions have filters of their own, kept apart so narrowing one cannot silently empty the other.</p>
+<p>Viewers can contribute questions themselves with <code>!Suggest</code> once you allow it on the <strong>Suggestions</strong> page.</p>
+<hr>
+<p><strong>Q: How do I set up IGDB?</strong></p>
+<p>IGDB belongs to Twitch and needs an application registered in the <a href="https://dev.twitch.tv/console/apps">Twitch developer console</a>: any name, <code>http://localhost</code> as the redirect URL, category <em>Application Integration</em>, client type <em>Confidential</em>. Copy its <strong>Client ID</strong>, create a <strong>Client Secret</strong> with <em>New Secret</em>, and paste both on the <strong>Sources</strong> page once IGDB is picked. <strong>Check</strong> asks Twitch whether it accepts them. The <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Setup-Guide.md#igdb">Setup Guide</a> has the steps with more detail.</p>
+<hr>
+<p><strong>Q: How are questions built from Wikidata, OdeNet, PokeAPI and IGDB?</strong></p>
+<p>They send facts, not finished questions. The game turns a fact into a question — <em>Which planet does the moon Titan orbit?</em> — and takes the wrong answers from other facts of the same kind, so they are always plausible. As a True/False question the same fact becomes a statement that may or may not be true. Facts whose answer gives itself away (<em>Mexico City</em> for Mexico) or whose name two different things share (<em>San José</em>) are left out.</p>
+<p>How hard a question is follows how well known its subject is — Wikidata&#39;s sitelink count, the Pokémon&#39;s generation, a game&#39;s IGDB rating count, and for OdeNet whether a word is basic vocabulary.</p>
+<hr>
+<p><strong>Q: Does every round call the API?</strong></p>
+<p>No. What a source sends is kept under <code>Chat Games/Trivia Game/Sources</code> — Wikidata&#39;s sets for two weeks, IGDB&#39;s game list for two weeks, each Pokémon for good, OdeNet&#39;s word list for good — and a round is built from that. Wikidata&#39;s sets are fetched in the background after a round, one at a time, so a round never waits for all of them. Delete the folder to start afresh.</p>
+<hr>
+<p><strong>Q: Can chat pick a topic with these sources?</strong></p>
+<p>With Wikidata, yes: <code>!Trivia geography</code> — also science, art, literature, film and music, in English or German (<code>!Trivia erdkunde</code>). PokeAPI, IGDB and OdeNet each have a single topic, so any other name is turned away with the <em>Unknown Category</em> message.</p>
+<hr>
+<p><strong>Q: Can I change the default category or difficulty?</strong></p>
+<p>Yes. The <strong>Game</strong> page, under <em>Rounds</em>, sets the <strong>Difficulty</strong>, <strong>Question type</strong> and <strong>Category ID</strong> used for every round. Turn on <strong>Let chat pick the category</strong> and viewers may name one themselves — <code>!Trivia history</code>.</p>
+<hr>
+<p><strong>Q: What happens if the API returns no results for my settings?</strong></p>
+<p>Code 1 usually means the batch was simply bigger than the pool your category, difficulty and type leave behind — some opentdb categories hold only a handful of hard questions. The game notices and asks again for a single question, so the round still runs. Only a combination with no questions at all fails, and <strong>Fall back to the other source</strong> can then hand that round to your own list instead — while <strong>Mix in my questions</strong> is on. Questions are cached in advance as well, which keeps the API calls down.</p>
+<hr>
+<p><strong>Q: How does question caching work?</strong></p>
+<p>For opentdb, each round start tries the local cache first. On a miss the game fetches a batch from the API, serves one question and keeps the rest. <strong>Fetch ahead</strong> on the <strong>Sources</strong> page sets how big that batch is. The other online sources keep what they fetch on disk instead — see <em>Does every round call the API?</em> above.</p>
+<hr>
+<h2>🛡️ Cooldowns &amp; Moderation</h2>
+<p><strong>Q: What is the difference between Global Cooldown and User Cooldown?</strong></p>
+<ul>
+<li><strong>Everyone</strong> (the global cooldown) — applies to <em>all</em> users at once after a round starts.</li>
+<li><strong>Per viewer</strong> (the user cooldown) — applies only to the user who triggered the start command.</li>
+</ul>
+<p>Both live on the <strong>Access</strong> page under <em>Cooldowns</em> and are applied to the Streamer.bot command directly. They gate the command that <em>starts</em> a run — the rounds of a back-to-back series run straight through them.</p>
+<hr>
+<p><strong>Q: How do I block specific users or groups from playing?</strong></p>
+<p>On the <strong>Access</strong> page, add names under <em>Blocked viewers</em> and Streamer.bot groups under <em>Blocked groups</em>. Both are ignored silently when they send answers.</p>
+<hr>
+<p><strong>Q: Can I skip or force-end a round?</strong></p>
+<p>Yes. <code>!SkipTrivia</code> throws the current question away without scoring it or revealing the answer, and optionally starts the next one if <strong>Start the next round after a skip</strong> is on. <code>!ForceEndTrivia</code> ends the round early but still scores it: answers already submitted count and the correct answer is revealed. Force end also stops a back-to-back series, including while it sits between two questions. Both need moderator or broadcaster permissions by default.</p>
+<hr>
+<h2>🏆 Scoreboard</h2>
+<p><strong>Q: How is the leaderboard built?</strong></p>
+<p>It reads every user stat held in Streamer.bot&#39;s user variable system and ranks by total wins, then total points. <strong>Places shown</strong> under <strong>Game → Scoreboard</strong> decides how many places it shows.</p>
+<hr>
+<p><strong>Q: How do I exclude the broadcaster or bot from the scoreboard?</strong></p>
+<p>Under <strong>Game → Scoreboard</strong>, switch off <strong>Include the broadcaster</strong> and <strong>Include the bot</strong>. For specific accounts such as other bots, add them under <strong>Blocked from the board</strong> — that list applies whatever those two checkboxes say.</p>
+<hr>
+<p><strong>Q: How does the monthly auto-reset work?</strong></p>
+<p>Switch on <strong>Reset every platform monthly</strong> or the per-platform toggles under <strong>Game → Monthly reset</strong>. Switching one on only arms it: the first wipe lands at the next month boundary, never in the middle of the month you enabled it in, and switching it off and on again starts it fresh from the next month. After that, the reset happens at the first win, leaderboard or stats command on or after the <strong>Day</strong> you set, so nothing won from that day on is lost. It zeroes every user stat for that platform, sends a chat announcement, and records the month in a persisted global so it runs only once. A <strong>Day</strong> the month does not have — 31 in February, say — falls on that month&#39;s last day instead.</p>
+<hr>
+<p><strong>Q: Can I view stats for another user?</strong></p>
+<p>Yes. <code>!TSS @Username</code> looks up anyone&#39;s wins, points, blitz wins and blitz points.</p>
+<hr>
+<h2>📺 OBS Overlay</h2>
+<p><strong>Q: How do I put the game on stream?</strong></p>
+<p>Switch on <strong>Send rounds to the overlay</strong> on the <strong>Overlay</strong> page, save, and click <code>Set it up in OBS</code>. It adds a browser source to OBS through Streamer.bot&#39;s OBS connection. Streamer.bot&#39;s WebSocket server has to be running — the <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Setup-Guide.md#overlay">Setup Guide</a> has every step, and the way to add it by hand with <code>Copy URL</code>.</p>
+<hr>
+<p><strong>Q: The overlay stays empty. What do I check?</strong></p>
+<ul>
+<li>Streamer.bot&#39;s WebSocket server is running (<code>Servers/Clients</code> → <code>WebSocket Server</code>), on the port on the Overlay page.</li>
+<li><strong>Send rounds to the overlay</strong> is on, and you saved after switching it on.</li>
+<li><code>Show a sample round</code> plays one on every overlay that is connected. If that shows, the connection is fine.</li>
+<li>Add <code>&amp;debug=1</code> to the URL: a line in the corner then says whether it is connected, still trying, or being asked for a password.</li>
+<li>With the server&#39;s authentication on, the Overlay page&#39;s <strong>Password</strong> has to match. After changing port or password, click <code>Set it up in OBS</code> again and let it point the existing source at the overlay.</li>
+<li>A URL with <code>&amp;platform=</code> only shows that platform&#39;s rounds.</li>
+</ul>
+<p><code>&amp;demo=1</code> plays sample rounds whether Streamer.bot is there or not, so it tells a placement problem from a connection problem. The first real round ends them.</p>
+<hr>
+<p><strong>Q: The overlay shows a different question from the one in chat. Why?</strong></p>
+<ul>
+<li><strong>An old <code>&amp;demo=1</code> in the source&#39;s URL.</strong> Up to v9.2.0 a demo overlay never listened to Streamer.bot and played its sample questions (<em>What is the capital of Australia?</em> and two more) on their own clock for good. From v9.2.1 the first real round takes over; click <code>Set it up in OBS</code> to point the source at the plain URL again.</li>
+<li><strong>Rounds on more than one platform.</strong> Every platform plays its own question, and the overlay shows whichever started last; the chip in front of the question says which platform it went to. Add <code>&amp;platform=twitch</code> (or <code>youtube</code>, <code>kick</code>) to the URL so it follows one chat. Up to v9.2.0, automatic rounds went to every platform with a connected account, or with <strong>Only when chat has been active</strong> off to all three, so chats you were not streaming to got questions too; from v9.2.1 they only go where you are live.</li>
+</ul>
+<hr>
+<p><strong>Q: Can rounds come at random times, or only once chat has been talking?</strong></p>
+<p>Yes, from v9.3.0, under <strong>Rounds that start themselves</strong> on the Automation page. <strong>Random time</strong> draws every wait anew between <strong>Every</strong> and <strong>At most</strong>, so chat cannot tell when the next round comes. <strong>Only after chat lines</strong> asks for that many lines in a platform&#39;s chat since its last automatic round; with too few, the round waits for the next turn of the timer and the lines keep counting. These are the three ways a Streamer.bot timer can run (interval, random interval, lines); the game keeps the random time and the lines itself, since Streamer.bot lets code set only a timer&#39;s interval. Leave the timed action <code>[TG] - Auto Trivia Timer</code> to the settings window.</p>
+<hr>
+<p><strong>Q: Can a round start when Twitch runs ads?</strong></p>
+<p>Yes, from v9.3.0, under <strong>Ad breaks</strong> on the Automation page. Viewers cannot see the stream while ads run, but chat works as ever, so that is a good moment for a round.</p>
+<ul>
+<li><strong>Start a round when ads start</strong> plays as many rounds in a row as fit the ad break, within <strong>Max per command</strong> on the Game page.</li>
+<li><strong>Announce it before the ads</strong> sends one line ahead of the break, 1 to 5 <strong>Minutes before</strong>; the line is on the Messages page.</li>
+<li><strong>Bonus during ads</strong> makes every Twitch round started during an ad break pay that much more.</li>
+<li><strong>Rounds only during ads</strong> lets viewers start a round only while ads run; moderators and the broadcaster always can.</li>
+</ul>
+<p>It is Twitch only, and it needs the two triggers the import brings on the game action (Twitch, Ads: <em>Ad Run</em> and <em>Upcoming Ad</em>), so import the new file once when updating. Streamer.bot tells when ads start and how long they run but not when they end; the game takes the break as over once that time has passed. Your own actions can listen to <code>Trivia: Ad Break Started</code> and <code>Trivia: Ad Break Ended</code>.</p>
+<hr>
+<p><strong>Q: Can one of my own actions start a round?</strong></p>
+<p>Yes, from v9.3.0: add an <strong>Execute C# Method</strong> sub-action to any action, pick the <code>Trivia Game</code> action&#39;s code and the method <code>StartRound</code>. A hotkey, a Stream Deck button, a raid or a channel point reward of your own then starts a round, with no cooldown and no moderator check. Set these arguments before it if you want them: <code>triviaPlatform</code> (<code>twitch</code>, <code>youtube</code>, <code>kick</code> or <code>all</code>), <code>triviaRounds</code> and <code>triviaCategory</code>. Without <code>triviaPlatform</code> the round goes to the chat the event came from, or, when the event came from no chat, to every platform with an account in Streamer.bot. Afterwards <code>triviaStarted</code> says whether a round began and <code>triviaStartedOn</code> where. A round already under way is left alone, and the method then returns false, which stops the rest of your action.</p>
+<hr>
+<p><strong>Q: Which custom triggers are there, and how do I try an action that listens to one?</strong></p>
+<p>From v9.3.0 the <strong>How to play</strong> page of the settings lists them at its end, each with the arguments it carries, followed by the methods for your own actions. <strong>Fire with sample values</strong> under a trigger fires it once with made-up values (a winner called alice, 300 points), so your action runs without a round being played. The game itself does nothing when you press it.</p>
+<hr>
+<p><strong>Q: Rounds that start themselves don&#39;t come.</strong></p>
+<p>From v9.2.1 an automatic round only goes to a platform you are live on. Each time the timed action fires, the game asks Twitch (through its API, with the account Streamer.bot is logged in with), YouTube (the broadcasts Streamer.bot monitors) and Kick (its public channel page). While you are offline nothing starts, which is on purpose. If a platform cannot be asked, for example because Twitch turned the login down or kick.com did not answer, chat from the last <strong>Chat within</strong> minutes decides for that platform instead. With <strong>Only when chat has been active</strong> on, a live platform also needs recent chat. Streamer.bot&#39;s debug log says why a platform was skipped.</p>
+<hr>
+<p><strong>Q: The next question of a run comes before the overlay&#39;s result is over.</strong></p>
+<p>Up to v9.2.0 the next question waited for <strong>Delay between rounds</strong> alone, 5 seconds by default, which cut a 10 second result short. From v9.2.1, while the overlay is on, the next question waits until the result — and the leaderboard after it, when that is on — has been up for <strong>Result shown for</strong>.</p>
+<hr>
+<p><strong>Q: Can viewers read the answer off the overlay?</strong></p>
+<p>No. The answer is only sent once the round is over, a skipped round never sends it, and the answer count is only a number — never which option anybody picked.</p>
+<hr>
+<p><strong>Q: OBS reloaded the overlay in the middle of a round. Is the round gone?</strong></p>
+<p>No. The game keeps its last overlay message in a temporary global per platform (<code>Trivia.Overlay.twitch</code> and so on), and the overlay asks for it whenever it connects, so it picks the running round — or the result still on screen — back up. The look comes back the same way, from the persisted global <code>Trivia.Overlay.look</code> that every save writes.</p>
+<hr>
+<p><strong>Q: The overlay&#39;s leaderboard still shows last month after a reset day. Why?</strong></p>
+<p>The monthly reset runs at the first win, leaderboard or stats command on or after the reset day, not at midnight. Until one of those comes, last month&#39;s stats are still there, and the overlay shows them.</p>
+<hr>
+<p><strong>Q: Can I change how it looks?</strong></p>
+<p>Yes. The <strong>Look</strong> section of the Overlay page sets where the question sits, its size, the animations and the colours, and <strong>What it shows</strong> turns the platform, the answer count, category and difficulty, countdown, winners and leaderboard on and off. Saving there changes an overlay that is already open in OBS. For anything else, such as the font or the width, use the <code>Custom CSS</code> field of the browser source; it wins over the Overlay page, and the <a href="https://github.com/aaskjer/Trivia-Game/blob/main/Setup-Guide.md#overlay">Setup Guide</a> lists the variables.</p>
+<hr>
+<h2>🌐 Multi-Platform</h2>
+<p><strong>Q: Which platforms are supported?</strong></p>
+<p>Twitch, YouTube and Kick — all three, always. The game works out which one an event came from and answers in that chat, so there is nothing to switch on. To keep it off a platform, restrict the Streamer.bot commands themselves, or take that platform&#39;s chat-message trigger off the action.</p>
+<p>Channel point rewards are the one Twitch-only part, because no other platform has them.</p>
+<hr>
+<p><strong>Q: Can the game run on multiple platforms at the same time?</strong></p>
+<p>Yes. Each platform holds its own session in memory, so a Twitch round and a YouTube round can run at once without touching each other. Points, stats and leaderboards are stored and reset per platform independently.</p>
+<hr>
+<h2>🔔 Update Notifications</h2>
+<p><strong>Q: How do I know when a new version is available?</strong></p>
+<p>Opening the settings window checks GitHub for the latest release tag. If that tag is genuinely newer than the version you are running, an <strong>Update</strong> pill appears in the window header — click it to open the releases page. Nothing blocks the window, so the check never costs you the trip. The window itself (UIFramework.dll) updates on its own; <code>&quot;autoUpdate&quot;: false</code> in <code>UIFramework\loader.json</code> under your Streamer.bot folder switches that off for every game.</p>
+<hr>
+<p><strong>Q: Can I check for updates without opening the Settings window?</strong></p>
+<p>No — the check runs as part of the <code>Test</code> trigger that opens the settings window.</p>
+<hr>
+<h1>Is Trivia Game an AI Slop?</h1>
+<p>Partially, yes. This script grew out of input from the Streamer.bot community with AI along for the ride.
+But i put a lot of heart and time into it, with the goal of building a chat game that is robust, fair and easy to use for everyone.
+I understand that people, especially IT savvy people, will dislike the project because of the use of AI, and i absolutely understand and support their point of view.
+Still, i had a lot of fun making it, as with all my other projects — i used it to &quot;learn&quot; coding and put AI to something worthwhile.</p>
+<p>AI can create bugs, and i am not a developer in classical terms. But i spend a reasonable amount of time fixing any bug that turns up while testing.
+If you still find bugs or have something to say, please let me hear it :)</p>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><h1>Changelog</h1>
+<p>Earlier releases are in the <a href="https://github.com/aaskjer/Trivia-Game/releases">release notes</a>.
+The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[9.3.4] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>configs.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v9.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
+<h2>[9.3.3] - 2026-11-15</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The window in French and Brazilian Portuguese.</strong> The pencil now offers English, German, Spanish, French and
+Brazilian Portuguese. The window&#39;s own texts and the settings every chat game shares come in all five; Trivia&#39;s
+own settings, help and messages are English, or German in the German window.</li>
+<li><strong>The group fields suggest your Streamer.bot groups.</strong> <em>Blocked groups</em> and <em>Addicted groups</em> on the Access page
+and <em>Allowed groups</em> on the Suggestions page list the groups you have not added yet, narrowed by what you type.
+Up and Down pick one, Enter adds it; a name typed in full still works.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 0.3.2, the host block UIFramework 2.0.0&#39;s, which the settings fetch by themselves. Nothing
+in your settings changes. The rest of what 2.0.0 brings to the window is in
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">its changelog</a>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Every save reaches the game.</strong> When the game was still busy with another request from the window, it never
+heard of the save, and the overlay and the automatic rounds went on with the old settings. The save is now passed
+on up to three times, and if it still does not arrive, a note beside the window says so.</li>
+<li><strong>What the Difficulty slider fills in during a save is kept.</strong> Numbers that came in while the settings were being
+checked were shown as saved but never written. They now count as unsaved, and <em>Save &amp; Exit</em> asks before it closes.</li>
+<li><strong>Fire with sample values on the How to play page no longer freezes the window</strong> while the game is busy, and
+says why when the game did not answer.</li>
+<li><strong>Log page:</strong> the folder button opens the log folder beside Streamer.bot, also after an export to another folder,
+and lines written in the same second show newest first.</li>
+<li><strong>Another game&#39;s newer UIFramework no longer locks this window.</strong> The update notice and the live check loaded
+the newest UIFramework.dll installed, also one a later game had fetched for a newer settings action, and after
+every start of Streamer.bot the window then failed to open. They now load the newest one this game fits. The
+update notice also leaves out a version you skipped, or any while the update check is off.</li>
+</ul>
+<h2>[9.3.2] - 2026-11-12</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>aaskjer on Twitch</strong> is back among the links of the About page.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The update question says when Streamer.bot needs a restart.</strong> A newer UIFramework can be used at once only
+while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
+of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
+as before until then.</li>
+<li><strong>Closing the update question means &quot;not now&quot;.</strong> <em>Yes</em> takes the new UIFramework, <em>No</em> skips that version, and
+<em>Cancel</em>, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.</li>
+<li><strong>A skipped version is skipped in every game.</strong> It is kept once, in <code>UIFramework\loader.json</code> beside
+Streamer.bot, and so is <code>&quot;autoUpdate&quot;: false</code>. What a game&#39;s <code>uiframework.layout.json</code> holds is still read.</li>
+<li>The settings action is 0.3.1, the host block UIFramework 1.9.0&#39;s. Nothing in your settings changes.</li>
+<li><strong>The monthly reset never takes wins from the new month.</strong> It used to run only at the first scoreboard command,
+and wiped every win since the reset day along with last month&#39;s. Now the game applies it too, just before it
+writes a win, so the reset lands at the first win or scoreboard command on or after the day. Switching a reset
+off and on again arms it afresh instead of wiping the board mid-month.</li>
+<li><strong>Tied viewers share their place</strong> on the leaderboard (1, 2, 2, 4) and their medal, instead of being ranked in
+no particular order.</li>
+<li><strong>The Relaxed difficulty lets two characters differ, not three.</strong> Three on words of three letters let any
+three-letter word through (&#39;lol&#39; counted as &#39;Red&#39;), which the window&#39;s own check warned about.</li>
+<li><strong>First reminder at 0 sends no reminders.</strong> It used to fall back to half the round.</li>
+<li><strong>A topic of a generated source plays only that source.</strong> With your questions mixed in, <code>!trivia pokemon</code> was
+sometimes answered with one of yours from any category. The categories of your own questions, which chat is
+offered beside the topics, can now be picked too.</li>
+<li><strong>Saving the settings restarts the automatic-round timer only when its schedule changed.</strong> A save of a message
+pushed the next automatic round a whole interval further out.</li>
+<li><strong>Set it up in OBS leaves a source of another kind alone.</strong> An image or text source with the overlay&#39;s name
+used to be &quot;pointed at the overlay&quot;, which did nothing; the window now says so. A browser source of that name
+is checked after it is repointed.</li>
+<li><strong>The Addicted usage message names <code>!TA</code>.</strong> It said <code>!addicted</code>, a command the import does not have. A message
+you saved yourself keeps its text.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A download GitHub does not deliver is tried three times</strong> before the settings action gives up.</li>
+<li><strong>No answer from the game shows as no answer.</strong> A Try button said &quot;done&quot; and a table showed as empty when the
+game action did not answer.</li>
+<li><strong>A late answer is not taken for the next one.</strong> Every request to the game has a variable of its own.</li>
+<li><strong><code>!trivia</code> starts rounds on YouTube and Kick again while channel points start them on Twitch.</strong> With
+<em>Channel points start a round</em> on, every start without a reward was ignored, whatever the platform, although
+redemptions only exist on Twitch. The round count and the category typed after it work there too.</li>
+<li><strong>A skip, a force end or a winning blitz answer while the question goes out</strong> no longer ends in &quot;Failed to fetch
+a trivia question&quot; and a cancelled series for a round that was running.</li>
+<li><strong><code>!trivia custom</code> plays your questions that have no category.</strong> They were offered to chat as <em>Custom</em> but never
+matched it.</li>
+<li><strong>Chat noise is no answer.</strong> A lone &quot;?&quot;, &quot;:)&quot; or an emoji counted as any option made of symbols and locked the
+viewer out of the round. Text that fits two options alike (&#39;C#.&#39; for C, C# and C++) counts as neither.</li>
+<li><strong>A number in an answer is right or wrong, never close.</strong> &#39;PlayStation 3&#39; counted as &#39;PlayStation 4&#39; when the 3
+was not offered, and &#39;Generation V&#39; as &#39;Generation IV&#39;.</li>
+<li><strong>Generated questions no longer give their answer away.</strong> PokeAPI asked which Pokémon evolves into Pidgeot
+(Pidgeotto), what type Steelix is (Steel), which is the Ninja Pokémon (Ninjask); IGDB which studio made Sonic
+Adventure (Sonic Team) and on which platform Mario Kart Wii came out (Wii). Nor does an evolution question offer
+the stage before last as a wrong answer.</li>
+<li><strong>IGDB&#39;s &quot;which came out first&quot; question is rated by the difficulty it was drawn for</strong>, not always medium, so it
+pays like the others. An answer from IGDB that is no game list keeps the stored list instead of costing the round
+its question.</li>
+<li><strong>A source that does not answer is left alone for a while.</strong> After a failure, PokeAPI is not asked for ten
+minutes, IGDB for half an hour and the OdeNet download for a quarter of an hour; every round used to wait out the
+full timeout again. A stalled OdeNet download is now cut off at its limit instead of holding up every generated
+source.</li>
+<li><strong>PokeAPI keeps what it learnt.</strong> Types fetched for a stored Pokémon and a refreshed species count are saved too.</li>
+<li><strong>One payout that fails no longer stops the round.</strong> The other winners are paid, and chat, the overlay and the
+triggers get the result.</li>
+<li><strong>A very large payout no longer wipes the winner&#39;s points.</strong> It is capped instead of overflowing to a negative
+number, which set the balance to 0.</li>
+<li><strong>Text is decoded once.</strong> A question about <code>&amp;amp;nbsp;</code> showed as a blank; your own questions copied out of
+opentdb, with their <code>&amp;quot;</code> and <code>&amp;amp;</code>, show as text on the overlay too.</li>
+<li><strong>Two YouTube viewers with the same name answer separately.</strong> Answers are told apart by the viewer&#39;s id, not the
+display name. The Addicted list takes a viewer&#39;s id as well as their name.</li>
+<li><strong>A long message is never cut inside an emoji.</strong></li>
+<li><strong>A blocked viewer who redeems a trivia reward gets the points back</strong>, as for any redemption that starts nothing.</li>
+<li><strong><code>!trivia ３</code> is no request for a few billion rounds</strong>, and a 0 typed into the multi-round reward plays one
+round, not the most.</li>
+<li><strong>A round with an answer time of 0 ends by itself.</strong> It stayed open until someone wrote in chat.</li>
+<li><strong>An automatic turn that finds a round under way keeps the chat lines counted</strong> for the next one, and the
+announcement of a random-time round says when the next one really comes.</li>
+<li><strong>Two <code>!TA</code> at once both land, and one that cannot be saved changes nothing.</strong> The list is changed in
+configs.json under its lock. A configs.json that does not parse is no longer replaced by a file holding the
+Addicted list alone.</li>
+<li><strong>Saving configs.json is tried again</strong> when a chat line happens to be reading it at that moment.</li>
+<li><strong>Rounds of an ad break are planned with the time the overlay&#39;s result takes</strong>, so they no longer run on well past
+the ads.</li>
+<li><strong>An own question whose wrong answers only repeat the right one</strong> is not played as a one-option round.</li>
+<li><strong>The opentdb check says when opentdb only asked to slow down</strong>, instead of reporting it down.</li>
+<li><strong>The log&#39;s file names and times are the same on every PC</strong>, whatever calendar Windows uses.</li>
+<li><strong>Scoreboard:</strong> a bot or broadcaster that connects after the first command is left off the board; the command
+that triggers the monthly reset shows the new board, not last month&#39;s; the blocked list and <code>!TSS</code> find viewers
+by login as well as display name; the reset month is the same under every calendar.</li>
+<li><strong>Overlay:</strong> another platform&#39;s result no longer replaces a round that is still running; after a reload a running
+round wins over a finished one; after a lost connection the overlay picks up what happened meanwhile; a wrong
+password no longer makes it sign in again every second.</li>
+<li><strong>Help texts and guides</strong> name the pages, labels and commands as they are now.</li>
+</ul>
+<h2>[9.3.1] - 2026-11-12</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The settings action passes over a UIFramework it is too old for.</strong> Every game in a Streamer.bot shares the
+installed UIFramework.dll. Should a later one need a newer settings action than this game&#39;s, the action now
+leaves that file alone and opens the window with an older one that fits, with a line in the log; it used to
+load whatever was newest. (Settings action 0.2.1.)</li>
+<li><strong>The update notice works with a UIFramework.dll you put in by hand.</strong> A file saved from the browser carries
+Windows&#39; &quot;downloaded from the internet&quot; mark, and the game did not load it: the notice at Streamer.bot&#39;s start
+never came, and the window could not tell whether you are live. A file damaged since its download is no
+longer loaded for either.</li>
+<li><strong>The timer for automatic rounds stays off once you switch it off.</strong> A run that came in just after had
+switched it on again.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The host block is UIFramework 1.8.4&#39;s. Nothing in your settings changes.</li>
+</ul>
+<h2>[9.3.0] - 2026-11-10</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The Addicted cut is a setting.</strong> Viewers on the addicted list always lost half of every win. <em>Addicted cut</em>
+under <em>Addicted</em> on the Access page now says how much: 50 as before, 20 for a lighter touch, 0 for none. The
+message for a viewer added to the list names it as <code>{addictedCut}</code>; one saved with &quot;50%&quot; written out follows the
+setting too.</li>
+<li><strong>Rounds while Twitch runs ads.</strong> Under <em>Ad breaks</em> on the new Automation page: <em>Start a round when ads start</em>
+plays as many rounds as fit the ad break, <em>Announce it before the ads</em> says so in chat 1 to 5 minutes ahead,
+<em>Bonus during ads</em> makes rounds started during a break pay more, and <em>Rounds only during ads</em> keeps viewers&#39;
+starts to the breaks. Twitch only; the import brings the <em>Ad Run</em> and <em>Upcoming Ad</em> triggers for it, and
+<code>Trivia: Ad Break Started</code> and <code>Trivia: Ad Break Ended</code> are there for your own actions.</li>
+<li><strong>An Automation page.</strong> The rounds that start themselves moved there from the Game page, next to the ad breaks.</li>
+<li><strong>Rounds at random times, and only once chat has been talking.</strong> Under <em>Rounds that start themselves</em> on the
+Automation page, <em>Random time</em> draws every wait anew between <em>Every</em> and <em>At most</em>, and <em>Only after chat lines</em> holds a round
+back until a platform&#39;s chat has written that many lines since its last automatic round. Together with the fixed
+interval these are the three ways a Streamer.bot timer can run.</li>
+<li><strong><code>StartRound</code> for your own actions.</strong> An Execute C# Method sub-action on the game action starts a round from any
+action: a hotkey, a Stream Deck button, a raid. Optional arguments <code>triviaPlatform</code>, <code>triviaRounds</code> and
+<code>triviaCategory</code>; it sets <code>triviaStarted</code> and <code>triviaStartedOn</code>. No cooldown and no moderator check apply.</li>
+<li><strong>Triggers and methods on the Help page.</strong> The page now ends with every custom trigger and its arguments, and
+the methods for your own actions. <em>Fire with sample values</em> under a trigger fires it once, so an action of
+yours that listens to it can be tried without playing. Needs UIFramework 1.6.0, which the settings fetch by
+themselves.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The live check is UIFramework&#39;s.</strong> Asking Twitch and Kick whether you are live moved into UIFramework 1.6.0,
+where Hangman uses it too. Until the settings have been opened once with that version, recent chat decides in
+its place, and Streamer.bot&#39;s log says so once.</li>
+</ul>
+<h2>[9.2.2] - 2026-11-08</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Every time field says its unit.</strong> Answer time, first reminder, delay between rounds, the blitz times, both
+cooldowns and the overlay&#39;s result time carried no unit in the settings window, while the automatic-round fields
+said &quot;(minutes)&quot;. They now read &quot;(s)&quot;, and those two &quot;(min)&quot;.</li>
+</ul>
+<h2>[9.2.1] - 2026-11-08</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The overlay names the platform.</strong> A chip in front of the question says whether it went to Twitch, YouTube or
+Kick, for streaming to more than one at once, where every platform plays a question of its own. <em>Which platform it
+came from</em> under <em>What it shows</em> on the Overlay page turns it off.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The overlay follows chat even with <code>&amp;demo=1</code> in its URL.</strong> The <em>Try the demo</em> answer told you to add <code>&amp;demo=1</code>
+to the OBS source to place it, and an overlay with it never listened to Streamer.bot: it played its three sample
+questions on their own 10 to 12 second clocks for every stream after, whatever chat was asked. A demo now listens
+too, and the first real round ends the samples for good. The answer now points to <em>Show a sample round</em>.</li>
+<li><strong>The overlay&#39;s result is shown for its full time in a run.</strong> The next question waited for <em>Delay between
+rounds</em> alone, 5 seconds by default, and cut a 10 second result short. While the overlay is on, it now waits
+until the result, and the leaderboard after it when that is on, has been up for <em>Result shown for</em>.</li>
+<li><strong>Automatic rounds only go where you are live.</strong> A round was offered to every platform with a connected account,
+or with <em>Only when chat has been active</em> off to Twitch, YouTube and Kick alike: chats you were not streaming to got
+questions, and the overlay showed whichever platform&#39;s question started last over the one your chat was asked.
+The timed action now asks each platform first: Twitch through its API with Streamer.bot&#39;s own login, YouTube
+through the broadcasts Streamer.bot monitors, Kick through its public channel page. Where it cannot be told,
+recent chat decides, as before.</li>
+<li><strong>The check before saving only asks about what you changed.</strong> It named every problem the settings had on every
+save, so <em>Save &amp; Exit</em> right after a save asked again about something you had already kept on purpose, such as
+<em>Only when chat has been active</em> switched off. It now asks only about the problems the save brings in.</li>
+</ul>
+<h2>[9.2.0] - 2026-11-08</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Tells you about updates.</strong> Once per Streamer.bot start, about 20 seconds in, one notice names new releases of
+this game, of the other UIFramework games and of UIFramework: in every chat whose broadcaster account is
+connected (Twitch, YouTube, Kick), or as a Windows notification while none is. The links are in Streamer.bot&#39;s
+log. <em>Tell me about updates</em> on the About page turns it off for this game. The game action is precompiled on
+application start, so the notice starts with Streamer.bot.</li>
+<li>The host block is UIFramework 1.4.0&#39;s; the settings window offers the newest UIFramework on its next open.</li>
+</ul>
+<h2>[9.1.0] - 2026-11-07</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>A tour of the settings window.</strong> The first time the window opens, a short tour rings one part after the other
+(the pages, saving, the customise mode) and says what it does; the <strong>?</strong> at the top right shows it again.</li>
+<li><strong>UIFramework 1.0.0.</strong> Problems the window finds sit behind a red <strong>i</strong> in its header instead of on the About or
+Log page, and <em>How to play</em>, <em>Log</em> and <em>About</em> sit together at the foot of the page list. The settings action
+offers the new framework on its next open.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Messages from an old <code>messages.json</code> show in the settings window.</strong> Before, only the game read that file: the
+window showed the default texts in their place, and a save wrote those over your messages. The messages now move
+into <code>configs.json</code> on the first run of the game or of the window, and the file stays as <code>messages.json.migrated</code>.</li>
+<li><strong>The difficulty slider follows the numbers.</strong> A panel under it, <em>How a round plays</em>, shows the answer times,
+the blitz times and the spelling tolerance as they stand, and moves the slider to the stop the numbers match, or
+to <em>Custom</em> once one of them is your own. Before, the slider opened on <em>Standard</em> whatever the saved numbers were.</li>
+<li><strong>Only the fields the source uses.</strong> <em>Fetch ahead</em> shows for opentdb only, and <em>Mix in my questions</em> is gone
+while your own questions are the source; before, they stood there greyed out.</li>
+<li><strong>The settings action is UIFramework&#39;s stub 0.2.0.</strong> When the game action hangs, the settings window waits 30
+seconds for its answer, then carries on and can be closed; before, it waited for good. A game that has not
+described itself for a minute no longer locks the settings until Streamer.bot restarts: the next run opens the
+window.</li>
+<li>The host block is UIFramework&#39;s current one (1.0.0). It names every type in full, so it no longer depends on the
+action&#39;s <code>using</code> lines, and it can declare a tour of the window. Nothing changes in the window.</li>
+</ul>
+<h2>[9.0.0] - 2026-11-07</h2>
+<p>The settings window moves into UIFramework for streamer.bot, so it is the same window every chat game of this
+family has, in English or German, and it keeps itself up to date. Nothing changes for chat; an existing
+<code>configs.json</code> and <code>Trivia-Questions.json</code> keep working.</p>
+<h3>Changed</h3>
+<ul>
+<li>Blitz <em>Chance</em>, <em>Subscriber</em>, <em>VIP</em>, the overlay&#39;s <em>Size</em> and <em>Panel opacity</em> and <em>Result shown for</em> no longer
+show their unit twice (&quot;(%) (%)&quot;, &quot;(s) (s)&quot;): the field adds it itself.</li>
+<li>The host block in <code>Trivia Game</code> is UIFramework&#39;s current one (0.9.11). The window needs UIFramework 0.9.9 or
+newer for the question table; the settings action fetches it.</li>
+<li><strong>Your own questions mix with any source.</strong> <em>Mine + opentdb</em> is gone from the source dropdown: <strong>Mix in my
+questions</strong> on the Sources page now mixes your list into whichever source is picked (Wikidata, OdeNet, PokeAPI,
+IGDB or opentdb), <strong>Share of mine</strong> says how often. <em>opentdb only</em> is just <strong>opentdb</strong>, <em>My questions only</em> is
+<strong>Only my questions</strong>. A <code>configs.json</code> with the old mixed source is rewritten as opentdb with mixing on.</li>
+<li><strong>A tidier Sources page.</strong> Source, language and <code>Check</code> share one line, the answer of <code>Check</code> shows under them;
+only the description of the picked source is shown; the IGDB keys appear only while IGDB is picked, and the
+Client Secret is masked, as is the overlay&#39;s WebSocket password. The share of your own questions no longer reads &quot;Mine (%) (%)&quot;.</li>
+<li><strong>The question list is a table again,</strong> edited in place like before UIFramework: one line per question, a click
+into a cell edits it, a checkbox in every row switches it on or off, Delete removes the picked rows, a search box
+above. <em>Suggested by</em> is filled by the game and only read here. Needs UIFramework 0.9.9.</li>
+<li><strong>The settings window is UIFramework&#39;s.</strong> <code>[TG] - Settings</code> is now UIFramework&#39;s generic settings action: it
+fetches <code>UIFramework.dll</code> from GitHub on first use (into <code>UIFramework\lib</code> next to Streamer.bot) and keeps it
+current; the window itself is declared once in <code>Trivia-Game.cs</code>, as the table of settings the game reads, so
+the window and the game can never disagree. The same pages as before, with the Questions tabs as three pages of
+their own: <strong>Questions</strong> (your own list and which of them may be drawn), <strong>Sources</strong> (where questions come from,
+IGDB access, the reachability check) and <strong>Suggestions</strong>. The rail no longer has keyboard shortcuts.</li>
+<li><strong>German.</strong> With the window&#39;s language set to <code>de</code> (the pencil, then <em>Sprache</em>), every setting, section, page,
+option and message of the window reads in German; the help and about pages stay English.</li>
+<li><strong>The questions list</strong> keeps its columns: the switch, the question, the correct answer, the wrong answers as
+<code>a | b | c</code>, category, difficulty and who suggested it; <code>Add row</code>, <code>Remove row</code> and <code>Restore defaults</code> (the
+example questions) sit under it. The wrong answers are written to <code>Trivia-Questions.json</code> as that <code>a | b | c</code>
+text from now on; the game reads both that and the old array, and a question keeps <code>SuggestedAtUtc</code>.</li>
+<li><strong>The difficulty dial</strong> is a slider with the same five stops, Relaxed to Brutal, filling in the same six numbers;
+Custom leaves your own numbers alone.</li>
+<li><strong>The overlay</strong> is written and set up in OBS by the game action now (the window asks it): <code>Set it up in OBS</code>,
+<code>Show a sample round</code>, <code>Copy URL</code>, <code>Try the demo</code> and the folder buttons answer in the window&#39;s footer; <code>Set it up in OBS</code> and the sample use the settings as saved, so save first. A source OBS already has is pointed at the
+overlay again without asking.</li>
+<li><strong>Settings keys.</strong> The window writes <code>configs.json</code> with camelCase keys; the old PascalCase keys are read through
+aliases and moved over on the first save. <code>CooldownGlobalSeconds</code>, <code>CooldownUserSeconds</code>, <code>VarName</code>, <code>UseBotCD</code>
+and <code>SendActionCD</code> are now <code>globalCooldown</code>, <code>userCooldown</code>, <code>pointsVariable</code>, <code>cooldownUseBot</code> and
+<code>cooldownSendAction</code>. <code>DarkMode</code> and <code>Egg</code> move into <code>uiframework.layout.json</code> next to it, with the language.</li>
+<li><strong>Custom triggers carry the round.</strong> <code>Trivia: Round Won</code>, <code>Round Timeout</code>, <code>Round Skipped</code> and <code>Round ForceEnd</code>
+fire with <code>roundOutcome</code>, <code>roundPlatform</code>, <code>roundId</code>, <code>roundBlitz</code>, <code>roundQuestion</code>, <code>roundCorrectAnswer</code>,
+<code>roundCategory</code>, <code>roundDifficulty</code>, <code>roundSource</code>, <code>roundAnswers</code>, <code>roundWinners</code>, <code>roundWinnerCount</code>,
+<code>roundPoints</code> and <code>roundCurrency</code> as arguments, and <code>GetLastRoundResult</code> (Execute C# Method on the game action)
+hands the same to any other action. The action log&#39;s AWARD line names its change (<code>Change: +…</code>), which the Log
+page reads.</li>
+<li><strong>Tools.</strong> <code>check-settings.ps1</code> checks the settings table against the game&#39;s and the scoreboard&#39;s classes on the
+compiled scripts; <code>run-window-tests.ps1</code> opens the real window through the generic stub and writes
+<code>hosts\trivia\schema.json</code> in the UIFramework repository; <code>gui-shots.ps1</code> photographs the window through the
+framework&#39;s preview; <code>check-defaults.ps1</code>, <code>TgShotStub.cs</code>, <code>WindowTests.cs</code> and the page tests, which drove the
+old window, are gone.</li>
+</ul>
+<h3>Known gaps (the framework&#39;s, for a later release)</h3>
+<ul>
+<li>The questions list has a search but no difficulty filter and no Refresh, and no confirmation before deleting
+rows; a question suggested from chat while the window is open is lost when the window then saves the list (the
+old window folded it in).</li>
+<li>The suggestion reward is greyed out, not hidden, while it does not apply.</li>
+<li>The overlay URL is not shown on the page; <code>Copy URL</code> puts it on the clipboard and says so.</li>
+<li>The help page is static: the paragraphs that summed up the current settings are gone.</li>
+<li>The placeholder chips under a message explain only the placeholders the framework knows.</li>
+</ul>
+<h2>[8.2.0] - 2026-10-30</h2>
+<p>An overlay for OBS. Nothing changes for an install that leaves it switched off.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>An OBS overlay.</strong> A browser source that shows the running round: the question with its options,
+numbered the way chat lists them, a countdown with a bar, and how many have answered. When the
+round ends it marks the right answer and shows the winners with their points, then the top of
+the leaderboard. Blitz rounds are marked in red. It listens to Streamer.bot&#39;s own WebSocket
+server, so there is nothing to install beside it.</li>
+<li><strong>An Overlay page in the settings window.</strong> The switch that turns it on, the WebSocket port and
+password, what the overlay shows, and how it looks.</li>
+<li><strong><code>Set it up in OBS</code></strong>, the way Battleship and Blackjack do it: through Streamer.bot&#39;s OBS
+connection it adds a browser source the size of the canvas to a scene of your choice, created if
+needed, or to the scene that is live. A source of the same name is pointed at the overlay again
+instead of doubled up, which is also how a changed port or password reaches OBS.</li>
+<li><strong><code>Show a sample round</code></strong> plays one made-up round on every connected overlay, to see where it sits
+and how it looks in OBS. <code>Try the demo</code> plays them in the browser, the way the page is set.</li>
+<li><strong>What it shows:</strong> the answer count, category and difficulty, the countdown, the winners and the
+leaderboard each switch on and off, plus how long the result stays up and how many places the
+leaderboard lists. Category and difficulty have their own switch, apart from the chat message&#39;s.</li>
+<li><strong>Look:</strong> the question at the bottom or the top, its size from 50 to 150 %, the animations, and
+five colours with a picker — accent, right answer, blitz, text and panel — plus the panel&#39;s
+opacity. A save reaches an overlay already open in OBS, and the labels follow the question
+language. The browser source&#39;s Custom CSS still wins over all of it.</li>
+<li>The overlay picks a running round back up when OBS reloads it, from a temporary global the game
+keeps per platform (<code>Trivia.Overlay.twitch</code>, <code>.youtube</code>, <code>.kick</code>), and its look from the
+persisted global <code>Trivia.Overlay.look</code> the settings window writes on every save.</li>
+<li>URL options for one platform only, the position and language whatever the page says, sample
+rounds without Streamer.bot, and a connection line for troubleshooting.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The settings window has eight pages. Overlay sits after Messages, so Log, How to play and About
+moved to <code>Ctrl+6</code>, <code>Ctrl+7</code> and <code>Ctrl+8</code>.</li>
+<li>The first tab of the Questions page, where your own questions live, is called <strong>Custom List</strong>
+instead of Question bank.</li>
+<li><strong>A number box left empty, or holding half a number, stops the save.</strong> It used to go in as 0 and
+come out as whatever floor applies - an empty <code>Cache size</code> saved as 1, an empty <code>Base points</code>
+as 0. Now Save names the fields and writes nothing until they hold a number.</li>
+<li><strong>The theme button asks before it switches</strong> when there are unsaved changes: save them, drop them
+or stay. It used to save every page on the way without a word. Only the theme flag is written
+now; the rest goes through Save.</li>
+</ul>
+<h3>Security</h3>
+<ul>
+<li>Everything the overlay shows goes in as text. A suggested question with markup in it is displayed
+as written, never run.</li>
+<li>The answer only reaches the overlay once the round is over, a skip never sends it, and the
+answer count is never broken down by option.</li>
+<li>A colour that is not <code>#RRGGBB</code> never reaches the overlay&#39;s styles, and the settings window saves
+it as its default.</li>
+<li>The WebSocket password is kept in <code>configs.json</code> and goes into the overlay&#39;s URL in OBS, because
+the overlay signs in with it. The settings window shows it masked, in its box and in the URL.</li>
+</ul>
+<h2>[8.1.1] - 2026-10-25</h2>
+<p>Hardening of the settings window. <code>configs.json</code> is read as it stands; no setting changes.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A damaged <code>configs.json</code> took the whole settings script down.</strong> The settings were read into a
+static field, so a file that does not parse threw before anything in the script ran: the window
+never opened, and there was no way back except deleting the file by hand. The window now names
+the damaged file, reads the settings back from the copy beside it or falls back to the defaults,
+and keeps the unreadable one as <code>configs.json.broken</code>.</li>
+<li><strong>Every save leaves <code>configs.json.bak</code> behind</strong> — the file as it was before that save, which is
+what the window reads back when the live one turns out to be damaged. The custom questions are
+written the same way. A file that does not parse itself is never kept as the backup, so a broken
+one cannot overwrite the last good copy.</li>
+<li>A <code>configs.json</code> the game script happens to be holding open is waited out instead of failing on
+the first try, both when reading and when writing.</li>
+<li><strong>Only one settings window opens.</strong> A second trigger while it was up opened another one with its
+own copy of the settings, and whichever was saved last won. It now brings the open window to the
+front.</li>
+<li>A name typed into a list on the Access page and not finished with Enter or a comma was dropped
+when Save was clicked straight away.</li>
+<li>The cooldowns and the auto-start interval are handed over as one set, so a save can no longer be
+picked up half-written.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The update check runs beside the window instead of in front of it. A GitHub call that times out
+used to hold the window back for its full three seconds; the Update pill appears once GitHub
+answers.</li>
+<li>The Log page reads the log files the first time it is opened, not while the window is being
+built. Every <code>Trivia-log-*.txt</code> in the Logs folder used to be read on every opening, for a page
+most openings never look at.</li>
+</ul>
+<h2>[8.1.0] - 2026-10-25</h2>
+<p>Four new question sources, and the fixes a review of all three scripts turned up. <code>configs.json</code>
+gains three settings and is otherwise read as it stands.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Four new question sources</strong> in the <strong>Question source</strong> dropdown under <strong>Questions → Sources</strong>:<ul>
+<li><strong>Wikidata (SPARQL)</strong> — capitals, currencies, continents, cities, World Heritage Sites,
+chemical symbols, moons, painters, authors, film directors and composers, built from Wikidata&#39;s
+facts. Chat can pick a topic: <code>!Trivia geography</code>, also science, art, literature, film, music.</li>
+<li><strong>OdeNet (deutsches WordNet)</strong> — German vocabulary: which word fits a definition, which word
+means the same. The word list (about 4 MB) downloads once, the first time a round needs it.</li>
+<li><strong>PokeAPI</strong> — types, generations, Pokédex numbers and entries, evolutions.</li>
+<li><strong>IGDB</strong> — release years, studios, platforms, and which game came out first. Needs the Client ID
+and Client Secret of a Twitch developer application; the secret field is masked.</li>
+</ul>
+</li>
+<li>Every new source asks in multiple choice or True/False as the Game page says, draws its wrong
+answers from facts of the same kind, and ranks difficulty by how well known the subject is.</li>
+<li><strong>Question language</strong> — English or German for Wikidata, PokeAPI and IGDB.</li>
+<li><strong>Is the source reachable?</strong> checks whichever source is picked, not only opentdb. For IGDB it
+asks Twitch whether the keys are accepted.</li>
+<li>Fetched facts are kept under <code>Chat Games/Trivia Game/Sources</code>; Wikidata&#39;s sets fill and refresh in
+the background, one query at a time, so a round does not wait for them.</li>
+<li>About lists the new sources with their licences.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong><code>!suggest</code> from chat never worked.</strong> The script listened for a command id the import does not
+ship, so the message fell through to the answer handler. Only the channel point route got in.
+Suggestions now come from the shipped <code>!suggest</code> command and from the suggestion reward, side by
+side, and from no other command.</li>
+<li>The <strong>Brutal</strong> difficulty preset turned into Custom on save: its fuzzy tolerance of 0 was raised
+to 1.</li>
+<li>A number counted as a close spelling of another: <code>1995</code> was accepted as the option <code>1994</code>.</li>
+<li>Cooldown messages printed the seconds left as the PC&#39;s culture wrote them, <code>4,8276</code> included.</li>
+<li>The save check, the How to play page and the message help named settings by names they no longer
+have — <em>Require Mod To Start</em>, <em>Only Channel Points</em>, <em>Announce Each Answer</em> &quot;on the Game page&quot;
+among them. They use the labels the window shows now.</li>
+<li>The save check warned about an empty own-question list for any source other than opentdb.</li>
+<li><code>!TriviaScoreboard</code> with a <code>scoreBoard</code> argument of 0 or less posted a bare header.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Both</strong> in the source dropdown is now <strong>Mine + opentdb</strong>, since it is no longer the only mix one
+could mean.</li>
+<li>Settings the picked source does not use — Mine (%), Fetch ahead, the fallback, the language — are
+greyed out instead of looking live.</li>
+</ul>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

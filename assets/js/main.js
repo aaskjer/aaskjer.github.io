@@ -1,11 +1,14 @@
 /*
  * Renders the projects from projects.js and refreshes their numbers
  * (stars, downloads, latest version, last update) from the GitHub API.
+ * Every text goes through t() (assets/js/i18n.js), which gives its German on the German page.
  */
 (() => {
   'use strict';
 
   const { user, twitch, stats, projects, comingSoon = [] } = window.SITE;
+  // ROOT: the site's root, where the pictures are; the page itself may sit in /de/
+  const { t, lang, pick, root: ROOT } = window.I18N;
   const feature = Object.assign({ fallback: null, days: 7, max: 3, downloads: { days: 7, min: 20 } }, window.SITE.featured);
   const API = 'https://api.github.com';
   // the downloads of every repository once a day, recorded by .github/workflows/download-counts.yml
@@ -31,8 +34,12 @@
   const repoUrl = repo => `https://github.com/${user}/${encodeURIComponent(repo)}`;
   // A project's own page on this site where it has one, its GitHub repository otherwise.
   const projectUrl = p => p.page || repoUrl(p.repo);
-  const numberFormat = new Intl.NumberFormat('en');
-  const relativeFormat = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const numberFormat = new Intl.NumberFormat(lang);
+  const relativeFormat = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  // A project's description in the page's language: its About text from GitHub, or the German of
+  // its tagline in projects.js while the About text has none yet.
+  const OWN_TAGLINE = new Map(projects.map(p => [p.repo, p.tagline]));
+  const tagline = p => p.tagline ? pick(p.tagline, OWN_TAGLINE.get(p.repo)) : t('No description yet.');
   const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -58,13 +65,13 @@
     for (const [unit, size] of units) {
       if (Math.abs(seconds) >= size) return relativeFormat.format(Math.round(seconds / size), unit);
     }
-    return 'just now';
+    return t('just now');
   }
 
   /* ---------- markup ---------- */
 
   function logoTile(p) {
-    if (p.logo) return `<div class="tile"><img src="${esc(p.logo)}" alt="" width="64" height="64" decoding="async"></div>`;
+    if (p.logo) return `<div class="tile"><img src="${esc(ROOT + p.logo)}" alt="" width="64" height="64" decoding="async"></div>`;
     const mono = p.mono || (p.name || p.repo).split(/\s+/).map(word => word[0]).join('').slice(0, 2).toUpperCase();
     return `<div class="tile tile--mono"><span class="grad">${esc(mono)}</span></div>`;
   }
@@ -75,22 +82,23 @@
       .concat((p.tags || []).map(name => ({ name, cls: 'chip--tag' })));
     const shown = all.length > max ? all.slice(0, max - 1) : all;
     const rest = all.slice(shown.length).map(item => item.name);
-    const items = shown.map(item => `<li class="chip ${item.cls}">${esc(item.name)}</li>`);
+    const items = shown.map(item => `<li class="chip ${item.cls}">${esc(t(item.name))}</li>`);
     if (rest.length) {
-      items.push(`<li class="chip chip--more" title="${esc(rest.join(', '))}">+${rest.length}<span class="sr-only"> more: ${esc(rest.join(', '))}</span></li>`);
+      const names = rest.map(name => t(name)).join(', ');
+      items.push(`<li class="chip chip--more" title="${esc(names)}">+${rest.length}<span class="sr-only"> ${esc(t('more: {list}', { list: names }))}</span></li>`);
     }
-    return items.length ? `<ul class="chips" aria-label="Works with">${items.join('')}</ul>` : '';
+    return items.length ? `<ul class="chips" aria-label="${esc(t('Works with'))}">${items.join('')}</ul>` : '';
   }
 
   function metaRow(p) {
-    const items = [`<span class="meta" title="GitHub stars">${icon('star')}${numberFormat.format(p.stars || 0)}<span class="sr-only"> stars</span></span>`];
+    const items = [`<span class="meta" title="${esc(t('GitHub stars'))}">${icon('star')}${numberFormat.format(p.stars || 0)}<span class="sr-only"> ${esc(t('stars'))}</span></span>`];
     // shown at 0 too; null means GitHub did not answer
     if (p.downloads != null) {
-      items.push(`<span class="meta" title="Downloads">${icon('download')}${numberFormat.format(p.downloads)}<span class="sr-only"> downloads</span></span>`);
+      items.push(`<span class="meta" title="${esc(t('Downloads'))}">${icon('download')}${numberFormat.format(p.downloads)}<span class="sr-only"> ${esc(t('downloads'))}</span></span>`);
     }
     if (p.updated) {
-      const date = new Date(p.updated).toLocaleDateString('en', { dateStyle: 'medium' });
-      items.push(`<span class="meta" title="Last update: ${esc(date)}">${icon('clock')}<span class="sr-only">updated </span>${timeAgo(p.updated)}</span>`);
+      const date = new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' });
+      items.push(`<span class="meta" title="${esc(t('Last update: {date}', { date }))}">${icon('clock')}<span class="sr-only">${esc(t('updated'))} </span>${timeAgo(p.updated)}</span>`);
     }
     return items.join('');
   }
@@ -111,21 +119,23 @@
 
   // `compact`: the cards in the lists, with the guide as an icon beside the download button.
   function actions(p, { github = false, compact = false } = {}) {
-    if (p.comingSoon) return `<span class="btn btn--sm btn--soon">${icon('clock')}Coming Soon</span>`;
+    if (p.comingSoon) return `<span class="btn btn--sm btn--soon">${icon('clock')}${esc(t('Coming Soon'))}</span>`;
     const url = repoUrl(p.repo);
     const name = p.name || p.repo;
+    const guide = p.guide && esc(t(p.guide.label));
+    const download = esc(t(p.downloadLabel || 'Download'));
     // a game with a playground: the "Try it" tab of its page
     const tryIt = p.playground && p.page ? `${p.page}?tab=try` : null;
     if (compact) {
       const links = [];
       if (tryIt) {
-        links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${esc(tryIt)}" data-track="playground-link" title="Try it in your browser" aria-label="Try ${esc(name)} in your browser">${icon('play')}</a>`);
+        links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${esc(tryIt)}" data-track="playground-link" title="${esc(t('Try it in your browser'))}" aria-label="${esc(t('Try {name} in your browser', { name }))}">${icon('play')}</a>`);
       }
       if (p.guide) {
-        links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${esc(guideUrl(p))}" data-track="guide" title="${esc(p.guide.label)}" aria-label="${esc(p.guide.label)}: ${esc(name)}">${icon('book')}</a>`);
+        links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${esc(guideUrl(p))}" data-track="guide" title="${guide}" aria-label="${guide}: ${esc(name)}">${icon('book')}</a>`);
       }
       if (p.download !== false) {
-        links.push(`<a class="btn btn--primary btn--sm" href="${esc(p.download || `${url}/releases/latest`)}" data-track="download" aria-label="Download ${esc(name)}">${icon('download')}${esc(p.downloadLabel || 'Download')}</a>`);
+        links.push(`<a class="btn btn--primary btn--sm" href="${esc(p.download || `${url}/releases/latest`)}" data-track="download" aria-label="${esc(t('Download {name}', { name }))}">${icon('download')}${download}</a>`);
       } else if (!p.guide) {
         links.push(`<a class="btn btn--ghost btn--sm" href="${url}" data-track="github">${icon('github')}GitHub</a>`);
       }
@@ -133,17 +143,17 @@
     }
     const links = [];
     if (p.download !== false) {
-      links.push(`<a class="btn btn--primary btn--sm" href="${esc(p.download || `${url}/releases/latest`)}" data-track="download">${icon('download')}${esc(p.downloadLabel || 'Download')}</a>`);
+      links.push(`<a class="btn btn--primary btn--sm" href="${esc(p.download || `${url}/releases/latest`)}" data-track="download">${icon('download')}${download}</a>`);
     }
     if (tryIt) {
-      links.push(`<a class="btn btn--ghost btn--sm" href="${esc(tryIt)}" data-track="playground-link">${icon('play')}Try it</a>`);
+      links.push(`<a class="btn btn--ghost btn--sm" href="${esc(tryIt)}" data-track="playground-link">${icon('play')}${esc(t('Try it'))}</a>`);
     }
     if (p.guide) {
-      links.push(`<a class="btn btn--ghost btn--sm" href="${esc(guideUrl(p))}" data-track="guide">${icon('book')}${esc(p.guide.label)}</a>`);
+      links.push(`<a class="btn btn--ghost btn--sm" href="${esc(guideUrl(p))}" data-track="guide">${icon('book')}${guide}</a>`);
     }
     // beside three other buttons only the icon, so all four fit on one line
     if (github && links.length >= 3) {
-      links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${url}" data-track="github" title="GitHub" aria-label="${esc(name)} on GitHub">${icon('github')}</a>`);
+      links.push(`<a class="btn btn--ghost btn--sm btn--icon" href="${url}" data-track="github" title="GitHub" aria-label="${esc(t('{name} on GitHub', { name }))}">${icon('github')}</a>`);
     } else if (github || !links.length) {
       links.push(`<a class="btn btn--ghost btn--sm" href="${url}" data-track="github">${icon('github')}GitHub</a>`);
     }
@@ -157,7 +167,8 @@
   // A pre-release newer than the latest stable version, e.g. "v2.0.0 Pre-release".
   function preBadge(p) {
     if (!p.pre) return '';
-    return `<span class="badge badge--pre" title="${esc(p.pre.version)}, out ${esc(timeAgo(p.pre.released))}: a test version of what comes next, not finished yet">${esc(p.pre.version.replace(/-.*/, ''))} Pre-release</span>`;
+    const title = t('{version}, out {when}: a test version of what comes next, not finished yet', { version: p.pre.version, when: timeAgo(p.pre.released) });
+    return `<span class="badge badge--pre" title="${esc(title)}">${esc(t('{version} Pre-release', { version: p.pre.version.replace(/-.*/, '') }))}</span>`;
   }
 
   // Since the last visit: "New" when the project's first release came out, "Updated" for a later one
@@ -166,10 +177,10 @@
     const latest = p.pre ? p.pre.released : p.released;
     if (!latest || !previousVisit || new Date(latest) <= previousVisit) return '';
     if (p.firstReleased && new Date(p.firstReleased) > previousVisit) {
-      return `<span class="badge badge--new" title="First released ${esc(timeAgo(p.firstReleased))}, since your last visit">New</span>`;
+      return `<span class="badge badge--new" title="${esc(t('First released {when}, since your last visit', { when: timeAgo(p.firstReleased) }))}">${esc(t('New'))}</span>`;
     }
-    const what = p.pre ? `Pre-release ${p.pre.version}` : p.version || 'A new version';
-    return `<span class="badge badge--updated" title="${esc(what)} released ${esc(timeAgo(latest))}, since your last visit">Updated</span>`;
+    const what = p.pre ? t('Pre-release {version}', { version: p.pre.version }) : p.version || t('A new version');
+    return `<span class="badge badge--updated" title="${esc(t('{what} released {when}, since your last visit', { what, when: timeAgo(latest) }))}">${esc(t('Updated'))}</span>`;
   }
 
   const STATUS = {
@@ -181,7 +192,7 @@
   // Version and status side by side, e.g. "v16.1.1" and a yellow "In development".
   function badges(p) {
     const status = STATUS[p.status];
-    const label = status && !status.hidden ? `<span class="badge badge--${p.status}" title="${esc(status.note)}">${status.label}</span>` : '';
+    const label = status && !status.hidden ? `<span class="badge badge--${p.status}" title="${esc(t(status.note))}">${esc(t(status.label))}</span>` : '';
     return `<span class="badges">${badge(p)}${preBadge(p)}${newBadge(p)}${label}</span>`;
   }
 
@@ -191,9 +202,9 @@
     const name = p.name || p.repo;
     const thumb = p.scene.replace(/(\.\w+)$/, '-thumb$1');
     return `
-        <button class="card__shot" type="button" data-track="scene" data-full="${esc(p.scene)}" data-size="1600x900"
-                data-caption="${esc(name)} · example scene with sample chat" aria-label="Show a larger picture of ${esc(name)}">
-          <img src="${esc(thumb)}" alt="${esc(p.sceneAlt || '')}" width="960" height="540" loading="lazy" decoding="async">
+        <button class="card__shot" type="button" data-track="scene" data-full="${esc(ROOT + p.scene)}" data-size="1600x900"
+                data-caption="${esc(t('{name} · example scene with sample chat', { name }))}" aria-label="${esc(t('Show a larger picture of {name}', { name }))}">
+          <img src="${esc(ROOT + thumb)}" alt="${esc(t(p.sceneAlt || ''))}" width="960" height="540" loading="lazy" decoding="async">
           <span class="zoom">${icon('expand')}</span>
         </button>`;
   }
@@ -202,7 +213,7 @@
   // longer, see watchDescriptions), one row of chips, numbers and buttons. On a phone it turns
   // into a row of a list (see .grid > .card in style.css).
   function card(p) {
-    const text = p.tagline || 'No description yet.';
+    const text = tagline(p);
     return `
       <article class="card" data-repo="${esc(p.repo)}">
         ${shot(p)}
@@ -215,7 +226,7 @@
         </div>
         <div class="card__desc">
           <p class="card__text">${esc(text)}</p>
-          <button class="card__more" type="button" aria-expanded="false" data-track="more" hidden>More</button>
+          <button class="card__more" type="button" aria-expanded="false" data-track="more" hidden>${esc(t('More'))}</button>
         </div>
         ${chips(p, 4)}
         <div class="card__foot">
@@ -231,9 +242,9 @@
     if (p.screenshot) return `
         <figure class="spotlight__shot">
           <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(p.screenshotFull || p.screenshot)}" data-size="${p.screenshotFull ? '940x1461' : '940x640'}"
-                  data-caption="${esc(name)} · settings window" aria-label="Show the whole ${esc(name)} settings window">
-            <img src="${esc(p.screenshot)}" alt="The ${esc(name)} settings window" width="940" height="640" loading="lazy" decoding="async">
+          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(ROOT + (p.screenshotFull || p.screenshot))}" data-size="${p.screenshotFull ? '940x1461' : '940x640'}"
+                  data-caption="${esc(t('{name} · settings window', { name }))}" aria-label="${esc(t('Show the whole {name} settings window', { name }))}">
+            <img src="${esc(ROOT + p.screenshot)}" alt="${esc(t('The {name} settings window', { name }))}" width="940" height="640" loading="lazy" decoding="async">
             <span class="zoom">${icon('expand')}</span>
           </button>
         </figure>`;
@@ -241,10 +252,10 @@
     const thumb = p.scene.replace(/(\.\w+)$/, '-thumb$1');
     return `
         <figure class="spotlight__shot">
-          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(p.scene)}" data-size="1600x900"
-                  data-caption="${esc(name)} · example scene with sample chat" aria-label="Show a larger picture of ${esc(name)}">
-            <img src="${esc(thumb)}" srcset="${esc(thumb)} 960w, ${esc(p.scene)} 1600w" sizes="(max-width: 900px) 92vw, 640px"
-                 alt="${esc(p.sceneAlt || '')}" width="960" height="540" loading="lazy" decoding="async">
+          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(ROOT + p.scene)}" data-size="1600x900"
+                  data-caption="${esc(t('{name} · example scene with sample chat', { name }))}" aria-label="${esc(t('Show a larger picture of {name}', { name }))}">
+            <img src="${esc(ROOT + thumb)}" srcset="${esc(ROOT + thumb)} 960w, ${esc(ROOT + p.scene)} 1600w" sizes="(max-width: 900px) 92vw, 640px"
+                 alt="${esc(t(p.sceneAlt || ''))}" width="960" height="540" loading="lazy" decoding="async">
             <span class="zoom">${icon('expand')}</span>
           </button>
         </figure>`;
@@ -253,7 +264,7 @@
   // After a release, the first sentence of its notes.
   function whatsNew(p, reason) {
     if (!p.notes || !reason || reason.kind !== 'release') return '';
-    return `<p class="whats-new"><strong>What's new:</strong> ${esc(p.notes)}</p>`;
+    return `<p class="whats-new"><strong>${esc(t("What's new:"))}</strong> ${esc(p.notes)}</p>`;
   }
 
   /* The pieces a project's own Featured card is built from, see `spotlight` in projects.js. Each
@@ -261,20 +272,20 @@
   const BLOCKS = {
     // ticks; `true` takes the project's `features`
     features: (items, p) => `<ul class="features">${(items === true ? p.features || [] : items)
-      .map(f => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>`,
+      .map(f => `<li>${icon('check')}<span>${esc(t(f))}</span></li>`).join('')}</ul>`,
     // the same as post-its, slightly askew
-    notes: items => `<ul class="postits">${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`,
+    notes: items => `<ul class="postits">${items.map(n => `<li>${esc(t(n))}</li>`).join('')}</ul>`,
     // big numbers: [value, what it counts]
-    facts: items => `<dl class="facts">${items.map(([value, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`,
+    facts: items => `<dl class="facts">${items.map(([value, label]) => `<div><dt>${esc(t(label))}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`,
     // chat commands as keys
     commands: items => `<ul class="keys">${items.map(c => `<li><kbd>${esc(c)}</kbd></li>`).join('')}</ul>`,
     // the way something takes: [step, detail], with arrows between them
     flow: items => `<ol class="flow">${items.map(([step, detail]) =>
-      `<li><strong>${esc(step)}</strong>${detail ? `<span>${esc(detail)}</span>` : ''}</li>`).join('')}</ol>`,
+      `<li><strong>${esc(t(step))}</strong>${detail ? `<span>${esc(t(detail))}</span>` : ''}</li>`).join('')}</ol>`,
     // a row of names: sources, stores, bets
-    list: (items, p, b) => `<ul class="names${b.mono ? ' names--mono' : ''}">${items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`,
+    list: (items, p, b) => `<ul class="names${b.mono ? ' names--mono' : ''}">${items.map(n => `<li>${esc(t(n))}</li>`).join('')}</ul>`,
     // letter tiles, '_' is a blank and the last `mark` letters stand out; `text` is what screen readers hear
-    letters: (items, p, b) => `<span class="sr-only">${esc(b.text || items.join(''))}</span><ol class="letters" aria-hidden="true">${items
+    letters: (items, p, b) => `<span class="sr-only">${esc(b.text ? t(b.text) : items.join(''))}</span><ol class="letters" aria-hidden="true">${items
       .map((l, i) => l === '_' ? '<li class="is-blank"></li>'
         : `<li${i >= items.length - (b.mark || 0) ? ' class="is-marked"' : ''}>${esc(l)}</li>`).join('')}</ol>`,
     // the logos of other projects on this site, by repository name
@@ -283,15 +294,15 @@
     // one line before and after; a long path breaks after a backslash
     code: ({ before, after }) => {
       const path = text => esc(text).replace(/\\/g, '\\<wbr>');
-      return `<div class="fix"><code class="fix__before"><span class="sr-only">Before: </span>${path(before)}</code>`
-        + `<code class="fix__after"><span class="sr-only">After: </span>${path(after)}</code></div>`;
+      return `<div class="fix"><code class="fix__before"><span class="sr-only">${esc(t('Before:'))} </span>${path(before)}</code>`
+        + `<code class="fix__after"><span class="sr-only">${esc(t('After:'))} </span>${path(after)}</code></div>`;
     },
   };
 
   function block(b, p) {
     const type = Object.keys(BLOCKS).find(key => key in b);
     if (!type) return '';
-    const label = b.label ? `<p class="block__label">${esc(b.label)}</p>` : '';
+    const label = b.label ? `<p class="block__label">${esc(t(b.label))}</p>` : '';
     return `<div class="block block--${type}">${label}${BLOCKS[type](b[type], p, b)}</div>`;
   }
 
@@ -313,7 +324,7 @@
               <h3 class="spotlight__title"><a href="${esc(projectUrl(p))}" data-track="${p.page ? 'project' : 'repo'}">${esc(p.name || p.repo)}</a></h3>
             </div>
           </div>
-          <p class="spotlight__text">${esc(p.tagline || 'No description yet.')}</p>
+          <p class="spotlight__text">${esc(tagline(p))}</p>
           ${blocks.map(b => block(b, p)).join('')}
           ${chips(p)}
           <div class="spotlight__foot">
@@ -353,7 +364,7 @@
             ${badges(p)}
           </div>
         </div>
-        <p class="card__text card__text--full">${esc(p.tagline || 'No description yet.')}</p>
+        <p class="card__text card__text--full">${esc(tagline(p))}</p>
         ${cardBlock(p)}
         ${whatsNew(p, reason)}
         <div class="card__foot">
@@ -366,10 +377,11 @@
   function collage() {
     // the logos repeat the card links, so only the avatar is reachable by keyboard
     const tiles = projects.filter(p => p.logo).slice(0, 8).map((p, i) =>
-      `<a class="collage__tile" style="--i:${i}" href="${esc(projectUrl(p))}" tabindex="-1" aria-hidden="true" data-track="logo" data-project="${esc(p.repo)}"><img src="${esc(p.logo)}" alt=""></a>`);
-    const avatar = '<img src="assets/img/avatar.png" alt="">';
+      `<a class="collage__tile" style="--i:${i}" href="${esc(projectUrl(p))}" tabindex="-1" aria-hidden="true" data-track="logo" data-project="${esc(p.repo)}"><img src="${esc(ROOT + p.logo)}" alt=""></a>`);
+    const avatar = `<img src="${esc(ROOT)}assets/img/avatar.png" alt="">`;
+    const onTwitch = esc(t('aaskjer on Twitch'));
     tiles.splice(4, 0, twitch
-      ? `<a class="collage__tile collage__tile--me" style="--i:4" href="${esc(twitch)}" title="aaskjer on Twitch" aria-label="aaskjer on Twitch" data-track="twitch-avatar">${avatar}<span class="collage__badge" aria-hidden="true">Twitch</span></a>`
+      ? `<a class="collage__tile collage__tile--me" style="--i:4" href="${esc(twitch)}" title="${onTwitch}" aria-label="${onTwitch}" data-track="twitch-avatar">${avatar}<span class="collage__badge" aria-hidden="true">Twitch</span></a>`
       : `<div class="collage__tile collage__tile--me" style="--i:4">${avatar}</div>`);
     return tiles.join('');
   }
@@ -396,7 +408,10 @@
     const count = (days[newest][repo] || 0) - (days[from][repo] || 0);
     if (count < feature.downloads.min) return null;
     const span = Math.round((Date.parse(newest) - Date.parse(from)) / DAY);
-    return { time: Date.parse(newest), text: `${numberFormat.format(count)} downloads in ${span === 7 ? 'a week' : `${span} day${span === 1 ? '' : 's'}`}` };
+    const n = numberFormat.format(count);
+    const text = span === 7 ? t('{n} downloads in a week', { n })
+      : span === 1 ? t('{n} downloads in 1 day', { n }) : t('{n} downloads in {days} days', { n, days: span });
+    return { time: Date.parse(newest), text };
   }
 
   // Why a project is featured right now: the newest of a release, a status change and a run of
@@ -406,11 +421,11 @@
     const reasons = [];
     const release = p.pre ? p.pre.released : p.released;
     if (release && Date.parse(release) > since) {
-      const text = release === p.firstReleased ? 'First release' : p.pre ? 'New pre-release' : 'New release';
+      const text = t(release === p.firstReleased ? 'First release' : p.pre ? 'New pre-release' : 'New release');
       reasons.push({ time: Date.parse(release), text, kind: 'release' });
     }
     if (p.statusSince && STATUS_NEWS[p.status] && Date.parse(p.statusSince) > since) {
-      reasons.push({ time: Date.parse(p.statusSince), text: STATUS_NEWS[p.status] });
+      reasons.push({ time: Date.parse(p.statusSince), text: t(STATUS_NEWS[p.status]) });
     }
     const downloads = recentDownloads(p);
     if (downloads) reasons.push(downloads);
@@ -490,7 +505,11 @@
     // a repository only GitHub knows of has the topic "obs" as its platform 'OBS'
     { key: 'obs', label: 'OBS overlay', test: p => has(p.tags, 'OBS overlay') || has(p.platforms, 'OBS') },
   ];
-  const GRIDS = [['#tools-grid', 'stream tools'], ['#games-grid', 'chat games'], ['#more-grid', 'projects here']];
+  const GRIDS = [
+    ['#tools-grid', 'None of the stream tools works with all of these.'],
+    ['#games-grid', 'None of the chat games works with all of these.'],
+    ['#more-grid', 'None of the projects here works with all of these.'],
+  ];
   const active = new Set((new URLSearchParams(location.search).get('with') || '').split(','));
 
   function applyFilters() {
@@ -498,7 +517,7 @@
     const byRepo = new Map(projects.concat(extras).map(p => [p.repo, p]));
     let shown = 0;
     let total = 0;
-    for (const [selector, noun] of GRIDS) {
+    for (const [selector, none] of GRIDS) {
       const grid = $(selector);
       const cards = [...grid.children];
       for (const card of cards) {
@@ -511,7 +530,7 @@
       if (!empty || !empty.classList.contains('grid-empty')) {
         empty = document.createElement('p');
         empty.className = 'grid-empty';
-        empty.innerHTML = `None of the ${noun} works with all of these. <button type="button" data-clear-filters data-track="filter-clear">Show all</button>`;
+        empty.innerHTML = `${esc(t(none))} <button type="button" data-clear-filters data-track="filter-clear">${esc(t('Show all'))}</button>`;
         grid.after(empty);
       }
       empty.hidden = !cards.length || cards.some(card => !card.hidden);
@@ -520,17 +539,17 @@
       button.setAttribute('aria-pressed', String(active.has(button.dataset.filter)));
     }
     const count = $('.filters__count');
-    if (count) count.textContent = tests.length ? `${shown} of ${total} projects` : '';
+    if (count) count.textContent = tests.length ? t('{shown} of {total} projects', { shown, total }) : '';
     const clear = $('.filters__clear');
     if (clear) clear.hidden = !tests.length;
   }
 
   function setupFilters() {
     const bar = $('#filters');
-    bar.innerHTML = '<span class="filters__label" aria-hidden="true">Filter by</span>'
-      + FILTERS.map(f => `<button class="chip filter chip--${f.key}" type="button" aria-pressed="false" data-filter="${f.key}" data-track="filter-${f.key}">${esc(f.label)}</button>`).join('')
+    bar.innerHTML = `<span class="filters__label" aria-hidden="true">${esc(t('Filter by'))}</span>`
+      + FILTERS.map(f => `<button class="chip filter chip--${f.key}" type="button" aria-pressed="false" data-filter="${f.key}" data-track="filter-${f.key}">${esc(t(f.label))}</button>`).join('')
       + '<span class="filters__status"><span class="filters__count" aria-live="polite"></span>'
-      + '<button class="filters__clear" type="button" data-clear-filters data-track="filter-clear" hidden>Show all</button></span>';
+      + `<button class="filters__clear" type="button" data-clear-filters data-track="filter-clear" hidden>${esc(t('Show all'))}</button></span>`;
     bar.hidden = false;
     document.addEventListener('click', event => {
       const button = event.target.closest('[data-filter], [data-clear-filters]');
@@ -586,7 +605,7 @@
       if (!button) return;
       const open = button.parentElement.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? 'Less' : 'More';
+      button.textContent = t(open ? 'Less' : 'More');
     });
     // the web font can make a text longer or shorter without changing its two-line height
     document.fonts?.ready.then(() => document.querySelectorAll('.card__desc .card__text').forEach(fitDescription));
@@ -623,7 +642,7 @@
       if (meta) meta.innerHTML = (inMeta ? inMeta.outerHTML : '') + metaRow(p);
       const text = node.querySelector('.card__text, .spotlight__text');
       if (text) {
-        text.textContent = p.tagline || 'No description yet.';
+        text.textContent = tagline(p);
         fitDescription(text);
       }
       const buttons = node.querySelector('.actions');
@@ -787,7 +806,7 @@
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const apply = (theme, save) => {
       document.documentElement.dataset.theme = theme;
-      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      toggle.setAttribute('aria-label', t(theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
       themeColor.content = theme === 'dark' ? '#0f0f10' : '#ececea';
       if (save) {
         try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }

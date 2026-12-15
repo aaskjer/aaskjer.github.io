@@ -582,7 +582,7 @@
       // the battle has no cooldown trigger, so on stream it just stays quiet
       const left = cooldownLeft('battle', RULES.battleGlobalCooldown, RULES.battleUserCooldown);
       if (left.global > 0 || left.user > 0) {
-        api.note(`!RhymeBattle is cooling down for ${Math.ceil(Math.max(left.global, left.user))} more seconds. On stream it stays quiet until then.`);
+        api.note('!RhymeBattle is cooling down for {seconds} more seconds. On stream it stays quiet until then.', { seconds: Math.ceil(Math.max(left.global, left.user)) });
         return;
       }
       fired.battle = Date.now();

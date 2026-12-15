@@ -1,0 +1,566 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>OBS Notes · aaskjer</title>
+  <meta name="description" content="OBS Notes für Streamer.bot: Zuschauer schreiben mit !note Codes, Quest-Hinweise und Namen in den Twitch-, YouTube- oder Kick-Chat, und jede Notiz klebt als Post-it im Stream, eine Liste pro Spiel.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/obsnotes/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/obsnotes/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/obsnotes/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/obsnotes/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/obsnotes/">
+  <meta property="og:title" content="OBS Notes  •  v2.0.1">
+  <meta property="og:description" content="Der Chat schreibt es auf, OBS zeigt es als Post-it: Notizen aus dem Twitch-, YouTube- und Kick-Chat, eine Liste pro Spiel. Ein kostenloser Streamer.bot-Import.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/obsnotes.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v2.0.1">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"2.0.1","made":"1.0.7","min":"1.0.7","actions":2,"code":2,"commands":["!zettel","!schmierzettel","!merkheft","!shownotes","!note","!notiz","!postit","!aufschreiben","!merken","!delnote","!deletenote","!radier","!clearnotes","!allesradieren"],"words":[],"timers":0,"sites":["github.com","kick.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+</head>
+<body data-repo="OBSNotes" data-files="FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.0.1">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/obsnotes/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>OBS Notes</h1>
+        <p class="project-hero__lead">Du kannst dir den Code vom Zahlenschloss nicht merken? Dein Chat springt ein und klebt dir ein Post-it in OBS!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><h1 align="center">OBS Notes</h1><p align="center">
+  <b>Can't remember the code of the combination lock? Your chat can add a post-it in OBS.</b><br>
+  Short notes from chat, one list per game, shown on stream as post-its.
+</p><p align="center">
+  
+  
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/OBSNotes/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/OBSNotes/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/OBSNotes/blob/main/Import-String.md"><b>Import String</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/OBSNotes/releases"><b>Changelog</b></a>
+</p><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/OBSNotes/main/Assets/postits.png" alt="Six colourful post-its from a Fran Bow stream in three rows of two, the game name on the first" width="240">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/OBSNotes/main/Assets/postits-horizontal.png" alt="Six black on white post-its from a Mass Effect stream in two rows of three" width="514">
+</p><hr>
+<h2>📖 Overview</h2>
+<p>OBS Notes is a chat tool for Streamer.bot. Viewers write something down with <code>!note</code>, and it sticks on stream
+as a post-it until a moderator or VIP wipes it off. Every game keeps its own list, so yesterday&#39;s notes come back
+when you play that game again. After ten minutes without a command the post-its fade out, and the next one brings
+them back.</p>
+<pre><code>NoScopeNick: !note 1 1 2 3 . . . 21
+YourBot: Note written down as number &#39;#3&#39;. SeemsGood
+LunaLurks: !shownotes 3
+YourBot: [3] &quot;1 1 2 3 . . . 21&quot; - written down by @NoScopeNick on [2026-10-27 / 20:18:11]
+</code></pre>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/OBSNotes/main/Assets/screenshots/notes-dark.png" alt="The Notes page of the settings window: the notes of one game, each with its number, text, author and time" width="460">
+</p><h2>✨ Highlights</h2>
+<ul>
+<li>🎮 <strong>One list per game.</strong> The list follows the Twitch category, or the Kick category when Twitch is not
+connected. Without either, all notes share one list.</li>
+<li>🔍 <strong>Readable at any size.</strong> Each note&#39;s text grows as large as its post-it allows, so <code>4711</code> stays legible
+even when the source is scaled down to a corner of the screen.</li>
+<li>📐 <strong>Upright or wide.</strong> Six post-its in three rows of two (600 x 800) or in two rows of three (900 x 560),
+colourful with the game name or black on white.</li>
+<li>📝 <strong>Post-its that hang like real ones.</strong> Each sits at one of six angles or straight, never quite like the
+one before it, and keeps its angle when OBS reloads the page.</li>
+<li>🗂️ <strong>Create Piles.</strong> Six post-its fit on the board. The seventh sticks over the first, so older notes peek out
+underneath instead of disappearing.</li>
+<li>💬 <strong>Twitch, Kick and YouTube.</strong> Replies go to the chat the command came from, with an emote of that
+platform, in German or English.</li>
+<li>🪟 <strong>Settings in a window.</strong> Layout, colours, the fade-out and the chat language, and a button that puts the
+post-its into OBS.</li>
+<li>✏️ <strong>Fix a note without chat.</strong> The window lists every note of every game, to correct or delete, while chat keeps
+writing.</li>
+<li>💾 <strong>Nothing lost by mistake.</strong> A backup file per game keeps every note ever added, one per line.</li>
+<li>🔄 <strong>Updates without touching OBS.</strong> After an import, the first command points browser sources that still
+show an older page to the current one.</li>
+</ul>
+<hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Works with:</strong> <a href="https://obsproject.com">OBS Studio</a> 28 or newer, as a browser source</li>
+<li><strong>Settings window:</strong> <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a></li>
+<li><strong>Data &amp; services:</strong> <a href="https://kick.com">Kick</a>: your channel&#39;s category, read from its public channel page when
+Twitch is not connected</li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+<p>None of the projects and services above is affiliated with or endorses OBS Notes.</p>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>OBS Notes: Setup Guide</h1>
+<h2>Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Also</th>
+<th>Who</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!note &lt;text&gt;</code></td>
+<td><code>!notiz</code>, <code>!postit</code>, <code>!aufschreiben</code>, <code>!merken</code></td>
+<td>everyone</td>
+<td>Saves a note and answers with its number.</td>
+</tr>
+<tr>
+<td><code>!zettel</code></td>
+<td><code>!schmierzettel</code>, <code>!merkheft</code>, <code>!shownotes</code></td>
+<td>everyone</td>
+<td>Posts the last five notes in chat; <code>!zettel 3</code> posts note 3.</td>
+</tr>
+<tr>
+<td><code>!radier &lt;number&gt;</code></td>
+<td><code>!delnote</code>, <code>!deletenote</code></td>
+<td>Moderators, VIPs</td>
+<td>Deletes one note; the ones after it move up.</td>
+</tr>
+<tr>
+<td><code>!clearnotes</code></td>
+<td><code>!allesradieren</code></td>
+<td>Moderators, VIPs</td>
+<td>Deletes every note of the current game.</td>
+</tr>
+</tbody></table>
+<p>The commands work on Twitch, Kick and YouTube, and the answer goes to the chat the command came from, with an
+emote of that platform: Twitch and Kick global emotes, plain emoji on YouTube. Untick a source in a command to
+leave that platform out. The list follows the Twitch category. Without Twitch it follows the Kick category, read from
+Kick&#39;s public channel page (the live stream&#39;s category, offline the latest one); without either, every note goes to
+one list.</p>
+<p>Each command has a 5 second cooldown; the broadcaster is never held back. The replies in chat are in German
+or English, see <em>Chat answers in</em> under <a href="#settings">Settings</a>.</p>
+<hr>
+<h2>Setup</h2>
+<ol>
+<li>Import <a href="https://github.com/aaskjer/OBSNotes/blob/main/Import-String.md">Import-String.md</a> in Streamer.bot (<em>Import</em>, paste the string), or drop
+<code>OBS-Notes.sb</code> from the <a href="https://github.com/aaskjer/OBSNotes/releases/latest">latest release</a> onto the
+import window.</li>
+<li>Turn on the four commands in the group <strong>OBS Notes</strong> (<em>Commands</em> tab). They are imported switched off.</li>
+<li>Connect OBS in Streamer.bot (<em>Stream Apps &gt; OBS</em>). OBS has to run on the same PC, because the browser source
+reads a local file.</li>
+<li>Open the settings: in the action <strong>OBS Notes Settings</strong>, right-click the trigger <strong>Test</strong> &gt; <em>Test Trigger</em>.
+The first time, a dialog asks whether to download <code>UIFramework.dll</code>, the window itself. Click <code>Yes</code>.</li>
+<li>On the <strong>Overlay</strong> page, press <strong>Add the post-its to OBS</strong>. It adds the browser source <strong>OBS Notes</strong>
+(600 x 800, or 900 x 560 with the horizontal layout) to the scene OBS is showing. Move and scale it wherever
+you like.</li>
+</ol>
+<p><em>OBS connection</em>, next to the button, names the OBS the post-its go to: <code>0</code> is the first one in Streamer.bot.
+Pressing the button again refreshes the source, or adds it to the scene that is showing now. The box under the
+button says what happened. Nothing in OBS? See the <a href="https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md#the-post-its-do-not-show-up-in-obs">FAQ</a>.</p>
+<p>The trigger <strong>Test</strong> of the action <strong>OBS Notes</strong> does the same without the window. Its variable <code>AddOBSOverlayTo</code>
+names the OBS connection; left empty, the one from the window counts.</p>
+<p>Updates keep the post-its in OBS: the first command after an import looks in every connected OBS for a browser
+source that still shows the page of an older version, points it to the current page and says so in the log.</p>
+<p><strong>Updating from 1.0.x?</strong> Import the new version over the old one. The notes and the post-its in OBS stay. The
+settings were <code>Set Argument</code> sub-actions of the action <strong>OBS Notes</strong>, which the import replaces: the first time the
+window opens, it takes their values from Streamer.bot&#39;s own backup of your actions (the folder <code>backup</code>) and shows
+them as unsaved changes. Look them over and press <code>Save</code>. Without such a backup the window opens with the
+defaults.</p>
+<hr>
+<h2>Requirements</h2>
+<ul>
+<li>Streamer.bot 1.0.7 or newer with Twitch or Kick connected (its category picks the list, Twitch first); YouTube optional</li>
+<li>OBS Studio 28 or newer (tested with 33), connected in Streamer.bot, on the same PC</li>
+<li>For the settings window: <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>
+2.5.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens,
+into the folder <code>UIFramework</code> inside the Streamer.bot folder, and offers the update when an older one is there.</li>
+</ul>
+<hr>
+</div>
+      </section>
+      <section class="md" data-doc="settings" data-label="Settings" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Settings</h2>
+        <div class="doc-body" lang="en"><h2>Settings</h2>
+<p>The settings are in a window: in the action <strong>OBS Notes Settings</strong>, right-click the trigger <strong>Test</strong> &gt;
+<em>Test Trigger</em>. <code>Save</code> writes them to <code>OBS Notes\OBSNotes-Settings.json</code>, and the next command uses them.</p>
+<p align="center"><img loading="lazy" alt="The Overlay page of the settings window" src="https://raw.githubusercontent.com/aaskjer/OBSNotes/main/Assets/screenshots/overlay-dark.png" width="460"></p><p><strong>Chat</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Send as bot account</em></td>
+<td>on</td>
+<td>Answers from the bot account; off = from the broadcaster account. Without a connected bot account Streamer.bot uses the broadcaster account.</td>
+</tr>
+<tr>
+<td><em>Send as /me action</em></td>
+<td>off</td>
+<td>Answers as a /me message (Twitch only; Kick and YouTube have none).</td>
+</tr>
+<tr>
+<td><em>Chat answers in</em></td>
+<td>Deutsch</td>
+<td>German or English, for the chat answers. The window has a language of its own, picked in its footer.</td>
+</tr>
+</tbody></table>
+<p><strong>Overlay</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Layout</em></td>
+<td>Vertical</td>
+<td>Vertical = two post-its side by side in three rows (600 x 800), horizontal = three side by side in two rows (900 x 560).</td>
+</tr>
+<tr>
+<td><em>Fade out after</em></td>
+<td><code>10</code> min</td>
+<td>Minutes without any command until the post-its fade out. The next command brings them back. <code>0</code> = always visible.</td>
+</tr>
+<tr>
+<td><em>Colourful post-its</em></td>
+<td>on</td>
+<td>Off = black text on white post-its.</td>
+</tr>
+<tr>
+<td><em>Show the game name</em></td>
+<td>on</td>
+<td>The game name on the top left post-it.</td>
+</tr>
+<tr>
+<td><em>OBS connection</em></td>
+<td><code>0</code></td>
+<td>The OBS that <strong>Add the post-its to OBS</strong> adds them to; <code>0</code> is the first one in Streamer.bot.</td>
+</tr>
+</tbody></table>
+<p>A save reaches OBS at once: the post-its take the new look, and the browser source takes the size of the new
+layout.</p>
+<p><strong>Notes</strong></p>
+<p align="center"><img loading="lazy" alt="The Notes page of the settings window" src="https://raw.githubusercontent.com/aaskjer/OBSNotes/main/Assets/screenshots/notes-dark.png" width="460"></p><p>Every note your chat wrote, list by list. <em>Notes of</em> picks the game; when the window opens, it is the game your
+stream is set to. Click a text to change it, or pick notes and press <code>Delete</code>; a note whose text you empty is
+deleted too. <em>Add row</em> writes a note under your name. Nothing is written until you press <code>Save</code>. A save only does
+what you changed, so notes your chat adds or deletes while the window is open stay as they are.</p>
+<p><strong>Log</strong> shows what OBS Notes wrote into Streamer.bot&#39;s log, with a search and a filter by level. The
+<a href="https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md">FAQ</a> says what the lines mean.</p>
+<p><code>Ctrl+1</code> … <code>Ctrl+6</code> switch pages, <code>Ctrl+S</code> saves, and <code>Ctrl+F</code> searches all settings. The pen in the footer lets you
+rename, move and hide fields and pages.</p>
+<p><strong>A Set Argument still wins.</strong> A <code>Set Argument</code> sub-action you put into the action <strong>OBS Notes</strong>, named <code>useBot</code>,
+<code>sendAsMe</code>, <code>language</code>, <code>hideAfterMinutes</code>, <code>colorfulNotes</code>, <code>showGameName</code> or <code>layout</code>, counts instead of the
+window&#39;s value, and the window shows that setting locked.</p>
+<hr>
+<h2>Files</h2>
+<p>Everything lives in <code>OBS Notes</code> inside the Streamer.bot folder:</p>
+<ul>
+<li><code>OBSNotes-Settings.json</code>: the settings, written by the window. <code>UIFramework\uiframework.layout.json</code> beside it is
+your layout of the window: theme, language, renamed or hidden pages and fields.</li>
+<li><code>&lt;Game&gt;-Notes.json</code>: the notes of one game.</li>
+<li><code>&lt;Game&gt;-Notes.json.bak</code>: every note ever added to that game, one per line, in case one was wiped by mistake.</li>
+<li><code>Overlay\notes_overlay.html</code> and <code>notes_state.json</code>: the page OBS shows and what it shows.</li>
+</ul>
+<p>The window itself is <code>UIFramework\lib\&lt;version&gt;\UIFramework.dll</code> in the Streamer.bot folder.</p>
+</div>
+      </section>
+      <section class="md" data-doc="faq" data-label="FAQ" data-file="FAQ.md">
+        <h2 class="doc-label">FAQ</h2>
+        <div class="doc-body" lang="en"><h1>OBS Notes: FAQ</h1>
+<p>Most answers start in the Streamer.bot log. Every line OBS Notes writes there starts with <code>[OBS Notes]</code>, and the
+<strong>Log</strong> page of the settings window shows exactly those lines. The log files are in the <code>logs</code> folder inside the
+Streamer.bot folder, one per day.</p>
+<hr>
+<h2>Post-its in OBS</h2>
+<h3>The post-its do not show up in OBS</h3>
+<p>Commands never add the browser source on their own, only the button in the settings does
+(<a href="https://github.com/aaskjer/OBSNotes/blob/main/Setup-Guide.md#setup">Setup</a>, step 5). Press it: settings window, <strong>Overlay</strong> page, <strong>Add the post-its to OBS</strong>.
+The box under the button says what happened, and the log has the same line:</p>
+<table>
+<thead>
+<tr>
+<th>Log line</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>browser source &#39;OBS Notes&#39; (600 x 800) added to scene &#39;…&#39;</code></td>
+<td>It worked. Without notes the page is fully transparent.</td>
+<td>Look for <strong>OBS Notes</strong> in the sources of that scene and try <code>!note test</code>.</td>
+</tr>
+<tr>
+<td><code>OBS connection #0 is not connected. The overlay file is ready at …</code></td>
+<td>Streamer.bot does not reach OBS. A fresh OBS has its WebSocket server switched off.</td>
+<td>In OBS, <em>Tools &gt; WebSocket Server Settings</em>: tick <em>Enable WebSocket server</em>, then <em>Show Connect Info</em> for port and password. In Streamer.bot, <em>Stream Apps &gt; OBS</em>: add a connection with them and connect. Press the button again.</td>
+</tr>
+<tr>
+<td><code>no connected OBS shows the post-its (checked connection #0). …</code></td>
+<td>A command ran, but the post-its were never added to OBS.</td>
+<td>Press the button.</td>
+</tr>
+<tr>
+<td><code>AddOBSOverlayTo = &#39;…&#39; on the Test trigger is no OBS connection number …</code></td>
+<td>The trigger <strong>Test</strong> of the action <strong>OBS Notes</strong> was run, and its variable holds no number.</td>
+<td>Set <code>AddOBSOverlayTo</code> to <code>0</code>, or empty it: then <em>OBS connection</em> from the window counts.</td>
+</tr>
+<tr>
+<td><code>no commandId, the action was not started by one of its commands.</code></td>
+<td>The action <strong>OBS Notes</strong> was run by hand.</td>
+<td>Nothing to fix. Use a command in chat, or the button in the settings.</td>
+</tr>
+<tr>
+<td><code>OBS already has a source named &#39;OBS Notes&#39; that is no browser source (…)</code></td>
+<td>The name is taken.</td>
+<td>Rename that source in OBS and press the button again.</td>
+</tr>
+<tr>
+<td><code>OBS did not create the browser source: …</code></td>
+<td>OBS turned the request down; its answer follows in the same line and names the reason.</td>
+<td>Fix what OBS names, then press the button again.</td>
+</tr>
+<tr>
+<td>No <code>[OBS Notes]</code> line at all</td>
+<td>The button never reached the action.</td>
+<td>Switch on the action <strong>OBS Notes</strong>.</td>
+</tr>
+</tbody></table>
+<p><em>OBS connection</em>, next to the button, counts the OBS connections in Streamer.bot from <code>0</code>: with more than one OBS,
+it picks which one gets the post-its. The trigger <strong>Test</strong> of the action <strong>OBS Notes</strong> adds the post-its too,
+without the window; its variable <code>AddOBSOverlayTo</code> is that same number.</p>
+<h3>The source is there, but it stays empty</h3>
+<ul>
+<li><strong>No notes yet.</strong> The page is transparent until the first note. Try <code>!note test</code>.</li>
+<li><strong>Faded out.</strong> After the minutes in <em>Fade out after</em> without a command the post-its fade out, and the next command
+brings them back. <code>0</code> keeps them on screen.</li>
+<li><strong>Studio Mode.</strong> The button adds the source to the scene on air (<em>Program</em>), not to the one in <em>Preview</em>.</li>
+<li><strong>Another scene.</strong> The source goes to the scene showing when the button was pressed. Press it again in another
+scene to add it there too.</li>
+<li><strong>A folder Streamer.bot cannot write to</strong>, such as <code>C:\Program Files</code>. The log says <code>overlay file write failed</code>.
+Move Streamer.bot to a folder of your own, for example in <em>Documents</em>.</li>
+<li><strong>OBS on another PC.</strong> The browser source reads a local file, so OBS has to run on the PC with Streamer.bot.</li>
+</ul>
+<h3>After an update the post-its stopped changing</h3>
+<p>The first command after an import points every browser source that still shows an older page to the current one,
+and the log says <code>browser source &#39;…&#39; on OBS connection #0 showed …; it now shows …</code>. If OBS was not connected at
+that moment, the first command a minute or more later tries again; the button in the settings does it straight
+away.</p>
+<h3>How do I make the post-its bigger or smaller?</h3>
+<p>Scale the source in OBS. The text on each post-it grows as large as the post-it allows, so it stays readable in a
+corner of the screen. <em>Layout</em> in the settings picks the shape: vertical (600 x 800) or horizontal (900 x 560).</p>
+<hr>
+<h2>Commands</h2>
+<h3>The commands get no answer</h3>
+<ul>
+<li><strong>Switched off.</strong> The four commands are imported switched off: <em>Commands</em> tab, group <strong>OBS Notes</strong>.</li>
+<li><strong>Cooldown.</strong> Each command waits 5 seconds before it answers again; the broadcaster is never held back.</li>
+<li><strong>Not allowed.</strong> <code>!radier</code> and <code>!clearnotes</code> are for moderators and VIPs only.</li>
+<li><strong>Platform left out.</strong> A platform unticked in the command&#39;s sources gets no answer there.</li>
+</ul>
+<h3>Why do all notes go to the list &#39;global&#39;?</h3>
+<p>The list follows the Twitch category, without Twitch the Kick category. With neither connected in Streamer.bot,
+every note goes to one list, and the log says <code>Neither Twitch nor Kick is connected, so the notes go to the list &#39;global&#39;.</code></p>
+<h3>A note has a typo. Can I fix it?</h3>
+<p>Yes, on the <strong>Notes</strong> page of the settings window: pick the game under <em>Notes of</em>, click the text, change it and
+press <code>Save</code>. Notes your chat adds or deletes while the window is open stay as they are.</p>
+<h3>A note was deleted by mistake. Can I get it back?</h3>
+<p>Yes. <code>OBS Notes\&lt;Game&gt;-Notes.json.bak</code> in the Streamer.bot folder keeps every note ever added to that game, one per
+line. Find it there and add it again with <code>!note</code>, or with <em>Add row</em> on the <strong>Notes</strong> page of the settings window.</p>
+<hr>
+<h2>Settings</h2>
+<h3>The settings window does not open</h3>
+<ul>
+<li><strong>Only one at a time.</strong> A window that is already open comes to the front instead of a second one.</li>
+<li><strong>The first open</strong> asks whether to download <code>UIFramework.dll</code>, the window itself. Without it there is no window;
+run the trigger again and click <code>Yes</code>.</li>
+<li><strong>An older UIFramework.</strong> OBS Notes needs 2.5.0 or newer; with an older one installed, the settings action offers
+the update instead of opening the window.</li>
+<li>Anything else is in the log, in the lines that start with <code>[OBS Notes/Settings]</code>.</li>
+</ul>
+<h3>My settings from before the update are gone</h3>
+<p>Up to 1.0.2 the settings were <code>Set Argument</code> sub-actions of the action <strong>OBS Notes</strong>, and an import replaces that
+action. The first time the window opens, it takes those values from Streamer.bot&#39;s own backup of your actions (the
+folder <code>backup</code>) and shows them as unsaved changes: press <code>Save</code>. Without such a backup the window opens with the
+defaults, and you set them once more.</p>
+<h3>A setting is greyed out and says <em>Set Argument</em></h3>
+<p>The action <strong>OBS Notes</strong> has a <code>Set Argument</code> sub-action with that name, and it counts instead of the window&#39;s
+value. Delete or disable the sub-action to set the value in the window.</p>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><p>Aus den <a href="https://github.com/aaskjer/OBSNotes/releases">Releases auf GitHub</a>.</p><h2>v2.0.1</h2><p class="release__date">14. Dezember 2026</p><ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>OBSNotes-Settings.json</code> now. The window moves it there by itself.</li>
+</ul>
+<h2>v2.0.0</h2><p class="release__date">26. November 2026</p><p>The settings moved from Set Argument sub-actions into a window, built with
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>. The commands and the post-its
+work as before.</p>
+<ul>
+<li>New action <strong>OBS Notes Settings</strong>: its Test trigger opens the settings window. <code>UIFramework.dll</code>, the window
+itself (2.5.0 or newer), is not part of the import; the first open asks whether to download it.</li>
+<li>The settings are kept in <code>OBS Notes\OBSNotes-Settings.json</code>. The group <em>Settings (Important to check!)</em> is gone
+from the action <strong>OBS Notes</strong>. What was set there comes into the window once, as unsaved changes, from
+Streamer.bot&#39;s own backup of your actions. A <code>Set Argument</code> you add yourself still wins over the window, which
+then shows that setting locked.</li>
+<li>New page <strong>Notes</strong>: every note of every game, to read, correct and delete, and <em>Add row</em> writes one under your
+name. A save only does what you changed, so notes your chat adds or deletes while the window is open stay as
+they are.</li>
+<li><strong>Add the post-its to OBS</strong> is a button on the Overlay page, with the OBS connection beside it and the result
+under it. The Test trigger of <strong>OBS Notes</strong> still does the same; with <code>AddOBSOverlayTo</code> left empty it takes the
+connection from the window.</li>
+<li>A save reaches OBS at once: the post-its take the new look and the browser source the size of the new layout.
+Before, that took the next command.</li>
+<li>New page <strong>Log</strong>: what OBS Notes wrote into Streamer.bot&#39;s log, with a search and a filter by level.</li>
+<li>The window has a language of its own, picked in its footer. <em>Chat answers in</em> stays the setting for the chat:
+German or English.</li>
+</ul>
+<h5>Updating from 1.0.x</h5>
+<p>Import the new version over the old one. The notes and the post-its in OBS stay. The first time the settings
+window opens, it takes your old settings from Streamer.bot&#39;s own backup of your actions and shows them as unsaved
+changes: look them over and press <code>Save</code>. See the <a href="https://github.com/aaskjer/OBSNotes/blob/main/Setup-Guide.md">setup guide</a>
+and the <a href="https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md">FAQ</a>.</p>
+<h2>v1.0.2</h2><p class="release__date">30. Oktober 2026</p><ul>
+<li>When OBS is connected but no source in it shows the post-its, the first command says so in the log and names
+the Test trigger, which adds the browser source. Before, a fresh setup without the Test trigger showed nothing
+and said nothing.</li>
+<li>New <a href="https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md">FAQ</a>: what each log line means when the post-its do
+not show up in OBS, and other common questions.</li>
+</ul>
+<h2>v1.0.1</h2><p class="release__date">27. Oktober 2026</p><ul>
+<li>The German chat answers are now standard German instead of Bavarian dialect.</li>
+<li>The German command aliases are spelled out in full: <code>!aufschreiben</code>, <code>!merken</code>, <code>!merkheft</code> and
+<code>!allesradieren</code> replace <code>!aufschreim</code>, <code>!merkn</code>, <code>!merkheftl</code> and <code>!allesradiern</code>. Import the new version
+over the old one; the notes stay where they are.</li>
+<li>Without Twitch, the Kick category picks the list: the live stream&#39;s category or, offline, the latest one, read
+from Kick&#39;s public channel page at most once a minute. When Kick does not answer, the last category stays; with
+neither Twitch nor Kick, the notes go to the list <code>global</code> as before.</li>
+<li>Updates keep the post-its in OBS: the first command after an import points every browser source that still
+shows an older page (P&amp;C Notepad&#39;s <code>notepad_overlay.html</code>, or one in another folder) to the current page and
+says so in the log. Before, the post-its stood still until the Test trigger ran, without a word in the log. The
+Test trigger takes such a source over instead of adding a second one.</li>
+<li>The post-its hang like real ones instead of at two fixed angles: one of six angles (up to about 3 degrees left
+or right) or, for about one in four, straight, and never exactly like the post-it before it or the one it is
+stuck over. The pick comes from the note itself (time, author and text), so notes with the same text still hang
+differently, and each keeps its angle when OBS reloads the page.</li>
+<li>More post-its than fit no longer disappear: the seventh is stuck over the first, the eighth over the second, and
+so on, a little off so the older ones peek out underneath. The line &quot;+ N more&quot; is gone.</li>
+<li>New setting <code>layout</code>: <code>vertical</code> (two post-its side by side in three rows, 600 x 800, as before) or <code>horizontal</code>
+(three side by side in two rows, 900 x 560). The next command gives the browser source in OBS the new size; the
+Test trigger adds it in that size.</li>
+</ul>
+<h2>v1.0.0 — Initial Release</h2><p class="release__date">26. Oktober 2026</p><p>First release.</p>
+<ul>
+<li>Viewers save short notes with <code>!note</code>, read them back with <code>!zettel</code>; moderators and VIPs delete one with
+<code>!radier &lt;number&gt;</code> or all with <code>!clearnotes</code>. Every game (Twitch category) keeps its own list.</li>
+<li>Twitch, Kick and YouTube: the answer goes to the chat the command came from, with an emote of that platform
+(Twitch and Kick global emotes, emoji on YouTube).</li>
+<li>Post-its in OBS: the action&#39;s Test trigger adds the browser source <strong>OBS Notes</strong> to the current scene of the
+OBS connection named in <code>AddOBSOverlayTo</code>, and refreshes it when run again. The post-its follow every command
+within two seconds, size their text to the post-it, and make room for new ones by dropping the oldest.</li>
+<li>Settings as Set Argument sub-actions: <code>hideAfterMinutes</code> fades the post-its out after a while without
+commands, <code>colorfulNotes</code> switches to black on white, <code>showGameName</code> puts the game name on the first post-it.</li>
+<li>Chat settings: <code>useBot</code> answers from the bot or the broadcaster account, <code>sendAsMe</code> as a /me message, and
+<code>language</code> switches every answer and the post-its between German (partly Bavarian) and English.</li>
+<li>Notes added at the same moment are all kept, and a crash while saving never leaves a broken file behind.</li>
+<li>Times in chat are shown in the streamer&#39;s local time; a note too long for one chat message is shortened.</li>
+</ul>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

@@ -16,10 +16,15 @@
  * as a script calls), `isActive(state)` (whether the overlay shows something; `state.active`),
  * `frameCss` (style for the overlay here, e.g. to put in the middle what OBS would place on stream)
  * and `frameMinWidth` (the room the overlay needs across: a smaller screen shows it scaled down).
+ *
+ * On the German page the playground's own texts are German (t() in assets/js/i18n.js, also for a
+ * game's `welcome`, `note`, `idle` and `title` and what it says with `note`). The bot keeps the
+ * game's English default chat lines.
  */
 (() => {
   'use strict';
 
+  const { t, lang } = window.I18N;
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const VIEWER = 'viewer';
   const BOT = 'StreamBot';
@@ -30,33 +35,35 @@
     const stage = overlay ? `
         <div class="playground__stage">
           <div class="playground__screen playground__screen--${scene}">
-            <iframe class="playground__overlay" src="${esc(overlay + (game.query || ''))}" title="${esc(game.title)}" sandbox="allow-scripts" tabindex="-1"></iframe>
+            <iframe class="playground__overlay" src="${esc(overlay + (game.query || ''))}" title="${esc(t(game.title))}" sandbox="allow-scripts" tabindex="-1"></iframe>
             <div class="playground__idle">
-              <p class="playground__idle-title">${esc(game.idle[0])}</p>
-              <p>${esc(game.idle[1])}</p>
+              <p class="playground__idle-title">${esc(t(game.idle[0]))}</p>
+              <p>${esc(t(game.idle[1]))}</p>
             </div>
           </div>
-          <p class="playground__live"><span>Live</span>OBS overlay · simulated</p>
+          <p class="playground__live"><span>Live</span>${esc(t('OBS overlay · simulated'))}</p>
         </div>` : '';
-    const onStream = overlay
+    const onStream = t(overlay
       ? 'On stream the overlay is an OBS browser source and Streamer.bot sends it the game.'
-      : 'On stream Streamer.bot plays it in your chat.';
+      : 'On stream Streamer.bot plays it in your chat.');
+    // only the German page says it: there the bot's lines are in another language than the page
+    const english = lang === 'de' ? ` ${t('The bot writes the game\'s English default chat lines here; you can change them in the game\'s settings.')}` : '';
     root.innerHTML = `
-      <section class="playground${overlay ? '' : ' playground--chat'}" aria-label="Try ${esc(name)} in your browser">${stage}
+      <section class="playground${overlay ? '' : ' playground--chat'}" aria-label="${esc(t('Try {name} in your browser', { name }))}">${stage}
         <div class="playground__chat">
           <div class="playground__chat-head">
-            <span>Stream chat</span>
-            <button class="playground__reset" type="button" data-track="playground-reset">Start over</button>
+            <span>${esc(t('Stream chat'))}</span>
+            <button class="playground__reset" type="button" data-track="playground-reset">${esc(t('Start over'))}</button>
           </div>
-          <ol class="playground__log" aria-live="polite" aria-label="Chat messages"></ol>
+          <ol class="playground__log" aria-live="polite" aria-label="${esc(t('Chat messages'))}"></ol>
           <form class="playground__send">
-            <label class="sr-only" for="playground-input">Chat message</label>
-            <input id="playground-input" class="input" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Send a message as ${VIEWER}…">
-            <button class="btn btn--primary btn--sm" type="submit">Send</button>
+            <label class="sr-only" for="playground-input">${esc(t('Chat message'))}</label>
+            <input id="playground-input" class="input" autocomplete="off" spellcheck="false" maxlength="200" placeholder="${esc(t('Send a message as {name}…', { name: VIEWER }))}">
+            <button class="btn btn--primary btn--sm" type="submit">${esc(t('Send'))}</button>
           </form>
-          <div class="playground__quick" role="group" aria-label="Quick commands"></div>
+          <div class="playground__quick" role="group" aria-label="${esc(t('Quick commands'))}"></div>
         </div>
-        <p class="playground__note">${game.note || ''} A simulation in your browser: nothing is sent anywhere. ${onStream}</p>
+        <p class="playground__note">${esc(t(game.note || ''))} ${esc(t('A simulation in your browser: nothing is sent anywhere.'))} ${esc(onStream)}${esc(english)}</p>
       </section>`;
 
     const frame = root.querySelector('iframe');
@@ -110,7 +117,7 @@
     }
 
     function refreshQuick() {
-      quick.innerHTML = '<span class="playground__quick-label">Try</span>' + game.quick(engine).map(command =>
+      quick.innerHTML = `<span class="playground__quick-label">${esc(t('Try'))}</span>` + game.quick(engine).map(command =>
         `<button class="playground__cmd" type="button" data-command="${esc(command)}">${esc(command)}</button>`).join('');
     }
 
@@ -136,8 +143,8 @@
     const engine = game.create({
       // a chat message from the bot, then the overlay as it is now
       say(text, delay = 350) { queue.push({ text, state: snapshot(), delay }); play(); },
-      // a line from the playground itself, not from the game
-      note(text) { queue.push({ note: text, delay: 200 }); play(); },
+      // a line from the playground itself, not from the game: note('{word} is for moderators.', { word })
+      note(text, values) { queue.push({ note: t(text, values), delay: 200 }); play(); },
       // the overlay alone, without a message
       draw(delay = 0) { queue.push({ state: snapshot(), delay }); play(); },
     });
@@ -176,10 +183,10 @@
         show(engine.overlay());
       }
       refreshQuick();
-      line('', game.welcome, 'note');
+      line('', t(game.welcome), 'note');
     });
 
-    line('', game.welcome, 'note');
+    line('', t(game.welcome), 'note');
     refreshQuick();
   }
 

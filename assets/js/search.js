@@ -3,7 +3,8 @@
  * their chat commands (!slots), the headings of their documents and the common problems on the help
  * page, from assets/search.json,
  * which _tools/update-pages.js writes. It runs on the start page and on every project page, and
- * loads the index the first time it opens.
+ * loads the index the first time it opens. The German pages have an index of their own,
+ * assets/search.de.json, with German names and the addresses of the German pages.
  */
 (() => {
   'use strict';
@@ -12,6 +13,9 @@
   if (!button || !window.HTMLDialogElement) return;
   // the site's root, from where this file sits (assets/js/)
   const ROOT = new URL('../../', document.currentScript.src);
+  // HOME: the start page of this language, which the addresses in the index start from
+  const { t, lang, home: HOME } = window.I18N;
+  const INDEX = lang === 'de' ? 'assets/search.de.json' : 'assets/search.json';
   const LIMITS = { project: 5, command: 6, section: 8 };
   const GROUPS = [['project', 'Projects'], ['command', 'Commands'], ['section', 'In the guides and help']];
 
@@ -29,7 +33,7 @@
   /* ---------- the index ---------- */
 
   function load() {
-    return loading || (loading = fetch(new URL('assets/search.json', ROOT))
+    return loading || (loading = fetch(new URL(INDEX, ROOT))
       .then(res => res.ok ? res.json() : Promise.reject(res.status))
       .then(index => {
         const projects = index.projects.map(p => {
@@ -89,16 +93,16 @@
 
   const dialog = document.createElement('dialog');
   dialog.className = 'search';
-  dialog.setAttribute('aria-label', 'Search');
+  dialog.setAttribute('aria-label', t('Search'));
   dialog.innerHTML = `
     <div class="search__bar">
       ${icon('search')}
       <input class="search__input" type="search" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list"
-             aria-label="Search projects, commands and guides" placeholder="Projects, commands like !slots, guides…" autocomplete="off" spellcheck="false">
-      <button class="search__close" type="button" aria-label="Close the search"><kbd>Esc</kbd></button>
+             aria-label="${esc(t('Search projects, commands and guides'))}" placeholder="${esc(t('Projects, commands like !slots, guides…'))}" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button" aria-label="${esc(t('Close the search'))}"><kbd>Esc</kbd></button>
     </div>
-    <div class="search__results" id="search-results" role="listbox" aria-label="Results"></div>
-    <p class="search__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>
+    <div class="search__results" id="search-results" role="listbox" aria-label="${esc(t('Results'))}"></div>
+    <p class="search__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t('move'))}</span><span><kbd>Enter</kbd> ${esc(t('open'))}</span><span><kbd>Esc</kbd> ${esc(t('close'))}</span></p>
     <p class="sr-only" aria-live="polite" id="search-status"></p>`;
   document.body.appendChild(dialog);
   const input = dialog.querySelector('.search__input');
@@ -139,9 +143,9 @@
       const items = results.filter(r => r.kind === kind);
       if (!items.length) return '';
       return `<div class="search__group" role="group" aria-labelledby="search-g-${kind}">
-        <p class="search__label" id="search-g-${kind}" role="presentation">${query.trim() ? label : 'All projects'}</p>
+        <p class="search__label" id="search-g-${kind}" role="presentation">${esc(t(query.trim() ? label : 'All projects'))}</p>
         ${items.map(entry => {
-          const url = new URL(entry.href, ROOT);
+          const url = new URL(entry.href, HOME);
           const i = n++;
           return `<a class="search__item" role="option" id="search-r-${i}" data-i="${i}" href="${esc(url.href)}"${samePage(url)}
                      aria-selected="false" tabindex="-1" data-track="search-result" data-project="${esc(entry.p && entry.p.repo || '')}">
@@ -156,8 +160,9 @@
     }).join('');
     // the list is in the order of the groups, like the links
     results = GROUPS.flatMap(([kind]) => results.filter(r => r.kind === kind));
-    list.innerHTML = html || `<p class="search__empty">Nothing found for “${esc(query.trim())}”. Try a project, a command like <code>!slots</code>, or a word like overlay or Discord.</p>`;
-    status.textContent = query.trim() ? `${results.length || 'No'} result${results.length === 1 ? '' : 's'}` : '';
+    list.innerHTML = html || `<p class="search__empty">${t('Nothing found for “{query}”. Try a project, a command like <code>!slots</code>, or a word like overlay or Discord.', { query: esc(query.trim()) })}</p>`;
+    status.textContent = !query.trim() ? '' : !results.length ? t('No results')
+      : results.length === 1 ? t('1 result') : t('{n} results', { n: results.length });
     mark(active, false);
   }
 
@@ -179,9 +184,9 @@
     input.focus();
     input.select();
     if (!entries) {
-      list.innerHTML = '<p class="search__empty">Loading…</p>';
+      list.innerHTML = `<p class="search__empty">${esc(t('Loading…'))}</p>`;
       try { await load(); } catch (e) {
-        list.innerHTML = '<p class="search__empty">The search could not be loaded. Please try again later.</p>';
+        list.innerHTML = `<p class="search__empty">${esc(t('The search could not be loaded. Please try again later.'))}</p>`;
         return;
       }
     }

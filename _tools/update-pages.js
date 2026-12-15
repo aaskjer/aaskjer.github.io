@@ -9,8 +9,15 @@
 // link preview (what Discord, Slack and others show under a shared link) gets the latest version:
 // in the title and as a label. The latest version, stars and downloads also go into projects.js,
 // which the site shows while the GitHub API does not answer.
+// Every page is written twice: in English, and in German under de/ (de/projects/…, de/commands/,
+// de/help/, and the pages written by hand: de/index.html, de/privacy.html, de/go/). The German
+// page is the English one with its texts swapped, see _tools/german.js; the German texts are in
+// assets/js/de.js, _tools/de-pages.js and _tools/problems.de.md. A project's documents stay
+// English until its repository has a German file next to the English one (README.de.md next to
+// README.md, Setup-Guide.de.md, …): the German page shows that one. The run ends with a list of
+// the texts that have no German yet; those stay English.
 // .github/workflows/update-pages.yml runs it every hour and after every change to projects.js, the
-// templates or _tools/problems.md; by hand:  node _tools/update-pages.js
+// templates, the German texts or _tools/problems.md; by hand:  node _tools/update-pages.js
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -23,8 +30,22 @@ const { user, projects } = ctx.window.SITE;
 const lib = {};
 vm.runInNewContext(fs.readFileSync('assets/js/vendor/marked.umd.js', 'utf8'), lib);
 const { marked } = lib;
-const template = fs.readFileSync('_tools/project-page.html', 'utf8');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// The languages every page is written in. `T.t(text)` is the text in that language, `dir` the
+// folder its pages are in and `up` the way from there back to the site's root, for assets/.
+const { translator, toGerman, writeStatic, ENGLISH } = require('./german.js');
+const GERMAN = translator();
+const LANGUAGES = [{ ...ENGLISH, dir: '', up: '' }, { ...GERMAN, dir: 'de/', up: '../' }];
+// texts without a German one, listed when the run ends
+const report = { missing: [] };
+// a template in _tools/ in the language `T`; `page` and `at` as toGerman takes them
+const pageTemplate = (name, T, page, at) => {
+  const html = fs.readFileSync(`_tools/${name}-page.html`, 'utf8');
+  return T.lang === 'de' ? toGerman(html, T, { page, at, source: `_tools/${name}-page.html` }, report) : html;
+};
+const projectTemplate = new Map(LANGUAGES.map(T => [T.lang, pageTemplate('project', T, '{{page}}', 'projects/x/')]));
+// "See the {a}releases on GitHub{/a}." with its link, as `linked` in project.js
+const linked = (text, href) => esc(text).replace('{a}', `<a href="${esc(href)}">`).replace('{/a}', '</a>');
 // in the workflow a failed request stops the run, so the pages never fall back to old values
 const strict = !!process.env.CI;
 const headers = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
@@ -54,13 +75,14 @@ const DOCS = [
 // A line `<!-- tab: Setup -->` starts another tab there, as in project.js.
 const TAB_MARKER = /^<!--[ \t]*tab:[ \t]*(.+?)[ \t]*-->[ \t]*\r?$/gim;
 
-// Cuts a document at its tab markers, the way splitDoc in project.js does.
-function splitDoc(doc, text, taken) {
+// Cuts a document at its tab markers, the way splitDoc in project.js does. A German document may
+// name a tab in German: `<!-- tab: Einrichtung -->` is the Setup guide tab.
+function splitDoc(doc, text, taken, T) {
   const pieces = text.split(TAB_MARKER);
   const parts = [{ ...doc, text: pieces[0] }];
   for (let i = 1; i < pieces.length; i += 2) {
     const label = pieces[i];
-    let part = parts.find(x => x.label.toLowerCase() === label.toLowerCase());
+    let part = parts.find(x => [x.label, T.t(x.label)].some(name => name.toLowerCase() === label.toLowerCase()));
     if (!part) {
       const base = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'tab';
       let id = base;
@@ -118,15 +140,15 @@ function toHtml(markdown, repo, file, walk) {
 
 // When a repository has no CHANGELOG.md, its release notes, as changelogFromGitHub in project.js
 // makes them.
-const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
-function releaseNotes(p, releases) {
+function releaseNotes(p, releases, T) {
+  const dateFormat = new Intl.DateTimeFormat(T.lang, { dateStyle: 'long', timeZone: 'UTC' });
   // headings inside the notes move down two levels, below the version headings
   const demote = token => { if (token.type === 'heading') token.depth = Math.min(token.depth + 2, 6); };
-  return `<p>From the <a href="https://github.com/${user}/${encodeURIComponent(p.repo)}/releases">releases on GitHub</a>.</p>` + releases.map(r => {
+  return `<p>${linked(T.t('From the {a}releases on GitHub{/a}.'), `https://github.com/${user}/${encodeURIComponent(p.repo)}/releases`)}</p>` + releases.map(r => {
     let name = (r.name || '').trim();
     if (name.toLowerCase().startsWith(r.tag_name.toLowerCase())) name = name.slice(r.tag_name.length).replace(/^\s*[-–—:|]\s*/, '');
     return `<h2${r.prerelease ? ' data-prerelease' : ''}>${esc(r.tag_name)}${name ? ` — ${esc(name)}` : ''}</h2>`
-      + `<p class="release__date">${dateFormat.format(new Date(r.published_at))}${r.prerelease ? ' · pre-release' : ''}</p>`
+      + `<p class="release__date">${dateFormat.format(new Date(r.published_at))}${r.prerelease ? ` · ${esc(T.t('pre-release'))}` : ''}</p>`
       + toHtml(r.body || '', p.repo, 'CHANGELOG.md', demote);
   }).join('');
 }
@@ -313,18 +335,18 @@ function panelPicks(list) {
   return (picks.length ? picks : open.slice(0, 1)).map(c => c.trigger);
 }
 
-function commandsPage(groups) {
+function commandsPage(groups, T) {
   const tile = p => p.logo
-    ? `<span class="tile cmd-group__tile"><img src="../${esc(p.logo)}" alt="" width="40" height="40" loading="lazy"></span>`
+    ? `<span class="tile cmd-group__tile"><img src="${T.up}../${esc(p.logo)}" alt="" width="40" height="40" loading="lazy"></span>`
     : `<span class="tile tile--mono cmd-group__tile" aria-hidden="true">${esc(p.mono || p.name.slice(0, 2))}</span>`;
   const row = (c, picks) => {
     const panel = c.who !== 'Everyone' ? '' : ` data-panel="${picks.includes(c.trigger) ? 'pick' : 'can'}"${c.start ? ' data-start' : ''}`;
     return `
             <li class="cmd" data-trigger="${esc(c.trigger)}"${panel}>
               <code class="cmd__usage">${esc(c.usage)}</code>
-              <span class="cmd__text">${c.text ? esc(c.text) : '<span class="cmd__none">See the guide</span>'}</span>${c.aliases.length ? `
-              <span class="cmd__alias">also ${c.aliases.map(esc).join(' ')}</span>` : ''}
-              <span class="who${c.who === 'Everyone' ? '' : ' who--limited'}">${esc(c.who)}</span>
+              <span class="cmd__text">${c.text ? esc(c.text) : `<span class="cmd__none">${esc(T.t('See the guide'))}</span>`}</span>${c.aliases.length ? `
+              <span class="cmd__alias">${esc(T.t('also {list}', { list: c.aliases.join(' ') }))}</span>` : ''}
+              <span class="who${c.who === 'Everyone' ? '' : ' who--limited'}">${esc(c.who.split(', ').map(who => T.t(who)).join(', '))}</span>
             </li>`;
   };
   return groups.map(({ p, list, picks }) => {
@@ -338,7 +360,7 @@ function commandsPage(groups) {
           </header>
           <ul class="cmd-group__rows">${commands.map(c => row(c, picks)).join('')}
           </ul>${words.length ? `
-          <p class="cmd-group__sub">Typed in chat during a game</p>
+          <p class="cmd-group__sub">${esc(T.t('Typed in chat during a game'))}</p>
           <ul class="cmd-group__rows">${words.map(c => row(c, picks)).join('')}
           </ul>` : ''}
         </section>`;
@@ -377,9 +399,10 @@ try {
   console.warn(`About texts not loaded (${e.message}), using the taglines from projects.js.`);
 }
 const urls = ['', 'commands/', 'help/', 'privacy.html'];
-const index = { projects: [], commands: [], sections: [] };
-// for the commands page, the help page and the release feed
-const commandGroups = [];
+// the search index and the projects of the commands page, per language
+const index = new Map(LANGUAGES.map(T => [T.lang, { projects: [], commands: [], sections: [] }]));
+const commandGroups = new Map(LANGUAGES.map(T => [T.lang, []]));
+// for the help page and the release feed
 const compat = [];
 const released = [];
 // the numbers projects.js shows while the GitHub API does not answer, by repository
@@ -388,7 +411,14 @@ for (const p of projects.filter(x => x.page)) {
   // the template's links lead two folders up
   if (!/^projects\/[a-z0-9-]+\/$/.test(p.page)) throw new Error(`page of ${p.repo} is not 'projects/<folder>/'`);
   for (const field of ['description', 'preview']) if (!p[field]) throw new Error(`${p.repo} has no ${field}`);
-  p.tagline = about.get(p.repo.toLowerCase()) || p.tagline;
+  const ownTagline = p.tagline;
+  p.tagline = about.get(p.repo.toLowerCase()) || ownTagline;
+  // in German: the German of the About text, or else of the tagline in projects.js
+  const taglineIn = T => T.pick(p.tagline, ownTagline);
+  if (!GERMAN.has(p.tagline) && !GERMAN.has(ownTagline)) report.missing.push(`${p.repo}, its tagline: ${ownTagline}`);
+  for (const text of [p.description, p.preview, p.sceneAlt, ...(p.features || []), ...(p.needs || []).map(n => n.what)]) {
+    if (text && !GERMAN.has(text)) report.missing.push(`${p.repo}: ${text}`);
+  }
   // the latest stable release, as on the site; a pre-release only while there is none
   let releases = null;
   try {
@@ -407,11 +437,13 @@ for (const p of projects.filter(x => x.page)) {
   }
   // The documents project.js may load (the list there), as far as the repository has them, so the
   // page asks for no file that is missing. Unknown (no answer from GitHub): it asks for all of them.
+  // A document's German file has .de before its ending: README.de.md, docs/Guide.de.md.
   const importFile = p.importString || 'Import-String.md';
   const docList = DOCS.concat(p.moreDocs || []);
+  const germanName = file => file.replace(/\.md$/i, '.de.md');
   let files = null;
   try {
-    const wanted = new Set(docList.map(d => d.file).concat(importFile).map(f => f.toLowerCase()));
+    const wanted = new Set(docList.flatMap(d => [d.file, germanName(d.file)]).concat(importFile).map(f => f.toLowerCase()));
     const { tree } = await getJSON(`https://api.github.com/repos/${user}/${p.repo}/git/trees/main?recursive=1`);
     files = tree.filter(t => t.type === 'blob' && wanted.has(t.path.toLowerCase())).map(t => t.path);
   } catch (e) {
@@ -420,25 +452,36 @@ for (const p of projects.filter(x => x.page)) {
   }
   const fileIn = file => files && files.find(f => f.toLowerCase() === file.toLowerCase());
 
-  // the documents, cut into their tabs; without them the page loads them itself
-  let parts = [];
-  if (files) {
-    try {
-      const loaded = [];
-      for (const doc of docList) {
-        const file = fileIn(doc.file);
-        if (file) loaded.push({ ...doc, file, text: await getText(rawUrl(p.repo, file)) });
-        else if (doc.id === 'changelog' && releases && releases.length) loaded.push({ ...doc, html: releaseNotes(p, releases) });
+  // the documents, cut into their tabs; without them the page loads them itself. Per language: the
+  // German page gets a document's German file where the repository has one, the English one otherwise.
+  const texts = new Map();
+  const textOf = async file => {
+    if (!texts.has(file)) texts.set(file, await getText(rawUrl(p.repo, file)));
+    return texts.get(file);
+  };
+  const partsIn = new Map();
+  for (const T of LANGUAGES) {
+    let parts = [];
+    if (files) {
+      try {
+        const loaded = [];
+        for (const doc of docList) {
+          const german = T.lang === 'de' && fileIn(germanName(doc.file));
+          const file = german || fileIn(doc.file);
+          if (file) loaded.push({ ...doc, file, lang: german ? 'de' : 'en', text: await textOf(file) });
+          else if (doc.id === 'changelog' && releases && releases.length) loaded.push({ ...doc, lang: 'en', html: releaseNotes(p, releases, T) });
+        }
+        const taken = new Set(loaded.map(doc => doc.id));
+        parts = loaded.flatMap(doc => doc.text != null ? splitDoc(doc, doc.text, taken, T) : [doc]);
+        for (const part of parts) if (part.html == null) part.html = toHtml(part.text, p.repo, part.file);
+        headingsOf(parts);
+      } catch (e) {
+        if (strict) throw e;
+        console.warn(`Documents of ${p.repo} not loaded (${e.message}), its page will load them itself.`);
+        parts = [];
       }
-      const taken = new Set(loaded.map(doc => doc.id));
-      parts = loaded.flatMap(doc => doc.text != null ? splitDoc(doc, doc.text, taken) : [doc]);
-      for (const part of parts) if (part.html == null) part.html = toHtml(part.text, p.repo, part.file);
-      headingsOf(parts);
-    } catch (e) {
-      if (strict) throw e;
-      console.warn(`Documents of ${p.repo} not loaded (${e.message}), its page will load them itself.`);
-      parts = [];
     }
+    partsIn.set(T.lang, parts);
   }
   let facts = null;
   if (fileIn(importFile)) {
@@ -493,16 +536,23 @@ for (const p of projects.filter(x => x.page)) {
   const stable = releases && releases.find(r => !r.prerelease);
   compat.push({ p, facts, exported, release: stable || (releases && releases[0]) || null });
   for (const r of (releases || []).slice(0, 10)) released.push({ p, r });
+
+  // from here on once per language: the project on the commands page, in the search index, and its page
+  for (const T of LANGUAGES) {
+  const parts = partsIn.get(T.lang);
   if (facts && facts.entries.length) {
     const list = commandList(p, facts, parts);
-    commandGroups.push({ p, list, picks: panelPicks(list) });
+    // `english`: its descriptions come from English documents
+    commandGroups.get(T.lang).push({ p, list, picks: panelPicks(list), english: !parts.some(part => part.lang === 'de' && part.id !== 'changelog') });
   }
 
   // the search index: the project, its commands and the headings of its documents
   const where = (part, heading) => `${part.id === 'overview' ? p.page : `${p.page}?tab=${part.id}`}${heading ? `#${encodeURIComponent(heading.anchor)}` : ''}`;
-  const n = index.projects.push({
-    name: p.name, page: p.page, text: p.tagline,
-    keys: [p.description, ...(p.platforms || []), ...(p.tags || []), p.repo].join(' '),
+  const found = index.get(T.lang);
+  const n = found.projects.push({
+    name: p.name, page: p.page, text: taglineIn(T),
+    // the German search finds a project by its English description too
+    keys: [...new Set([T.t(p.description), p.description]), ...(p.platforms || []), ...(p.tags || []), p.repo].join(' '),
   }) - 1;
   // without the emoji some headings start with
   const bare = text => text.replace(/^[^\p{L}\p{N}]+/u, '');
@@ -512,7 +562,7 @@ for (const p of projects.filter(x => x.page)) {
     for (const h of part.headings) {
       // a document's title at its top: the project's name, or "TwitchSentry — Manual"
       if (h.level > 3 || h.level === 1 && h === part.headings[0]) continue;
-      index.sections.push({ title: bare(h.text), p: n, href: where(part, h), where: part.label });
+      found.sections.push({ title: bare(h.text), p: n, href: where(part, h), where: T.t(part.label) });
     }
   }
   // each command leads to the first place in the documents that explains it
@@ -524,50 +574,55 @@ for (const p of projects.filter(x => x.page)) {
     let href = p.page;
     let place = null;
     for (const part of search) {
-      const found = pattern.exec(part.html);
-      if (!found) continue;
-      const heading = part.headings.filter(h => h.at < found.index).pop();
+      const hit = pattern.exec(part.html);
+      if (!hit) continue;
+      const heading = part.headings.filter(h => h.at < hit.index).pop();
       href = where(part, heading);
       // "Setup guide › Commands", or just "Overview" for the heading "📖 Overview" in it
       const title = heading && bare(heading.text);
-      place = title && title.toLowerCase() !== part.label.toLowerCase() ? `${part.label} › ${title}` : part.label;
+      const label = T.t(part.label);
+      place = title && ![part.label, label].some(name => name.toLowerCase() === title.toLowerCase()) ? `${label} › ${title}` : label;
       break;
     }
-    index.commands.push({ command, p: n, href, where: place });
+    found.commands.push({ command, p: n, href, where: place });
   }
 
   const features = (p.features || []).map(f =>
-    `\n          <li><svg class="i" aria-hidden="true"><use href="../../assets/img/icons.svg#i-check"/></svg><span>${esc(f)}</span></li>`).join('');
+    `\n          <li><svg class="i" aria-hidden="true"><use href="${T.up}../../assets/img/icons.svg#i-check"/></svg><span>${esc(T.t(f))}</span></li>`).join('');
   const hero = `    <!-- shown until project.js has built the page; search engines read it too -->
     <section class="project-hero">
       <div class="wrap">
         <h1>${esc(p.name)}</h1>
-        <p class="project-hero__lead">${esc(p.tagline)}</p>${features ? `
+        <p class="project-hero__lead">${esc(taglineIn(T))}</p>${features ? `
         <ul class="features">${features}
         </ul>` : ''}
       </div>
     </section>`;
   // Read by project.js; with JavaScript off, the documents show as they are, one after the other.
+  // On the German page a document is marked with the language it is in.
   const docs = parts.length
-    ? parts.map(part => `
-      <section class="md" data-doc="${esc(part.id)}" data-label="${esc(part.label)}" data-file="${esc(part.file)}">
-        <h2 class="doc-label">${esc(part.label)}</h2>
-        <div class="doc-body">${part.html}</div>
-      </section>`).join('')
-    : `\n      <p class="doc-status">The documents load with JavaScript. You can also read them on <a href="https://github.com/${user}/${esc(p.repo)}">GitHub</a>.</p>`;
+    ? parts.map(part => {
+      const english = T.lang === 'de' && part.lang !== 'de';
+      return `
+      <section class="md" data-doc="${esc(part.id)}" data-label="${esc(part.label)}" data-file="${esc(part.file)}"${part.lang === 'de' ? ' data-lang="de"' : ''}>
+        <h2 class="doc-label">${esc(T.t(part.label))}</h2>
+        <div class="doc-body"${english ? ' lang="en"' : ''}>${part.html}</div>
+      </section>`;
+    }).join('')
+    : `\n      <p class="doc-status">${linked(T.t('The documents load with JavaScript. You can also read them on {a}GitHub{/a}.'), `https://github.com/${user}/${p.repo}`)}</p>`;
   // `<` written as \u003c, so nothing in it can end the script element
   const data = facts ? `\n  <script type="application/json" id="import-facts">${JSON.stringify({ ...facts, entries: undefined, sources: undefined }).replace(/</g, '\\u003c')}</script>` : '';
   // Slack and others show it as a small column under the description
   const labels = p.version ? `\n  <meta name="twitter:label1" content="Version">\n  <meta name="twitter:data1" content="${esc(p.version)}">` : '';
   const values = {
-    name: p.name, description: p.description, page: p.page, repo: p.repo, user,
+    name: p.name, description: T.t(p.description), page: p.page, repo: p.repo, user,
     // link preview: "TwitchSentry  •  v4.0.1"; the site name "aaskjer" shows above it
     previewTitle: [p.name, p.version].filter(Boolean).join('  •  '),
-    preview: p.preview,
+    preview: T.t(p.preview),
     // a project without a picture of its own shares the site's picture
     image: p.screenshot || p.scene || 'assets/img/og-home.jpg',
   };
-  const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  const html = projectTemplate.get(T.lang).replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (key === 'hero') return hero;
     if (key === 'docs') return docs;
     if (key === 'data') return data;
@@ -579,42 +634,56 @@ for (const p of projects.filter(x => x.page)) {
     if (values[key] == null) throw new Error(`nothing for {{${key}}} on the page of ${p.repo}`);
     return esc(values[key]);
   });
-  fs.mkdirSync(p.page, { recursive: true });
-  fs.writeFileSync(`${p.page}index.html`, html);
+  fs.mkdirSync(`${T.dir}${p.page}`, { recursive: true });
+  fs.writeFileSync(`${T.dir}${p.page}index.html`, html);
+  }
   urls.push(p.page);
-  console.log(`${p.repo}: ${parts.length} tabs, ${facts ? `${facts.commands.length} commands, ${facts.sites.length} services` : 'no import string'}`);
+  const tabs = partsIn.get('en').length;
+  const german = partsIn.get('de').filter(part => part.lang === 'de').length;
+  console.log(`${p.repo}: ${tabs} tabs${german ? ` (${german} in German)` : ''}, ${facts ? `${facts.commands.length} commands, ${facts.sites.length} services` : 'no import string'}`);
 }
 // a page of its own, from its template in _tools/; `{{name}}` is filled from `values`
-const writePage = (folder, values) => {
-  const html = fs.readFileSync(`_tools/${folder}-page.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {
+const writePage = (folder, T, values) => {
+  const html = pageTemplate(folder, T, `${folder}/`).replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (values[key] == null) throw new Error(`nothing for {{${key}}} on the ${folder} page`);
     return values[key];
   });
-  fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(`${folder}/index.html`, html);
+  fs.mkdirSync(`${T.dir}${folder}`, { recursive: true });
+  fs.writeFileSync(`${T.dir}${folder}/index.html`, html);
 };
 
+const SECTIONS = ['games', 'tools', 'more'];
+let problemCount = 0;
+for (const T of LANGUAGES) {
+const found = index.get(T.lang);
 // the commands page, its project tick boxes and panel built by assets/js/commands.js; the chat games
 // first, as they are what a panel tells viewers about
-const SECTIONS = ['games', 'tools', 'more'];
-commandGroups.sort((a, b) => (SECTIONS.indexOf(a.p.section) + 1 || 9) - (SECTIONS.indexOf(b.p.section) + 1 || 9));
-writePage('commands', { groups: commandsPage(commandGroups), count: String(commandGroups.reduce((n, g) => n + g.list.length, 0)) });
-index.sections.push({ title: 'Every chat command, and a Twitch panel for them', p: -1, href: 'commands/', where: 'Commands' });
+const groups = commandGroups.get(T.lang);
+groups.sort((a, b) => (SECTIONS.indexOf(a.p.section) + 1 || 9) - (SECTIONS.indexOf(b.p.section) + 1 || 9));
+writePage('commands', T, {
+  // German only: the descriptions come from the projects' documents, so most are English
+  note: T.lang === 'de' && groups.some(g => g.english) ? `\n        <p class="cmds__note">${esc(T.t('[note: the descriptions are English]'))}</p>` : '',
+  groups: commandsPage(groups, T),
+  count: String(groups.reduce((n, g) => n + g.list.length, 0)),
+});
+found.sections.push({ title: T.t('Every chat command, and a Twitch panel for them'), p: -1, href: 'commands/', where: T.t('Commands') });
 
-// the help page: the common problems from _tools/problems.md, then the compatibility table
-const problems = problemsOf(fs.readFileSync('_tools/problems.md', 'utf8'));
-const shortDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+// the help page: the common problems from _tools/problems.md (problems.de.md), then the compatibility table
+const problems = problemsOf(fs.readFileSync(T.lang === 'de' ? '_tools/problems.de.md' : '_tools/problems.md', 'utf8'));
+if (T.lang === 'en') problemCount = problems.length;
+else if (problems.length !== problemCount) console.warn(`_tools/problems.de.md has ${problems.length} problems, _tools/problems.md has ${problemCount}.`);
+const shortDate = new Intl.DateTimeFormat(T.lang, { dateStyle: 'medium', timeZone: 'UTC' });
 const day = date => date ? `<time datetime="${esc(date.slice(0, 10))}">${shortDate.format(new Date(date))}</time>` : '–';
 const compatRows = compat.map(({ p, facts, exported, release }) => {
   const name = `<th scope="row"><a href="../${esc(p.page)}">${esc(p.name)}</a></th>`;
   const version = release ? `<td>${esc(release.tag_name)}<small>${day(release.published_at)}</small></td>` : '<td>–</td>';
   if (p.streamerbot === false || (!facts && !p.streamerbot)) return `
-            <tr>${name}${version}<td colspan="2" class="compat__none">Runs on its own, outside Streamer.bot</td></tr>`;
+            <tr>${name}${version}<td colspan="2" class="compat__none">${esc(T.t('Runs on its own, outside Streamer.bot'))}</td></tr>`;
   const min = p.streamerbot || facts.min;
   return `
-            <tr>${name}${version}<td>${esc((facts && facts.made) || '–')}<small>${day(exported)}</small></td><td>${min ? `${esc(shortVersion(min))} or newer` : '–'}</td></tr>`;
+            <tr>${name}${version}<td>${esc((facts && facts.made) || '–')}<small>${day(exported)}</small></td><td>${min ? esc(T.t('{version} or newer', { version: shortVersion(min) })) : '–'}</td></tr>`;
 }).join('');
-writePage('help', {
+writePage('help', T, {
   problems: problems.map(x => `
           <details class="problem" id="${esc(x.anchor)}">
             <summary><span class="problem__title">${esc(x.title)}</span>${x.for ? `<span class="problem__for">${esc(x.for)}</span>` : ''}</summary>
@@ -625,8 +694,10 @@ writePage('help', {
   faqs: compat.map(({ p }) => `
             <li><a href="../${esc(p.page)}?tab=faq">${esc(p.name)}</a></li>`).join(''),
 });
-for (const x of problems) index.sections.push({ title: x.title, p: -1, href: `help/#${encodeURIComponent(x.anchor)}`, where: 'Help › Common problems' });
-index.sections.push({ title: 'Which Streamer.bot version each project needs', p: -1, href: 'help/#compatibility', where: 'Help › Compatibility' });
+for (const x of problems) found.sections.push({ title: x.title, p: -1, href: `help/#${encodeURIComponent(x.anchor)}`, where: T.t('Help › Common problems') });
+found.sections.push({ title: T.t('Which Streamer.bot version each project needs'), p: -1, href: 'help/#compatibility', where: T.t('Help › Compatibility') });
+fs.writeFileSync(T.lang === 'de' ? 'assets/search.de.json' : 'assets/search.json', JSON.stringify(found) + '\n');
+}
 
 // the release feed: the latest releases of every project, newest first
 const recent = released.sort((a, b) => b.r.published_at.localeCompare(a.r.published_at)).slice(0, 30);
@@ -684,12 +755,15 @@ if (site !== siteBefore) {
   console.log('Updated the fallback versions and numbers in projects.js.');
 }
 
-fs.writeFileSync('assets/search.json', JSON.stringify(index) + '\n');
+// the German of the pages written by hand: the start page, the privacy page and go/
+writeStatic(GERMAN, report);
+// every page in both languages
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>https://aaskjer.github.io/${u}</loc></url>`).join('\n')}
+${LANGUAGES.flatMap(T => urls.map(u => `  <url><loc>https://aaskjer.github.io/${T.dir}${u}</loc></url>`)).join('\n')}
 </urlset>
 `;
 fs.writeFileSync('sitemap.xml', sitemap);
-console.log(`Wrote ${commandGroups.length} projects to the commands page, ${problems.length} problems to the help page, ${recent.length} releases to feed.xml, ${urls.length - 4} project pages, assets/search.json and sitemap.xml.`);
+console.log(`Wrote ${commandGroups.get('en').length} projects to the commands page, ${problemCount} problems to the help page, ${recent.length} releases to feed.xml, ${urls.length - 4} project pages, the search index and sitemap.xml, each page in English and in German (de/).`);
+if (report.missing.length) console.warn(`No German text yet for these, they stay English on the German pages (add them to assets/js/de.js or _tools/de-pages.js):\n${[...new Set(report.missing)].map(x => `  ${x}`).join('\n')}`);
 })().catch(e => { console.error(e.message); process.exitCode = 1; });

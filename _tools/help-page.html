@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- help/index.html is written from this file and _tools/problems.md by _tools/update-pages.js: change
-     those and run it, never help/index.html. -->
+     those and run it, never help/index.html. The German page de/help/index.html comes from it and
+     _tools/problems.de.md, with the texts in assets/js/de.js and _tools/de-pages.js (see _tools/german.js). -->
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
@@ -10,9 +11,14 @@
   <title>Help · aaskjer</title>
   <meta name="description" content="Common problems with aaskjer's Streamer.bot extensions and how to fix them, and which Streamer.bot version each project needs.">
   <link rel="canonical" href="https://aaskjer.github.io/help/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/help/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/help/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/help/">
   <meta name="theme-color" content="#0f0f10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/help/">
   <meta property="og:title" content="Something broke? Common problems and fixes">
   <meta property="og:description" content="Common problems across aaskjer's Streamer.bot extensions, and which Streamer.bot version each one needs.">
@@ -23,6 +29,7 @@
   <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/projects.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/search.js" defer></script>
@@ -50,6 +57,7 @@
         <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer on GitHub" data-track="github-profile-header">
           <svg class="i" aria-hidden="true"><use href="../assets/img/icons.svg#i-github"/></svg>
         </a>
+        <a class="icon-btn lang-switch" href="../de/help/" hreflang="de" lang="de" data-lang-switch="de" aria-label="Deutsch" title="Deutsch" data-track="language">DE</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
           <svg class="i i-sun" aria-hidden="true"><use href="../assets/img/icons.svg#i-sun"/></svg>
           <svg class="i i-moon" aria-hidden="true"><use href="../assets/img/icons.svg#i-moon"/></svg>
@@ -87,7 +95,7 @@
 
           <section class="help__section" id="compatibility" aria-labelledby="compat-title">
             <h2 id="compat-title">Which Streamer.bot version each project needs</h2>
-            <p>Every project is an import string exported from Streamer.bot. <b>Last exported from</b> is the Streamer.bot version the project was last built and tested in, and <b>Needs</b> is the oldest version it runs in: Streamer.bot compiles the project's C# code on import, and a version older than that cannot compile it. Any version from <b>Needs</b> on imports it fine.</p>
+            <p data-t>Every project is an import string exported from Streamer.bot. <b>Last exported from</b> is the Streamer.bot version the project was last built and tested in, and <b>Needs</b> is the oldest version it runs in: Streamer.bot compiles the project's C# code on import, and a version older than that cannot compile it. Any version from <b>Needs</b> on imports it fine.</p>
             <div class="table-scroll">
               <table class="compat">
                 <thead>
@@ -105,7 +113,7 @@
             <p>Every project has its own FAQ with the questions that come up for it alone:</p>
             <ul class="help__faqs">{{faqs}}
             </ul>
-            <p>Not in there either? Open an issue on the project's GitHub page: <b>Report a problem</b> on its page here leads there. Say which version of the project and of Streamer.bot you use, and what the Streamer.bot log says.</p>
+            <p data-t>Not in there either? Open an issue on the project's GitHub page: <b>Report a problem</b> on its page here leads there. Say which version of the project and of Streamer.bot you use, and what the Streamer.bot log says.</p>
           </section>
         </div>
       </div>

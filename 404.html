@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<!-- One page for both languages, as GitHub Pages has only one: assets/js/i18n.js swaps the texts marked
+     data-t for their German (assets/js/de.js) under /de/ and for a German reader. -->
+<html lang="en" data-theme="dark" data-t-live>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +14,15 @@
   <script src="/assets/js/projects.js"></script>
   <script src="/assets/js/moved.js"></script>
   <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/de.js"></script>
 </head>
 <body class="notfound">
   <main class="wrap">
-    <p class="kicker">Error 404</p>
-    <h1>This page took a <span class="grad">wrong turn</span></h1>
-    <p class="lead">It doesn't exist or it has moved.</p>
-    <a class="btn btn--primary" href="/">Back to the projects</a>
+    <p class="kicker" data-t>Error 404</p>
+    <h1 data-t>This page took a <span class="grad">wrong turn</span></h1>
+    <p class="lead" data-t>It doesn't exist or it has moved.</p>
+    <a class="btn btn--primary" href="/" data-t>Back to the projects</a>
   </main>
 </body>
 </html>

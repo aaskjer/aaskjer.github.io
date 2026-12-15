@@ -598,7 +598,7 @@
       if (!match) {
         if (!session.noMatchNoted) {
           session.noMatchNoted = true;
-          api.note(`That matches none of the options, so the game lets it pass. Answer with a number from 1 to ${question.answers.length} or the answer itself.`);
+          api.note('That matches none of the options, so the game lets it pass. Answer with a number from 1 to {count} or the answer itself.', { count: question.answers.length });
         }
         return;
       }
@@ -617,7 +617,7 @@
         resolveRound('blitz');
       } else if (!session.isBlitz && !toldWaits) {
         toldWaits = true;
-        api.note(`A normal round pays everyone who is right once its ${RULES.answerTimeSeconds} seconds are up, so it runs to the end. !ForceEndTrivia ends it now and still scores your answer.`);
+        api.note('A normal round pays everyone who is right once its {seconds} seconds are up, so it runs to the end. !ForceEndTrivia ends it now and still scores your answer.', { seconds: RULES.answerTimeSeconds });
       }
     }
 
@@ -841,7 +841,7 @@
         return;
       }
       if (SAVED_STATS.includes(command)) {
-        api.note(`${words[0]} reads the stats Streamer.bot saves for every chatter, so it is not in the playground.`);
+        api.note('{word} reads the stats Streamer.bot saves for every chatter, so it is not in the playground.', { word: words[0] });
         return;
       }
       answer(user, text);

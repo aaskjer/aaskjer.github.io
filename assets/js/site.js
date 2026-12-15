@@ -7,12 +7,13 @@
   'use strict';
 
   const SITE = window.SITE || {};
+  const { t } = window.I18N;
 
   const toggle = document.getElementById('theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const apply = (theme, save) => {
     document.documentElement.dataset.theme = theme;
-    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    toggle.setAttribute('aria-label', t(theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
     if (themeColor) themeColor.content = theme === 'dark' ? '#0f0f10' : '#ececea';
     if (save) {
       try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }

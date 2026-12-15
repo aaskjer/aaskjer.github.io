@@ -13,12 +13,17 @@
   // how long a step passed is celebrated
   const FRESH = 7 * DAY;
   const FIRST = { stars: 5, downloads: 50 };
-  const NOUN = { stars: ['stars', 'GitHub stars'], downloads: ['downloads', 'downloads'] };
+  const { t, lang } = window.I18N;
+  // the chip and what it says when pointed at
+  const TEXT = {
+    stars: ['🎉 {n} stars!', 'Passed {n} GitHub stars {when}. Thank you!'],
+    downloads: ['🎉 {n} downloads!', 'Passed {n} downloads {when}. Thank you!'],
+  };
   // the steps this visitor has seen the confetti for
   const SEEN_KEY = 'milestones-seen';
   const COLORS = ['#ffe100', '#ffb800', '#f4f4f2', '#a1a1a6', '#34d399', '#ffe100'];
-  const numberFormat = new Intl.NumberFormat('en');
-  const relativeFormat = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const numberFormat = new Intl.NumberFormat(lang);
+  const relativeFormat = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // the highest of 1, 2, 5, 10, 20, 50, … from FIRST[kind] on above `before`, up to `after`
@@ -112,15 +117,16 @@
   function celebrate({ id, kind, days, pick, now, place, brief = false }) {
     const hit = passed(kind, days, pick, now);
     if (!hit) return;
-    const [short, long] = NOUN[kind];
+    const [short, long] = TEXT[kind];
+    const n = numberFormat.format(hit.n);
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'milestone';
     chip.dataset.track = 'milestone';
-    chip.textContent = `🎉 ${numberFormat.format(hit.n)}${brief ? '' : ` ${short}`}!`;
+    chip.textContent = brief ? `🎉 ${n}!` : t(short, { n });
     // a daily count stands for midnight (UTC) of its day
     const when = relativeFormat.format(-Math.floor((Date.now() - hit.time) / DAY), 'day');
-    chip.title = `Passed ${numberFormat.format(hit.n)} ${long} ${when}. Thank you!`;
+    chip.title = t(long, { n, when });
     chip.addEventListener('click', () => confetti(chip));
     place(chip);
     const key = `${id}:${kind}:${hit.n}`;

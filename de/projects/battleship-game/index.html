@@ -1,0 +1,1328 @@
+<!doctype html>
+<!-- The German of _tools/project-page.html, written by _tools/update-pages.js with the texts in assets/js/de.js and
+     _tools/de-pages.js: change those, never this file. -->
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site, GitHub (documents and their pictures) and Umami may load or receive anything. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is https://cloud.umami.is; img-src 'self' https://raw.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://user-images.githubusercontent.com https://private-user-images.githubusercontent.com https://camo.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Battleship Game · aaskjer</title>
+  <meta name="description" content="Schiffe versenken im Stream: Der Chat befehligt eine Flotte gegen den Admiral, einen CPU-Gegner, der euer Spielfeld nie sieht, auf einem Raster, das live in OBS gezeichnet wird. Eine Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <link rel="canonical" href="https://aaskjer.github.io/de/projects/battleship-game/">
+  <link rel="alternate" hreflang="en" href="https://aaskjer.github.io/projects/battleship-game/">
+  <link rel="alternate" hreflang="de" href="https://aaskjer.github.io/de/projects/battleship-game/">
+  <link rel="alternate" hreflang="x-default" href="https://aaskjer.github.io/projects/battleship-game/">
+  <meta name="theme-color" content="#0f0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aaskjer">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aaskjer.github.io/de/projects/battleship-game/">
+  <meta property="og:title" content="Battleship Game  •  v2.4.3">
+  <meta property="og:description" content="Der Chat spielt Schiffe versenken gegen einen CPU-Admiral auf einem OBS-Overlay. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
+  <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/battleship-game.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:label1" content="Version">
+  <meta name="twitter:data1" content="v2.4.3">
+  <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
+  <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
+  <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme.js"></script>
+  <script src="../../../assets/js/i18n.js"></script>
+  <script src="../../../assets/js/de.js" defer></script>
+  <script src="../../../assets/js/projects.js" defer></script>
+  <script src="../../../assets/js/vendor/marked.umd.js" defer></script>
+  <script src="../../../assets/js/vendor/purify.min.js" defer></script>
+  <script src="../../../assets/js/milestones.js" defer></script>
+  <script src="../../../assets/js/project.js" defer></script>
+  <script src="../../../assets/js/search.js" defer></script>
+  <script type="application/json" id="import-facts">{"version":"2.4.3","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!fire","!fleet","!battleship","!bstats","!BAllStats","!board","!seeschlacht","!duel","!accept","!team","!stopbattle","!SetFreeBattleship","!EndFreeBattleship"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+</head>
+<body data-repo="Battleship-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.4.3">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../../">
+        <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+        <span class="brand__name">aaskjer</span>
+      </a>
+      <nav class="nav" aria-label="Bereiche">
+        <a class="nav__more" href="../../#tools">Tools</a>
+        <a class="nav__more" href="../../#games">Spiele</a>
+        <a href="../../commands/">Befehle</a>
+        <a class="nav__more" href="../../#start">Einrichtung</a>
+        <a href="../../help/">Hilfe</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Projekte, Befehle und Anleitungen durchsuchen" aria-keyshortcuts="Control+K" title="Suche (Strg+K)" data-track="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-search"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/aaskjer" aria-label="aaskjer auf GitHub" data-track="github-profile-header">
+          <svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <a class="icon-btn lang-switch" href="../../../projects/battleship-game/" hreflang="en" lang="en" data-lang-switch="en" aria-label="English" title="English" data-track="language">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">
+          <svg class="i i-sun" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- shown until project.js has built the page; search engines read it too -->
+    <section class="project-hero">
+      <div class="wrap">
+        <h1>Battleship Game</h1>
+        <p class="project-hero__lead">Einer der Stift-und-Papier-Klassiker, jetzt auch im Chat und als OBS-Overlay, mit Heat-Click-Unterstützung!</p>
+      </div>
+    </section>
+    <!-- the documents as HTML, see _tools/update-pages.js; project.js reads them from here -->
+    <noscript id="docs">
+      <div class="wrap project-doc project-doc--static">
+      <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
+        <h2 class="doc-label">Übersicht</h2>
+        <div class="doc-body" lang="en"><p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Battleship-Game/main/Assets/logo_full.png" alt="Battleship Game" width="400" height="400">
+</p><h1 align="center">Battleship Game</h1><p align="center">
+  <b>Chat commands a fleet against a CPU admiral — on Twitch, YouTube and Kick.</b><br>
+  Every salvo lands live on your OBS overlay.
+</p><p align="center">
+  
+  
+  <a href="https://opensource.org/licenses/MIT"></a>
+  
+  
+  
+</p><p align="center">
+  <a href="https://github.com/aaskjer/Battleship-Game/releases"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Battleship-Game/blob/main/Setup-Guide.md"><b>Setup Guide</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Battleship-Game/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/Battleship-Game/blob/main/Import-String.md"><b>Import String</b></a>
+</p><hr>
+<h2>📖 Overview</h2>
+<p>Battleship Game is a chat game for Streamer.bot. A viewer puts a fleet to sea with <code>!battleship</code>, and both
+fleets are placed at random, never revealed. Every <code>!fire</code> trades a salvo: the player shoots, then the
+Admiral shoots back. Twitch, YouTube and Kick can each be switched on or off.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>💰 <strong>No entry fee, no rage-quit discount.</strong> Every ship class has a point value. Sink one of the Admiral&#39;s
+ships and you are paid on the spot; lose one of yours and you are charged on the spot. Leaving a lost
+battle early saves nothing.</li>
+<li>🎯 <strong>An opponent that plays fair.</strong> The Admiral never sees your board. It knows where it has fired, what it
+found and which ship lengths are still afloat. Its three levels need about 59, 36 and 30 shots to clear
+the Quick board, measured over 10,000 games each, and a blunder slider weakens any of them.</li>
+<li>🗺️ <strong>Boards of any size.</strong> Blitz (6×6), Quick (8×8) and Classic (10×10) presets, or a custom fleet on
+anything from 5×5 to 12×12.</li>
+<li>⏱️ <strong>Battles that close themselves.</strong> A deploy timer and a turn clock end abandoned games. Chat gets
+warnings at 30 and 15 seconds while the overlay ring turns amber, then red. Ships that are hit but still
+afloat are charged pro rata when a player times out.</li>
+<li>📺 <strong>A live OBS overlay.</strong> Your fleet in full, enemy waters fogged until something is hit, damage pips per
+ship, running points and accuracy. It installs itself and keeps the previous version as a <code>.bak</code> when it
+updates. <em>Try the demo</em> and <em>Show a sample round</em> play a made-up battle to set it up without a real one.</li>
+<li>🔔 <strong>Hooks for your own actions.</strong> Custom triggers for every finished battle, the chat&#39;s battle and a duel, with
+the battle as arguments, and for Free game being switched on or off.</li>
+<li>🆓 <strong>Free game from chat.</strong> <code>!SetFreeBattleship</code> and <code>!EndFreeBattleship</code> (moderators) switch Free game, with a
+message to chat and a custom trigger each.</li>
+<li>🏆 <strong>Records other actions can read.</strong> Stats live in persisted <code>bsg_*</code> user variables. The leaderboard ranks
+net result, points won, ships sunk or accuracy, and resets weekly or monthly if you want seasons.</li>
+<li>⚙️ <strong>One settings window.</strong> Built on <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>
+and downloaded on first open: light and dark themes, English, German, Spanish, French or Brazilian Portuguese
+(Battleship&#39;s own settings in English or German), live rule summaries, one-click OBS
+setup, a filterable log and a customise mode that lets you rename, reorder and hide pages and fields. Every chat message is
+editable, and Free Game mode has its own set, so no line mentions points that were never at stake.</li>
+</ul>
+<p align="center">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Battleship-Game/main/Assets/overlay/battle.png" alt="A battle on the overlay, the viewer's fleet against the broadcaster's" width="100%">
+</p><hr>
+<h2>Credits</h2>
+<ul>
+<li><strong>Author:</strong> <a href="https://twitch.tv/aaskjer">aaskjer on Twitch</a> · <a href="https://aaskjer.github.io/">aaskjer.github.io</a></li>
+<li><strong>Built for:</strong> <a href="https://streamer.bot">Streamer.bot</a> by <a href="https://www.patreon.com/c/nate1280/home">nate1280</a></li>
+<li><strong>Works with:</strong> <a href="https://streamup.tips/product/currency-core">Currency Core by StreamUP</a> · <a href="https://tawmae.xyz/loyalty-points">LOYALTY POINTS by tawmae</a></li>
+<li><strong>Thanks:</strong> YOU ♡</li>
+</ul>
+</div>
+      </section>
+      <section class="md" data-doc="setup" data-label="Setup guide" data-file="Setup-Guide.md">
+        <h2 class="doc-label">Einrichtung</h2>
+        <div class="doc-body" lang="en"><h1>Setup Guide</h1>
+<h2>1. Import the game</h2>
+<p align="center"><img loading="lazy" alt="The Import button in Streamer.bot" src="https://github.com/user-attachments/assets/2c17f5a0-15f3-4396-a277-a66638017fb3"></p><p>Click <strong>Import</strong> in <a href="https://streamer.bot/">Streamer.bot</a> and drag <a href="https://github.com/aaskjer/Battleship-Game/releases"><code>BattleshipGame.sb</code></a> into the window, or paste the <a href="https://github.com/aaskjer/Battleship-Game/blob/main/Import-String.md">import string</a>.</p>
+<p align="center"><img loading="lazy" alt="The Import window" src="https://github.com/user-attachments/assets/1c43fd2b-c607-4df4-8023-ce2a246680a9"></p><p>Click <strong>Import</strong>, and <strong>Yes</strong> on both messages that follow. You get three actions in the group <strong>[BG] Battleship Game</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Battleship Game</strong></td>
+<td>The game itself: every battle, the chat&#39;s battle and the duel</td>
+</tr>
+<tr>
+<td><strong>[BG] - .Settings</strong></td>
+<td>The settings window</td>
+</tr>
+<tr>
+<td><strong>Battleship Scoreboard</strong></td>
+<td><code>!bstats</code> and <code>!ballstats</code></td>
+</tr>
+</tbody></table>
+<p>The .NET references are written so they work wherever Streamer.bot is installed — no <strong>Find Refs</strong> needed.</p>
+<p><strong>Updating from 1.0.0?</strong> Import over it. Your settings live in <code>BSG-Settings.json</code> and are kept; new settings start at their defaults. The import brings the commands 1.0.0 lacked, so enable the group again afterwards (step 2).</p>
+<h2>2. Enable the commands</h2>
+<p>The commands arrive switched off. In the <strong>Commands</strong> tab, right-click the group <strong>[BG] - Battelship Game</strong> and choose <strong>Enable All</strong>.</p>
+<p align="center"><img loading="lazy" alt="Enable All in the command group" src="https://github.com/user-attachments/assets/0374b2fb-1cc5-4166-9a63-8129e8a51db8"></p><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+<th>Command ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!battleship</code></td>
+<td>Battleship Game</td>
+<td><code>33042222-a6c0-439d-8a50-e0033bfe692e</code></td>
+</tr>
+<tr>
+<td><code>!fire</code></td>
+<td>Battleship Game</td>
+<td><code>76c89914-ac0f-4c8a-9e95-e60584472371</code></td>
+</tr>
+<tr>
+<td><code>!fleet</code></td>
+<td>Battleship Game</td>
+<td><code>e3518842-d1cc-40e7-8991-c31beaed019a</code></td>
+</tr>
+<tr>
+<td><code>!board</code></td>
+<td>Battleship Game</td>
+<td><code>77fdf075-4457-469b-b5ca-644421fc75bc</code></td>
+</tr>
+<tr>
+<td><code>!seeschlacht</code></td>
+<td>Battleship Game</td>
+<td><code>6047090e-b187-44b9-a881-524f7d0481d5</code></td>
+</tr>
+<tr>
+<td><code>!duel</code></td>
+<td>Battleship Game</td>
+<td><code>b5acc015-c1ee-458f-b94a-e97872dbded4</code></td>
+</tr>
+<tr>
+<td><code>!accept</code></td>
+<td>Battleship Game</td>
+<td><code>0797e4bc-ec92-4940-af31-84f0b7ba5513</code></td>
+</tr>
+<tr>
+<td><code>!team</code></td>
+<td>Battleship Game</td>
+<td><code>a6aab1e0-0e47-4d4e-9238-87067d369748</code></td>
+</tr>
+<tr>
+<td><code>!stopbattle</code></td>
+<td>Battleship Game</td>
+<td><code>7e59baf2-0cf5-4442-963e-2df9776951be</code></td>
+</tr>
+<tr>
+<td><code>!SetFreeBattleship</code></td>
+<td>Battleship Game</td>
+<td><code>9b2d7c1e-3a4f-4e5b-8c6d-0f1e2d3c4b01</code></td>
+</tr>
+<tr>
+<td><code>!EndFreeBattleship</code></td>
+<td>Battleship Game</td>
+<td><code>9b2d7c1e-3a4f-4e5b-8c6d-0f1e2d3c4b02</code></td>
+</tr>
+<tr>
+<td><code>!bstats</code></td>
+<td>Battleship Scoreboard</td>
+<td><code>d25e44f1-2da3-435c-b1c4-fc07f02c74a4</code></td>
+</tr>
+<tr>
+<td><code>!ballstats</code></td>
+<td>Battleship Scoreboard</td>
+<td><code>a562b900-a7d7-42ca-a818-a2acb5b85ba7</code></td>
+</tr>
+</tbody></table>
+<p>The game knows its commands by their IDs, not by their text, so you can rename any of them. If you rename the duel commands, change them in the duel messages too (settings window, Messages page, under Team duel and Duel errors), which tell viewers what to type.</p>
+<ul>
+<li><code>!seeschlacht</code> starts <strong>Chat vs the Admiral</strong>, where the whole chat votes.</li>
+<li><code>!duel @name</code> challenges a viewer to a <strong>team duel</strong> (no name: anybody may accept), <code>!accept</code> takes it up, and <code>!team</code> joins a side during sign-up — <code>!team A</code>, <code>!team B</code>, <code>!team kim</code> to join kim&#39;s side, or plain <code>!team</code> for the smaller one.</li>
+<li><code>!stopbattle</code> is for moderators and comes set to the <strong>Moderators</strong> group. It ends whatever is running and pays nothing more out; a duel&#39;s entries are refunded.</li>
+<li><code>!SetFreeBattleship</code> and <code>!EndFreeBattleship</code> switch <strong>Free game</strong> from chat (moderators, disabled until you enable them). The switch lands in the settings file, so the window&#39;s pill shows it, and chat gets the Started or Ended message.</li>
+</ul>
+<p>Twitch, YouTube and Kick all play, and every reply goes to the chat the command came from. To leave a platform out, untick it in the commands&#39; sources (for example <em>Kick Message</em>).</p>
+<h2>3. Open the settings window</h2>
+<p>Open the <strong>[BG] - .Settings</strong> action, right-click <strong>Test</strong> under <strong>Triggers</strong> and choose <strong>Test Trigger</strong>. Everything is configured there; the pages sit in the rail on the left — Game, Fleet, Modes, Overlay, Clicks, Access, Messages, Stats, Log, How to play and About (Ctrl+1 to Ctrl+9 for the first nine).</p>
+<p>The first time, a small dialog asks whether to download <code>UIFramework.dll</code> — the settings window itself, shared by
+all of these chat games and kept at
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot">aaskjer/UIFramework-Streamer.bot</a>. <strong>Yes</strong> fetches it (about
+200 KB, checked against its published hash) into <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot and opens the
+window. <strong>No</strong> opens that folder instead, for when you would rather drop the file in by hand from the
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a>. When a newer window is released a dialog
+offers it: <strong>No</strong> skips that version, <strong>Cancel</strong> asks again at the next open. The dialog also says whether
+Streamer.bot has to be restarted for the new window.</p>
+<p>Hover over an option for a tooltip with the details. <strong>Save</strong> or Ctrl+S keeps your changes, <strong>Save &amp; Exit</strong> also closes the window. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game.</p>
+<p>At minimum, check:</p>
+<ul>
+<li><strong>Game</strong> → your points variable, if you use neither Currency Core nor LOYALTY POINTS (both are found on their own).</li>
+<li><strong>Fleet</strong> → pick a preset and set what each ship is worth. Quick (8×8) is the default and lands a battle in roughly 36 shots. The ship values are the whole economy; there is no bet.</li>
+</ul>
+<h2>4. Add the overlay to OBS</h2>
+<p>The <strong>Overlay</strong> page has a <strong>Set the overlay up in OBS</strong> button. It creates the scene and a browser source the size of your canvas, over the OBS connection Streamer.bot already has (<strong>Stream Apps ▸ OBS Studio</strong>), and writes the overlay file first if it is not there yet.</p>
+<p align="center"><img loading="lazy" alt="The overlay in OBS" src="https://github.com/user-attachments/assets/78df8db9-e9aa-40c1-93f7-f7da84c0e507"></p><p>To do it by hand: the overlay installs itself the first time the game action runs. Add a <strong>Browser Source</strong> in OBS for the local file</p>
+<pre><code>&lt;Streamer.bot folder&gt;\Chat Games\Battleship Game\Overlay\battleship_overlay.html
+</code></pre>
+<p align="center"><img loading="lazy" alt="The Battleship Game folder" src="https://github.com/user-attachments/assets/6d02e59c-ebbd-4b39-816a-c2be6ad5fd5d"></p><p>The Overlay page has a button that opens this folder. The background is transparent, so it layers over any scene. Make the source the size of your canvas — 1920×1080 for most — and let it cover the whole canvas; the button does exactly that, and Click to Fire relies on it.</p>
+<p>To see it without playing: <strong>Try the demo</strong> opens the overlay in your browser with a made-up battle in your saved colours, and <strong>Show a sample round</strong> plays that battle once on the overlay in OBS. With <code>?demo=1</code> on the overlay&#39;s address OBS plays the demo over and over while you place the source; take it off again before you go live.</p>
+<h2>5. Play</h2>
+<pre><code>!battleship
+!fire B7
+</code></pre>
+<h2>6. Optional: Click to Fire (Twitch)</h2>
+<p>Lets the player whose battle is on screen fire by clicking a square in enemy waters on the stream, through the free <a href="https://dashboard.twitch.tv/extensions/cr20njfkgll4okyrhag7xxph270sqk">Heat</a> extension.</p>
+<ol>
+<li>Install Heat on your channel and activate it as an <strong>Overlay</strong> extension.</li>
+<li>In Streamer.bot open <strong>Servers/Clients ▸ WebSocket Server</strong>, tick <strong>Auto Start</strong> and press <strong>Start Server</strong>. The overlay hands each click to the <strong>Battleship Game</strong> action through it. The default address, <code>127.0.0.1:8080</code>, needs no change.</li>
+<li>In the settings window open <strong>Clicks</strong>, switch on <strong>Fire by clicking the stream</strong> and save. Your channel ID is taken from the Twitch broadcaster account connected to Streamer.bot; the page shows which one it found.</li>
+<li>If you added the browser source by hand or resized it, make it cover the whole canvas: set its width and height to your canvas size, then right-click it ▸ <strong>Transform ▸ Fit to screen</strong>. Or enter where it sits on the Clicks page.</li>
+<li>Check it: switch on <strong>Show every click on the overlay</strong>, save, then while live open your channel in a browser and click around the video. Each marker should land under the pointer, and the box in the corner says whether Heat and Streamer.bot are connected. Switch it off afterwards — viewers see it too.</li>
+</ol>
+<p>Players just click: the first click on enemy waters in a player&#39;s battle is taken as theirs for that battle. Heat sends nearly every click anonymously, so this is how the game tells whose clicks are whose. If someone else&#39;s click got in first, the player clicks once and types <code>!fire link</code> in chat — that link is remembered for later battles. <strong>First click takes control</strong> on the Clicks page switches the automatic part off.</p>
+<p>Optional: <strong>Add to OBS</strong> under <em>Heat&#39;s click markers</em> on the same page puts Heat&#39;s own Markers overlay — a marker where each viewer last clicked — into your Battleship scene, so everyone watching sees the clicks land. Click to Fire works without it.</p>
+<hr>
+<h2>Where things live</h2>
+<pre><code>&lt;Streamer.bot folder&gt;\Chat Games\Battleship Game\
+    BSG-Settings.json              all settings
+    Overlay\
+        battleship_overlay.html    the browser source
+        battleship_state.json      written as the battle plays
+        battleship_heat.json       Click to Fire settings for the overlay, once it is switched on
+&lt;Streamer.bot folder&gt;\Chat Games\Logs\
+    BSG-log-YYYY-MM-DD.txt         one file per day
+</code></pre>
+<hr>
+<h2>For developers</h2>
+<p>The <code>tools/</code> folder holds the checks used while building this, all runnable from PowerShell:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>check-all.ps1</code></td>
+<td>Runs every check below in one go — run it before shipping a change</td>
+</tr>
+<tr>
+<td><code>run-engine-tests.ps1</code></td>
+<td>Lifts the pure-logic region out of <code>BattleshipGame.cs</code> and runs ~100 assertions against it — placement integrity, shot resolution, and 10,000 self-games per difficulty per preset</td>
+</tr>
+<tr>
+<td><code>check-compile.ps1</code></td>
+<td>Compiles all three actions exactly the way Streamer.bot does: base class, usings, and the <code>override</code> it adds to Execute, Init and Dispose</td>
+</tr>
+<tr>
+<td><code>check-settings.ps1</code></td>
+<td>Holds the settings table in the game and the scoreboard together, and checks that every setting is read and every read is declared</td>
+</tr>
+<tr>
+<td><code>run-window-tests.ps1</code></td>
+<td>Opens the real UIFramework window through the generic settings stub over an old-style settings file, checks the migration, the presets, summaries, the check before saving and the cooldowns, and writes the schema into the UIFramework repository</td>
+</tr>
+<tr>
+<td><code>sync-overlay.ps1</code></td>
+<td>Regenerates the embedded overlay in <code>BattleshipGame.cs</code> from <code>battleship_overlay.html</code> and bumps the version stamp</td>
+</tr>
+</tbody></table>
+<p>They compile with the Roslyn assemblies that ship inside Streamer.bot, so no .NET SDK is needed — only a Streamer.bot install. Pass <code>-StreamerBotPath</code> if yours is not at the default location.</p>
+<p><strong>Edit the overlay in <code>battleship_overlay.html</code>, never in the C# string.</strong> That copy is generated; run <code>sync-overlay.ps1</code> after any change.</p>
+<hr>
+<p><a href="https://github.com/aaskjer/Battleship-Game/blob/main/FAQ.md">Frequently Asked Questions</a></p>
+</div>
+      </section>
+      <section class="md" data-doc="faq" data-label="FAQ" data-file="FAQ.md">
+        <h2 class="doc-label">FAQ</h2>
+        <div class="doc-body" lang="en"><h1>Frequently Asked Questions</h1>
+<h2>Playing</h2>
+<h3>How long does a battle take?</h3>
+<p>On the default Quick preset (8×8, 3 ships) a battle runs about 30–36 shots. Since each <code>!fire</code> is a
+full exchange — you shoot, the Admiral shoots back — that is 30–36 chat commands, or roughly five
+minutes of stream. Classic (10×10, 5 ships) runs closer to 60. If that is too long for your chat,
+switch to <strong>Blitz</strong> (6×6) on the Fleet page.</p>
+<h3>Can I place my own ships?</h3>
+<p>No — fleets are always placed at random. Chat is public and so is the overlay, so any command that
+positioned ships would broadcast their positions. <code>!fleet</code> rerolls your layout before your first shot
+if you dislike it, which leaks nothing because positions are never displayed.</p>
+<h3>How do I know where my own ships are?</h3>
+<p>The overlay draws your fleet in full on the left-hand board. Optionally the game also whispers you the
+coordinates when the battle starts. Both are safe: the Admiral reads neither chat nor the overlay.</p>
+<h3>Why does the overlay show my ships but not the enemy&#39;s?</h3>
+<p>Because there is no one to hide them from. The AI is not reading the screen. Hiding your own fleet
+would only hide it from you and your viewers.</p>
+<h3>I typed a square I had already fired at and nothing happened.</h3>
+<p>That is deliberate. A repeat shot is a misclick, not a move, so it is rejected without costing your
+turn or resetting your clock. Pick another square.</p>
+<h3>Can more than one person play at once?</h3>
+<p>Yes. Each player has their own battle. Only one can be on the overlay at a time — the first one to
+start holds it and hands it over when it ends — but everyone gets full play in chat regardless.</p>
+<hr>
+<h2>Points</h2>
+<h3>How much does it cost to play?</h3>
+<p>Nothing. There is no bet and no entry fee. You earn by sinking the Admiral&#39;s ships and you pay when
+you lose your own, at the value configured for each ship class.</p>
+<h3>Can a moderator make battles free from chat?</h3>
+<p>Yes: <code>!SetFreeBattleship</code> turns Free game on and <code>!EndFreeBattleship</code> turns it off. The two commands come
+with the import, disabled and for Moderators; enable them in Streamer.bot&#39;s Commands tab. The switch is written
+into the settings file, so the window&#39;s pill shows it, chat gets the Started or Ended message, and your own
+actions can listen to <code>BSG: Free Game Start</code> and <code>BSG: Free Game End</code>. An action of your own can do the same
+with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code> of the game action. A battle already under way
+goes on as it started.</p>
+<h3>Can one of my own actions start the chat&#39;s battle?</h3>
+<p>Yes, from v2.4.0: add an <strong>Execute C# Method</strong> sub-action to any action, pick the <code>Battleship Game</code> action&#39;s
+code and the method <code>StartChatBattle</code>. A hotkey, a Stream Deck button, a raid or a channel point reward of your
+own then starts Chat vs the Admiral, the battle everybody takes part in, with no cooldown. Only this mode is
+started this way; solo battles and duels stay with their commands. The optional argument <code>battleshipPlatform</code>
+(<code>twitch</code>, <code>youtube</code> or <code>kick</code>) names the chat the battle is announced in; without it that is the chat the event
+came from, or Twitch. Afterwards <code>battleshipStarted</code> says whether a battle began. While another battle runs, or
+with the mode switched off on the Modes page, nothing starts, nothing is said in chat and the method returns
+false, which stops the rest of your action.</p>
+<h3>Why do I lose points during the battle rather than at the end?</h3>
+<p>So that leaving early cannot save you anything. If losses only landed at the end, the correct play
+would be to walk away the moment a battle turned — which is not much of a game. Settling as it happens
+means by the time it is going badly, you have already paid.</p>
+<h3>I timed out with a badly damaged ship and was still charged for it.</h3>
+<p>That is the <strong>Charge for damaged ships when a player runs out of time</strong> setting, on by default.
+Without it, walking away one hit before a Carrier sank would dodge its entire value. A Carrier at 4 of
+5 hits costs 4/5. It only applies when you time out, never during normal play. You can turn it off on
+the Game page.</p>
+<h3>Can I go into negative points?</h3>
+<p>Not by default — losses are capped at what you actually have. Turn off <strong>Never let a balance go below
+zero</strong> if you want debt to be possible.</p>
+<h3>Why can&#39;t I start a battle?</h3>
+<p>Most likely you are below the minimum balance. By default that is the total value of your own fleet,
+so that nobody plays a game they cannot lose. It is configurable, including to zero.</p>
+<h3>Is this a points faucet?</h3>
+<p>Much less than a no-stake game normally would be. Because sinking and being sunk are symmetric and
+the Admiral is a real opponent, an evenly matched setup is roughly break-even. If you want a hard
+ceiling anyway, there is a per-player daily winnings cap.</p>
+<h3>What happens if I never fire at all?</h3>
+<p>The battle closes after 60 seconds and nothing is charged, nothing is credited, and it is not
+recorded as a battle played.</p>
+<hr>
+<h2>The Admiral</h2>
+<h3>Does the AI cheat?</h3>
+<p>No. It is handed only the squares it has fired at, what each turned out to be, and the lengths of the
+ships still afloat — which is public information, since sinkings are announced. It is never given the
+board it is firing at. The test suite asserts this by checking it can never win in fewer shots than
+there are hull squares.</p>
+<h3>The Admiral is too hard / too easy.</h3>
+<p>Change the skill level under <strong>The Admiral</strong> on the Game page. Ensign fires at random, Captain hunts,
+Admiral hunts efficiently. For finer control, the <strong>blunder chance</strong> makes any level fire blind a
+percentage of the time — at 100% even the Admiral plays like an Ensign.</p>
+<h3>Why does the Admiral pause before returning fire?</h3>
+<p>So the overlay reads as an exchange rather than one simultaneous flash. Configurable from 0 to 5000ms
+under The Admiral on the Game page.</p>
+<hr>
+<h2>Timers</h2>
+<h3>What are the warnings?</h3>
+<p>Mid-battle you get a turn clock, with a chat warning and an amber countdown ring at 30 seconds left,
+then a second warning and a pulsing red ring at 15. Both thresholds and the clock itself are
+configurable.</p>
+<h3>I set a warning longer than my turn timer and it never fires.</h3>
+<p>Correct — a 30-second warning inside a 20-second turn would fire the instant the turn began, so it is
+skipped instead. The battle clock on the Game page shows the resulting sequence as a sentence and
+flags any threshold it will ignore.</p>
+<h3>What happens when the clock runs out?</h3>
+<p>The battle ends and settles whatever has already sunk, including the damaged-ship charge. This is the
+only way out of a battle once it has started — there is no command to concede, because conceding and
+walking away would be worth precisely the same anyway.</p>
+<hr>
+<h2>Overlay</h2>
+<h3>The overlay is blank.</h3>
+<p>Check that the Browser Source points at <code>battleship_overlay.html</code> in the folder shown on the Overlay
+settings page — there is a button there to open it. The overlay only draws while a battle is
+live; between battles it is intentionally invisible. <strong>Show a sample round</strong> on the Overlay page plays a made-up
+battle on it, so you can check it without starting one.</p>
+<h3>Numbers on the overlay don&#39;t match chat.</h3>
+<p>They should — both use the <strong>Numbers</strong> separator on the Messages page. If they disagree you are looking at a
+stale overlay file; the game rewrites it automatically when the version changes, keeping your old one
+as a <code>.bak</code>.</p>
+<h3>Can I hide the fleet roster?</h3>
+<p>Either one, separately, on the Overlay page. Hiding the Admiral&#39;s roster is the one that changes
+play: its damage pips are what tell you which enemy ship your hits have landed on. Whichever is
+hidden, the two boards stay level with each other.</p>
+<h3>Can I move the overlay folder?</h3>
+<p>Yes. The Overlay page accepts either a subfolder name or a full path on any drive.</p>
+<h3>I edited the overlay HTML and my changes were overwritten.</h3>
+<p>The game reinstalls the overlay whenever its embedded version is newer than the file on disk, keeping
+your copy as a <code>.bak</code>. To make changes stick, edit <code>battleship_overlay.html</code> in the project and run
+<code>tools/sync-overlay.ps1</code> — never edit the C# string, which is generated.</p>
+<hr>
+<h2>Click to Fire</h2>
+<h3>What do I need for Click to Fire?</h3>
+<p>The free Heat extension installed on your channel and activated as an Overlay, Streamer.bot&#39;s WebSocket
+server running, and the switch on the <strong>Clicks</strong> settings page turned on. The Setup Guide walks
+through it.</p>
+<h3>A player clicks and nothing happens.</h3>
+<p>In order of likelihood:</p>
+<ul>
+<li>Someone else&#39;s click came first. Heat sends almost every click anonymously, so the first click on
+enemy waters in a player&#39;s battle is taken as theirs — if another viewer was quicker, that viewer
+took control of this battle. The player clicks once and types <code>!fire link</code> to take it back; that link
+is remembered for later battles. With automatic linking switched off, <code>!fire link</code> is always needed
+once. The alignment test&#39;s status box says whose clicks currently count.</li>
+<li>Their battle is not the one on screen. Only the battle on the overlay can be clicked; a second player
+waits for the overlay to come free and gets a chat hint when it does.</li>
+<li>They are on a phone. Twitch does not show overlay extensions in its mobile app.</li>
+<li>Streamer.bot&#39;s WebSocket server is not running, or asks for a password the settings do not have. The
+alignment test&#39;s status box says which.</li>
+</ul>
+<h3>Can other viewers fire for the player?</h3>
+<p>Only by clicking before the player does, while automatic linking is on: the first click on enemy
+waters in a battle without a link takes control of it. It holds back when another viewer clicked there
+in the last 20 seconds and never hands a battle to someone linked as a different player, and the
+player takes it back with one click and <code>!fire link</code>. A player with a saved link cannot be taken over
+at all: a click only fires when it comes from the anonymous Heat ID they linked, or from their Twitch
+ID if they shared it with Heat. <code>!fire link</code> itself only works when exactly one viewer clicked in the
+last 20 seconds, so somebody clicking along can hold a link up but never take it over. Switch
+automatic linking off on the Clicks page if that first-click window is too open for your chat.</p>
+<h3>!fire link says more than one person clicked.</h3>
+<p>Other viewers clicked enemy waters in the same 20 seconds, so it would be guessing. Wait a moment, click
+once, then type it again.</p>
+<h3>Clicks land on the wrong square.</h3>
+<p>The browser source does not cover the whole canvas. Either make it (set its size to your canvas, then
+Transform ▸ Fit to screen) or enter where it sits on the Clicks page. The alignment test draws
+every click where the overlay thinks it landed, so you can see at once whether the two agree.</p>
+<h3>Why does the shot show up a few seconds after the click?</h3>
+<p>The shot fires the moment the click arrives. What the player sees is your stream delay — the same wait
+as after typing <code>!fire</code>. The squares never move, so clicking on a picture a few seconds old is fine.</p>
+<h3>The status box shows an old overlay version.</h3>
+<p>From v9 on, the overlay reloads itself a few seconds after the game installs a newer version. Older
+ones cannot: refresh the browser source once (its properties ▸ <em>Refresh cache of current page</em>). If
+the box says a newer version is installed and asks for a refresh, the reload did not take — do the
+same.</p>
+<h3>The overlay is in two scenes. Does every click fire twice?</h3>
+<p>No. Both copies hear the click and pass it on, and the game counts it once.</p>
+<hr>
+<h2>Chat vs the Admiral</h2>
+<h3>How do I vote?</h3>
+<p>Click a square in enemy waters on stream, or type <code>!fire B7</code>. One vote per round counts; further clicks
+in the same round are ignored, which is the cooldown. When the round ends, the square with the most
+votes is fired at — on a tie, the one voted for first.</p>
+<h3>Does anybody win or lose points?</h3>
+<p>No. The chat&#39;s battle is played for fun: nobody pays to vote and nobody is paid when the chat wins.
+That is what lets every click count — the game never has to know whose click it was, so there is
+nothing to link first.</p>
+<h3>Who can click?</h3>
+<p>Everybody watching in a desktop browser, logged in to Twitch or not. One click per round counts; a
+logged-out viewer can vote again by reloading the page, which does no harm in a battle played for fun.
+Phone viewers can&#39;t click at all — Twitch&#39;s app shows no overlay extensions — so they vote with
+<code>!fire B7</code>.</p>
+<h3>The chat battle command says a battle is already running.</h3>
+<p>A chat battle only starts when no other battle is on the overlay. Wait for it to end.</p>
+<hr>
+<h2>Team duel</h2>
+<h3>How does a duel work?</h3>
+<p><code>!duel @name</code> challenges a viewer (or anybody, with no name) and makes you captain of Team A; whoever
+<code>!accept</code>s captains Team B. Then everyone else picks a side with <code>!team</code>. When sign-up closes, both
+fleets are placed at random and hidden from everyone, and the sides take turns: each turn is one voting
+round for that side&#39;s members only.</p>
+<h3>Who pays what?</h3>
+<p>Every member pays the entry fee when they join. The winning side shares the whole pot equally; each
+winner gets their own entry back whole, and only the winnings on top take the addicted cut and the
+daily cap. A challenge nobody accepts, a duel nobody fires in, and a duel a moderator stops refund
+every entry.</p>
+<h3>My vote didn&#39;t count.</h3>
+<p>Only the side whose turn it is votes, with <code>!fire B7</code> or a linked click. Anonymous Heat clicks never
+count in a duel — one could be anybody&#39;s, even the other side spending your side&#39;s turn — so link your
+clicks once with <code>!fire link</code>.</p>
+<h3>A side stopped voting.</h3>
+<p>A side that lets its turn pass too often in a row (3 by default, on the Modes page) gives up, and the
+other side wins.</p>
+<hr>
+<h2>Statistics</h2>
+<h3>Where are stats stored?</h3>
+<p>In persisted Streamer.bot user variables prefixed <code>bsg_</code>. Any other action can read them directly —
+<code>bsg_shipsSunk</code>, <code>bsg_netProfit</code>, <code>bsg_bestStreak</code> — without involving this game.</p>
+<h3>How is the leaderboard ranked?</h3>
+<p>By net — everything won minus everything lost — which is the honest measure now that losing ships
+costs points. You can switch it to points won, ships sunk, or accuracy on the Stats page.
+Accuracy needs at least 25 shots to qualify.</p>
+<h3>Can I run seasons?</h3>
+<p>Yes. Automatic weekly or monthly resets, clearing either the running totals only or every statistic.
+Turning it on never wipes anything immediately — the current period is recorded first and the reset
+happens at the next boundary. There is also a Reset Now button with a confirmation spelling out
+exactly what it will clear.</p>
+<hr>
+<h2>The settings window</h2>
+<h3>What is UIFramework.dll, and why does the window want to download something?</h3>
+<p>The settings window is no longer part of the import. It lives in
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>, one window shared by all of
+these chat games, so a fix or a new feature there reaches every game at once. The <code>[BG] - .Settings</code> action only
+loads that DLL and hands it the game&#39;s settings table.</p>
+<p>The first open asks before fetching anything. <strong>Yes</strong> downloads the file from the UIFramework releases, checks it
+against the SHA-256 published next to it and puts it in <code>UIFramework\lib\&lt;version&gt;\</code> under your Streamer.bot
+folder. **No** opens that folder so you can place the file yourself. Later releases are offered in a dialog of
+their own: **Yes** takes one, **No** skips it, **Cancel** asks again at the next open, and the dialog says whether
+Streamer.bot has to be restarted for it. A <code>UIFramework\loader.json</code> under your Streamer.bot folder holding
+<code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game. If the log says <code>UIFramework.dll was not found</code>, open
+the window again and answer <strong>Yes</strong>, or put the DLL from the
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a> into that folder by hand.</p>
+<h3>Can I rearrange the window?</h3>
+<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto
+a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed,
+reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em>
+puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>BSG-Settings.json</code>, so an
+update of the game never undoes it. A hidden field keeps its value.</p>
+<h3>I updated and my settings file looks different.</h3>
+<p><code>BSG-Settings.json</code> keys are camelCase since 2.0.0, and the percentages are stored as percent. Your old file is
+read through aliases and scaled on the way, and the first save writes the new names; nothing is lost.</p>
+<h2>Setup</h2>
+<h3>Which platforms are supported?</h3>
+<p>Twitch, YouTube and Kick. All three always play; to leave one out, untick it on the commands&#39;
+sources in Streamer.bot (for example <em>Kick Message</em>). Click to Fire and the fleet whisper are Twitch
+only.</p>
+<h3>Does it work with my points system?</h3>
+<p>It auto-detects Currency Core by StreamUP and LOYALTY POINTS by tawmae. Otherwise set the points
+variable by hand on the Game page.</p>
+<h3>Whispers aren&#39;t arriving.</h3>
+<p>Whispers are Twitch-only — Streamer.bot has no whisper API for YouTube or Kick. Twitch also silently
+drops whispers from accounts without a verified phone number. Failures are logged rather than
+surfaced, and play continues, because the overlay already shows the player their own fleet. You can
+turn the whisper off entirely on the Access page, under Platforms.</p>
+<h3>Can I rename the commands?</h3>
+<p>Yes. The action routes on command IDs, not on the command text, so <code>!battleship</code> can become anything
+you like as long as the ID matches the table in the Setup Guide.</p>
+<h3>Nothing happens in chat after the import.</h3>
+<p>The commands arrive switched off. Right-click the command group <strong>[BG] - Battelship Game</strong> and choose
+<strong>Enable All</strong>. After updating from 1.0.0 do this again: the import brings <code>!board</code> and the commands
+for the chat&#39;s battle and the duel, which 1.0.0 did not have.</p>
+<h3>An action doesn&#39;t compile after the import.</h3>
+<p>Since 2.0.0-pre-release.1 the import&#39;s .NET references hold wherever Streamer.bot is installed, so <strong>Find Refs</strong> is
+no longer needed. If Streamer.bot still reports a missing reference, open the action&#39;s <strong>Execute
+Code</strong> sub-action, press <strong>Find Refs</strong>, then <strong>OK</strong>. The game needs Streamer.bot 1.0 or newer.</p>
+</div>
+      </section>
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+        <h2 class="doc-label">Changelog</h2>
+        <div class="doc-body" lang="en"><h1>Changelog</h1>
+<p>All notable changes to this project are documented here.</p>
+<h2>[2.4.3] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>BSG-Settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v2.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
+<h2>[2.4.2] - 2026-11-15</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>aaskjer on Twitch</strong> is back among the links of the About page.</li>
+<li><strong>The settings window in French and Brazilian Portuguese</strong>, beside English, German and Spanish. Battleship&#39;s own
+settings are labelled in English and German; the other three show them in English.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li><strong>The About page&#39;s Discord link.</strong> It led to Blackjack&#39;s post on the Streamer.bot Discord; Battleship has none.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The update question says when Streamer.bot needs a restart.</strong> A newer UIFramework can be used at once only
+while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
+of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
+as before until then.</li>
+<li><strong>Closing the update question means &quot;not now&quot;.</strong> <em>Yes</em> takes the new UIFramework, <em>No</em> skips that version, and
+<em>Cancel</em>, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.</li>
+<li><strong>A skipped version is skipped in every game.</strong> It is kept once, in <code>UIFramework\loader.json</code> beside
+Streamer.bot, and so is <code>&quot;autoUpdate&quot;: false</code>. What a game&#39;s <code>uiframework.layout.json</code> holds is still read.</li>
+<li>The settings action is 0.3.2, the host block UIFramework 2.0.0&#39;s. Nothing in your settings changes; the window
+offers UIFramework 2.0.0 on its next open.</li>
+<li><strong>The <code>!bstats</code> and <code>!ballstats</code> replies are on the Messages page</strong>, under Stats: <em>Stats reply</em>, <em>Stats reply in
+Free game</em> and <em>Leaderboard</em>. The default reply is the old one without the flawless wins, best win and current
+streak, which <code>{flawless}</code>, <code>{bestWin}</code> and <code>{streak}</code> add back.</li>
+<li><strong>In Free game <code>!ballstats</code> ranks by ships sunk</strong>, as no points are won or lost, and <code>!bstats</code> leaves out the net.</li>
+<li>The overlay is version 18; an older copy is replaced on the next command and kept as a <code>.bak</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A download GitHub does not deliver, or one that breaks off, is tried three times</strong> before the settings action
+gives up.</li>
+<li><strong>The game hears of every save.</strong> When the game action was busy at that moment, the save passed it by, and the
+overlay and Click to Fire were not brought up to date. The save is now sent again, three tries in all, and a note
+beside the window says if it still did not arrive. A command in the moment a save is written reads the saved
+settings, not the defaults.</li>
+<li><strong>A save keeps what changed while the game checked it.</strong> A preset pressed meanwhile was lost although the window
+said &quot;Saved&quot;; it now counts as unsaved.</li>
+<li><strong>The update notice</strong> takes an older UIFramework when the newest one is damaged, and no longer names a UIFramework
+release you skipped with <em>No</em> or while the release check is off.</li>
+<li><strong>Fire with sample values</strong> on the Help page no longer freezes the window while the game is busy, and says why no
+answer came.</li>
+<li><strong>The Log page&#39;s folder button</strong> opens the log folder beside Streamer.bot, also after an export elsewhere, and
+battles logged in the same second show newest first.</li>
+<li><strong>No answer from the game shows as no answer.</strong> A Try button said &quot;done&quot; and a table showed as empty when the
+game action did not answer.</li>
+<li><strong>A late answer is not taken for the next one.</strong> Every request to the game has a variable of its own.</li>
+<li><strong>The settings window opens with a too-new UIFramework installed.</strong> As Streamer.bot started, the game loaded the
+newest UIFramework, also one that needs a newer settings action, and the window then stayed shut until a
+restart. It now loads the newest one its settings action fits. When another game has such a UIFramework running
+already, opening the settings says so in one message, asking to update this game, instead of advising to delete that UIFramework&#39;s folder.</li>
+<li><strong>Points go to the right variable with Currency Core or LOYALTY POINTS.</strong> <em>Try the demo</em>, <em>Show a sample round</em>
+and <em>Add to OBS</em> in the settings window, and a chat command arriving just as a battle paid out, could send later
+refunds and payouts to the box&#39;s variable (<code>points</code>). LOYALTY POINTS is now found the way the window finds it.</li>
+<li><strong>Switching Free game over a damaged settings file keeps your settings.</strong> It wrote a file holding nothing but
+Free game, over the good backup; now the switch goes into the backup and the damaged file is kept as <code>.broken</code>.</li>
+<li><strong><code>!fire link</code> cannot take over somebody else&#39;s clicks.</strong> In the chat&#39;s battle and in a duel, the one clicker it
+linked could be another viewer, even one of the other side, whose clicks then counted for the wrong person in
+every later battle. A click from a logged-out viewer, whose id changes with every page load, is linked for that
+battle only, and an old one no longer keeps the first click from taking control.</li>
+<li><strong>Click to Fire works after a restart before anyone types a command.</strong> A channel-point reward or a save that came
+first handed the overlay an empty action, and every click failed.</li>
+<li><strong>The overlay no longer sticks on a finished battle.</strong> Two writes at once could fail, or an older state land
+after a newer one and leave the next battle&#39;s clicks unanswered.</li>
+<li><strong>A click uses up a viewer&#39;s vote only when it was sent</strong>, on a square still open. <strong>The countdown ring keeps
+time</strong> after a reload or a scene switch. <strong>The Heat file read mid-write</strong> no longer drops both connections.</li>
+<li><strong>A vote cast while the round is being counted is refused</strong>, instead of drawn on the overlay and then wiped. A
+viewer who voted by click and by <code>!fire</code> and then linked keeps one ballot.</li>
+<li><strong>Two duel commands of one viewer at the same moment</strong> no longer create points.</li>
+<li><strong>After a moderator&#39;s stop nothing more is charged</strong>, also when a shot was still being resolved.</li>
+<li><strong>A command in the moment before the boards are dealt</strong> no longer throws an error.</li>
+<li><strong>The automatic leaderboard reset runs before a battle is recorded</strong>, not only when somebody types <code>!bstats</code>,
+which cleared the new period&#39;s first battles with the old ones. Switching it on, or between weekly and monthly,
+clears nothing. Weeks follow ISO 8601, so New Year&#39;s Day no longer starts a second week. A reset of everything
+no longer restarts the daily winnings cap.</li>
+<li><strong><code>!ballstats</code> lists a player who broke even</strong>, and answers in Free game. <strong><code>!bstats</code> names the points</strong> as the
+game does with Currency Core or LOYALTY POINTS. A Stats message left empty sends nothing.</li>
+<li><strong>The Admiral keeps track of a damaged ship</strong> when ships touch.</li>
+<li><strong>Add to OBS</strong> finds a scene whose name differs only in case, and says so when OBS created nothing.</li>
+<li><strong>The Log page&#39;s Result filter</strong> offers what the log holds: NO-SHOW and STARTED, not four values never written.</li>
+<li><strong><code>battleCurrency</code> in the custom triggers</strong> is empty for the chat&#39;s battle and for a battle begun in Free game.</li>
+<li><strong>The log file&#39;s name</strong> uses the Gregorian calendar on every system.</li>
+<li><strong>The import precompiles the game action</strong> again, so the update notice, the custom triggers and the overlay&#39;s
+cleanup run as Streamer.bot starts. Each action&#39;s comment names the version again.</li>
+</ul>
+<h2>[2.4.1] - 2026-11-12</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The settings action passes over a UIFramework it is too old for.</strong> Every game in a Streamer.bot shares the
+installed UIFramework.dll. Should a later one need a newer settings action than this game&#39;s, the action now
+leaves that file alone and opens the window with an older one that fits, with a line in the log; it used to
+load whatever was newest. (Settings action 0.2.1.)</li>
+<li><strong>The update notice works with a UIFramework.dll you put in by hand.</strong> A file saved from the browser carries
+Windows&#39; &quot;downloaded from the internet&quot; mark, and the game did not load it: the notice at Streamer.bot&#39;s start
+never came. A file damaged since its download is no longer loaded for it.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The host block is UIFramework 1.8.4&#39;s. Nothing in your settings changes.</li>
+</ul>
+<h2>[2.4.0] - 2026-11-10</h2>
+<h3>Added</h3>
+<ul>
+<li><strong><code>StartChatBattle</code> for your own actions.</strong> An Execute C# Method sub-action on the game action starts Chat vs
+the Admiral, the battle everybody takes part in, from any action: a hotkey, a Stream Deck button, a raid. The
+optional argument <code>battleshipPlatform</code> names the chat it is announced in, and <code>battleshipStarted</code> says whether a
+battle began. No cooldown applies; while another battle runs, nothing starts and chat hears nothing.</li>
+<li><strong>Triggers and methods on the Help page.</strong> The page now ends with every custom trigger and its arguments, and
+the methods for your own actions. <em>Fire with sample values</em> under a trigger fires it once, so an action of
+yours that listens to it can be tried without playing. Needs UIFramework 1.6.0, which the settings fetch by
+themselves.</li>
+</ul>
+<h2>[2.3.0] - 2026-11-08</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Tells you about updates.</strong> Once per Streamer.bot start, about 20 seconds in, one notice names new releases of
+this game, of the other UIFramework games and of UIFramework: in every chat whose broadcaster account is
+connected (Twitch, YouTube, Kick), or as a Windows notification while none is. The links are in Streamer.bot&#39;s
+log. <em>Tell me about updates</em> on the About page turns it off for this game. The game action is precompiled on
+application start, so the notice starts with Streamer.bot.</li>
+<li>The host block is UIFramework 1.4.0&#39;s; the settings window offers the newest UIFramework on its next open.</li>
+</ul>
+<h2>[2.2.0] - 2026-11-07</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>A tour of the settings window.</strong> The first time the window opens, a short tour rings one part after the other
+(the pages, saving, the customise mode) and says what it does; the <strong>?</strong> at the top right shows it again.</li>
+<li><strong>UIFramework 1.0.0.</strong> Problems the window finds sit behind a red <strong>i</strong> in its header instead of on the About or
+Log page, and <em>How to play</em>, <em>Log</em> and <em>About</em> sit together at the foot of the page list. The settings action
+offers the new framework on its next open.</li>
+</ul>
+<h3>📺 Overlay</h3>
+<ul>
+<li><strong>Try the demo.</strong> A new button on the Overlay page opens the overlay in your browser, playing a short made-up
+battle in the saved look (a miss, a sunk destroyer, the Admiral finding your cruiser, the enemy fleet sunk),
+without Streamer.bot. With <code>?demo=1</code> on the overlay&#39;s address, OBS plays it the same way, to place and size the
+source.</li>
+<li><strong>Show a sample round.</strong> The button beside it plays that battle once on every overlay that is open, the one in OBS
+included, so you can check where it sits and how it looks; then the overlay goes back to no battle. Not while a
+real battle runs. The overlay is version 17 and replaces an older copy on the next command, keeping that one as
+a <code>.bak</code>; an overlay already open in OBS reloads itself within ten seconds.</li>
+</ul>
+<h3>🆓 Free game from chat</h3>
+<ul>
+<li><strong>Two moderator commands.</strong> <code>!SetFreeBattleship</code> turns Free game on and <code>!EndFreeBattleship</code> turns it off (they
+come with the import, disabled and set to the Moderators group). The switch is written into the settings file, so
+the window&#39;s pill shows it, and chat gets the new Started and Ended messages (Messages page, Free game). An action
+of your own can do the same with an Execute C# Method on <code>StartFreeGame</code> or <code>EndFreeGame</code> of the game action.</li>
+<li><strong>Two more custom triggers.</strong> <code>BSG: Free Game Start</code> and <code>BSG: Free Game End</code> fire whenever Free game is switched
+that way.</li>
+</ul>
+<h3>🪟 Settings window</h3>
+<ul>
+<li><strong>The settings action is UIFramework&#39;s stub 0.2.0.</strong> When the game action hangs, the settings window waits 30
+seconds for its answer, then carries on and can be closed; before, it waited for good. A game that has not
+described itself for a minute no longer locks the settings until Streamer.bot restarts: the next run opens the
+window.</li>
+<li>The host block is UIFramework&#39;s current one (1.0.0). It names every type in full, so it no longer depends on the
+action&#39;s <code>using</code> lines, and it can declare a tour of the window. Nothing changes in the window.</li>
+</ul>
+<h2>[2.1.0] - 2026-11-05</h2>
+<p>No release of its own: 2.1.0 reached GitHub together with 2.2.0.</p>
+<h3>🔔 For your own actions</h3>
+<ul>
+<li><strong>Custom triggers.</strong> Every finished battle fires a trigger (Custom &gt; Chat Game &gt; Battleship Game): <code>BSG: Battle Won</code>, <code>BSG: Battle Lost</code>, <code>BSG: Battle Timed Out</code> or <code>BSG: Battle Stopped</code> for a solo battle, <code>BSG: Chat Battle Settled</code> for the chat&#39;s battle, <code>BSG: Duel Settled</code> for a team duel, and <code>BSG: Battle Settled</code> for every one of
+them. The trigger carries the battle as arguments: <code>battleOutcome</code> (the log&#39;s result: WIN, LOSS, TIMEOUT, NO-SHOW,
+STOPPED), <code>battleMode</code> (solo, chat or duel), <code>battleUser</code>, <code>battleUserId</code>, <code>battlePlatform</code>, <code>battleTrigger</code>
+(fire, timeout or stop), <code>battleBoard</code>, <code>battleShots</code>, <code>battleHits</code>, <code>battleAccuracy</code>, <code>battleShipsSunk</code>,
+<code>battleShipsLost</code>, <code>battleNet</code> (the battle&#39;s total, or a duel&#39;s pot), <code>battleWinner</code> (a duel&#39;s winning side) and
+<code>battleCurrency</code>. <code>GetLastBattleResult</code>, run with an Execute C# Method sub-action on the game action, hands the
+same arguments to any other action.</li>
+</ul>
+<h3>🪟 Settings window</h3>
+<ul>
+<li><strong>German.</strong> With the window&#39;s language set to <code>de</code> (the pencil, then <em>Sprache</em>), every setting, section, page
+and message of the window reads in German. The help and about pages, the summaries and the presets&#39; status
+line stay English.</li>
+<li><strong>The settings action is UIFramework&#39;s generic stub.</strong> <code>[BG] - .Settings</code> carries no layout and no code of its
+own any more: the game action declares its window (pages, the log, help and about, the cooldowns of
+<code>!battleship</code>) beside its settings table and answers the window itself. <em>Reset the leaderboard now</em>, <em>Set the
+overlay up in OBS</em> and <em>Add to OBS</em> now answer with what happened instead of &quot;queued&quot;, and a save puts the
+Click to Fire settings on a live overlay as before. Needs UIFramework 0.9.2 or newer; the stub fetches it.</li>
+</ul>
+<h2>[2.0.0] — 2026-11-03</h2>
+<p>The settings window moved into <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>,
+one window shared by all of these chat games. Battles, the chat&#39;s battle and the duel play exactly as before;
+what changed is how the settings are shown and stored.</p>
+<h3>🪟 One window, downloaded on first open</h3>
+<ul>
+<li><strong><code>[BG] - .Settings</code> is a small stub now.</strong> The first time you open it, it asks whether to download
+<code>UIFramework.dll</code> from GitHub (about 200 KB, checked against its published SHA-256) or to show the folder it
+belongs in, <code>UIFramework\lib\&lt;version&gt;\</code> next to Streamer.bot. Nothing is fetched without that click. When a
+newer UIFramework is published, opening the window offers it once: <em>Yes</em> downloads, <em>No</em> asks again next time
+and shows a pill in the header, <em>Cancel</em> skips that version.</li>
+<li><strong>The window is built from the game&#39;s own settings table.</strong> The game declares every setting once, the
+scoreboard carries the same table, and the window asks the game for it, so the window and the actions can never
+disagree about a key, a default or a range again.</li>
+<li><strong>The Fleet page keeps its presets and its summary.</strong> Blitz, Quick and Classic fill in the board and the ships
+as before, and the line under the ships says how many squares the fleet takes and about how many shots a battle
+needs, as the values stand. The battle clock has the same kind of summary on the Game page.</li>
+<li><strong>The Clicks page shows the broadcaster account</strong> Streamer.bot is connected to, and still adds Heat&#39;s click
+markers to OBS with one button.</li>
+<li><strong>A save that would not do what it looks like asks first</strong>: Free game off without a points variable, no ship
+sailing, a ship longer than the board, a warning that is not shorter than a turn, Click to Fire without a
+WebSocket address.</li>
+<li><strong>Customise mode.</strong> The pencil at the bottom left lets you rename, reorder, hide and move pages and fields by
+drag and drop or from the context menu, and pick the accent colour. It lives in <code>uiframework.layout.json</code> next
+to <code>BSG-Settings.json</code> and survives every import of the game.</li>
+<li>The footer counts the unsaved changes; a third button resets only the page in front, after asking, and nothing
+is written until you save; Cancel and the title bar&#39;s X ask &quot;Discard N unsaved changes?&quot; before dropping
+anything; a save that fails says so in a message box; a recompile or shutdown of Streamer.bot closes an open
+window on its way out.</li>
+</ul>
+<h3>⚙️ Settings</h3>
+<ul>
+<li><code>BSG-Settings.json</code> keys are camelCase now (<code>freeGame</code>, <code>gridSize</code>, <code>overlayHitColour</code>, <code>heatEnabled</code>), the
+percentages (the Addicted cut, the overlay scales and opacity, the blunder chance, the Heat area) are stored as
+percent instead of fractions, and &quot;Battles per hour&quot; stores 0 for no limit. An existing file keeps working: the
+old names are read through aliases and scaled on the way, and the first save writes the new ones.</li>
+<li>The cooldown messages use <code>{seconds}</code> and <code>{user}</code> instead of <code>{0}</code> and <code>{1}</code>; a text that still has the
+numbers keeps working.</li>
+<li>Light/dark lives in <code>uiframework.layout.json</code> and is shared with every other window built on UIFramework. An
+existing <code>DarkMode</code> is taken over on the first open.</li>
+<li>Values typed out of range are pulled back into range when the game reads them, not only when the window saves.</li>
+<li>The fleet whisper switch sits on the Access page under Platforms, next to the other Twitch-only notes.</li>
+</ul>
+<h3>🗑️ Removed</h3>
+<ul>
+<li>The window&#39;s own WPF code and update check (about 4,500 lines) left the import; the DLL carries them now. The
+rainbow mode and the Egg are the framework&#39;s now.</li>
+</ul>
+<h2>[2.0.0-pre-release.2] — 2026-10-27</h2>
+<h3>🎨 A new colour picker</h3>
+<ul>
+<li>A click on the swatch next to an overlay colour opens the picker right under the field, instead of a
+separate window with a colour wheel: a field for saturation and brightness and a hue bar, both to click
+or drag, sliders for red, green and blue (the mouse wheel nudges them by one), and a row of ready
+colours. Every change goes straight into the hex box, and typing a hex code moves the picker along.
+Done or a click elsewhere closes it.</li>
+</ul>
+<h2>[2.0.0-pre-release.1] — 2026-10-26</h2>
+<h3>📦 Import</h3>
+<ul>
+<li>The import now brings all eleven commands, each wired to its action: <code>!battleship</code>, <code>!fire</code>, <code>!fleet</code>,
+<code>!board</code>, <code>!seeschlacht</code>, <code>!duel</code>, <code>!accept</code>, <code>!team</code>, <code>!stopbattle</code> (moderators only), <code>!bstats</code> and
+<code>!ballstats</code>. 1.0.0 shipped without <code>!board</code>, although the game answers it.</li>
+<li>The settings window sets the cooldowns on the <code>!battleship</code> command that comes with the import. In
+1.0.0 it set them on a command id that does not exist, so they never took effect.</li>
+<li>The .NET references are written so they hold wherever Streamer.bot is installed (repaired with
+SBRefFix).</li>
+</ul>
+<h3>🎨 Settings window in the Chat Games look</h3>
+<p>Rebuilt in the design of Classic Chat Gamble and the Slot Machine Game.</p>
+<ul>
+<li>A rail of ten pages — Game, Fleet, Modes, Overlay, Clicks, Access, Messages, Stats, Log, About
+(Ctrl+1 to Ctrl+0) — with pills in the header for Free game and the game modes that are on, and a
+footer with the theme and reset buttons, Cancel, Save and Save &amp; Exit. Switches, segment bars and
+name chips instead of tick boxes and comma lists. Shift on the theme button: rainbow, for one opening.</li>
+<li>One Messages page instead of four: pick any of the 73 messages, insert placeholders from chips and
+see it in a chat preview with that message&#39;s own senders (bot account, /me, the fleet whisper).</li>
+<li>Ship lengths and values side by side on the Fleet page; the economy, the Admiral and the battle clock
+on the Game page; the cooldowns and the blocked and addicted lists on the Access page.</li>
+<li>The update check runs while the window is open and shows a red pill only for a newer release. It
+used to hold the window up for up to 3 seconds, counted any other tag as an update, and its answer
+never reached the window.</li>
+<li>A damaged <code>BSG-Settings.json</code> is reported and kept as <code>.broken</code>, instead of being replaced with the
+defaults on the next save without a word. Saving is atomic, so the game never reads half a file,
+and every save leaves <code>BSG-Settings.json.bak</code> behind — the file as it was before that save. A
+damaged file is read back from there, and only falls to the defaults when there is no readable
+backup either; a file that does not parse itself never becomes the backup, so a broken one cannot
+overwrite the last good copy.</li>
+<li>A <code>BSG-Settings.json</code> that cannot be opened at all — locked by something else, or not readable for
+want of rights — says so and does not open the window. It used to count as damaged and show the
+defaults, where a save would have written them over a perfectly good file.</li>
+<li>Reset puts every setting back to its default (the theme stays). Closing with unsaved changes no
+longer asks; the footer says &quot;Unsaved changes&quot; instead, and the theme button still asks.</li>
+<li>The Log page reads the log files on its first visit, and filters by Stopped too.</li>
+<li>&quot;Reset the leaderboard now&quot; clears what the scope picked in the window says, not the one saved when
+it opened.</li>
+<li>A ship switched off may be longer than the board, and a ship switched on with length 0 no longer
+counts as sailing — the game drops it, so such a fleet could be saved and never start.</li>
+<li>Texts pointed to &quot;Platforms ▸ OBS&quot;; Streamer.bot has OBS under Stream Apps ▸ OBS Studio. The About
+page no longer offers Twitch channel points as a points system: the game does not use them.</li>
+</ul>
+<h3>⏳ Cooldown messages</h3>
+<ul>
+<li>A cooldown message with any brace other than <code>{0}</code> or <code>{1}</code> — <code>{user}</code>, say — was never sent: the
+game formatted it with <code>string.Format</code>, which threw, and only the log said so. The placeholders are
+now filled in by hand, as in the other Chat Games: <code>{user}</code> works in both cooldown messages, <code>{{</code> and
+<code>}}</code> still stand for a brace, anything else goes out as written, and an empty message sends nothing.</li>
+</ul>
+<h3>🌐 Platforms</h3>
+<ul>
+<li>The platform selection is gone from the settings window, the game and the stats action. Twitch,
+YouTube and Kick always play; a platform is left out by unticking it on the commands in
+Streamer.bot. Settings files that still carry the switches are read without them, and the &quot;not
+enabled on this platform&quot; message is gone.</li>
+</ul>
+<h3>🔧 Developer tooling</h3>
+<ul>
+<li><code>tools/gui-shots.ps1</code> renders every page of the real window offscreen, or with <code>-Test</code> drives it
+through 80 behaviour checks; <code>check-all.ps1</code> runs it.</li>
+<li><code>check-compile.ps1</code> makes the whole rewrite Streamer.bot makes before compiling, including the
+<code>override</code> it puts on Execute, Init and Dispose by name — a hand-written one fails there with CS1004,
+so the actions declare them plain <code>public</code>, as the docs show.</li>
+<li><code>RoslynHost</code> compiles with overflow checks, as Streamer.bot does, and like Streamer.bot only with the
+references an action lists (<code>-exclude</code>).</li>
+</ul>
+<h3>⚔️ Team duel</h3>
+<p>The third game mode: one chat team against another.</p>
+<ul>
+<li><strong>Challenge, accept, sign up.</strong> <code>!duel @name</code> challenges a viewer (no name: anybody) and captains
+Team A; <code>!accept</code> captains Team B. Then everyone picks a side with one command, <code>!team</code>, read
+dynamically: <code>A</code>/<code>B</code>, a player&#39;s name to join their side, or nothing to fill the smaller side.
+An optional limit keeps the sides within a set number of players of each other.</li>
+<li><strong>Entry fee and pot.</strong> Every member pays the entry fee; the winning side shares the whole pot
+equally. Each winner gets their own entry back whole, and only the winnings on top take the addicted
+cut and the daily cap. A challenge nobody accepts, and a duel nobody fires in, refund everyone.</li>
+<li><strong>Alternating vote rounds.</strong> The sides take turns; each turn is one voting round for that side&#39;s
+members only (<code>!fire B7</code> or a linked click), and the most-voted square is fired at. Both fleets
+stay hidden until the end. A side that lets its turn pass too often in a row gives up.</li>
+<li>Anonymous Heat clicks never count in a duel — one could be the other side spending this side&#39;s turn.
+Members&#39; own clicks are passed on ahead of the crowd&#39;s, so a busy stream cannot crowd them out.</li>
+<li>Overlay v14: Team A left, Team B right, the side whose turn it is highlighted, votes on the waters
+under fire, and a winner badge. Each member&#39;s record counts the duel as won or lost.</li>
+<li>Nothing else can start from the challenge to the last shot. An <code>!accept</code> or <code>!team</code> that arrives
+after its clock has run out is refused, and with no ships enabled <code>!duel</code> is refused before anybody
+pays.</li>
+</ul>
+<h3>🛑 Moderator stop</h3>
+<ul>
+<li><code>!stopbattle</code> ends whatever is running — solo battles, the chat&#39;s battle, a duel or a duel still
+signing up — and pays nothing more out: no win bonus, no pot, no charge for damaged ships. A duel&#39;s
+entries are refunded. Who may use it is set on the command&#39;s permissions in Streamer.bot.</li>
+<li>A shot can no longer slip in while the stop is being announced, and a battle stopped as it starts
+never announces itself.</li>
+</ul>
+<h3>🐛 Fixed</h3>
+<ul>
+<li>A payout, refund or charge never writes over a balance that could not be read. Before, a failed read
+counted as 0, so paying a sinking or a share could replace a viewer&#39;s whole balance with just that
+amount. Now the balance is left alone and the amount owed is logged, to be paid by hand.</li>
+<li>Replies to a vote in the chat&#39;s battle or a duel, and to <code>!board</code>, go to the asker&#39;s own chat, not to
+the platform the battle was started from.</li>
+<li>Closing Streamer.bot — or saving an edited version of the action — in the middle of a game no longer
+strands anything: every duel entry is refunded, each battle ends as stopped (without chat messages,
+and without counting as an abandoned game on anybody&#39;s record) and the overlay fades out instead of
+freezing on the last shot. A board left frozen by a crash is cleared the next time the action&#39;s code
+loads. A battle that fails to start is ended the same way, entries refunded.</li>
+<li>A charge that could not be written is no longer counted in a battle&#39;s net, and a payout that failed no
+longer uses up the player&#39;s daily winnings cap.</li>
+<li>The settings window could open over and over during a chat battle: if anything pointed the overlay&#39;s
+clicks or a game command at the settings action, every vote opened another window. The settings
+window now refuses game traffic (and says so in the log, once a minute), only one window opens at a
+time, and the game only learns which action the overlay should call from a real chat command.</li>
+</ul>
+<h3>👥 Chat vs the Admiral</h3>
+<p>A second game mode: the whole chat plays one fleet against the Admiral.</p>
+<ul>
+<li><strong>Voting rounds.</strong> Each viewer has one vote per round — a click on enemy waters or <code>!fire B7</code> — and
+the square with the most votes is fired at when the round ends (15 s by default). The overlay shows
+the round&#39;s votes on the board, with a countdown ring and the number of voters.</li>
+<li><strong>Played for fun.</strong> No points to win or lose: nobody pays and nobody is paid, so every viewer&#39;s
+click counts the same — logged in to Twitch or not — with nothing to link first. The win names how
+many viewers voted. (A logged-out viewer can vote again by reloading; it does no harm here. In a duel
+their clicks never count.)</li>
+<li>Started with its own command, only when no other battle is running; broken off when nobody votes
+for as long as the turn clock allows. Solo and chat battles can each be switched off.</li>
+<li>Switched on and set up on the <strong>Modes</strong> settings page; its messages are on the Messages page.</li>
+</ul>
+<h3>🖱️ Click to fire with Heat</h3>
+<p>Optional, Twitch only. With the free <a href="https://dashboard.twitch.tv/extensions/cr20njfkgll4okyrhag7xxph270sqk">Heat</a> extension on the channel, the
+player whose battle is on screen can fire by clicking a square in enemy waters right on the stream,
+instead of typing <code>!fire</code>.</p>
+<ul>
+<li>The overlay turns the click into a square — it is the only thing that knows where each one is drawn —
+and hands it to the game through the Streamer.bot WebSocket server, where it takes exactly the path
+<code>!fire</code> takes: the same chat messages, the same rules, the same clock.</li>
+<li>Heat sends nearly every click under an anonymous id — of 163 clicks sampled across 30 live channels,
+2 carried a Twitch ID — so the game works out whose clicks are whose itself:<ul>
+<li><strong>Automatically</strong> (on by default): the first click on enemy waters in the battle of a player
+without a link is taken as theirs, for that battle. It holds back when another viewer clicked
+there in the last 20 seconds, and never hands a battle to someone linked as a different player.</li>
+<li><strong><code>!fire link</code></strong>: click any square in enemy waters, then type it. Refused when more than one
+viewer clicked in the last 20 seconds; fires the click that made the link; kept in a user
+variable for later battles; overrides an automatic link a faster viewer took.</li>
+<li>A player who did share their Twitch ID with Heat needs neither.</li>
+</ul>
+</li>
+<li>Only the player&#39;s clicks fire. Other viewers&#39; clicks on enemy waters reach the game only so it can
+make links — at most once every 0.7 s per viewer and ten a second in all — and the game decides
+everything rather than trusting the overlay.</li>
+<li>The same click heard by two copies of the overlay fires once.</li>
+<li>A <strong>Clicks</strong> settings page: the switch, a setup checklist, the connection (channel id detected from
+Streamer.bot, WebSocket address and optional password) and where the browser source sits on the
+canvas.</li>
+<li>An alignment test draws every click on the overlay, with a status box for Heat and Streamer.bot.</li>
+<li>An <strong>Add Heat&#39;s click markers to OBS</strong> button puts Heat&#39;s own Markers overlay — a marker where each
+viewer last clicked — into the Battleship scene at the size of the canvas. Optional: the Battleship
+overlay listens to Heat by itself.</li>
+<li>A chat hint tells a player who has not linked yet how to, when their battle comes on screen —
+editable on the Messages page, and off when emptied.</li>
+<li>Overlay v12. It reads its Click to Fire settings from <code>battleship_heat.json</code>, which is only created
+once the feature is switched on.</li>
+<li>Signing in to a password-protected Streamer.bot WebSocket server hashes in plain JavaScript: OBS
+serves a local browser source from <code>http://absolute/</code>, which is not a secure context, so the
+browser&#39;s own <code>crypto.subtle</code> is not there to use.</li>
+<li>The overlay notices when the game has installed a newer version of it and reloads itself, so an
+update no longer waits for someone to refresh the browser source in OBS. The alignment test&#39;s status
+box names the version that is running.</li>
+</ul>
+<h3>📺 OBS Auto-Setup</h3>
+<ul>
+<li>The browser source is created at the size of your OBS canvas rather than 1280×720, so it covers the
+whole picture — which Click to Fire relies on — and renders at full resolution.</li>
+<li>The source name is checked against every source in OBS rather than only the target scene. OBS names
+are global, so a name already used in another scene could never have been created there.</li>
+</ul>
+<h3>🐛 Fixes</h3>
+<ul>
+<li>A battle starting while another was being played could take the overlay off it: the &quot;oldest live
+battle&quot; was really whichever came first in a dictionary, and a finished battle&#39;s freed slot put the
+newest one first. The battle on screen now keeps the overlay until it ends, then hands it to the one
+that has waited longest — and never to a battle still being set up.</li>
+</ul>
+<hr>
+<h2>[1.0.0] — First release</h2>
+<p>Battleship for chat, built on the framework behind the Blackjack Game and played on an OBS overlay
+rather than in chat text. Chat carries terse commands and one-line results; the overlay carries the
+grids, the pegs and the fleet roster.</p>
+<hr>
+<h3>🚢 The game</h3>
+<p>A viewer takes command of a fleet and duels a CPU opponent, the <strong>Admiral</strong>. Both fleets are placed
+at random and never revealed to the other side. Every <code>!fire</code> is a full exchange — the player shoots,
+then the Admiral shoots back — which halves the number of chat commands a battle costs.</p>
+<p><strong>Commands</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!battleship</code></td>
+<td>Put a fleet to sea and start a battle.</td>
+</tr>
+<tr>
+<td><code>!fire B7</code></td>
+<td>Fire at a square. Accepts <code>b7</code>, <code>B 7</code>, <code>b-7</code>.</td>
+</tr>
+<tr>
+<td><code>!fleet</code></td>
+<td>Redeploy your ships at random. Only before your first shot.</td>
+</tr>
+<tr>
+<td><code>!board</code></td>
+<td>Repost shots, accuracy, ships remaining and your running total.</td>
+</tr>
+</tbody></table>
+<p><strong>Board presets</strong> — Blitz (6×6, 3 ships), Quick (8×8, 3 ships, the default), Classic (10×10, 5 ships),
+or a custom fleet on any grid from 5×5 to 12×12. An optional no-touching rule keeps a one-square gap
+around every ship.</p>
+<p>Firing at a square twice is rejected without consuming the turn or the clock — a misclick should not
+cost a shot.</p>
+<p>There is no command to leave a battle. Walking away is what the turn clock is for: it runs out,
+whatever has already sunk is settled, and damaged-but-floating ships are charged pro-rata if that
+setting is on.</p>
+<hr>
+<h3>🎯 The Admiral</h3>
+<p>Three skill levels, plus a blunder slider that handicaps any of them by making the AI throw away its
+plan and fire blind some percentage of the time.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ensign</strong></td>
+<td>Fires uniformly at random, never repeating a square.</td>
+</tr>
+<tr>
+<td><strong>Captain</strong> <em>(default)</em></td>
+<td>Hunts: after a hit it works the neighbouring squares, and once two hits line up it follows that axis to both ends.</td>
+</tr>
+<tr>
+<td><strong>Admiral</strong></td>
+<td>Adds lattice hunting spaced to the shortest ship still afloat, and skips gaps too small for anything still floating.</td>
+</tr>
+</tbody></table>
+<p>Measured over 10,000 games per difficulty on the Quick preset: roughly 59, 36 and 30 shots to clear
+the board. On Classic: roughly 96, 62 and 52.</p>
+<p><strong>The AI never sees the board it is firing at.</strong> It is given only the squares it has fired at, what
+each turned out to be, and the lengths of the ships still afloat — which sinking announcements make
+public anyway. This is enforced by the type it is handed, not by convention.</p>
+<hr>
+<h3>💰 Economy — live, symmetric, per ship</h3>
+<p>There is <strong>no entry fee and no stake</strong>. Each ship class carries a configurable value, and every
+sinking is a points event applied immediately:</p>
+<ul>
+<li>Sink one of the Admiral&#39;s ships → <strong>credited</strong> on the spot.</li>
+<li>Lose one of your own → <strong>debited</strong> on the spot.</li>
+<li>Win the battle → an optional flat bonus on top.</li>
+</ul>
+<p>Settling live is what closes the rage-quit hole: by the time a battle is going badly the player has
+already paid for everything they lost, so walking away saves nothing.</p>
+<p><strong>Charge for damaged ships on abandon</strong> (default on) closes the remaining ship-granularity gap, where
+a player could walk away one hit before a Carrier sank. Timing out charges pro-rata for
+hit-but-floating ships — a Carrier at 4 of 5 hits costs 4/5 of its value. It never applies during
+normal play.</p>
+<p><strong>Guard rails:</strong> a minimum balance to play, defaulting to the value of the player&#39;s own fleet so
+nobody plays a game they cannot lose; balances that clamp at zero; an optional daily winnings cap
+that rolls over on its own; per-user and global cooldowns; and Max Battles/Hour.</p>
+<hr>
+<h3>⏱️ Automatic timers</h3>
+<p>Two clocks, both running on their own so an abandoned battle closes itself.</p>
+<ul>
+<li><strong>Deploy — 60s.</strong> Started a battle but never fired. Nothing has sunk, so nothing is charged and it
+is not recorded as a battle.</li>
+<li><strong>Turn — 90s.</strong> Chat warnings at <strong>30s</strong> and <strong>15s</strong> remaining, with the overlay countdown ring
+turning amber and then pulsing red at the same moments. Running out ends the battle and settles
+whatever has already sunk.</li>
+</ul>
+<p>Both durations and both thresholds are configurable. A warning threshold that would not fit inside
+the turn clock is skipped rather than fired instantly, and the settings page renders the resulting
+sequence as a sentence so a misconfigured clock is visible at a glance.</p>
+<hr>
+<h3>📺 OBS Overlay</h3>
+<p>A self-contained browser source, installed automatically into the overlay folder — no manual file
+copying. The background is transparent.</p>
+<ul>
+<li>Two grids side by side: <strong>your fleet</strong> drawn in full, <strong>enemy waters</strong> fogged until something is
+hit. Revealing your own ships gives nothing away, since the AI reads neither chat nor the overlay.</li>
+<li>Miss pegs, impact bursts, revealed silhouettes for sunk ships, and a marker on the square that was
+just hit.</li>
+<li>Fleet roster under each board with per-ship damage pips and struck-through sinkings. Your roster
+and the Admiral&#39;s are toggled separately — the enemy one is what tells you which of their ships
+your hits have landed on. Hiding one keeps the two boards level rather than shunting one up.</li>
+<li>Countdown ring matching the chat warnings, running smoothly between updates rather than ticking
+only when a shot lands.</li>
+<li>Running points total and live accuracy, then a result badge that holds and fades —
+<strong>ENEMY FLEET SUNK</strong>, <strong>FLEET LOST</strong>, <strong>ABANDONED</strong> or <strong>STOOD DOWN</strong>, each one saying whose fleet
+it was.</li>
+<li>Scale, font scale, every colour, and per-element toggles, all configurable.</li>
+<li>Numbers use the separator configured in the settings window rather than the browser&#39;s locale, so
+the overlay and chat always agree.</li>
+<li>Version-stamped and self-upgrading, preserving your previous file as a <code>.bak</code>.</li>
+</ul>
+<p><strong>It holds together at every board size.</strong> The middle column keeps a fixed share of the width and
+refuses to be squeezed by the grids; the cell size gives way instead. The badge measures itself and
+steps its size down until it fits, so no wording can overflow whatever the board size and scale —
+whole words, always inside the box. Checked across every grid size from 5 to 12, at 100%, 125% and
+160% scale, against all four badges: 48 combinations, none clipped, none overlapping, no page
+overflow.</p>
+<p><strong>OBS Auto-Setup</strong> — one button creates the scene and the browser source for you, pointed at the
+overlay file, over Streamer.bot&#39;s own OBS connection. Configurable connection number, scene name and
+source name. If the overlay file is not on disk yet, the setup runs the game action once to install
+it, so a first-time setup works without anyone having played a round. It refuses to touch a source
+that already exists rather than duplicating it.</p>
+<hr>
+<h3>🔎 Whispered fleets</h3>
+<p>Optionally whispers each player the positions of their own ships when a battle starts, and again
+after a <code>!fleet</code> reroll.</p>
+<p>Twitch only — Streamer.bot has no whisper API for YouTube or Kick, and Twitch itself drops whispers
+from accounts without a verified phone number. Best-effort by design: a failure is logged and play
+continues, because the overlay already shows the player their own fleet.</p>
+<hr>
+<h3>🏆 Leaderboard &amp; Statistics</h3>
+<p>Every tracked value is written to a persisted Streamer.bot <strong>user variable</strong> named <code>bsg_*</code>, so any
+other action can read a player&#39;s record — <code>bsg_shipsSunk</code>, <code>bsg_netProfit</code> — without involving this
+game at all.</p>
+<p>Tracked: battles played, won, lost and abandoned, shots fired, hits, misses, ships sunk and lost,
+flawless victories, fewest-shots win, points won and lost, net, and current and best streak.</p>
+<p><strong><code>!ballstats</code></strong> ranks on <strong>net</strong> by default — the honest measure now that losing ships costs points —
+and can also rank by points won, ships sunk, or accuracy. Accuracy requires at least 25 shots to
+qualify, so one lucky shot is not a record.</p>
+<p>🥇🥈🥉 medals for the top three, 1–10 places, and optional hiding of the broadcaster and bot account
+matched by user id so a name change cannot put them back on the board.</p>
+<p><strong><code>!bstats</code></strong> reports a player&#39;s own record, and accepts a name to look someone else up.</p>
+<p><strong>Resets</strong> — on demand from the settings window with a confirmation spelling out exactly what will be
+cleared, or automatically weekly or monthly for running seasons. Two scopes: running totals only, or
+every statistic. Enabling automatic resets never wipes anything immediately; the current period is
+recorded first and the reset happens at the next boundary.</p>
+<hr>
+<h3>📜 Action log</h3>
+<p>Every battle is written to a daily file as a structured line, and the settings window reads those
+files back as one searchable table.</p>
+<ul>
+<li>Every daily file is read as one list — no picking a day from a dropdown.</li>
+<li>Sortable columns: time, result, user, platform, trigger, board, shots, hits, accuracy, change and
+currency. Click a heading to sort by it.</li>
+<li>Filter by result, by platform, by age (today, last 7 days, last 30 days) and by free-text search
+across every column, with a count of what is showing.</li>
+<li>Selecting a row shows the raw line underneath.</li>
+<li>A <strong>Write log file</strong> tick box on the General page turns the whole thing off.</li>
+</ul>
+<hr>
+<h3>🎨 Settings window</h3>
+<p>Searchable page navigation and an unsaved-changes counter with a prompt on close.</p>
+<pre><code>SETUP        ⚙️ General · 📺 OBS Overlay · ⏱️ Timers &amp; Cooldowns
+BATTLESHIP   🚢 Board &amp; Fleet · 🎯 The Admiral · 💰 Ship Values &amp; Economy
+MESSAGES     🎬 Play · 🏆 Result · ⚠️ Errors · 🔔 System
+TRACKING     🏅 Leaderboard · 📜 Action Log
+HELP         📖 How To Play · ℹ️ About &amp; Links
+</code></pre>
+<ul>
+<li><strong>Board &amp; Fleet</strong> leads with the three preset buttons and shows a live summary —
+&quot;8×8 · 3 ships · 10 of 64 squares occupied · ~36 shots per battle&quot; — plus warnings if a ship no
+longer fits the board or every ship is disabled.</li>
+<li><strong>Timers &amp; Cooldowns</strong> renders the warning sequence as a sentence and flags thresholds it will
+ignore.</li>
+<li><strong>Ship Values &amp; Economy</strong> keeps the earn and lose sides together, since they are the same number.</li>
+<li>Every message field lists the placeholders it understands, both in the tooltip and below the box.</li>
+<li><strong>Clickable placeholder chips</strong> — the <code>{user}</code> and <code>{coord}</code> chips under each message box insert
+themselves at the cursor instead of only documenting themselves.</li>
+<li><strong>Platform selector</strong> — a bordered 2×2 grid with the Twitch, YouTube and Kick logos, and the whole
+cell toggles, not just the tick box.</li>
+<li>Saving refuses rather than silently mangling a fleet that cannot fit the board.</li>
+</ul>
+<p><strong>Theme, colours and contrast</strong></p>
+<ul>
+<li><strong>Theme switch</strong> — a ☀️ / 🌙 button in the bottom bar flips between light and dark, taking effect
+at once. Whatever is typed is saved first, then the window is rebuilt against the other palette,
+so nothing is lost.</li>
+<li><strong>Colour wheel picker</strong> — every colour field opens a proper picker: hue around the wheel,
+saturation out from the middle, brightness on a slider, a live preview and the hex code.</li>
+<li><strong>Readable dropdowns</strong> — the stock WPF combo box keeps its own light chrome no matter what
+background is set on it, which would leave white text on a white button in dark mode. Every
+dropdown is drawn from the theme instead: the collapsed box, the popup, and the hover and
+selection states.</li>
+<li><strong>Accent contrast</strong> — the pastel page accents are meant for a dark panel, so on the light theme
+section headings take them down a couple of stops, and the folder buttons carry the accent as a
+fill behind near-black text.</li>
+</ul>
+<p><strong>About tab</strong> — built around the project logo and a credits block, with the prerequisite and social
+links as a two-column grid of buttons rather than a list of raw URLs. Each button carries the site&#39;s
+own favicon and a readable name, and wears that site&#39;s colour — read out of the favicon itself,
+which lands exactly on the published brand hex for Twitch, GitHub and Discord. The label flips
+between near-black and white depending on what the fill can carry, so GitHub&#39;s black and Discord&#39;s
+blurple stay as readable as the lighter ones. The full URL is on the tooltip. Buttons size to their
+own content.</p>
+<p>Icon downloads negotiate TLS 1.2 explicitly. .NET Framework still defaults to SSL3/TLS 1.0, which
+GitHub refuses outright, so without it the logos silently never arrive.</p>
+<hr>
+<h3>🆓 Free Game mode</h3>
+<p>Battles for bragging rights, with a dedicated set of chat messages so nothing refers to points that
+were never at stake. Ships still sink and the overlay still runs; nothing is credited or debited.</p>
+<hr>
+<h3>🔧 Developer tooling</h3>
+<p><code>tools/</code> holds the checks used to build this, all driven by the Roslyn assemblies that ship inside
+Streamer.bot — no .NET SDK required.</p>
+<ul>
+<li><code>run-engine-tests.ps1</code> lifts the pure-logic region straight out of <code>BattleshipGame.cs</code> and runs
+~100 assertions against it, including 10,000 self-games per difficulty per preset. What is tested
+is the exact source that ships, not a copy that can drift.</li>
+<li><code>check-compile.ps1</code> compiles all three actions the way Streamer.bot does, including the class
+rewrite and injected usings.</li>
+<li><code>check-settings.ps1</code> catches drift between the three <code>Settings</code> classes and control tags naming a
+property that does not exist — both of which fail silently at runtime.</li>
+<li><code>sync-overlay.ps1</code> makes <code>battleship_overlay.html</code> the single source of truth and the embedded C#
+copy a build product, bumping the version stamp when the content actually changes.</li>
+</ul>
+<hr>
+<p><strong>Platforms:</strong> Twitch, YouTube, and Kick, each individually toggleable.</p>
+</div>
+      </section>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__about">
+        <a class="brand" href="../../">
+          <img src="../../../assets/img/avatar.png" alt="" width="32" height="32">
+          <span>aaskjer</span>
+        </a>
+        <p>Kostenlose Open-Source-Erweiterungen für Streamer.bot. Fehler gefunden oder eine Idee? Öffne ein Issue auf der GitHub-Seite des Projekts.</p>
+      </div>
+      <div class="footer__meta">
+        <p>© <span id="year">2026</span> aaskjer · <a href="../../commands/">Befehle</a> · <a href="../../help/">Hilfe</a> · <a href="../../../feed.xml" data-track="feed">Release-Feed</a> · <a href="../../privacy.html">Datenschutz</a></p>
+        <p>Keine Verbindung zu Streamer.bot, OBS Studio, Twitch, YouTube, Kick, Owncast, Rumble, Picarto, TikTok, Discord, Stoat, GameVox, ntfy, Microsoft oder der Open Trivia Database. Alle Namen und Marken gehören ihren jeweiligen Inhabern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bild">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <form method="dialog">
+        <button class="icon-btn" aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="../../../assets/img/icons.svg#i-x"/></svg></button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

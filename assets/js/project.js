@@ -6,6 +6,10 @@
  * documents from GitHub and turns them into HTML here, and so does a page written before the
  * newest release, until the next rebuild. A game with a `playground` in projects.js
  * gets a "Try it" tab, which loads assets/js/playground.js and the game's rules.
+ *
+ * The German page (/de/projects/<folder>/) shows a document's German file where the repository
+ * has one, named like the English one with .de before .md (README.de.md, Setup-Guide.de.md), and
+ * the English one with a note otherwise. Every text of the page itself goes through t().
  */
 (() => {
   'use strict';
@@ -13,8 +17,13 @@
   const { user, stats, projects } = window.SITE;
   const repo = document.body.dataset.repo;
   const p = projects.find(x => x.repo === repo);
-  // the pages sit in projects/<folder>/
-  const ROOT = '../../';
+  // ROOT: the site's root, where pictures and scripts are; HOME: the start page of this language
+  const { t, lang, pick, root: ROOT, home: HOME } = window.I18N;
+  const OWN_TAGLINE = p && p.tagline;
+  // the project's description in the page's language, as on the start page (see main.js)
+  const tagline = () => p.tagline ? pick(p.tagline, OWN_TAGLINE) : '';
+  // "See the {a}releases on GitHub{/a}." with its link
+  const linked = (text, href) => esc(text).replace('{a}', `<a href="${esc(href)}">`).replace('{/a}', '</a>');
   const API = 'https://api.github.com';
   const RAW = `https://raw.githubusercontent.com/${user}/${repo}/main/`;
   const REPO_URL = `https://github.com/${user}/${encodeURIComponent(repo)}`;
@@ -45,6 +54,11 @@
     : null;
   // the file's name in the repository, or null when it has no such file
   const fileIn = file => FILES ? FILES.get(file.toLowerCase()) || null : file;
+  // The German file of a document, README.de.md for README.md, where the repository has one.
+  const germanOf = file => lang === 'de' && FILES && FILES.get(file.toLowerCase().replace(/\.md$/, '.de.md')) || null;
+  const isGerman = file => /\.de\.md$/i.test(file || '');
+  // a document's name whatever its language, so a link to Manual.md finds the tab that shows Manual.de.md
+  const anyLanguage = file => file.toLowerCase().replace(/\.de\.md$/, '.md');
 
   // The newest release when update-pages.js wrote the page ('' for none); undefined on a page
   // written before it recorded that.
@@ -57,7 +71,8 @@
     const tpl = document.createElement('template');
     tpl.innerHTML = box.textContent;
     return [...tpl.content.querySelectorAll('[data-doc]')].map(el => ({
-      id: el.dataset.doc, label: el.dataset.label, file: el.dataset.file, html: el.querySelector('.doc-body').innerHTML,
+      id: el.dataset.doc, label: el.dataset.label, file: el.dataset.file, lang: el.dataset.lang || 'en',
+      html: el.querySelector('.doc-body').innerHTML,
     }));
   })();
   // What the import string adds (commands, actions, web services), read from it by update-pages.js.
@@ -66,15 +81,15 @@
   })();
 
   const $ = sel => document.querySelector(sel);
-  const numberFormat = new Intl.NumberFormat('en');
-  const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
-  const relativeFormat = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const numberFormat = new Intl.NumberFormat(lang);
+  const dateFormat = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
+  const relativeFormat = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const icon = name => `<svg class="i" aria-hidden="true"><use href="${ROOT}assets/img/icons.svg#i-${name}"/></svg>`;
   const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   if (!p) {
-    $('#main').innerHTML = `<p class="wrap doc-status">This project is not on the list. <a href="${ROOT}">Back to all projects</a></p>`;
+    $('#main').innerHTML = `<p class="wrap doc-status">${esc(t('This project is not on the list.'))} <a href="${esc(HOME)}">${esc(t('Back to all projects'))}</a></p>`;
     return;
   }
 
@@ -84,7 +99,7 @@
     for (const [unit, size] of units) {
       if (Math.abs(seconds) >= size) return relativeFormat.format(Math.round(seconds / size), unit);
     }
-    return 'just now';
+    return t('just now');
   }
 
   /* ---------- header ---------- */
@@ -109,33 +124,33 @@
 
   function badges() {
     const status = STATUS[p.status];
-    const label = status && !status.hidden ? `<span class="badge badge--${p.status}" title="${esc(status.note)}">${status.label}</span>` : '';
+    const label = status && !status.hidden ? `<span class="badge badge--${p.status}" title="${esc(t(status.note))}">${esc(t(status.label))}</span>` : '';
     // a pre-release newer than the latest stable version, e.g. "v2.0.0 Pre-release"
     const pre = p.pre
-      ? `<span class="badge badge--pre" title="${esc(p.pre.version)}, out ${esc(timeAgo(p.pre.released))}: a test version of what comes next, not finished yet">${esc(p.pre.version.replace(/-.*/, ''))} Pre-release</span>` : '';
+      ? `<span class="badge badge--pre" title="${esc(t('{version}, out {when}: a test version of what comes next, not finished yet', { version: p.pre.version, when: timeAgo(p.pre.released) }))}">${esc(t('{version} Pre-release', { version: p.pre.version.replace(/-.*/, '') }))}</span>` : '';
     // since the last visit: "New" when the first release came out, "Updated" for a later one (a pre-release too)
     const latest = p.pre ? p.pre.released : p.released;
     let fresh = '';
     if (latest && previousVisit && new Date(latest) > previousVisit) {
-      const what = p.pre ? `Pre-release ${p.pre.version}` : p.version || 'A new version';
+      const what = p.pre ? t('Pre-release {version}', { version: p.pre.version }) : p.version || t('A new version');
       fresh = p.firstReleased && new Date(p.firstReleased) > previousVisit
-        ? `<span class="badge badge--new" title="First released ${esc(timeAgo(p.firstReleased))}, since your last visit">New</span>`
-        : `<span class="badge badge--updated" title="${esc(what)} released ${esc(timeAgo(latest))}, since your last visit">Updated</span>`;
+        ? `<span class="badge badge--new" title="${esc(t('First released {when}, since your last visit', { when: timeAgo(p.firstReleased) }))}">${esc(t('New'))}</span>`
+        : `<span class="badge badge--updated" title="${esc(t('{what} released {when}, since your last visit', { what, when: timeAgo(latest) }))}">${esc(t('Updated'))}</span>`;
     }
     return `<span class="badges"><span class="badge"${p.version ? '' : ' hidden'}>${esc(p.version || '')}</span>${pre}${fresh}${label}</span>`;
   }
 
   function metaRow() {
-    const items = [`<span class="meta" title="GitHub stars" data-meta="stars">${icon('star')}${numberFormat.format(p.stars || 0)}<span class="sr-only"> stars</span></span>`];
-    if (p.downloads != null) items.push(`<span class="meta" title="Downloads" data-meta="downloads">${icon('download')}${numberFormat.format(p.downloads)}<span class="sr-only"> downloads</span></span>`);
-    if (p.updated) items.push(`<span class="meta" title="Last update">${icon('clock')}<span class="sr-only">updated </span>${timeAgo(p.updated)}</span>`);
+    const items = [`<span class="meta" title="${esc(t('GitHub stars'))}" data-meta="stars">${icon('star')}${numberFormat.format(p.stars || 0)}<span class="sr-only"> ${esc(t('stars'))}</span></span>`];
+    if (p.downloads != null) items.push(`<span class="meta" title="${esc(t('Downloads'))}" data-meta="downloads">${icon('download')}${numberFormat.format(p.downloads)}<span class="sr-only"> ${esc(t('downloads'))}</span></span>`);
+    if (p.updated) items.push(`<span class="meta" title="${esc(t('Last update'))}">${icon('clock')}<span class="sr-only">${esc(t('updated'))} </span>${timeAgo(p.updated)}</span>`);
     return items.join('');
   }
 
   function chips() {
-    const items = (p.platforms || []).map(name => `<li class="chip chip--${slug(name)}">${esc(name)}</li>`);
-    for (const tag of p.tags || []) items.push(`<li class="chip chip--tag">${esc(tag)}</li>`);
-    return items.length ? `<ul class="chips" aria-label="Works with">${items.join('')}</ul>` : '';
+    const items = (p.platforms || []).map(name => `<li class="chip chip--${slug(name)}">${esc(t(name))}</li>`);
+    for (const tag of p.tags || []) items.push(`<li class="chip chip--tag">${esc(t(tag))}</li>`);
+    return items.length ? `<ul class="chips" aria-label="${esc(t('Works with'))}">${items.join('')}</ul>` : '';
   }
 
   function header() {
@@ -147,7 +162,7 @@
     return `
       <section class="project-hero">
         <div class="wrap">
-          <a class="back-link" href="${ROOT}#${esc(p.section || 'tools')}">${icon('back')}All projects</a>
+          <a class="back-link" href="${esc(HOME)}#${esc(p.section || 'tools')}">${icon('back')}${esc(t('All projects'))}</a>
           <div class="project-hero__grid">
             <div>
               <div class="card__head">
@@ -157,19 +172,19 @@
                   ${badges()}
                 </div>
               </div>
-              <p class="project-hero__lead">${esc(p.tagline || '')}</p>
+              <p class="project-hero__lead">${esc(tagline())}</p>
               ${chips()}
               <div class="meta-row" id="meta">${metaRow()}</div>
               <div class="project-hero__links">
-                <a href="${REPO_URL}" data-track="github">${icon('github')}Source on GitHub</a>
-                <a href="${REPO_URL}/issues/new/choose" data-track="report">${icon('flag')}Report a problem</a>${p.playground ? `
-                <a href="?tab=try" data-tab="try" data-track="playground-link">${icon('play')}Try it in your browser</a>` : ''}
+                <a href="${REPO_URL}" data-track="github">${icon('github')}${esc(t('Source on GitHub'))}</a>
+                <a href="${REPO_URL}/issues/new/choose" data-track="report">${icon('flag')}${esc(t('Report a problem'))}</a>${p.playground ? `
+                <a href="?tab=try" data-tab="try" data-track="playground-link">${icon('play')}${esc(t('Try it in your browser'))}</a>` : ''}
               </div>
             </div>
             ${picture ? `
             <button class="card__shot project-shot" type="button" data-track="scene" data-full="${ROOT + esc(full)}"
-                    data-caption="${esc(p.name)}${p.scene ? ' · example scene with sample chat' : ''}" aria-label="Show a larger picture of ${esc(p.name)}">
-              <img src="${ROOT + esc(picture.replace(/(\.\w+)$/, p.scene ? '-thumb$1' : '$1'))}" alt="${esc(p.sceneAlt || p.name)}" width="960" height="540">
+                    data-caption="${esc(p.scene ? t('{name} · example scene with sample chat', { name: p.name }) : p.name)}" aria-label="${esc(t('Show a larger picture of {name}', { name: p.name }))}">
+              <img src="${ROOT + esc(picture.replace(/(\.\w+)$/, p.scene ? '-thumb$1' : '$1'))}" alt="${esc(t(p.sceneAlt || p.name))}" width="960" height="540">
               <span class="zoom">${icon('expand')}</span>
             </button>` : ''}
           </div>
@@ -177,11 +192,11 @@
       </section>
       ${install()}
       <div class="tabs-bar">
-        <div class="wrap"><nav class="tabs" role="tablist" aria-label="Documents" id="tabs"></nav></div>
+        <div class="wrap"><nav class="tabs" role="tablist" aria-label="${esc(t('Documents'))}" id="tabs"></nav></div>
       </div>
       <div class="wrap project-doc">
-        <article class="md" id="doc" role="tabpanel"><p class="doc-status">Loading the documents from GitHub…</p></article>
-        <aside class="toc" id="toc" aria-label="On this page"></aside>
+        <article class="md" id="doc" role="tabpanel"><p class="doc-status">${esc(t('Loading the documents from GitHub…'))}</p></article>
+        <aside class="toc" id="toc" aria-label="${esc(t('On this page'))}"></aside>
       </div>`;
   }
 
@@ -189,8 +204,9 @@
 
   const STREAMING = ['Twitch', 'YouTube', 'Kick', 'Owncast', 'Rumble', 'Picarto', 'TikTok'];
   const SENDS_TO = ['Discord', 'Stoat', 'GameVox', 'ntfy', 'Windows'];
-  const orList = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} or ${list[list.length - 1]}`;
-  const plural = (n, word) => `${numberFormat.format(n)} ${word}${n === 1 ? '' : 's'}`;
+  const orList = list => list.length < 2 ? list.join('') : t('{list} or {last}', { list: list.slice(0, -1).join(', '), last: list[list.length - 1] });
+  // "1 action", "12 actions"
+  const count = (n, one, many) => esc(t(n === 1 ? one : many, { n: numberFormat.format(n) }));
   // "1.0.0-alpha.1" → "1.0": the release line, without a test build's suffix
   const versionLine = v => v.replace(/-.*/, '').replace(/^(\d+\.\d+)(\.0)+$/, '$1');
   // The tab of the project's guide: the setup guide, or a manual like TwitchSentry's.
@@ -205,14 +221,18 @@
     const rows = [];
     // the oldest Streamer.bot it runs in: projects.js knows, the import string only carries the version Streamer.bot wrote into it
     const min = p.streamerbot || (FACTS && FACTS.min);
-    if (p.streamerbot !== false && (min || FACTS)) rows.push(['Streamer.bot', min ? `${versionLine(min)} or newer${FACTS && FACTS.made ? `, made with ${FACTS.made}` : ''}` : '']);
+    const version = min && versionLine(min);
+    if (p.streamerbot !== false && (min || FACTS)) {
+      rows.push(['Streamer.bot', !min ? '' : FACTS && FACTS.made
+        ? t('{version} or newer, made with {made}', { version, made: FACTS.made }) : t('{version} or newer', { version })]);
+    }
     const streaming = (p.platforms || []).filter(name => STREAMING.includes(name));
-    if (streaming.length) rows.push(['Platform', `${orList(streaming)}, connected in Streamer.bot`]);
-    if ((p.tags || []).includes('OBS overlay')) rows.push(['OBS Studio', 'for the overlay, as a browser source']);
+    if (streaming.length) rows.push([t('Platform'), t('{list}, connected in Streamer.bot', { list: orList(streaming) })]);
+    if ((p.tags || []).includes('OBS overlay')) rows.push(['OBS Studio', t('for the overlay, as a browser source')]);
     const sends = (p.tags || []).filter(name => SENDS_TO.includes(name));
-    if (p.streamerbot !== false && sends.length) rows.push(['Sends to', orList(sends)]);
-    for (const need of p.needs || []) rows.push([need.name, need.what]);
-    if (!FACTS && (p.platforms || []).includes('Windows')) rows.push(['Windows', (p.tags || []).includes('PowerShell') ? 'with PowerShell' : '']);
+    if (p.streamerbot !== false && sends.length) rows.push([t('Sends to'), orList(sends)]);
+    for (const need of p.needs || []) rows.push([t(need.name), t(need.what)]);
+    if (!FACTS && (p.platforms || []).includes('Windows')) rows.push(['Windows', (p.tags || []).includes('PowerShell') ? t('with PowerShell') : '']);
     return rows.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('');
   }
 
@@ -223,52 +243,58 @@
     if (FACTS.commands.length) {
       const first = FACTS.commands.slice(0, 8);
       const rest = FACTS.commands.slice(first.length);
-      items.push(['terminal', `<b>${plural(FACTS.commands.length, 'chat command')}</b> <span class="install__list">${code(first)}${rest.length
-        ? ` <details class="install__more"><summary>and ${rest.length} more</summary>${code(rest)}</details>` : ''}</span>`
-        + (FACTS.words.length ? `<span class="install__words">In the game: ${esc(FACTS.words.join(', '))}</span>` : '')]);
+      items.push(['terminal', `<b>${count(FACTS.commands.length, '{n} chat command', '{n} chat commands')}</b> <span class="install__list">${code(first)}${rest.length
+        ? ` <details class="install__more"><summary>${esc(t('and {n} more', { n: rest.length }))}</summary>${code(rest)}</details>` : ''}</span>`
+        + (FACTS.words.length ? `<span class="install__words">${esc(t('In the game: {words}', { words: FACTS.words.join(', ') }))}</span>` : '')]);
     } else if (FACTS.words.length) {
-      items.push(['terminal', `<b>Chat words</b> <span class="install__list">${code(FACTS.words)}</span>`]);
+      items.push(['terminal', `<b>${esc(t('Chat words'))}</b> <span class="install__list">${code(FACTS.words)}</span>`]);
     }
-    const withCode = FACTS.code === FACTS.actions ? (FACTS.code === 1 ? 'with C# code' : 'each with C# code') : `${numberFormat.format(FACTS.code)} with C# code`;
-    items.push(['code', `<b>${plural(FACTS.actions, 'action')}</b> <span>${withCode}, which you can read in Streamer.bot</span>`]);
-    if (FACTS.timers) items.push(['clock', `<b>${plural(FACTS.timers, 'timer')}</b>`]);
+    const withCode = FACTS.code !== FACTS.actions ? t('{n} with C# code, which you can read in Streamer.bot', { n: numberFormat.format(FACTS.code) })
+      : t(FACTS.code === 1 ? 'with C# code, which you can read in Streamer.bot' : 'each with C# code, which you can read in Streamer.bot');
+    items.push(['code', `<b>${count(FACTS.actions, '{n} action', '{n} actions')}</b> <span>${esc(withCode)}</span>`]);
+    if (FACTS.timers) items.push(['clock', `<b>${count(FACTS.timers, '{n} timer', '{n} timers')}</b>`]);
     const online = FACTS.sites.length
-      ? `${esc(FACTS.sites.join(', '))}${FACTS.updateCheck ? ', and GitHub to look for updates' : ''}`
-      : FACTS.updateCheck ? 'Only GitHub, to look for updates' : 'None';
-    items.push(['globe', `<b>Online services</b> <span>${online}</span>`]);
-    return group('What this import adds', `
+      ? FACTS.updateCheck ? t('{sites}, and GitHub to look for updates', { sites: FACTS.sites.join(', ') }) : FACTS.sites.join(', ')
+      : t(FACTS.updateCheck ? 'Only GitHub, to look for updates' : 'None');
+    items.push(['globe', `<b>${esc(t('Online services'))}</b> <span>${esc(online)}</span>`]);
+    const read = FACTS.version
+      ? t('Read from the import string (v{version}). The services are the web addresses its C# code calls, found automatically.', { version: FACTS.version })
+      : t('Read from the import string. The services are the web addresses its C# code calls, found automatically.');
+    return group(esc(t('What this import adds')), `
             <ul class="install__adds">${items.map(([name, html]) => `<li>${icon(name)}<div>${html}</div></li>`).join('')}</ul>
-            <p class="install__note">Read from the import string${FACTS.version ? ` (v${esc(FACTS.version)})` : ''}. The services are the web addresses its C# code calls, found automatically.</p>`);
+            <p class="install__note">${esc(read)}</p>`);
   }
 
   // The version the copy button gives, where it is not the one the download button gives.
   function importNote() {
     if (!FACTS || !FACTS.version || !p.version || FACTS.version === p.version.replace(/^v/i, '')) return '';
-    return `The import string is v${esc(FACTS.version)}, the download ${esc(p.version)}.`;
+    return esc(t('The import string is v{string}, the download {download}.', { string: FACTS.version, download: p.version }));
   }
 
   function install() {
     const guide = p.guide && GUIDE_TABS[p.guide.href.toLowerCase()];
-    const guideLink = guide && fileIn(p.guide.href)
-      ? `<a href="?tab=${guide}" data-tab="${guide}" data-track="install-guide">${esc(p.guide.label.toLowerCase())}</a>` : 'setup guide';
+    // "Follow the setup guide.", with a link to its tab where the page has one
+    const follow = esc(t(guide === 'manual' ? 'Follow the {a}manual{/a}.' : 'Follow the {a}setup guide{/a}.'))
+      .replace('{a}', guide && fileIn(p.guide.href) ? `<a href="?tab=${guide}" data-tab="${guide}" data-track="install-guide">` : '')
+      .replace('{/a}', guide && fileIn(p.guide.href) ? '</a>' : '');
     const download = p.download === false ? ''
-      : `<a class="btn btn--primary" href="${esc(p.download || `${REPO_URL}/releases/latest`)}" data-track="download">${icon('download')}${esc(p.downloadLabel || 'Download')}</a>`;
+      : `<a class="btn btn--primary" href="${esc(p.download || `${REPO_URL}/releases/latest`)}" data-track="download">${icon('download')}${esc(t(p.downloadLabel || 'Download'))}</a>`;
     const steps = FACTS || fileIn(IMPORT_FILE)
-      ? ['Download the file or copy the import string.', 'In Streamer.bot click Import, then drop in the file or paste the string.', `Follow the ${guideLink}.`]
-      : ['Download it.', `Follow the ${guideLink}.`];
+      ? [esc(t('Download the file or copy the import string.')), esc(t('In Streamer.bot click Import, then drop in the file or paste the string.')), follow]
+      : [esc(t('Download it.')), follow];
     return `
       <section class="wrap install" aria-labelledby="install-title">
         <div class="install__box">
           <div class="install__start">
-            <h2 class="install__title" id="install-title">Install</h2>
+            <h2 class="install__title" id="install-title">${esc(t('Install'))}</h2>
             <div class="install__actions">
               ${download}
-              <button class="btn btn--ghost" type="button" data-copy-import data-track="import-string" hidden>${icon('copy')}Copy import string</button>
+              <button class="btn btn--ghost" type="button" data-copy-import data-track="import-string" hidden>${icon('copy')}${esc(t('Copy import string'))}</button>
             </div>
             <p class="install__note" id="import-note">${importNote()}</p>
             <ol class="install__steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
           </div>
-          ${group('What you need', `<dl class="install__needs">${needs()}</dl>`)}${adds()}
+          ${group(esc(t('What you need')), `<dl class="install__needs">${needs()}</dl>`)}${adds()}
         </div>
       </section>`;
   }
@@ -309,7 +335,7 @@
     }
     if (live.description) {
       p.tagline = live.description;
-      $('.project-hero__lead').textContent = p.tagline;
+      $('.project-hero__lead').textContent = tagline();
     }
     p.stars = live.stars;
     p.updated = live.pushed;
@@ -396,9 +422,9 @@
         } else {
           await navigator.clipboard.writeText(await importString());
         }
-        toast('Import string copied. In Streamer.bot click Import and paste it.');
+        toast(t('Import string copied. In Streamer.bot click Import and paste it.'));
       } catch (e) {
-        toast('Copying did not work here. The import string is in the repository on GitHub.');
+        toast(t('Copying did not work here. The import string is in the repository on GitHub.'));
       }
     });
   }
@@ -427,8 +453,8 @@
 
   // `path` is relative to the folder of the document it appears in, so ../FAQ.md works too.
   function docForPath(path, from) {
-    const file = decodeURIComponent(new URL(path || 'README.md', `https://repo/${dirOf(from)}`).pathname.slice(1)).toLowerCase();
-    return available.find(d => d.file.toLowerCase() === file);
+    const file = anyLanguage(decodeURIComponent(new URL(path || 'README.md', `https://repo/${dirOf(from)}`).pathname.slice(1)));
+    return available.find(d => anyLanguage(d.file) === file);
   }
 
   // The tab of a split document that holds the heading `anchor`; `doc` itself otherwise.
@@ -450,7 +476,8 @@
     const parts = [{ ...doc, text: pieces[0] }];
     for (let i = 1; i < pieces.length; i += 2) {
       const label = pieces[i];
-      let part = parts.find(x => x.label.toLowerCase() === label.toLowerCase());
+      // "Overview" in an English document, "Übersicht" in a German one
+      let part = parts.find(x => [x.label, t(x.label)].some(name => name.toLowerCase() === label.toLowerCase()));
       if (!part) {
         const base = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'tab';
         let id = base;
@@ -489,18 +516,18 @@
   // Without a CHANGELOG.md the Changelog tab shows the release notes from GitHub, and for a
   // project without releases its commit history.
   async function changelogFromGitHub() {
-    const fallback = `<p>The changelog could not be loaded right now. See the <a href="${REPO_URL}/releases">releases on GitHub</a>.</p>`;
+    const fallback = `<p>${linked(t('The changelog could not be loaded right now. See the {a}releases on GitHub{/a}.'), `${REPO_URL}/releases`)}</p>`;
     const list = await releases().catch(() => null);
     if (!list) return fallback;
     const published = list.filter(r => !r.draft);
     if (published.length) {
       // headings inside the notes move down two levels, below the version headings
       const demote = token => { if (token.type === 'heading') token.depth = Math.min(token.depth + 2, 6); };
-      return `<p>From the <a href="${REPO_URL}/releases">releases on GitHub</a>.</p>` + published.map(r => {
+      return `<p>${linked(t('From the {a}releases on GitHub{/a}.'), `${REPO_URL}/releases`)}</p>` + published.map(r => {
         let name = (r.name || '').trim();
         if (name.toLowerCase().startsWith(r.tag_name.toLowerCase())) name = name.slice(r.tag_name.length).replace(/^\s*[-–—:|]\s*/, '');
         return `<h2${r.prerelease ? ' data-prerelease' : ''}>${esc(r.tag_name)}${name ? ` — ${esc(name)}` : ''}</h2>`
-          + `<p class="release__date">${dateFormat.format(new Date(r.published_at))}${r.prerelease ? ' · pre-release' : ''}</p>`
+          + `<p class="release__date">${dateFormat.format(new Date(r.published_at))}${r.prerelease ? ` · ${esc(t('pre-release'))}` : ''}</p>`
           + window.marked.parse(r.body || '', { gfm: true, walkTokens: demote });
       }).join('');
     }
@@ -513,7 +540,7 @@
       if (!days.has(day)) days.set(day, []);
       days.get(day).push(`<li><a href="${esc(c.html_url)}">${esc(c.commit.message.split('\n')[0])}</a></li>`);
     }
-    return `<p>${esc(p.name)} has no releases, so this is its <a href="${REPO_URL}/commits/main">commit history</a> on GitHub.</p>`
+    return `<p>${linked(t('{name} has no releases, so this is its {a}commit history{/a} on GitHub.', { name: p.name }), `${REPO_URL}/commits/main`)}</p>`
       + [...days].map(([day, items]) => `<h2>${day}</h2><ul>${items.join('')}</ul>`).join('');
   }
 
@@ -534,7 +561,7 @@
       details.open = true;
       // GitHub's pre-release tick for release notes, the usual names in a CHANGELOG.md
       if (h.hasAttribute('data-prerelease') || /unreleased|-(alpha|beta|rc|pre)\b/i.test(h.textContent)) continue;
-      summary.insertAdjacentHTML('beforeend', '<span class="badge">Latest</span>');
+      summary.insertAdjacentHTML('beforeend', `<span class="badge">${esc(t('Latest'))}</span>`);
       latest = false;
     }
   }
@@ -637,6 +664,9 @@
     const article = $('#doc');
     article.replaceChildren(root);
     article.setAttribute('aria-labelledby', `tab-${doc.id}`);
+    // on the German page, a document its repository has in English only is marked as English
+    if (lang === 'de' && doc.lang !== 'de') article.lang = 'en';
+    else article.removeAttribute('lang');
     buildToc(article);
   }
 
@@ -644,7 +674,7 @@
     const headings = [...article.querySelectorAll('h1, h2')];
     const toc = $('#toc');
     if (headings.length < 3) { toc.innerHTML = ''; return; }
-    toc.innerHTML = '<p class="toc__title">On this page</p>' + headings.map(h =>
+    toc.innerHTML = `<p class="toc__title">${esc(t('On this page'))}</p>` + headings.map(h =>
       `<a class="toc__${h.tagName.toLowerCase()}" href="#${esc(h.id)}">${esc(h.textContent.trim())}</a>`).join('');
   }
 
@@ -662,14 +692,16 @@
   function showPlayground(article) {
     if (!playground) {
       playground = document.createElement('div');
-      playground.innerHTML = '<p class="doc-status">Setting up the game…</p>';
-      const overlay = p.playground.overlay ? 'playground.html' : null;
+      playground.innerHTML = `<p class="doc-status">${esc(t('Setting up the game…'))}</p>`;
+      // the game's overlay sits beside the English page; the German page shows the same one
+      const overlay = p.playground.overlay ? `${ROOT}${p.page}playground.html` : null;
       loadScript(`${ROOT}assets/js/playground.js`)
         .then(() => loadScript(`${ROOT}assets/js/playground/${p.page.split('/')[1]}.js`))
         .then(() => window.Playground.mount(playground, { game: window.PlaygroundGames[repo], overlay, name: p.name, track: repo }))
-        .catch(() => { playground.innerHTML = '<p class="doc-status">The playground could not be loaded. Please try again later.</p>'; });
+        .catch(() => { playground.innerHTML = `<p class="doc-status">${esc(t('The playground could not be loaded. Please try again later.'))}</p>`; });
     }
     article.classList.remove('md');
+    article.removeAttribute('lang');
     article.replaceChildren(playground);
     $('#toc').innerHTML = '';
   }
@@ -724,9 +756,9 @@
     } else {
       let failed = false;
       const loaded = (await Promise.all(DOCS.map(async doc => {
-        const file = fileIn(doc.file);
+        const file = germanOf(doc.file) || fileIn(doc.file);
         const res = file && await fetch(RAW + file).catch(() => null);
-        if (res && res.ok) return { ...doc, text: await res.text() };
+        if (res && res.ok) return { ...doc, file, lang: isGerman(file) ? 'de' : 'en', text: await res.text() };
         if (file) failed = true;
         if (doc.id === 'changelog') return { ...doc, html: await changelogFromGitHub() };
         return null;
@@ -741,11 +773,12 @@
     // the playground of a game, right after its overview
     if (p.playground && available.length) available.splice(1, 0, { id: 'try', label: 'Try it', file: '', playground: true });
     if (!available.length) {
-      $('#doc').innerHTML = `<p class="doc-status">The documents could not be loaded. <a href="${REPO_URL}">Read them on GitHub</a>.</p>`;
+      $('#doc').innerHTML = `<p class="doc-status">${linked(t('The documents could not be loaded. {a}Read them on GitHub{/a}.'), REPO_URL)}</p>`;
       return;
     }
+    // a tab's name in the page's language; the German page was written with German names already
     $('#tabs').innerHTML = available.map(doc =>
-      `<button class="tab" type="button" role="tab" id="tab-${doc.id}" data-tab="${doc.id}" data-track="tab-${doc.id}" aria-controls="doc">${esc(doc.label)}</button>`).join('');
+      `<button class="tab" type="button" role="tab" id="tab-${doc.id}" data-tab="${doc.id}" data-track="tab-${doc.id}" aria-controls="doc">${esc(t(doc.label))}</button>`).join('');
     if (!fromGitHub) {
       const params = new URLSearchParams(location.search);
       showTab(params.get('tab') || 'overview', location.hash.slice(1), false);
@@ -793,7 +826,7 @@
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const apply = (theme, save) => {
       document.documentElement.dataset.theme = theme;
-      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      toggle.setAttribute('aria-label', t(theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
       if (themeColor) themeColor.content = theme === 'dark' ? '#0f0f10' : '#ececea';
       if (save) {
         try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }
