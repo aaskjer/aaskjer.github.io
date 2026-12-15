@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/suto/">
-  <meta property="og:title" content="Suggestions To  •  v2.2.0">
+  <meta property="og:title" content="Suggestions To  •  v2.2.1">
   <meta property="og:description" content="Chat suggestions from Twitch, YouTube and Kick, straight to your Discord, Stoat or GameVox server. A free Streamer.bot import.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/suto.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.2.0">
+  <meta name="twitter:data1" content="v2.2.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.2.0","made":"1.0.7","min":"1.0.4","actions":5,"code":5,"commands":["!suggestion","!vorschlag"],"words":[],"timers":0,"sites":["discord.com","gamevox.com","github.com","raw.githubusercontent.com","stoat.chat"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.2.1","made":"1.0.7","min":"1.0.4","actions":5,"code":5,"commands":["!suggestion","!vorschlag"],"words":[],"timers":0,"sites":["discord.com","gamevox.com","github.com","raw.githubusercontent.com","stoat.chat"],"updateCheck":false}</script>
 </head>
-<body data-repo="SuTo" data-files="Import-String.md|README.md|Setup-Guide.md" data-release="v2.2.0">
+<body data-repo="SuTo" data-files="Import-String.md|README.md|Setup-Guide.md" data-release="v2.2.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -566,7 +566,7 @@ belong to their respective owners.</p>
 <td>The settings before the last save.</td>
 </tr>
 <tr>
-<td><code>Suggestions To\uiframework.layout.json</code></td>
+<td><code>Suggestions To\UIFramework\uiframework.layout.json</code></td>
 <td>Your layout of the window: theme, language, renamed or hidden pages and fields.</td>
 </tr>
 <tr>
@@ -578,7 +578,19 @@ belong to their respective owners.</p>
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/SuTo/releases">releases on GitHub</a>.</p><h2>v2.2.0 — SuTo v2.2.0: the window follows your actions, live</h2><p class="release__date">November 28, 2026</p><h3>🔌 The window follows your actions, live</h3>
+        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/SuTo/releases">releases on GitHub</a>.</p><h2>v2.2.1 — SuTo v2.2.1: the settings action 1.0.0, on UIFramework 3</h2><p class="release__date">December 14, 2026</p><h3>🔧 The settings action 1.0.0, on UIFramework 3</h3>
+<p>A maintenance release. What SuTo posts has not changed.</p>
+<h4>Changed</h4>
+<ul>
+<li><strong>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s.</strong> The window offers UIFramework 3.0.1 on its next open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the window, lies in <code>Suggestions To\UIFramework</code> now. The window moves it there by itself.</li>
+</ul>
+<h3>🔄 Updating from 2.2.0</h3>
+<p>Import the new version over the old one. Streamer.bot switches the three commands off with every import: in <strong>Commands</strong>, right-click the ones you use → <strong>Enabled</strong>.</p>
+<h3>📦 Install</h3>
+<p>Download <strong><code>SuggestionsTo.sb</code></strong> below and drag it into Streamer.bot&#39;s <strong>Import</strong> window, or paste the string from <a href="https://github.com/aaskjer/SuTo/blob/main/Import-String.md">Import-String.md</a>. Then enable the command of your server, open <strong>[SuTo] Settings</strong> and switch the server on, as in the <a href="https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install">Setup Guide</a>.</p>
+<p>The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.</p>
+<h2>v2.2.0 — SuTo v2.2.0: the window follows your actions, live</h2><p class="release__date">November 28, 2026</p><h3>🔌 The window follows your actions, live</h3>
 <p>Disable or delete one of SuTo&#39;s actions in Streamer.bot, and the settings window shows it within a moment, also while it is open.</p>
 <h4>New</h4>
 <ul>

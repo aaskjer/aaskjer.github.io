@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/blackjack-game/">
-  <meta property="og:title" content="Blackjack Game  •  v17.5.4">
+  <meta property="og:title" content="Blackjack Game  •  v17.5.5">
   <meta property="og:description" content="Blackjack against the dealer or another chatter, with an OBS overlay. A free Streamer.bot extension for Twitch, YouTube and Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/blackjack-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v17.5.4">
+  <meta name="twitter:data1" content="v17.5.5">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"17.5.4","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"17.5.5","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.4">
+<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.5">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -153,7 +153,7 @@ offers it: <code>No</code> skips that version, <code>Cancel</code> asks again at
 Streamer.bot has to be restarted for the new window.</p>
 <p align="center"><img loading="lazy" alt="The Table page of the settings window" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-table.png" width="460"></p><p>Work through the pages in the rail, save, and you are playing. The game reads its settings fresh on every command, so nothing needs restarting.</p>
 <p>Three pages are worth a look before the first hand: <strong>Table</strong> for the stakes and the dealer, <strong>Access</strong> for the points variable and who may play, and <strong>Messages</strong> if you want the game to sound like your channel. Every chat line there comes with a live preview, filled in the way chat will see it.</p>
-<p>The pencil at the bottom left opens the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>uiframework.layout.json</code> next to the settings — through every update of the game.</p>
+<p>The pencil at the bottom left opens the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game.</p>
 <p align="center"><img loading="lazy" alt="The Messages page with its chat preview" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-messages.png" width="460"></p><h1>OBS Overlay</h1>
 <p align="center"><img loading="lazy" alt="The Overlay page of the settings window" src="https://raw.githubusercontent.com/aaskjer/Blackjack-Game/main/Assets/screenshots/settings-overlay.png" width="460"></p><p>Connect streamer.bot to OBS, set the connection number, scene and source name on the <strong>Overlay</strong> page, and press <code>Set up in OBS</code>. The game creates the scene and a 1300 × 1080 browser source pointing at the overlay file — move and resize it from there as you like.</p>
 <p>Adding the source by hand works too: a Browser Source with <strong>Local file</strong> ticked, pointing at <code>blackjack_overlay.html</code> in the overlay folder. A source that points at a <code>file:///</code> address works as well, OBS 33 included.</p>
@@ -202,12 +202,12 @@ The seats curve around the dealer. While the join window runs, the open ones sho
 <hr>
 <p><strong>Q: Where does everything live?</strong></p>
 <p>Under your Streamer.bot base directory:</p>
-<pre><code>Chat Games/Blackjack Game/BJG-Settings.json              ← settings and chat messages
-Chat Games/Blackjack Game/uiframework.layout.json        ← your layout of the window: theme, renamed or hidden pages and fields
-Chat Games/Blackjack Game/Overlay/blackjack_overlay.html ← the OBS browser source
-Chat Games/Blackjack Game/Overlay/blackjack_state.json   ← the live state the overlay reads
-Chat Games/Logs/BJG-log-yyyy-MM-dd.txt                   ← one log file per day
-UIFramework/lib/&lt;version&gt;/UIFramework.dll                ← the settings window, downloaded on first open
+<pre><code>Chat Games/Blackjack Game/BJG-Settings.json                   ← settings and chat messages
+Chat Games/Blackjack Game/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+Chat Games/Blackjack Game/Overlay/blackjack_overlay.html      ← the OBS browser source
+Chat Games/Blackjack Game/Overlay/blackjack_state.json        ← the live state the overlay reads
+Chat Games/Logs/BJG-log-yyyy-MM-dd.txt                        ← one log file per day
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                     ← the settings window, downloaded on first open
 </code></pre>
 <p>The overlay folder is the one piece you can move; see the Overlay section below. Nothing here needs editing by hand — the settings window writes all of it.</p>
 <hr>
@@ -233,7 +233,7 @@ UIFramework/lib/&lt;version&gt;/UIFramework.dll                ← the settings 
 <p>The ☀️ / 🌙 button at the bottom left. The window reopens in the other theme, since the whole tree is rebuilt in the new palette rather than recoloured in place. The choice is kept in <code>uiframework.layout.json</code> and shared with every other window built on UIFramework.</p>
 <hr>
 <p><strong>Q: Can I rearrange the window?</strong></p>
-<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed, reordered, given another icon or hidden the same way. The bar on top picks the accent colour and the language of the shared labels, and <em>Reset layout</em> puts everything back. It all lives in <code>uiframework.layout.json</code> next to <code>BJG-Settings.json</code>, so an update of the game never undoes it. A hidden field keeps its value.</p>
+<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed, reordered, given another icon or hidden the same way. The bar on top picks the accent colour and the language of the shared labels, and <em>Reset layout</em> puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>BJG-Settings.json</code>, so an update of the game never undoes it. A hidden field keeps its value.</p>
 <hr>
 <p><strong>Q: Any keyboard shortcuts?</strong></p>
 <p>Ctrl+S saves. Ctrl+1 to Ctrl+9 jump to the first nine pages in the rail&#39;s order.</p>
@@ -759,6 +759,16 @@ deal in — the game never needs to know about it.</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>Everything worth knowing about, newest first.</p>
+<h2>[17.5.5] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>BJG-Settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v17.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
 <h2>[17.5.4] - 2026-11-15</h2>
 <h3>Added</h3>
 <ul>

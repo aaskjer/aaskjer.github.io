@@ -5,9 +5,249 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-13T23:23:16Z</updated>
+  <updated>2026-12-14T23:02:15Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1</id>
+    <published>2026-12-14T23:02:15Z</published>
+    <updated>2026-12-14T23:02:15Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;A &lt;code&gt;@name&lt;/code&gt; in a stream title mentions that member of your server, and the Settings window moves to UIFramework 3.&lt;/p&gt;
+&lt;p&gt;Import the new version over the old one; your settings stay as they are. Twelve of the sixteen scripts carry new code: Broadcaster Online and Offline, all seven Streamer Friends actions, Custom Crosspost and the two Settings actions. &lt;strong&gt;The Settings window offers UIFramework 3.0.1 the next time you open it.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Owncast, Rumble, Picarto and TikTok come switched off&lt;/strong&gt;, and an import over an existing install switches them off again. If you announce friends there, switch them on again with &lt;strong&gt;Check Owncast&lt;/strong&gt; and so on under &lt;strong&gt;Streamer Friends → Platforms&lt;/strong&gt;. &lt;strong&gt;Check that &lt;code&gt;Broadcaster Online&lt;/code&gt; and &lt;code&gt;Broadcaster Offline&lt;/code&gt; are enabled afterwards&lt;/strong&gt; if BsA announces your own stream.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A &lt;code&gt;@name&lt;/code&gt; in a stream title mentions that member of your server.&lt;/strong&gt; On a Discord card, with &lt;strong&gt;Bot Token&lt;/strong&gt; set and the bot on the server the announcement goes to, a &lt;code&gt;@name&lt;/code&gt; in your own or a friend&amp;#39;s stream title becomes a mention of the member whose username, display name or server nickname is exactly that name, and the card pings them when it is posted (an update pings nobody). A name that fits nobody, or more than one member, stays text, and so it does on GameVox, Stoat and the classic embed, whose titles can&amp;#39;t hold a mention.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;[BsA] - .Settings&lt;/code&gt; is UIFramework&amp;#39;s settings action 1.0.0&lt;/strong&gt;, and &lt;code&gt;[BsA] - .Settings Host&lt;/code&gt; carries the host block of UIFramework 3.0.1. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the window, lies in &lt;code&gt;Announcements\Discord\UIFramework&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from v2 starts the window dark.&lt;/strong&gt; &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is no longer taken over; the button at the bottom left picks the theme.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A &lt;code&gt;@name&lt;/code&gt; no longer cuts the title link.&lt;/strong&gt; A plain &lt;code&gt;@name&lt;/code&gt; stays part of the link to the stream; only &lt;code&gt;@everyone&lt;/code&gt;, &lt;code&gt;@here&lt;/code&gt; and real mentions sit between the links.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1&quot;&gt;Download v3.0.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>GameCheck v2.1.2: GameCheck 2.1.2: the settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.1.2"/>
+    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.1.2</id>
+    <published>2026-12-14T20:21:02Z</published>
+    <updated>2026-12-14T20:21:02Z</updated>
+    <category term="GameCheck" label="GameCheck"/>
+    <content type="html">&lt;p&gt;A maintenance release. What the two checks post has not changed.&lt;/p&gt;
+&lt;h3&gt;🔄 Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s.&lt;/strong&gt; The window offers UIFramework 3.0.1 on its next open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;GameCheck-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🔧 Updating from 2.1.1&lt;/h3&gt;
+&lt;p&gt;Import the new version over the old one. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.1.2&quot;&gt;Download v2.1.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Suggestions To v2.2.1: SuTo v2.2.1: the settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.2.1"/>
+    <id>https://github.com/aaskjer/SuTo/releases/tag/v2.2.1</id>
+    <published>2026-12-14T20:19:43Z</published>
+    <updated>2026-12-14T20:19:43Z</updated>
+    <category term="SuTo" label="Suggestions To"/>
+    <content type="html">&lt;h1&gt;🔧 The settings action 1.0.0, on UIFramework 3&lt;/h1&gt;
+&lt;p&gt;A maintenance release. What SuTo posts has not changed.&lt;/p&gt;
+&lt;h2&gt;Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s.&lt;/strong&gt; The window offers UIFramework 3.0.1 on its next open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the window, lies in &lt;code&gt;Suggestions To\UIFramework&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;🔄 Updating from 2.2.0&lt;/h1&gt;
+&lt;p&gt;Import the new version over the old one. Streamer.bot switches the three commands off with every import: in &lt;strong&gt;Commands&lt;/strong&gt;, right-click the ones you use → &lt;strong&gt;Enabled&lt;/strong&gt;.&lt;/p&gt;
+&lt;h1&gt;📦 Install&lt;/h1&gt;
+&lt;p&gt;Download &lt;strong&gt;&lt;code&gt;SuggestionsTo.sb&lt;/code&gt;&lt;/strong&gt; below and drag it into Streamer.bot&amp;#39;s &lt;strong&gt;Import&lt;/strong&gt; window, or paste the string from &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Import-String.md&quot;&gt;Import-String.md&lt;/a&gt;. Then enable the command of your server, open &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; and switch the server on, as in the &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install&quot;&gt;Setup Guide&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.2.1&quot;&gt;Download v2.2.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>OBS Notes v2.0.1</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/OBSNotes/releases/tag/v2.0.1"/>
+    <id>https://github.com/aaskjer/OBSNotes/releases/tag/v2.0.1</id>
+    <published>2026-12-14T20:19:41Z</published>
+    <updated>2026-12-14T20:19:41Z</updated>
+    <category term="OBSNotes" label="OBS Notes"/>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;OBSNotes-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/OBSNotes/releases/tag/v2.0.1&quot;&gt;Download v2.0.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/obsnotes/&quot;&gt;OBS Notes on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Trivia Game v9.3.4: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.4"/>
+    <id>https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.4</id>
+    <published>2026-12-14T19:55:45Z</published>
+    <updated>2026-12-14T19:55:45Z</updated>
+    <category term="Trivia-Game" label="Trivia Game"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;configs.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v9.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.4&quot;&gt;Download v9.3.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/trivia-game/&quot;&gt;Trivia Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Slot Machine Game v16.4.4: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.4"/>
+    <id>https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.4</id>
+    <published>2026-12-14T19:55:42Z</published>
+    <updated>2026-12-14T19:55:42Z</updated>
+    <category term="Slot-Machine-Game" label="Slot Machine Game"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;SMG-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v16.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.4&quot;&gt;Download v16.4.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/slot-machine-game/&quot;&gt;Slot Machine Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Hangman Game v13.4.1: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1"/>
+    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1</id>
+    <published>2026-12-14T19:55:39Z</published>
+    <updated>2026-12-14T19:55:39Z</updated>
+    <category term="Hangman-Game" label="Hangman Game"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;configs.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v13.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1&quot;&gt;Download v13.4.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Classic Chat Gamble v25.2.4: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4"/>
+    <id>https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4</id>
+    <published>2026-12-14T19:55:36Z</published>
+    <updated>2026-12-14T19:55:36Z</updated>
+    <category term="Classic-Chat-Gamble" label="Classic Chat Gamble"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;configs.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v25.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4&quot;&gt;Download v25.2.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/classic-chat-gamble/&quot;&gt;Classic Chat Gamble on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Battleship Game v2.4.3: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3"/>
+    <id>https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3</id>
+    <published>2026-12-14T19:55:33Z</published>
+    <updated>2026-12-14T19:55:33Z</updated>
+    <category term="Battleship-Game" label="Battleship Game"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;BSG-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v2.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/battleship-game/&quot;&gt;Battleship Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>RhymeTime v2.4.3: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3"/>
+    <id>https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3</id>
+    <published>2026-12-14T09:58:47Z</published>
+    <updated>2026-12-14T09:58:47Z</updated>
+    <category term="RhymeTime" label="RhymeTime"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;RT-settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v2.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/rhymetime/&quot;&gt;RhymeTime on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Blackjack Game v17.5.5: The settings action 1.0.0, on UIFramework 3</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5"/>
+    <id>https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5</id>
+    <published>2026-12-14T09:58:35Z</published>
+    <updated>2026-12-14T09:58:35Z</updated>
+    <category term="Blackjack-Game" label="Blackjack Game"/>
+    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
+window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;BJG-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An update straight from a version before v17.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5&quot;&gt;Download v17.5.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.0.1: UIFramework v3.0.1</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1</id>
+    <published>2026-12-14T09:56:42Z</published>
+    <updated>2026-12-14T09:56:42Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A project on an older settings action opens its settings again beside a project on the new one, and a later major
+version gets no &lt;code&gt;latest.json&lt;/code&gt; of its own. The settings action stays 1.0.0 (a comment in it changed), and the host
+block needs no refresh.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Older settings actions beside a project on v3.&lt;/strong&gt; 3.0.0 asked for the settings action 1.0.0. Only one UIFramework
+runs in a Streamer.bot, so wherever one project had loaded 3.0.0, the settings of every project on an older
+settings action stayed shut until its developer updated it. 3.0.1 serves every published settings action again:
+&lt;code&gt;MinHostStub&lt;/code&gt; is back at 0.1.0, and a project on an older one uses 3.x once another project has installed it,
+until its developer ships the new one. Back in the DLL for that: the layout file, the declared layout and the
+user&amp;#39;s own languages next to the settings file for a settings action before 0.4.0, the lock on a field with
+&lt;code&gt;global&lt;/code&gt; for one without globals (before 0.3.3) with its text &lt;code&gt;field.global.locked&lt;/code&gt;, and the pass for one that
+names no version. &lt;code&gt;UpdateNotices.Due&lt;/code&gt; is back too, which the host block of 1.3.0 asks for its update notice. The
+two readers of older files that 3.0.0 dropped stay out.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;One &lt;code&gt;latest.json&lt;/code&gt; from 3.0.0 on.&lt;/strong&gt; A later major version gets no line of its own: the release workflow writes a
+4.x to &lt;code&gt;lib/v3/latest.json&lt;/code&gt; too, where the settings action 1.0.0 and the DLL&amp;#39;s own update check read. Which
+settings action may take a release is said by its &lt;code&gt;minHostStub&lt;/code&gt; alone. &lt;code&gt;lib/v1/&lt;/code&gt; and &lt;code&gt;lib/v2/&lt;/code&gt; stay as the
+settings actions before 1.0.0 read them, so those are offered no 3.x themselves.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;a7081f87bf5cfe179b642bbbc4dbe2156d22788e107d8f4831deff51905b3fcc&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1&quot;&gt;Download v3.0.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.0.0: UIFramework v3.0.0</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.0"/>
@@ -746,33 +986,6 @@ language of the user&amp;#39;s own alone, and takes back the lines the sections 
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.2.0&quot;&gt;Download v2.2.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v2.7.0: UIFramework v2.7.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.7.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.7.0</id>
-    <published>2026-11-28T14:54:05Z</published>
-    <updated>2026-11-28T14:54:05Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A window can watch actions of Streamer.bot and follow, while it is open, whether each is there and enabled. It
-needs the host block and the settings action of this release, which is 0.3.5 now; &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, and
-with an older settings action every watched action counts as enabled.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Actions(Act(name, id, title), …)&lt;/code&gt; on the window, &lt;code&gt;actions&lt;/code&gt; in the schema.&lt;/strong&gt; The window asks the settings action
-about these actions when it opens and about once a second after that. What the user enables, disables or deletes
-in Streamer.bot shows in the window within a moment; it does not have to be opened again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A condition on an action: &lt;code&gt;action:name&lt;/code&gt;.&lt;/strong&gt; In &lt;code&gt;requires&lt;/code&gt;, &lt;code&gt;showWhen&lt;/code&gt;, a section&amp;#39;s &lt;code&gt;showWhen&lt;/code&gt; and a pill&amp;#39;s
-&lt;code&gt;when&lt;/code&gt;: &lt;code&gt;&amp;quot;action:poster&amp;quot;&lt;/code&gt; holds while the action is there and enabled, &lt;code&gt;&amp;quot;!action:poster&amp;quot;&lt;/code&gt; while it is not,
-&lt;code&gt;&amp;quot;action:poster=off&amp;quot;&lt;/code&gt; and &lt;code&gt;&amp;quot;action:poster=missing&amp;quot;&lt;/code&gt; tell the two apart. With &lt;code&gt;requires&lt;/code&gt; the fields of a page stay
-where they are and are greyed out.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;followsAction&lt;/code&gt; on a switch.&lt;/strong&gt; While the action is disabled or gone, the switch shows off, cannot be changed and
-says why under it. Its own value is kept: nothing counts as changed, and a save writes what the user set.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;setsAction&lt;/code&gt; on a switch.&lt;/strong&gt; The switch shows whether the action is enabled, and a click enables or disables it
-in Streamer.bot at once. It holds no value and is never saved.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;bda1fed270e032ec7efcdbc56c0dfb6302d333f72238c85d8e1571205e678b02&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.7.0&quot;&gt;Download v2.7.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>Suggestions To v2.1.0: SuTo v2.1.0: a fixed picture per platform, on every server</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.1.0"/>
     <id>https://github.com/aaskjer/SuTo/releases/tag/v2.1.0</id>
@@ -941,541 +1154,5 @@ window opens, it takes your old settings from Streamer.bot&amp;#39;s own backup 
 changes: look them over and press &lt;code&gt;Save&lt;/code&gt;. See the &lt;a href=&quot;https://github.com/aaskjer/OBSNotes/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt;
 and the &lt;a href=&quot;https://github.com/aaskjer/OBSNotes/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/OBSNotes/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/obsnotes/&quot;&gt;OBS Notes on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>GameCheck v2.1.1: GameCheck 2.1.1: Check now no longer makes the settings window open every hour</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.1.1"/>
-    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.1.1</id>
-    <published>2026-11-25T22:19:46Z</published>
-    <updated>2026-11-25T22:19:46Z</updated>
-    <category term="GameCheck" label="GameCheck"/>
-    <content type="html">&lt;p&gt;A fix for 2.0.0 and 2.1.0. What the two checks post has not changed.&lt;/p&gt;
-&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The settings window opened by itself every hour, and the checks stopped.&lt;/strong&gt; After &lt;em&gt;Check now&lt;/em&gt; on the Status page, Free Game Check and Game Sale Check took the settings action&amp;#39;s ID for their own. Streamer.bot hands that ID on to the run it starts, so they planned their next runs for the settings action. &lt;em&gt;Check now&lt;/em&gt; now gives the action it starts that action&amp;#39;s own ID, and it never starts the settings action. Free Game Check removes such a planned run the next time the window opens, and the log says so with a warning.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;🔧 Updating from 2.0.0 or 2.1.0&lt;/h3&gt;
-&lt;p&gt;Import the new version over the old one. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay. Then press &lt;em&gt;Check now&lt;/em&gt; for both actions on the Status page once, or restart Streamer.bot, so that both plan their own runs again.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.1.1&quot;&gt;Download v2.1.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>GameCheck v2.1.0: GameCheck 2.1.0: a Log page in the settings window</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.1.0"/>
-    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.1.0</id>
-    <published>2026-11-25T18:33:35Z</published>
-    <updated>2026-11-25T18:33:35Z</updated>
-    <category term="GameCheck" label="GameCheck"/>
-    <content type="html">&lt;p&gt;The settings window has a &lt;strong&gt;Log&lt;/strong&gt; page now. What the two checks post has not changed.&lt;/p&gt;
-&lt;h3&gt;🪟 The window&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A Log page.&lt;/strong&gt; It shows what the two checks and the window wrote into Streamer.bot&amp;#39;s log, newest first: which store answered, what was posted, what failed and why. With a search, a filter by level (&lt;code&gt;ERR&lt;/code&gt;, &lt;code&gt;WRN&lt;/code&gt;, &lt;code&gt;INF&lt;/code&gt;) and by source (&lt;code&gt;FreeGames&lt;/code&gt;, &lt;code&gt;GameSales&lt;/code&gt;, the settings window), and the day to pick. It follows the log while the checks run. Before, those lines had to be looked up in Streamer.bot&amp;#39;s own log window.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;✏️ Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The window needs UIFramework 2.3.0.&lt;/strong&gt; With an older one installed, the settings action offers the update when the window is opened: click &lt;code&gt;Yes&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;🔧 Updating from 2.0.0&lt;/h3&gt;
-&lt;p&gt;Import the new version over the old one. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.1.0&quot;&gt;Download v2.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>GameCheck v2.0.0: GameCheck 2.0.0: the settings window is built with UIFramework</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.0.0"/>
-    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.0.0</id>
-    <published>2026-11-22T17:22:57Z</published>
-    <updated>2026-11-22T17:22:57Z</updated>
-    <category term="GameCheck" label="GameCheck"/>
-    <content type="html">&lt;p&gt;The settings window is now built with &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot&quot;&gt;UIFramework for streamer.bot&lt;/a&gt;, the window the Chat Games use. It looks and works like the window before. What the two checks post has not changed.&lt;/p&gt;
-&lt;h3&gt;🪟 The window&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The country is picked from a list&lt;/strong&gt; of all countries instead of typed as a two-letter code.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The header says &lt;code&gt;off&lt;/code&gt;&lt;/strong&gt; for an action whose every topic is switched off, next to &lt;code&gt;bot&lt;/code&gt;, &lt;code&gt;webhook&lt;/code&gt; and &lt;code&gt;not set up&lt;/code&gt; as before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Status page follows the actions by itself.&lt;/strong&gt; It asks again every ten seconds while it is open; the &lt;em&gt;Refresh&lt;/em&gt; button is gone.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Your own layout.&lt;/strong&gt; The pen in the footer lets you rename, move and hide fields and pages. It survives every import.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Updates of the window.&lt;/strong&gt; UIFramework checks for a newer version of itself when the window opens and asks before it downloads one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;✏️ Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;[CG] - Settings&lt;/code&gt; is UIFramework&amp;#39;s settings action.&lt;/strong&gt; It needs four references instead of eight. The window itself is &lt;code&gt;UIFramework.dll&lt;/code&gt; in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to Streamer.bot, downloaded once on the first open.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The settings file has one key per setting&lt;/strong&gt; instead of a section per action. The window moves the old values with its first save, and both actions read either form: nothing is lost and nothing has to be done.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&amp;quot;Both actions use the same bot and channel&amp;quot; is a setting now.&lt;/strong&gt; While it is on, Game Sale Check posts with the bot, channel or webhook of Free Game Check.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A setting held by a Set Argument is shown locked, without its value.&lt;/strong&gt; The window before filled its fields with the Set Argument values on its first open; this one does not.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Min. discount is 1 to 99 %&lt;/strong&gt;, the range the action has always kept to.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;🔧 Updating from 1.0.x&lt;/h3&gt;
-&lt;p&gt;Import the new version over the old one. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay. The first time the window opens, a dialog asks whether to download &lt;code&gt;UIFramework.dll&lt;/code&gt;: click &lt;code&gt;Yes&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Set the two checks up by hand, before there was an import? Do not import over them. Paste the attached scripts into your actions instead, as the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; describes.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Hangman Game v13.3.3: The Log page colours a lost round and a wrong guess</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.3"/>
-    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.3</id>
-    <published>2026-11-17T21:19:11Z</published>
-    <updated>2026-11-17T21:19:11Z</updated>
-    <category term="Hangman-Game" label="Hangman Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The Log page colours a lost round and a wrong guess.&lt;/strong&gt; &lt;code&gt;GAME-OVER&lt;/code&gt; shows grey, and a wrong letter or word
-(&lt;code&gt;MISS-LTTR&lt;/code&gt;, &lt;code&gt;MISS-WORD&lt;/code&gt;, &lt;code&gt;MISS-PART&lt;/code&gt;) amber. Both had the accent colour of every other line, so only the wins
-stood out. Nothing in your settings or log files changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.3&quot;&gt;Download v13.3.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>TwitchSentry v4.1.0-beta.1: (TESTERS NEEDED) Bot waves, text waves, viewbot alarm and Silent Bot Protection (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.1"/>
-    <id>https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.1</id>
-    <published>2026-11-15T18:41:31Z</published>
-    <updated>2026-11-15T18:41:31Z</updated>
-    <category term="TwitchSentry" label="TwitchSentry"/>
-    <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
-&lt;hr&gt;
-&lt;h3&gt;✨ Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Bot wave check&lt;/strong&gt;: the Spam Filter counts the brand-new chatters whose first message names the same address within a window (60 s and 5 senders by default, more during a raid, scaled with its size). Once enough share one, that address is decisive for everyone still in the window: the messages already posted get the Default Action in one go, with one undo entry for all of them, every further message naming it goes, and the Spam Learner adds the address to the spam domains. Regulars are never touched, Twitch links and the Link Filter&amp;#39;s allowed domains never count. On by default (Spam Scoring → Bot Wave: &amp;#39;Detect Bot Waves&amp;#39;); the shared bot list gets the wave&amp;#39;s accounts with the reason &lt;code&gt;bot_wave&lt;/code&gt;.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Text wave check&lt;/strong&gt;: catches chat bot tools that post the lines of a list from several bought accounts in turn, without a link. Once three accounts that are not regulars here have posted the same words within 10 minutes, those words are decisive for everyone still in the window, the earlier messages get the Default Action with one undo entry, and the accounts reach the shared bot list as &lt;code&gt;text_wave&lt;/code&gt;. Words a regular posted never count, nor do commands, short lines or emote spam, and it rests for ten minutes after a raid. On by default (Spam Scoring → Text Wave: &amp;#39;Detect Text Waves&amp;#39;). It also catches a single account rotating a list: two different lines, each posted twice or more within the window, from an account that is not a regular here; channel bots like Nightbot never count (Spam Scoring → Text Wave: &amp;#39;Detect Rotating Accounts&amp;#39;, on).&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Viewbot alarm&lt;/strong&gt;: &lt;code&gt;Silent Bot Protection&lt;/code&gt; compares Twitch&amp;#39;s viewer count with the people in chat on every Present Viewers round. When the count jumps (25 viewers and 50 percent within 10 minutes by default), no raid brought them and chat did not grow along, it alerts you, sets a stream marker and writes every count until the spike is over to &lt;code&gt;Logs/viewbot-evidence.txt&lt;/code&gt;, for a report to Twitch. It never acts on its own. On by default, with its own switch and a notification switch on every platform (Silent Bot Protection → Viewbot Alarm: &amp;#39;Viewbot Alarm&amp;#39;).&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Code injection check&lt;/strong&gt;: the Message Filter can act on messages built to run as code in an overlay, a TTS voice or an action that hands chat on: HTML and script tags, TTS tags, shell and PowerShell commands, Log4Shell lookups, SQL and paths out of a folder or to another computer. Scored like caps and emotes, off by default (Message Filter → Code Injection: &amp;#39;Code Injection Check Enabled&amp;#39;).&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;&lt;code&gt;tsRaid&lt;/code&gt; toggles&lt;/strong&gt;: the deck button takes on, off and toggle like &lt;code&gt;tsHateRaid&lt;/code&gt; and &lt;code&gt;tsFollowWave&lt;/code&gt;; arm and disarm still work.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;&lt;code&gt;!permitme&lt;/code&gt;&lt;/strong&gt;: viewers can ask for a link permit in chat. The request waits on the OBS dock&amp;#39;s Permit list and for a &lt;code&gt;tsPermit&lt;/code&gt; key like a Channel Points request, and a moderator&amp;#39;s &lt;code&gt;!permit&lt;/code&gt; answers it too. Off by default (Permit → Chat Requests: &amp;#39;Accept !permitme&amp;#39;).&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;🔧 Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;LurkBot Filter is now Silent Bot Protection&lt;/strong&gt;: it now covers two kinds of bots that never write, the silent accounts in the viewer list and the viewbots behind a viewer spike. Everything carries the new name: the page, alerts and their switches, the Twitch ban reason, &lt;code&gt;Logs/silentbot-finds.txt&lt;/code&gt; (the old file and its monthly copies are renamed), the settings (&lt;code&gt;sb*&lt;/code&gt;, &lt;code&gt;useSilentBotProtection&lt;/code&gt;, taken over from &lt;code&gt;lb*&lt;/code&gt; once), the deck (&lt;code&gt;tsSilentBot&lt;/code&gt;, &lt;code&gt;tsModule &amp;quot;Silent Bot Protection&amp;quot;&lt;/code&gt;; the old names no longer work). The Shared Bot List keeps its public file &lt;code&gt;lurkbots.json&lt;/code&gt;, so older versions keep their bans.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;ASCII art and Zalgo text hang off the Flood check&lt;/strong&gt;: both moved into the Flood card and only work while &amp;#39;Flood Check Enabled&amp;#39; is on (Message Filter → Flood).&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;A moderator&amp;#39;s &lt;code&gt;!permit&lt;/code&gt; answers a waiting request&lt;/strong&gt;: a viewer&amp;#39;s Channel Points request leaves the Permit list with it, and its points are spent instead of given back later.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Test mode, Raid and Follow Wave keys say On&lt;/strong&gt;: &lt;code&gt;tsTitle = auto&lt;/code&gt; no longer shows the time the window ends, which read like a countdown; &lt;code&gt;{until}&lt;/code&gt; still gives it.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Spam feed v7&lt;/strong&gt;: the pirate-streaming wave of 2026-10-31 (&lt;code&gt;dovie .tv&lt;/code&gt;, eight sentences in rotation from brand-new accounts): the domain and its wordings join the shared lists, so the hidden address and the pitch make two categories and the message goes.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Bot wave bar after a raid&lt;/strong&gt;: the Spam Filter kept scaling its bot wave bar with the last raid Raid Protection had seen, long after the raid window had closed, so after a big raid a wave needed far more senders until the next raid. It now counts a raid only while Raid Protection&amp;#39;s window is open or for five minutes after any raid, and Raid Protection clears the size when it disarms.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Streamer.bot Deck buttons&lt;/strong&gt;: &lt;code&gt;[TS] - Deck&lt;/code&gt; recognises the deck a button sits on, so a press that went wrong shows a notification on that deck. A button that names its item with &lt;code&gt;tsDeckItemId&lt;/code&gt; carries its title and colour, and the import redraws such buttons every 10 seconds. A Deck switch whose sides pass the argument as a Boolean carries its title and colour on both sides and turns itself when the state changes elsewhere.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.1&quot;&gt;Download v4.1.0-beta.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Classic Chat Gamble v25.2.3: The window in French and Brazilian Portuguese</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.3"/>
-    <id>https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.3</id>
-    <published>2026-11-15T01:03:44Z</published>
-    <updated>2026-11-15T01:03:44Z</updated>
-    <category term="Classic-Chat-Gamble" label="Classic Chat Gamble"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;French and Brazilian Portuguese.&lt;/strong&gt; The settings window comes in English, German, Spanish, French and Brazilian
-Portuguese (the pencil, then &lt;em&gt;Language&lt;/em&gt;). In Spanish, French and Portuguese the buttons, the pages and the
-settings all UIFramework games share are translated; the odds, the game&amp;#39;s own messages and &lt;em&gt;How to play&lt;/em&gt; stay
-English. German still covers every setting and message.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Blocked groups and Addicted groups suggest your Streamer.bot groups.&lt;/strong&gt; Click into the field and the groups not
-added yet show below it; typing narrows the list, Enter or a click adds one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s; the window offers UIFramework 2.0.0 at its
-next open. Nothing in your settings changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A gamble during a save plays on your settings.&lt;/strong&gt; For a moment while the window saves, &lt;code&gt;configs.json&lt;/code&gt; is being
-swapped, and a &lt;code&gt;!gamble&lt;/code&gt; that came then played on the defaults. It now waits for the saved file, or reads the
-&lt;code&gt;.bak&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A Fairness stop picked just before saving is saved.&lt;/strong&gt; Its numbers could arrive while the game checked the
-settings; the window said &lt;em&gt;Saved&lt;/em&gt; and the file kept the old ones. Slid across several stops, the slider now keeps
-the numbers of the stop it ends on.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&lt;/strong&gt; shows gambles of the same second newest first, and its folder button opens &lt;code&gt;Chat Games\Logs&lt;/code&gt;
-beside Streamer.bot, also after an export to another folder.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A UIFramework too new for this game no longer locks the window.&lt;/strong&gt; The update notice at Streamer.bot&amp;#39;s start
-loaded the newest one installed, also one another game had brought for a newer settings action, and the window
-then failed at every start. It now loads one that fits. The notice no longer names a version you skipped with
-&lt;em&gt;No&lt;/em&gt;, and a damaged &lt;code&gt;UIFramework.dll&lt;/code&gt; is set aside and offered again even while an older one runs.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.3&quot;&gt;Download v25.2.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/classic-chat-gamble/&quot;&gt;Classic Chat Gamble on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Battleship Game v2.4.2: The update question says when to restart Streamer.bot</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.2"/>
-    <id>https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.2</id>
-    <published>2026-11-15T01:03:05Z</published>
-    <updated>2026-11-15T01:03:05Z</updated>
-    <category term="Battleship-Game" label="Battleship Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The settings window in French and Brazilian Portuguese&lt;/strong&gt;, beside English, German and Spanish. Battleship&amp;#39;s own
-settings are labelled in English and German; the other three show them in English.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Removed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The About page&amp;#39;s Discord link.&lt;/strong&gt; It led to Blackjack&amp;#39;s post on the Streamer.bot Discord; Battleship has none.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The update question says when Streamer.bot needs a restart.&lt;/strong&gt; A newer UIFramework can be used at once only
-while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
-of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
-as before until then.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Closing the update question means &amp;quot;not now&amp;quot;.&lt;/strong&gt; &lt;em&gt;Yes&lt;/em&gt; takes the new UIFramework, &lt;em&gt;No&lt;/em&gt; skips that version, and
-&lt;em&gt;Cancel&lt;/em&gt;, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A skipped version is skipped in every game.&lt;/strong&gt; It is kept once, in &lt;code&gt;UIFramework\loader.json&lt;/code&gt; beside
-Streamer.bot, and so is &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;. What a game&amp;#39;s &lt;code&gt;uiframework.layout.json&lt;/code&gt; holds is still read.&lt;/li&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s. Nothing in your settings changes; the window
-offers UIFramework 2.0.0 on its next open.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The &lt;code&gt;!bstats&lt;/code&gt; and &lt;code&gt;!ballstats&lt;/code&gt; replies are on the Messages page&lt;/strong&gt;, under Stats: &lt;em&gt;Stats reply&lt;/em&gt;, &lt;em&gt;Stats reply in
-Free game&lt;/em&gt; and &lt;em&gt;Leaderboard&lt;/em&gt;. The default reply is the old one without the flawless wins, best win and current
-streak, which &lt;code&gt;{flawless}&lt;/code&gt;, &lt;code&gt;{bestWin}&lt;/code&gt; and &lt;code&gt;{streak}&lt;/code&gt; add back.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;In Free game &lt;code&gt;!ballstats&lt;/code&gt; ranks by ships sunk&lt;/strong&gt;, as no points are won or lost, and &lt;code&gt;!bstats&lt;/code&gt; leaves out the net.&lt;/li&gt;
-&lt;li&gt;The overlay is version 18; an older copy is replaced on the next command and kept as a &lt;code&gt;.bak&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A download GitHub does not deliver, or one that breaks off, is tried three times&lt;/strong&gt; before the settings action
-gives up.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The game hears of every save.&lt;/strong&gt; When the game action was busy at that moment, the save passed it by, and the
-overlay and Click to Fire were not brought up to date. The save is now sent again, three tries in all, and a note
-beside the window says if it still did not arrive. A command in the moment a save is written reads the saved
-settings, not the defaults.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A save keeps what changed while the game checked it.&lt;/strong&gt; A preset pressed meanwhile was lost although the window
-said &amp;quot;Saved&amp;quot;; it now counts as unsaved.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice&lt;/strong&gt; takes an older UIFramework when the newest one is damaged, and no longer names a UIFramework
-release you skipped with &lt;em&gt;No&lt;/em&gt; or while the release check is off.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Fire with sample values&lt;/strong&gt; on the Help page no longer freezes the window while the game is busy, and says why no
-answer came.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s folder button&lt;/strong&gt; opens the log folder beside Streamer.bot, also after an export elsewhere, and
-battles logged in the same second show newest first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;No answer from the game shows as no answer.&lt;/strong&gt; A Try button said &amp;quot;done&amp;quot; and a table showed as empty when the
-game action did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A late answer is not taken for the next one.&lt;/strong&gt; Every request to the game has a variable of its own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The settings window opens with a too-new UIFramework installed.&lt;/strong&gt; As Streamer.bot started, the game loaded the
-newest UIFramework, also one that needs a newer settings action, and the window then stayed shut until a
-restart. It now loads the newest one its settings action fits. When another game has such a UIFramework running
-already, opening the settings says so in one message, asking to update this game, instead of advising to delete that UIFramework&amp;#39;s folder.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Points go to the right variable with Currency Core or LOYALTY POINTS.&lt;/strong&gt; &lt;em&gt;Try the demo&lt;/em&gt;, &lt;em&gt;Show a sample round&lt;/em&gt;
-and &lt;em&gt;Add to OBS&lt;/em&gt; in the settings window, and a chat command arriving just as a battle paid out, could send later
-refunds and payouts to the box&amp;#39;s variable (&lt;code&gt;points&lt;/code&gt;). LOYALTY POINTS is now found the way the window finds it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Switching Free game over a damaged settings file keeps your settings.&lt;/strong&gt; It wrote a file holding nothing but
-Free game, over the good backup; now the switch goes into the backup and the damaged file is kept as &lt;code&gt;.broken&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;!fire link&lt;/code&gt; cannot take over somebody else&amp;#39;s clicks.&lt;/strong&gt; In the chat&amp;#39;s battle and in a duel, the one clicker it
-linked could be another viewer, even one of the other side, whose clicks then counted for the wrong person in
-every later battle. A click from a logged-out viewer, whose id changes with every page load, is linked for that
-battle only, and an old one no longer keeps the first click from taking control.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Click to Fire works after a restart before anyone types a command.&lt;/strong&gt; A channel-point reward or a save that came
-first handed the overlay an empty action, and every click failed.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The overlay no longer sticks on a finished battle.&lt;/strong&gt; Two writes at once could fail, or an older state land
-after a newer one and leave the next battle&amp;#39;s clicks unanswered.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A click uses up a viewer&amp;#39;s vote only when it was sent&lt;/strong&gt;, on a square still open. &lt;strong&gt;The countdown ring keeps
-time&lt;/strong&gt; after a reload or a scene switch. &lt;strong&gt;The Heat file read mid-write&lt;/strong&gt; no longer drops both connections.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A vote cast while the round is being counted is refused&lt;/strong&gt;, instead of drawn on the overlay and then wiped. A
-viewer who voted by click and by &lt;code&gt;!fire&lt;/code&gt; and then linked keeps one ballot.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Two duel commands of one viewer at the same moment&lt;/strong&gt; no longer create points.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;After a moderator&amp;#39;s stop nothing more is charged&lt;/strong&gt;, also when a shot was still being resolved.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A command in the moment before the boards are dealt&lt;/strong&gt; no longer throws an error.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The automatic leaderboard reset runs before a battle is recorded&lt;/strong&gt;, not only when somebody types &lt;code&gt;!bstats&lt;/code&gt;,
-which cleared the new period&amp;#39;s first battles with the old ones. Switching it on, or between weekly and monthly,
-clears nothing. Weeks follow ISO 8601, so New Year&amp;#39;s Day no longer starts a second week. A reset of everything
-no longer restarts the daily winnings cap.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;!ballstats&lt;/code&gt; lists a player who broke even&lt;/strong&gt;, and answers in Free game. &lt;strong&gt;&lt;code&gt;!bstats&lt;/code&gt; names the points&lt;/strong&gt; as the
-game does with Currency Core or LOYALTY POINTS. A Stats message left empty sends nothing.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Admiral keeps track of a damaged ship&lt;/strong&gt; when ships touch.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Add to OBS&lt;/strong&gt; finds a scene whose name differs only in case, and says so when OBS created nothing.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s Result filter&lt;/strong&gt; offers what the log holds: NO-SHOW and STARTED, not four values never written.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;battleCurrency&lt;/code&gt; in the custom triggers&lt;/strong&gt; is empty for the chat&amp;#39;s battle and for a battle begun in Free game.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The log file&amp;#39;s name&lt;/strong&gt; uses the Gregorian calendar on every system.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The import precompiles the game action&lt;/strong&gt; again, so the update notice, the custom triggers and the overlay&amp;#39;s
-cleanup run as Streamer.bot starts. Each action&amp;#39;s comment names the version again.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.2&quot;&gt;Download v2.4.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/battleship-game/&quot;&gt;Battleship Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Hangman Game v13.3.2: Fixes for stakes, the word list, the board and the overlay</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.2"/>
-    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.2</id>
-    <published>2026-11-15T01:02:21Z</published>
-    <updated>2026-11-15T01:02:21Z</updated>
-    <category term="Hangman-Game" label="Hangman Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The window in French and Brazilian Portuguese,&lt;/strong&gt; beside English, German and Spanish: the pencil at the bottom
-left, then the language. In Spanish, French and Portuguese the window&amp;#39;s own texts and the settings all chat games
-share are translated; Hangman&amp;#39;s own settings and messages stay English there. German has them all.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A reward that starts the round leaves &lt;code&gt;!hm&lt;/code&gt; to moderators on Twitch.&lt;/strong&gt; Viewers start a round there with the
-reward only; moderators and the broadcaster can still use the command, &lt;code&gt;!hm blitz&lt;/code&gt; included.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The reset day of the board is a day of the month.&lt;/strong&gt; &lt;em&gt;Twitch: reset on day&lt;/em&gt; (and YouTube&amp;#39;s, Kick&amp;#39;s) clears that
-board every month on that day, the last day in a shorter month, with or without the monthly switch. It used to
-work only together with the monthly switch, and a 29, 30 or 31 skipped the months that are shorter.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The board is checked for its reset every day the game runs,&lt;/strong&gt; with the first round, guess or board command, not
-only with the first board command of a month. The days played before somebody asked for the board are no longer
-cleared with the old month.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A board of more than 10 places comes as a few longer messages,&lt;/strong&gt; so a top 25 no longer sends 26 chat lines in a
-row. Ties are ranked by letters found, then by name.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Spaces, hyphens and apostrophes don&amp;#39;t matter in a word guess,&lt;/strong&gt; and the letters are all a word hides: digits and
-signs show from the start, so &lt;em&gt;R2-D2&lt;/em&gt; and &lt;em&gt;Pac-Man&lt;/em&gt; can be solved.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The OBS overlay shows one round at a time.&lt;/strong&gt; With rounds on two platforms at once, the one that started first
-keeps the overlay until it ends. The overlay is version 11 and replaces an older copy on the next round.&lt;/li&gt;
-&lt;li&gt;Imported words get the topic&amp;#39;s name in the import&amp;#39;s language as their category (&lt;em&gt;Länder&lt;/em&gt;, &lt;em&gt;Videospiele&lt;/em&gt;, …).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update question says when Streamer.bot needs a restart.&lt;/strong&gt; A newer UIFramework can be used at once only
-while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
-of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
-as before until then.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Closing the update question means &amp;quot;not now&amp;quot;.&lt;/strong&gt; &lt;em&gt;Yes&lt;/em&gt; takes the new UIFramework, &lt;em&gt;No&lt;/em&gt; skips that version, and
-&lt;em&gt;Cancel&lt;/em&gt;, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A skipped version is skipped in every game.&lt;/strong&gt; It is kept once, in &lt;code&gt;UIFramework\loader.json&lt;/code&gt; beside
-Streamer.bot, and so is &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;. What a game&amp;#39;s &lt;code&gt;uiframework.layout.json&lt;/code&gt; holds is still read. The
-chat notice at Streamer.bot&amp;#39;s start no longer names a version you skipped, nor any while the check is off.&lt;/li&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s, and the settings offer UIFramework 2.0.0 the
-next time they open. Nothing in your settings changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A typed stake can no longer be higher than the reward&amp;#39;s cost.&lt;/strong&gt; A viewer could type any number into a reward
-with text input and win it back many times over in your currency; such a redemption is now refused and refunded.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A broken word list is kept before the defaults replace it,&lt;/strong&gt; as &lt;code&gt;Hangman-Wordlist.json.&amp;lt;date-time&amp;gt;.broken&lt;/code&gt;. A
-word list another program held open for a moment was replaced by the 15 default words.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The monthly reset clears every player,&lt;/strong&gt; not only the ones with a win. Played rounds, letters, losses and points
-of everyone else stayed.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The board and &lt;code&gt;!hml&lt;/code&gt; know every player,&lt;/strong&gt; not only the ones with a win: a board without winners said &amp;quot;no
-scoreboard data yet&amp;quot;, and a search for someone who never won found nobody. &lt;code&gt;!hml&lt;/code&gt; takes the whole name now, with
-or without the &lt;code&gt;@&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hidden from the board&lt;/strong&gt; hides those names even while &lt;strong&gt;Include the bot&lt;/strong&gt; is on.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Blocked users cannot start a round,&lt;/strong&gt; by command or by reward (the reward is refunded).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rounds only during ads&lt;/strong&gt; holds for rewards too; a redemption outside an ad break is refunded.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The IGDB client ID and secret are kept&lt;/strong&gt; after the first import, as the Words page says.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An import that takes longer than the window waits writes nothing.&lt;/strong&gt; It used to write the words after the window
-had given up on it, where the next save could take them away again. The first OdeNet download goes on in the
-background instead of holding the import.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Words the list holds with umlauts&lt;/strong&gt; (&lt;em&gt;Österreich&lt;/em&gt;) are found again by an import that writes them out
-(&lt;em&gt;oesterreich&lt;/em&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A fixed import difficulty above your highest difficulty&lt;/strong&gt; is pointed out in the answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Points are not paid when the balance cannot be read,&lt;/strong&gt; instead of overwriting it with the reward alone.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Free mode from chat no longer empties &lt;code&gt;configs.json&lt;/code&gt;&lt;/strong&gt; when the file is being saved by the window at that moment.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Several chat lines at once no longer mix up who guessed.&lt;/strong&gt; Runs of the game action take turns.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A time-up counts as a loss&lt;/strong&gt; in the player&amp;#39;s stats, as it already broke their streak.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The hint is not sent with the guess that loses the round,&lt;/strong&gt; and the check before saving warns when blitz rounds
-end before their hint.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A repeated letter, a wrong word tried again or a guess that is no guess&lt;/strong&gt; no longer counts toward the rate limit,
-and the last one no longer makes you a player of the round.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The full figure shows only with the last life gone,&lt;/strong&gt; also with many lives.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The time reminder is sent after an Evil Hangman glitch&lt;/strong&gt; that covered its second, instead of not at all.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The overlay&lt;/strong&gt; stops the glitch when the round ends, does not show a finished round again after a reload of OBS
-or a save of the settings, drops a round left over from before a restart of Streamer.bot, picks up a new fade time
-and figure on save, and keeps long hints and lists inside the source at a scale above 100 %.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An automatic round that could not start&lt;/strong&gt; no longer uses up the chat lines the next one waits for, and a time-up
-found by the timer goes to the platform of its round.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Free mode switched from your own action&lt;/strong&gt; answers on that action&amp;#39;s platform, not the last one the game saw.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s note on the stats&lt;/strong&gt; names the variables the game writes (&lt;code&gt;hm_gamesPlayed&lt;/code&gt;, &lt;code&gt;hm_lettersFound&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A download GitHub does not deliver, or one that breaks off, is tried three times&lt;/strong&gt; before the settings action
-gives up.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;No answer from the game shows as no answer.&lt;/strong&gt; A Try button said &amp;quot;done&amp;quot; and a table showed as empty when the
-game action did not answer, or ran without answering.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A late answer is not taken for the next one.&lt;/strong&gt; Every request to the game has a variable of its own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Another game&amp;#39;s newer UIFramework no longer locks this window.&lt;/strong&gt; The update notice and the live check for
-automatic rounds loaded the newest UIFramework installed, also one that needs a newer settings action than
-Hangman&amp;#39;s, and the settings window then would not open. They take the newest that fits now, and when that one is
-damaged, the next older one instead of none until Streamer.bot restarts.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A save reaches the game&lt;/strong&gt; also while the game is still answering another request of the window. It never heard
-of such a save, and the overlay and the timer for automatic rounds went on with the old settings.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A chat line that comes in while the window saves plays by your settings,&lt;/strong&gt; not by the defaults. A
-&lt;code&gt;configs.json.bak&lt;/code&gt; left without its &lt;code&gt;configs.json&lt;/code&gt; is read by the window too, as the game reads it, and no longer
-saved over with the defaults.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Automatic rounds switched off stay off&lt;/strong&gt; also when &lt;em&gt;Random time&lt;/em&gt; draws the next wait at the moment you save.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An overlay opacity from before v13,&lt;/strong&gt; such as 0.29, comes over as 29 %, not as 28.999999999999996.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Help page&amp;#39;s &lt;em&gt;Fire with sample values&lt;/em&gt;&lt;/strong&gt; no longer freezes the window while the game is busy, and says why
-the game did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s folder button opens &lt;code&gt;Chat Games\Logs&lt;/code&gt; beside Streamer.bot,&lt;/strong&gt; also after a file dialog such as
-the window&amp;#39;s Export was used, and lines written in the same second show newest first.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.3.2&quot;&gt;Download v13.3.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Trivia Game v9.3.3: The window in French and Brazilian Portuguese</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.3"/>
-    <id>https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.3</id>
-    <published>2026-11-15T01:00:25Z</published>
-    <updated>2026-11-15T01:00:25Z</updated>
-    <category term="Trivia-Game" label="Trivia Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The window in French and Brazilian Portuguese.&lt;/strong&gt; The pencil now offers English, German, Spanish, French and
-Brazilian Portuguese. The window&amp;#39;s own texts and the settings every chat game shares come in all five; Trivia&amp;#39;s
-own settings, help and messages are English, or German in the German window.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The group fields suggest your Streamer.bot groups.&lt;/strong&gt; &lt;em&gt;Blocked groups&lt;/em&gt; and &lt;em&gt;Addicted groups&lt;/em&gt; on the Access page
-and &lt;em&gt;Allowed groups&lt;/em&gt; on the Suggestions page list the groups you have not added yet, narrowed by what you type.
-Up and Down pick one, Enter adds it; a name typed in full still works.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s, which the settings fetch by themselves. Nothing
-in your settings changes. The rest of what 2.0.0 brings to the window is in
-&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md&quot;&gt;its changelog&lt;/a&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Every save reaches the game.&lt;/strong&gt; When the game was still busy with another request from the window, it never
-heard of the save, and the overlay and the automatic rounds went on with the old settings. The save is now passed
-on up to three times, and if it still does not arrive, a note beside the window says so.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;What the Difficulty slider fills in during a save is kept.&lt;/strong&gt; Numbers that came in while the settings were being
-checked were shown as saved but never written. They now count as unsaved, and &lt;em&gt;Save &amp;amp; Exit&lt;/em&gt; asks before it closes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Fire with sample values on the How to play page no longer freezes the window&lt;/strong&gt; while the game is busy, and
-says why when the game did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Log page:&lt;/strong&gt; the folder button opens the log folder beside Streamer.bot, also after an export to another folder,
-and lines written in the same second show newest first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Another game&amp;#39;s newer UIFramework no longer locks this window.&lt;/strong&gt; The update notice and the live check loaded
-the newest UIFramework.dll installed, also one a later game had fetched for a newer settings action, and after
-every start of Streamer.bot the window then failed to open. They now load the newest one this game fits. The
-update notice also leaves out a version you skipped, or any while the update check is off.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Trivia-Game/releases/tag/v9.3.3&quot;&gt;Download v9.3.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/trivia-game/&quot;&gt;Trivia Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Slot Machine Game v16.4.3: The settings window in French and Brazilian Portuguese</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.3"/>
-    <id>https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.3</id>
-    <published>2026-11-15T00:59:38Z</published>
-    <updated>2026-11-15T00:59:38Z</updated>
-    <category term="Slot-Machine-Game" label="Slot Machine Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The settings window speaks French and Brazilian Portuguese too,&lt;/strong&gt; beside English, German and Spanish: its
-pages, buttons and dialogs and the settings this game shares with the other chat games. The settings only the
-slot machine has stay in English, or German.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Blocked groups and Addicted groups suggest your Streamer.bot groups.&lt;/strong&gt; Click into the field and a list shows
-the groups not added yet, narrowed as you type.&lt;/li&gt;
-&lt;li&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s. The window is offered UIFramework 2.0.0 from
-now on; a game on an older settings action stays on 1.9.0. Nothing in your settings changes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The emote pictures no longer hold the window still.&lt;/strong&gt; The window asked the game for them on its own thread and
-froze for up to five seconds when the game was busy. Each picture now shows once it has come.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The question after the check before saving belongs to the window.&lt;/strong&gt; Switched to another window meanwhile, the
-settings window could be clicked and closed with the question still open, and didn&amp;#39;t open again until it was
-answered.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s folder button opens &lt;code&gt;Chat Games\Logs&lt;/code&gt; beside Streamer.bot,&lt;/strong&gt; also after an export or import
-in the window. Spins logged in the same second show newest first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice at Streamer.bot&amp;#39;s start&lt;/strong&gt; takes the next older UIFramework when the newest is damaged, and
-no longer names a UIFramework release you skipped.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A UIFramework another game loaded for a newer settings action no longer stops this window,&lt;/strong&gt; and a damaged
-download is set aside and offered again also while an older UIFramework runs.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.3&quot;&gt;Download v16.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/slot-machine-game/&quot;&gt;Slot Machine Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>RhymeTime v2.4.2: The update question says when to restart Streamer.bot</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.2"/>
-    <id>https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.2</id>
-    <published>2026-11-15T00:57:56Z</published>
-    <updated>2026-11-15T00:57:56Z</updated>
-    <category term="RhymeTime" label="RhymeTime"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;aaskjer on Twitch&lt;/strong&gt; is back among the links of the About page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window in French and Brazilian Portuguese.&lt;/strong&gt; Beside English, German and Spanish, the window&amp;#39;s language
-(the pencil, then &lt;em&gt;Language&lt;/em&gt;) now offers French and Brazilian Portuguese. Buttons, dialogs, pages and the
-settings these chat games share follow the language you pick; RhymeTime&amp;#39;s own settings and messages read in
-English, or in German.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;A line to finish no longer loses a round to ordinary chat.&lt;/strong&gt; Every message from the player used to count as a
-failed attempt, so three lines of talk ended the round. A message counts now when its last word ends like the
-last word of one of your answers, the same two letters a word needs.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;One listed rhyme gives a longer ending.&lt;/strong&gt; Half of the word, but never less than three letters: &lt;code&gt;DOVE&lt;/code&gt; on its
-own accepts anything ending in &lt;code&gt;OVE&lt;/code&gt; instead of in &lt;code&gt;VE&lt;/code&gt;, which used to let &lt;code&gt;HAVE&lt;/code&gt;, &lt;code&gt;GIVE&lt;/code&gt; and &lt;code&gt;MOVE&lt;/code&gt; win.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;The attempt limit of a running round is the one it started with.&lt;/strong&gt; Changing it in the settings mid-round takes
-effect with the next round, so the dots on the overlay and the limit always agree.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;The update question says when Streamer.bot needs a restart.&lt;/strong&gt; A newer UIFramework can be used at once only
-while none is running in your Streamer.bot; otherwise it takes effect after a restart. The dialog now says which
-of the two it is, and after such a download a note says it again: restart when it suits you, everything goes on
-as before until then.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;Closing the update question means &amp;quot;not now&amp;quot;.&lt;/strong&gt; &lt;em&gt;Yes&lt;/em&gt; takes the new UIFramework, &lt;em&gt;No&lt;/em&gt; skips that version, and
-&lt;em&gt;Cancel&lt;/em&gt;, the X and Esc ask again at the next open. Closing the dialog used to skip the version for good.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;&lt;strong&gt;A skipped version is skipped in every game.&lt;/strong&gt; It is kept once, in &lt;code&gt;UIFramework\loader.json&lt;/code&gt; beside
-Streamer.bot, and so is &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;. What a game&amp;#39;s &lt;code&gt;uiframework.layout.json&lt;/code&gt; holds is still read.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;The settings action is 0.3.2, the host block UIFramework 2.0.0&amp;#39;s, and the next open of the window offers
-UIFramework 2.0.0. Nothing in your settings changes.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A rhyme with a &lt;code&gt;!&lt;/code&gt; behind it counts.&lt;/strong&gt; Punctuation and symbols are dropped from a guess, on both sides of
-every comparison: &lt;code&gt;dream!&lt;/code&gt;, &lt;code&gt;(Dream.)&lt;/code&gt; and &lt;code&gt;dream :)&lt;/code&gt; all answer &lt;code&gt;DREAM&lt;/code&gt;. They used to miss the word and not
-even count as an attempt, so the chatter saw nothing happen at all.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A line to finish is compared word by word.&lt;/strong&gt; Double spaces in what was typed, and an apostrophe or a comma in
-the answer you wrote into the word bank, used to make the right answer unreachable.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A free round needs no points.&lt;/strong&gt; A chatter whose points variable does not exist yet was turned away with
-nothing in chat to say why, even when nothing was at stake. A free round no longer asks for a balance at all,
-and a chatter who has never earned any counts as 0 in a game with stakes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A balance that cannot be read is left alone.&lt;/strong&gt; Winning, losing, a battle&amp;#39;s stake and its refund worked from 0
-when Streamer.bot could not hand over the current balance, which wrote that 0 back and wiped what the chatter
-had. Nothing is written now, and the log says what was not paid.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A round pays out to the chatter it belongs to.&lt;/strong&gt; Every chat line is handled on a thread of its own in one
-shared instance, so a round that was settling could take its name, its id or its settings from whatever line
-arrived meanwhile. A round and a battle now carry their player, platform and settings with them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The block list holds in a battle.&lt;/strong&gt; Somebody who may not play could still type the winning rhyme and be paid
-the prize.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A battle that times out reports the stake going back.&lt;/strong&gt; &lt;code&gt;battlePreviousPoints&lt;/code&gt;, &lt;code&gt;battleNewPoints&lt;/code&gt; and the log
-line showed zeroes for the moderator who got their stake returned.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The dictionary check is no longer switched off by TLS.&lt;/strong&gt; Where something pinned Streamer.bot to an older TLS,
-the lookup at wordotron.com failed and every guess with the right ending passed unchecked.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The word bank is written beside the file and swapped in&lt;/strong&gt;, the replaced file kept as &lt;code&gt;.bak&lt;/code&gt;, so a write cut
-short cannot leave half a word bank behind.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Seconds to answer and how long the result shows keep the window&amp;#39;s limits&lt;/strong&gt; when the file was edited by hand;
-a hand-written number used to be able to stop a round from starting at all.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The overlay stops waiting for an answer that never comes&lt;/strong&gt; (five seconds), so a dropped reply no longer
-leaves it without the round it should pick up after a reload.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A message whose platform cannot be told is not played.&lt;/strong&gt; It used to leave a round nothing could answer and a
-state under a name no overlay asks for.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A download GitHub does not deliver is tried three times&lt;/strong&gt; before the settings action gives up, also one that
-breaks off halfway.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;No answer from the game shows as no answer.&lt;/strong&gt; A Try button said &amp;quot;done&amp;quot; and a table showed as empty when the
-game action did not answer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A late answer is not taken for the next one.&lt;/strong&gt; Every request to the game has a variable of its own.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Saving leaves no moment without settings.&lt;/strong&gt; A round that started while the window swapped the new
-&lt;code&gt;RT-settings.json&lt;/code&gt; in was played on the defaults; the game now waits for the file. With only
-&lt;code&gt;RT-settings.json.bak&lt;/code&gt; left, the window reads it as the game does, where it showed the defaults and its first
-save wrote them over your settings.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Reset all keeps the word bank rows you have not saved yet.&lt;/strong&gt; The word banks are not reset, as the question
-says, but rows typed and not saved were thrown away without a word.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The questions after the check before saving stay with the window.&lt;/strong&gt; When you went to another window while
-the game checked, &lt;em&gt;Check your settings&lt;/em&gt; belonged to none: the settings window could be closed under it and not
-opened again until it was answered.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The Log page&amp;#39;s folder button opens &lt;code&gt;Chat Games\Logs&lt;/code&gt; beside Streamer.bot&lt;/strong&gt;, also after the window&amp;#39;s Export or
-Import, which used to make it create an empty folder elsewhere. Rounds settled in the same second show newest
-first.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The update notice names only a UIFramework the window would offer.&lt;/strong&gt; A version skipped with &lt;em&gt;No&lt;/em&gt;, or any
-while &lt;code&gt;&amp;quot;autoUpdate&amp;quot;: false&lt;/code&gt;, was named in chat at every start.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A UIFramework another game installed for a newer settings action is left alone.&lt;/strong&gt; This game&amp;#39;s update notice
-loaded it as Streamer.bot started, and the settings window then would not open; the notice now loads the newest
-one that fits. A damaged &lt;code&gt;UIFramework.dll&lt;/code&gt; is passed over and set aside, so its version is offered again.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.2&quot;&gt;Download v2.4.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/rhymetime/&quot;&gt;RhymeTime on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

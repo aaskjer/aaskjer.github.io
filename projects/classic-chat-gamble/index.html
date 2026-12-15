@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/classic-chat-gamble/">
-  <meta property="og:title" content="Classic Chat Gamble  •  v25.2.3">
+  <meta property="og:title" content="Classic Chat Gamble  •  v25.2.4">
   <meta property="og:description" content="Gamble points in chat with numbers, keywords or percentages and chase jackpots. A free Streamer.bot extension for Twitch, YouTube and Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/classic-chat-gamble.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v25.2.3">
+  <meta name="twitter:data1" content="v25.2.4">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"25.2.3","made":"1.0.7","min":"1.0.4","actions":2,"code":2,"commands":["!gamble","!gambel","!SetFreeGamble","!EndFreeGamble","!gambleaddict"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"25.2.4","made":"1.0.7","min":"1.0.4","actions":2,"code":2,"commands":["!gamble","!gambel","!SetFreeGamble","!EndFreeGamble","!gambleaddict"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="Classic-Chat-Gamble" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v25.2.3">
+<body data-repo="Classic-Chat-Gamble" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v25.2.4">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -177,7 +177,7 @@ window. <code>No</code> opens that folder instead, for when you would rather dro
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a>. When a newer window is released a dialog
 offers it: <code>No</code> skips that version, <code>Cancel</code> asks again at the next open. The dialog also says whether
 Streamer.bot has to be restarted for the new window.</p>
-<p>Hover over an option for a tooltip with the details. <code>Save</code> or <code>Ctrl+S</code> keeps your changes, <code>Save &amp; Exit</code> also closes the window, and <code>Ctrl+1</code> to <code>Ctrl+6</code> switch between the pages. Changes you haven&#39;t saved yet are counted at the bottom. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>uiframework.layout.json</code> next to the settings — through every update of the game. The strip at the top tells you whether Free Game Mode is on and how viewers play, and a pill appears there when a new version of the game is out.</p>
+<p>Hover over an option for a tooltip with the details. <code>Save</code> or <code>Ctrl+S</code> keeps your changes, <code>Save &amp; Exit</code> also closes the window, and <code>Ctrl+1</code> to <code>Ctrl+6</code> switch between the pages. Changes you haven&#39;t saved yet are counted at the bottom. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game. The strip at the top tells you whether Free Game Mode is on and how viewers play, and a pill appears there when a new version of the game is out.</p>
 <h2>Game</h2>
 <p align="center"><img loading="lazy" alt="Game page" src="https://raw.githubusercontent.com/aaskjer/Classic-Chat-Gamble/main/Assets/setup-guide/game.png"></p><ul>
 <li><strong>Fairness</strong>: one slider sets the odds, from <code>Strict</code>, where the house wins, to <code>Classic</code>, the defaults with rare, huge jackpots; <code>Custom</code> is where it goes when you type your own numbers. <code>What really comes out</code> shows the chance of a jackpot, a win and a loss and what a bet of 100 brings back on average, from the five numbers as they stand. Type your own numbers and it follows.</li>
@@ -292,12 +292,12 @@ Streamer.bot has to be restarted for the new window.</p>
 <h3>Which version of Streamer.bot is required?</h3>
 <p>The latest public version is always recommended.</p>
 <h3>Where are the config files?</h3>
-<p>In your Streamer.bot folder under <code>Chat Games\Classic Chat Gamble</code>: <code>configs.json</code> holds the settings and the chat messages, <code>uiframework.layout.json</code> your layout of the window (theme, renamed or hidden pages and fields). The window itself is <code>UIFramework\lib\&lt;version&gt;\UIFramework.dll</code> next to Streamer.bot, downloaded on first open.</p>
+<p>In your Streamer.bot folder under <code>Chat Games\Classic Chat Gamble</code>: <code>configs.json</code> holds the settings and the chat messages, <code>UIFramework\uiframework.layout.json</code> your layout of the window (theme, renamed or hidden pages and fields). The window itself is <code>UIFramework\lib\&lt;version&gt;\UIFramework.dll</code> next to Streamer.bot, downloaded on first open.</p>
 <h3>What is UIFramework.dll, and why does the window want to download something?</h3>
 <p>The settings window is no longer part of the import. It lives in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>, one window shared by all of these chat games, so a fix or a new feature there reaches every game at once. The <code>[CCG] - Settings</code> action only loads that DLL and hands it the game&#39;s settings table.
 The first open asks before fetching anything. <code>Yes</code> downloads the file from the UIFramework releases, checks it against the SHA-256 published next to it and puts it in <code>UIFramework\lib\&lt;version&gt;\</code> under your Streamer.bot folder. <code>No</code> opens that folder so you can place the file yourself. Later releases are offered in a dialog of their own: <code>Yes</code> takes one, <code>No</code> skips it, <code>Cancel</code> asks again at the next open, and the dialog says whether Streamer.bot has to be restarted for it. A <code>UIFramework\loader.json</code> under your Streamer.bot folder holding <code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game. If the log says <code>UIFramework.dll was not found</code>, open the window again and answer <code>Yes</code>, or put the DLL from the <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a> into that folder by hand.</p>
 <h3>Can I rearrange the window?</h3>
-<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed, reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em> puts everything back. It all lives in <code>uiframework.layout.json</code>, so an update of the game never undoes it. A hidden field keeps its value.</p>
+<p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed, reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em> puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code>, so an update of the game never undoes it. A hidden field keeps its value.</p>
 <h3>How do I reset all settings to default?</h3>
 <p>The circular arrow at the bottom left resets every page, the half arrow only the page in front of you; both ask first and write nothing until you save. Deleting <code>configs.json</code> works too.</p>
 <h3>What if a settings file is damaged?</h3>
@@ -448,6 +448,16 @@ The first open asks before fetching anything. <code>Yes</code> downloads the fil
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>Releases are in the <a href="https://github.com/aaskjer/Classic-Chat-Gamble/releases">release notes</a>.</p>
+<h2>v25.2.4 - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>configs.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v25.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
 <h2>v25.2.3 - 2026-11-15</h2>
 <h3>Added</h3>
 <ul>

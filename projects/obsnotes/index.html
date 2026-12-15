@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/obsnotes/">
-  <meta property="og:title" content="OBS Notes  •  v2.0.0">
+  <meta property="og:title" content="OBS Notes  •  v2.0.1">
   <meta property="og:description" content="Chat writes it down, OBS shows it as a post-it: notes from Twitch, YouTube and Kick chat, one list per game. A free Streamer.bot import.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/obsnotes.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.0.0">
+  <meta name="twitter:data1" content="v2.0.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.0.0","made":"1.0.7","min":"1.0.7","actions":2,"code":2,"commands":["!zettel","!schmierzettel","!merkheft","!shownotes","!note","!notiz","!postit","!aufschreiben","!merken","!delnote","!deletenote","!radier","!clearnotes","!allesradieren"],"words":[],"timers":0,"sites":["github.com","kick.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.0.1","made":"1.0.7","min":"1.0.7","actions":2,"code":2,"commands":["!zettel","!schmierzettel","!merkheft","!shownotes","!note","!notiz","!postit","!aufschreiben","!merken","!delnote","!deletenote","!radier","!clearnotes","!allesradieren"],"words":[],"timers":0,"sites":["github.com","kick.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="OBSNotes" data-files="FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.0.0">
+<body data-repo="OBSNotes" data-files="FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.0.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -311,8 +311,8 @@ window&#39;s value, and the window shows that setting locked.</p>
 <h2>Files</h2>
 <p>Everything lives in <code>OBS Notes</code> inside the Streamer.bot folder:</p>
 <ul>
-<li><code>OBSNotes-Settings.json</code>: the settings, written by the window. <code>uiframework.layout.json</code> beside it is your layout
-of the window: theme, language, renamed or hidden pages and fields.</li>
+<li><code>OBSNotes-Settings.json</code>: the settings, written by the window. <code>UIFramework\uiframework.layout.json</code> beside it is
+your layout of the window: theme, language, renamed or hidden pages and fields.</li>
 <li><code>&lt;Game&gt;-Notes.json</code>: the notes of one game.</li>
 <li><code>&lt;Game&gt;-Notes.json.bak</code>: every note ever added to that game, one per line, in case one was wiped by mistake.</li>
 <li><code>Overlay\notes_overlay.html</code> and <code>notes_state.json</code>: the page OBS shows and what it shows.</li>
@@ -445,7 +445,13 @@ value. Delete or disable the sub-action to set the value in the window.</p>
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/OBSNotes/releases">releases on GitHub</a>.</p><h2>v2.0.0</h2><p class="release__date">November 26, 2026</p><p>The settings moved from Set Argument sub-actions into a window, built with
+        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/OBSNotes/releases">releases on GitHub</a>.</p><h2>v2.0.1</h2><p class="release__date">December 14, 2026</p><ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>OBSNotes-Settings.json</code> now. The window moves it there by itself.</li>
+</ul>
+<h2>v2.0.0</h2><p class="release__date">November 26, 2026</p><p>The settings moved from Set Argument sub-actions into a window, built with
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework for streamer.bot</a>. The commands and the post-its
 work as before.</p>
 <ul>

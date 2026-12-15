@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/rhymetime/">
-  <meta property="og:title" content="RhymeTime  •  v2.4.2">
+  <meta property="og:title" content="RhymeTime  •  v2.4.3">
   <meta property="og:description" content="Chat races the clock to rhyme for points, solo or in a battle, with an OBS overlay. A free Streamer.bot extension for Twitch, YouTube and Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/rhymetime.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.4.2">
+  <meta name="twitter:data1" content="v2.4.3">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.4.2","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!Rhyme","!RhymeBattle","!SetFreeRhyme","!EndFreeRhyme"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com","wordotron.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.4.3","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!Rhyme","!RhymeBattle","!SetFreeRhyme","!EndFreeRhyme"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com","wordotron.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="RhymeTime" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.4.2">
+<body data-repo="RhymeTime" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.4.3">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -177,7 +177,7 @@ Streamer.bot has to be restarted for the new window.</p>
 saves. Every field carries a tooltip, so hovering usually answers the question faster than this page
 does. The pencil at the bottom left opens the customise mode: rename, reorder, hide or move pages and
 fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that
-layout in <code>uiframework.layout.json</code> next to the settings — through every update of the game.</p>
+layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game.</p>
 <p>Twitch, YouTube and Kick all play, always — there is nothing to switch on. Restrict the
 Streamer.bot commands if you want the game off a platform.</p>
 <h2>Game</h2>
@@ -279,10 +279,10 @@ and the battle together. <em>Write a log file per day</em> at the foot of the pa
 the page then shows the days already written and nothing new is added.</p>
 <h2>How to play</h2>
 <p align="center"><img loading="lazy" alt="How to play page" src="https://raw.githubusercontent.com/aaskjer/RhymeTime/main/Assets/setup-guide/how-to-play.png"></p><p>The rules in short, and where the two files live:</p>
-<pre><code>Chat Games/RhymeTime/RT-settings.json        ← everything on these pages, every chat line
-Chat Games/RhymeTime/RT-wordbank.json        ← the three word banks
-Chat Games/RhymeTime/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
-UIFramework/lib/&lt;version&gt;/UIFramework.dll    ← the settings window, downloaded on first open
+<pre><code>Chat Games/RhymeTime/RT-settings.json                    ← everything on these pages, every chat line
+Chat Games/RhymeTime/RT-wordbank.json                    ← the three word banks
+Chat Games/RhymeTime/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                ← the settings window, downloaded on first open
 </code></pre>
 <p>All of it sits under your Streamer.bot folder. Editing them by hand is never necessary — the settings
 window writes all of it, keeps the previous copy as <code>.bak</code>, and sets a damaged file aside as
@@ -302,10 +302,10 @@ when there is a newer one.</p>
 <h2>🛠️ Setup &amp; Configuration</h2>
 <p><strong>Q: Where are the files stored?</strong></p>
 <p>Under your Streamer.bot base directory:</p>
-<pre><code>Chat Games/RhymeTime/RT-settings.json        ← settings and every chat message
-Chat Games/RhymeTime/RT-wordbank.json        ← the three word banks
-Chat Games/RhymeTime/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
-UIFramework/lib/&lt;version&gt;/UIFramework.dll    ← the settings window, downloaded on first open
+<pre><code>Chat Games/RhymeTime/RT-settings.json                    ← settings and every chat message
+Chat Games/RhymeTime/RT-wordbank.json                    ← the three word banks
+Chat Games/RhymeTime/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                ← the settings window, downloaded on first open
 </code></pre>
 <p>Editing them by hand is never necessary — the settings window writes all of it.</p>
 <hr>
@@ -335,8 +335,8 @@ the window again and answer <code>Yes</code>, or put the DLL from the
 <p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a
 page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed,
 reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em>
-puts everything back. It all lives in <code>uiframework.layout.json</code> next to <code>RT-settings.json</code>, so an update of the
-game never undoes it. A hidden field keeps its value.</p>
+puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>RT-settings.json</code>, so an
+update of the game never undoes it. A hidden field keeps its value.</p>
 <hr>
 <p><strong>Q: The settings file is damaged. Did I lose everything?</strong></p>
 <p>No. Every save keeps the copy it replaced as <code>RT-settings.json.bak</code>. If the file cannot be parsed,
@@ -692,6 +692,16 @@ If you still find bugs or have something to say, please let me hear it :)</p>
         <div class="doc-body"><h1>Changelog</h1>
 <p>Releases are in the <a href="https://github.com/aaskjer/RhymeTime/releases">release notes</a>.
 The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[2.4.3] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>RT-settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v2.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
 <h2>[2.4.2] - 2026-11-15</h2>
 <h3>Added</h3>
 <ul>

@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.0.0">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.0.1">
   <meta property="og:description" content="Go-live and stream-ended embeds in Discord, Stoat or GameVox, for you and your streamer friends. A free Streamer.bot extension.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.0.0">
+  <meta name="twitter:data1" content="v3.0.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.0.0","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":8,"sites":["discord.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.0.1","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":8,"sites":["discord.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.0.0">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.0.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -869,6 +869,28 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.0.1 — Mentions in Stream Titles</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: twelve of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Custom Crosspost and the two Settings actions), and your settings stay as they are.</li>
+<li><strong>The Settings window offers UIFramework 3.0.1 the next time you open it.</strong> Every extension that uses UIFramework shares it.</li>
+<li><strong>Owncast, Rumble, Picarto and TikTok come switched off</strong>, and an import over an existing install switches them off again. If you announce friends there, switch them on again with <strong>Check Owncast</strong> and so on under <strong>Streamer Friends → Platforms</strong>. Their timers follow.</li>
+<li><strong>Check that <code>Broadcaster Online</code> and <code>Broadcaster Offline</code> are enabled afterwards</strong> if BsA announces your own stream. Both come switched off in the import, and an import over an existing install can switch them off again.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li><strong>A <code>@name</code> in a stream title mentions that member of your server.</strong> On a Discord card, with <strong>Bot Token</strong> set and the bot on the server the announcement goes to, a <code>@name</code> in your own or a friend&#39;s stream title becomes a mention of the member whose username, display name or server nickname is exactly that name, and the card pings them when it is posted (an update pings nobody). A name that fits nobody, or more than one member, stays text, and so it does on GameVox, Stoat and the classic embed, whose titles can&#39;t hold a mention.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong><code>[BsA] - .Settings</code> is UIFramework&#39;s settings action 1.0.0</strong>, and <code>[BsA] - .Settings Host</code> carries the host block of UIFramework 3.0.1. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the window, lies in <code>Announcements\Discord\UIFramework</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from v2 starts the window dark.</strong> <code>DarkMode</code> in the old settings file is no longer taken over; the button at the bottom left picks the theme.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A <code>@name</code> no longer cuts the title link.</strong> A plain <code>@name</code> stays part of the link to the stream; only <code>@everyone</code>, <code>@here</code> and real mentions sit between the links.</li>
+</ul>
 <h2>v3.0.0 — A New Settings Window and Components V2 Cards</h2>
 <h3>Upgrade notes</h3>
 <ul>

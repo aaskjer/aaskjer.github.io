@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/uiframework/">
-  <meta property="og:title" content="UIFramework  •  v3.0.0">
+  <meta property="og:title" content="UIFramework  •  v3.0.1">
   <meta property="og:description" content="One settings window for every Streamer.bot chat game: declared in one table, with a tour, a log reader and self-updates.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/uiframework.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.0.0">
+  <meta name="twitter:data1" content="v3.0.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.0.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.0.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -234,9 +234,10 @@ with the .NET SDK 10.0.x.
 with tabs under its own name (<code>broadcaster-online.png</code>); <code>-settle 3000</code>
 waits that long for emote pictures, and <code>-pick 1</code> picks the first row of every grid. With <code>-windowshots</code>, <code>-tour</code>
 photographs every stop of the tour, <code>-problems</code> the panel behind the red <strong>i</strong> and <code>-search &lt;text&gt;</code> the search bar.</p>
-<p>A tag <code>vX.Y.Z</code> with its section in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">CHANGELOG.md</a> publishes the DLL and updates the <code>latest.json</code> of
-its major line, which the stubs of that line read: <code>lib/v1/</code> for 1.x.y, <code>lib/v2/</code> for 2.x.y, <code>lib/v3/</code> from 3.0.0
-on. Only a round version (<code>3.0.0</code>) is published as a stable release, every other one as a pre-release.</p>
+<p>A tag <code>vX.Y.Z</code> with its section in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">CHANGELOG.md</a> publishes the DLL and updates the <code>latest.json</code>
+the settings actions read: <code>lib/v1/</code> for 1.x.y, <code>lib/v2/</code> for 2.x.y, <code>lib/v3/</code> for everything from 3.0.0 on, where
+a release&#39;s <code>minHostStub</code> says which settings action may take it. Only a round version (<code>3.0.0</code>) is published as a
+stable release, every other one as a pre-release.</p>
 <pre><code>src/UIFramework           the DLL (.NET Framework 4.8, WPF)
 src/UIFramework.Tests     xUnit; HostBlock/ stands in for Streamer.bot, so stub/HostSchema.cs and stub/Stub.cs
                           compile into the tests
@@ -266,8 +267,8 @@ tools/                    update-host-block.ps1     refresh the block in a proje
                           conventions-doc.ps1       the tables in docs/Conventions.md
                           update-twitch-emotes.ps1  Twitch&#39;s global emotes for conventions/emotes
                           docs-shots.ps1            the screenshots in docs/images, rendered again
-lib/v&lt;major&gt;/latest.json  what the loader reads: version, download url, sha256 and minHostStub, the oldest
-                          settings action the release works with (one folder per major line)
+lib/v3/latest.json        what the loader reads: version, download url, sha256 and minHostStub, the oldest
+                          settings action the release works with (lib/v1, lib/v2: the lines before 3.0.0)
 docs/                     Getting-Started, Schema, Conventions, Loader, Customize; images/ the screenshots
 .github/workflows/        ci.yml (build, tests and docs/Conventions.md checked on every push and pull request),
                           release.yml (a tag vX.Y.Z publishes the release and writes latest.json)
@@ -291,7 +292,30 @@ docs/                     Getting-Started, Schema, Conventions, Loader, Customiz
 its section here before the tag is pushed. Everything before 1.0.0 was published as a pre-release. Since 2026-11-08
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
-to <code>lib/v2/latest.json</code>, 3.0.0 and what follows it to <code>lib/v3/latest.json</code>.</p>
+to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.0.1] - 2026-12-14</h2>
+<p>A project on an older settings action opens its settings again beside a project on the new one, and a later major
+version gets no <code>latest.json</code> of its own. The settings action stays 1.0.0 (a comment in it changed), and the host
+block needs no refresh.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Older settings actions beside a project on v3.</strong> 3.0.0 asked for the settings action 1.0.0. Only one UIFramework
+runs in a Streamer.bot, so wherever one project had loaded 3.0.0, the settings of every project on an older
+settings action stayed shut until its developer updated it. 3.0.1 serves every published settings action again:
+<code>MinHostStub</code> is back at 0.1.0, and a project on an older one uses 3.x once another project has installed it,
+until its developer ships the new one. Back in the DLL for that: the layout file, the declared layout and the
+user&#39;s own languages next to the settings file for a settings action before 0.4.0, the lock on a field with
+<code>global</code> for one without globals (before 0.3.3) with its text <code>field.global.locked</code>, and the pass for one that
+names no version. <code>UpdateNotices.Due</code> is back too, which the host block of 1.3.0 asks for its update notice. The
+two readers of older files that 3.0.0 dropped stay out.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>One <code>latest.json</code> from 3.0.0 on.</strong> A later major version gets no line of its own: the release workflow writes a
+4.x to <code>lib/v3/latest.json</code> too, where the settings action 1.0.0 and the DLL&#39;s own update check read. Which
+settings action may take a release is said by its <code>minHostStub</code> alone. <code>lib/v1/</code> and <code>lib/v2/</code> stay as the
+settings actions before 1.0.0 read them, so those are offered no 3.x themselves.</li>
+</ul>
 <h2>[3.0.0] - 2026-12-13</h2>
 <p>The v3 line. It brings the settings action 1.0.0 and needs it: <code>MinHostStub</code> goes from 0.1.0 to 1.0.0, so an
 older settings action passes 3.0.0 over and gets no window from it. With that, what the DLL and the settings action
@@ -2882,7 +2906,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>global</code></td>
 <td>no</td>
-<td>the name of a persisted global of Streamer.bot that holds this value instead of the settings file (a token another action reads from there). The settings action reads it when the window opens and writes it after a save; the value is never in the file, an export or the log, and a reset leaves it. See <em>A secret in a global</em> under <em>The game&#39;s side</em></td>
+<td>the name of a persisted global of Streamer.bot that holds this value instead of the settings file (a token another action reads from there). The settings action reads it when the window opens and writes it after a save; the value is never in the file, an export or the log, and a reset leaves it. Needs stub 0.3.3; see <em>A secret in a global</em> under <em>The game&#39;s side</em></td>
 </tr>
 <tr>
 <td><code>readOnly</code></td>
@@ -3657,8 +3681,8 @@ with Set Arguments keeps working once its values live in the settings file, and 
 dry run for one of three). Pass <code>arguments: true</code> to <code>UiHost.Handle</code> beside it: the window then shows such a setting
 with a <em>Set Argument</em> pill and the argument&#39;s name instead of a field, since what the file holds does not count
 while the argument is there. Only the action&#39;s own Set Arguments count, the ones that stand before its code. The
-arguments the settings action itself was run with (its trigger&#39;s) reach your action too; it names them
-(<code>uiframework.callerArgs</code>), and they are left out. In the schema: <code>&quot;arguments&quot;: { &quot;sendAction&quot;: &quot;sendAsMe&quot; }</code>,
+arguments the settings action itself was run with (its trigger&#39;s) reach your action too; from stub 0.3.3 it names
+them (<code>uiframework.callerArgs</code>), and they are left out. In the schema: <code>&quot;arguments&quot;: { &quot;sendAction&quot;: &quot;sendAsMe&quot; }</code>,
 key and argument name, or a list of keys.</p>
 <p><strong>A locked field.</strong> <code>locked: s =&gt; &quot;tournamentOdds|Set by the tournament.\nleague&quot;</code> in <code>UiHost.Handle</code> names the
 fields that are locked when the window opens, one per line as <code>key|why</code>; it gets the settings as the file has them.
@@ -3684,7 +3708,8 @@ touched, so nothing counts as changed and a save writes what the user set.</li>
 <li><strong>A switch that sets</strong> (<code>setsAction: &quot;poster&quot;</code>) is the action&#39;s own switch: it shows whether the action is enabled,
 and a click enables or disables it in Streamer.bot at once. It is never saved.</li>
 </ul>
-<p>In the preview and in the pictures for the docs nobody tells the window, and every watched action counts as enabled: nothing is greyed out, and a switch that
+<p>It needs the settings action of 2.7.0 (stub 0.3.5). With an older one, in the preview and in the pictures for the
+docs nobody tells the window, and every watched action counts as enabled: nothing is greyed out, and a switch that
 sets has nothing to set. The red <strong>i</strong> names a condition on an action the window does not watch, a state that is
 none of <code>on</code>, <code>off</code> and <code>missing</code>, and <code>followsAction</code> or <code>setsAction</code> on what is no switch. In the schema:
 <code>&quot;actions&quot;: [ { &quot;name&quot;: &quot;poster&quot;, &quot;id&quot;: &quot;&lt;guid&gt;&quot;, &quot;title&quot;: &quot;My Project Poster&quot; } ]</code> in the window, and
@@ -3696,7 +3721,8 @@ it after a save, and only when the field changed; an emptied field unsets the gl
 to the file, an export or the log, an import does not take it, and a reset leaves it. A value an older file holds
 under that key goes with the next save. Your handlers never get it either: in <code>test</code>, <code>validate</code> and <code>saved</code> such
 a setting is <code>&quot;&quot;</code> when it is empty and <code>&quot;*&quot;</code> when it holds something, which is enough to say &quot;neither a token nor
-a webhook is set&quot;; read the value itself with <code>CPH.GetGlobalVar&lt;string&gt;(name, true)</code>. A UIFramework before 2.1.0
+a webhook is set&quot;; read the value itself with <code>CPH.GetGlobalVar&lt;string&gt;(name, true)</code>. With a settings action
+before stub 0.3.3, and in the preview, the field is locked and shows nothing. A UIFramework before this release
 knows no <code>global</code> and would write the value into the file, so declare <code>requires:</code> on the window with it.</p>
 <p><strong>The values of a <code>multi</code>, a <code>namelist</code> or a <code>grouplist</code></strong> come as a <code>string[]</code> from <code>UiSettings.Values(key)</code>:
 trimmed, without empty and repeated ones. The host reader has <code>Values(key, fallback)</code>.</p>

@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="aaskjer">
   <meta property="og:url" content="https://aaskjer.github.io/projects/slot-machine-game/">
-  <meta property="og:title" content="Slot Machine Game  •  v16.4.3">
+  <meta property="og:title" content="Slot Machine Game  •  v16.4.4">
   <meta property="og:description" content="A slot machine in chat, with emote reels and a jackpot pool. A free Streamer.bot extension for Twitch, YouTube and Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/slot-machine-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v16.4.3">
+  <meta name="twitter:data1" content="v16.4.4">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"16.4.3","made":"1.0.7","min":"1.0.4","actions":2,"code":2,"commands":["!spin","!slots","!SetFreeSlots","!EndFreeSlots"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"16.4.4","made":"1.0.7","min":"1.0.4","actions":2,"code":2,"commands":["!spin","!slots","!SetFreeSlots","!EndFreeSlots"],"words":[],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="Slot-Machine-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v16.4.3">
+<body data-repo="Slot-Machine-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v16.4.4">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -155,7 +155,7 @@ window. <code>No</code> opens that folder instead, for when you would rather dro
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a>. When a newer window is released a dialog
 offers it: <code>No</code> skips that version, <code>Cancel</code> asks again at the next open. The dialog also says whether
 Streamer.bot has to be restarted for the new window.</p>
-<p>Hover over an option for a tooltip with the details. <code>Save</code> or <code>Ctrl+S</code> keeps your changes, <code>Save &amp; Exit</code> also closes the window, and <code>Ctrl+1</code> to <code>Ctrl+7</code> jump between the pages. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>uiframework.layout.json</code> next to the settings — through every update of the game. When a new version of the game is out, a pill shows up in the header.</p>
+<p>Hover over an option for a tooltip with the details. <code>Save</code> or <code>Ctrl+S</code> keeps your changes, <code>Save &amp; Exit</code> also closes the window, and <code>Ctrl+1</code> to <code>Ctrl+7</code> jump between the pages. The buttons at the bottom left switch between dark and light, reset everything or only the page in front, and open the customise mode: rename, reorder, hide or move pages and fields by drag and drop or from their context menu, pick an accent colour, and the window keeps that layout in <code>UIFramework\uiframework.layout.json</code> next to the settings — through every update of the game. When a new version of the game is out, a pill shows up in the header.</p>
 <h2>Game</h2>
 <p align="center"><img loading="lazy" alt="Game page" src="https://raw.githubusercontent.com/aaskjer/Slot-Machine-Game/main/Assets/setup-guide/game.png"></p><ul>
 <li><strong>Slots and odds</strong>: how many slots spin (3 to 6), the match and jackpot chances, rerolls, and which emotes play. <code>What really comes out</code> works out the odds these settings give.</li>
@@ -199,11 +199,11 @@ Streamer.bot has to be restarted for the new window.</p>
 <h2>🛠️ Setup &amp; Configuration</h2>
 <p><strong>Q: Where are the config files stored?</strong></p>
 <p>In your Streamer.bot folder:</p>
-<pre><code>Chat Games/Slot Machine Game/SMG-Settings.json        ← all settings, messages &amp; emotes
-Chat Games/Slot Machine Game/SMG-Settings.json.bak    ← automatic backup, written before every save
-Chat Games/Slot Machine Game/uiframework.layout.json  ← your layout of the window: theme, renamed or hidden pages and fields
-Chat Games/Logs/SMG-log-yyyy-MM-dd.txt                ← action log, one file per day
-UIFramework/lib/&lt;version&gt;/UIFramework.dll             ← the settings window, downloaded on first open
+<pre><code>Chat Games/Slot Machine Game/SMG-Settings.json                   ← all settings, messages &amp; emotes
+Chat Games/Slot Machine Game/SMG-Settings.json.bak               ← automatic backup, written before every save
+Chat Games/Slot Machine Game/UIFramework/uiframework.layout.json ← your layout of the window: theme, renamed or hidden pages and fields
+Chat Games/Logs/SMG-log-yyyy-MM-dd.txt                           ← action log, one file per day
+UIFramework/lib/&lt;version&gt;/UIFramework.dll                        ← the settings window, downloaded on first open
 </code></pre>
 <p>There&#39;s no need to edit any of them by hand; the settings window covers all of it.</p>
 <p><strong>Q: What is UIFramework.dll, and why does the window want to download something?</strong></p>
@@ -215,7 +215,7 @@ against the SHA-256 published next to it and puts it in <code>UIFramework\lib\&l
 folder. <code>No</code> opens that folder so you can place the file yourself. Later releases are offered in a dialog of their
 own: <code>Yes</code> takes one, <code>No</code> skips it, <code>Cancel</code> asks again at the next open, and the dialog says whether
 Streamer.bot has to be restarted for it. A <code>UIFramework\loader.json</code> under your Streamer.bot folder holding
-<code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game on settings action 0.3.0 or newer (this one has 0.3.2);
+<code>{ &quot;autoUpdate&quot;: false }</code> stops the check for every game on settings action 0.3.0 or newer (this one has 1.0.0);
 a game on an older one only reads its own <code>uiframework.layout.json</code>. If the log says <code>UIFramework.dll was not found</code>, open
 the window again and answer <code>Yes</code>, or put the DLL from the
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases">releases</a> into that folder by hand.</p>
@@ -228,8 +228,8 @@ the window again and answer <code>Yes</code>, or put the DLL from the
 <p>Yes. The pencil at the bottom left switches to the customise mode: drag a field onto another to reorder it, onto a
 page in the rail to move it there, right-click for <em>Rename</em>, <em>Hide</em> and <em>Move to page</em>; pages can be renamed,
 reordered, given another icon or hidden the same way. The bar on top picks the accent colour, and <em>Reset layout</em>
-puts everything back. It all lives in <code>uiframework.layout.json</code> next to <code>SMG-Settings.json</code>, so an update of the
-game never undoes it. A hidden field keeps its value.</p>
+puts everything back. It all lives in <code>UIFramework\uiframework.layout.json</code> next to <code>SMG-Settings.json</code>, so an
+update of the game never undoes it. A hidden field keeps its value.</p>
 <p><strong>Q: How do I reset all settings to defaults?</strong></p>
 <p>The circular arrow at the bottom left resets every page, the half arrow only the page in front of you; both ask
 first and write nothing until you save. A reset of everything puts the default emotes back on every platform and,
@@ -422,6 +422,16 @@ If you still find bugs or have something to say, please let me hear it :)</p>
         <div class="doc-body"><h1>Changelog</h1>
 <p>Releases are in the <a href="https://github.com/aaskjer/Slot-Machine-Game/releases">release notes</a>.
 The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[16.4.4] - 2026-12-14</h2>
+<h3>Changed</h3>
+<ul>
+<li>The settings action is 1.0.0, the host block UIFramework 3.0.1&#39;s. The window offers UIFramework 3.0.1 on its next
+open. Nothing in your settings changes.</li>
+<li><strong>The window&#39;s layout file has moved.</strong> <code>uiframework.layout.json</code>, which keeps the theme and your layout of the
+window, lies in the folder <code>UIFramework</code> next to <code>SMG-Settings.json</code> now. The window moves it there by itself.</li>
+<li><strong>An update straight from a version before v16.0.0</strong> starts the window dark: <code>DarkMode</code> in the old settings file is
+no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.</li>
+</ul>
 <h2><a href="https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.3">16.4.3</a> - 2026-11-15</h2>
 <h3>Changed</h3>
 <ul>
