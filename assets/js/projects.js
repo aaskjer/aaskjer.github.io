@@ -139,7 +139,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.0.1', stars: 1, downloads: 77,
+      version: 'v3.0.1', stars: 1, downloads: 78,
     },
     {
       repo: 'SBRefFix',
@@ -216,7 +216,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.0.1', stars: 0, downloads: 211,
+      version: 'v3.0.1', stars: 0, downloads: 215,
     },
     {
       repo: 'SuTo',
@@ -313,7 +313,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Marked in the message', list: ['🆕 New', '🔥 Ends soon', '📉 Lowest price ever', '🚫 Not in your country'] }],
       },
-      version: 'v2.1.2', stars: 0, downloads: 18,
+      version: 'v2.1.2', stars: 0, downloads: 19,
     },
     {
       repo: 'ChatCalendar',
@@ -512,7 +512,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!spin', '!slots'] }],
       },
-      version: 'v16.4.4', stars: 3, downloads: 82,
+      version: 'v16.4.4', stars: 3, downloads: 83,
     },
     {
       repo: 'Hangman-Game',
