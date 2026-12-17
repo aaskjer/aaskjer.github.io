@@ -1,0 +1,214 @@
+/*
+ * A Google Chrome window on Windows 11 (dark mode), the frame every chat-app scene shares.
+ * apps.js builds it around a scene's `.win` element; the page inside is a web app (apps/*.css).
+ * Everything inside .win__frame is laid out at 100% and zoomed like Windows' display scaling,
+ * so all scenes show the window, its tabs and the apps at the same size.
+ */
+
+.win {
+  position: absolute;
+  z-index: 2;
+  border-radius: 8px;
+  background: #1f1f1f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 32px 80px -24px rgba(0, 0, 0, .9), 0 12px 32px -12px rgba(0, 0, 0, .6);
+  overflow: hidden;
+}
+
+.win > template { display: none; }
+
+.win__frame {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', 'Segoe UI Emoji', system-ui, sans-serif;
+  color: #e3e3e3;
+}
+
+/* ---------- tab strip, with the window's caption buttons on the right ---------- */
+
+.win__tabs {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  height: 41px;
+  padding-left: 8px;
+  background: #1f1f1f;
+}
+
+.win__search {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 2px 6px 0 0;
+  border-radius: 8px;
+  background: #282a2c;
+  color: #c4c7c5;
+}
+
+.win__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 238px;
+  height: 34px;
+  padding: 0 10px 0 14px;
+  color: #c4c7c5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.win__tab + .win__tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  height: 16px;
+  border-left: 1px solid #47494b;
+}
+
+.win__tab.on {
+  border-radius: 10px 10px 0 0;
+  background: #282a2c;
+  color: #e3e3e3;
+}
+
+.win__tab.on::before,
+.win__tab.on + .win__tab::before { display: none; }
+
+/* the curves where the active tab flows into the toolbar */
+.win__tab.on::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 0;
+  height: 10px;
+  background:
+    radial-gradient(circle at 0 0, transparent 9.5px, #282a2c 10px) left bottom / 10px 10px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 9.5px, #282a2c 10px) right bottom / 10px 10px no-repeat;
+}
+
+.win__tab img,
+.win__tab .fav {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.win__tab span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win__tab .x {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #c4c7c5;
+}
+
+.win__new {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0 8px;
+  color: #c4c7c5;
+}
+
+.win__caption {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+}
+
+.win__caption i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 34px;
+  color: #e3e3e3;
+  font: 10px/1 'Segoe Fluent Icons', 'Segoe MDL2 Assets', sans-serif;
+  font-style: normal;
+}
+
+/* ---------- toolbar ---------- */
+
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  height: 46px;
+  padding: 0 8px 0 6px;
+  border-bottom: 1px solid #1a1b1c;
+  background: #282a2c;
+}
+
+.win__btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: #c4c7c5;
+}
+
+.win__btn.off { color: #6c6f72; }
+
+.win__url {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 34px;
+  margin: 0 6px 0 4px;
+  padding: 0 12px 0 5px;
+  border-radius: 17px;
+  background: #1f1f1f;
+  color: #e3e3e3;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.win__url .tune {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 13px;
+  background: #282a2c;
+  color: #c4c7c5;
+}
+
+.win__url span { flex: 1; overflow: hidden; }
+.win__url em { color: #9aa0a6; font-style: normal; }
+.win__url .star { color: #c4c7c5; flex: none; }
+
+.win__me {
+  width: 24px;
+  height: 24px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background: url('../../assets/img/avatar.png') center / cover;
+  box-shadow: 0 0 0 2px #282a2c, 0 0 0 3px #8ab4f8;
+}
+
+/* ---------- the page ---------- */
+
+.win__page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.win svg { display: block; }

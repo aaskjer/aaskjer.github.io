@@ -35,6 +35,9 @@
  *              click on it opens)
  *   scene      picture on top of the card, `sceneAlt` describes it; the card shows the
  *              smaller copy next to it (name-thumb.jpg), a click opens the full one
+ *   moreScenes for a project that posts to more than one platform: the same scene on the others,
+ *              [{ label, scene, sceneAlt }] (rendered as name@app, see _scenes/README.md). The page
+ *              shows them as a slider with one button per platform, `sceneLabel` names the first
  *   logo       image file, or `mono` for a short text logo instead
  *   guide      { label, href } – href is a file in the repo or a full URL
  *   download   download link, defaults to the latest release
@@ -119,6 +122,13 @@ window.SITE = {
       logo: 'assets/img/projects/better-stream-announcements.png',
       scene: 'assets/img/scenes/better-stream-announcements.jpg',
       sceneAlt: 'A go-live announcement in Discord with the stream title, game, viewers, a preview image and a Watch Stream button.',
+      sceneLabel: 'Discord',
+      moreScenes: [
+        { label: 'Stoat', scene: 'assets/img/scenes/better-stream-announcements-stoat.jpg',
+          sceneAlt: 'The same go-live announcement in Stoat: the stream title, game, viewers, followers and platforms in a text embed.' },
+        { label: 'GameVox', scene: 'assets/img/scenes/better-stream-announcements-gamevox.jpg',
+          sceneAlt: 'The same go-live announcement in GameVox: an embed with the stream title, game, viewers, followers and a preview image.' },
+      ],
       tagline: 'Automatically announce your and your friend\'s livestream on Discord, Stoat, GameVox.',
       description: 'Go-live and stream-ended announcements in Discord, Stoat or GameVox for your own channel and your streamer friends, with slash commands and a settings window. A Streamer.bot extension for Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok.',
       preview: 'Go-live and stream-ended embeds in Discord, Stoat or GameVox, for you and your streamer friends. A free Streamer.bot extension.',
@@ -229,6 +239,13 @@ window.SITE = {
       mono: 'SuTo',
       scene: 'assets/img/scenes/suto.jpg',
       sceneAlt: 'Viewers type !suggestion in Twitch, YouTube and Kick chat, and each suggestion lands in a Discord channel with the viewer\'s name, platform and time.',
+      sceneLabel: 'Discord',
+      moreScenes: [
+        { label: 'Stoat', scene: 'assets/img/scenes/suto-stoat.jpg',
+          sceneAlt: 'The same suggestions in a Stoat channel, each with the viewer\'s picture, name, platform and time.' },
+        { label: 'GameVox', scene: 'assets/img/scenes/suto-gamevox.jpg',
+          sceneAlt: 'The same suggestions in a GameVox channel, each with the viewer\'s name, platform and time.' },
+      ],
       tagline: 'Your chat has good ideas but you always struggle to remember them? Now your chat can write them down for you!',
       description: 'SuTo for Streamer.bot: viewers type !suggestion in Twitch, YouTube or Kick chat, and the idea lands in your Discord, Stoat or GameVox server with their name, platform and the time.',
       preview: 'Chat suggestions from Twitch, YouTube and Kick, straight to your Discord, Stoat or GameVox server. A free Streamer.bot import.',

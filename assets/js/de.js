@@ -58,6 +58,10 @@ window.I18N_DE = {
   'Finished: no more updates planned, apart from fixes if something breaks.': 'Fertig: Keine weiteren Updates geplant, außer Korrekturen, falls etwas kaputtgeht.',
   '{name} · example scene with sample chat': '{name} · Beispielszene mit Beispiel-Chat',
   'Show a larger picture of {name}': 'Größeres Bild von {name} zeigen',
+  '{name} on {platform} · example scene with sample chat': '{name} auf {platform} · Beispielszene mit Beispiel-Chat',
+  'Show a larger picture of {name} on {platform}': 'Größeres Bild von {name} auf {platform} zeigen',
+  'Previous platform': 'Vorherige Plattform',
+  'Next platform': 'Nächste Plattform',
   '{name} · settings window': '{name} · Einstellungsfenster',
   'Show the whole {name} settings window': 'Das ganze Einstellungsfenster von {name} zeigen',
   'The {name} settings window': 'Das Einstellungsfenster von {name}',
@@ -288,6 +292,8 @@ window.I18N_DE = {
   // Better Stream Announcements
   "Automatically announce your and your friend's livestream on Discord, Stoat, GameVox.": 'Kündige deinen Livestream und die deiner Freunde automatisch auf Discord, Stoat und GameVox an.',
   'A go-live announcement in Discord with the stream title, game, viewers, a preview image and a Watch Stream button.': 'Eine Go-Live-Ankündigung in Discord mit Stream-Titel, Spiel, Zuschauerzahl, Vorschaubild und einem Button „Watch Stream“.',
+  'The same go-live announcement in Stoat: the stream title, game, viewers, followers and platforms in a text embed.': 'Dieselbe Go-Live-Ankündigung in Stoat: Stream-Titel, Spiel, Zuschauer, Follower und Plattformen in einem Text-Embed.',
+  'The same go-live announcement in GameVox: an embed with the stream title, game, viewers, followers and a preview image.': 'Dieselbe Go-Live-Ankündigung in GameVox: ein Embed mit Stream-Titel, Spiel, Zuschauern, Followern und Vorschaubild.',
   'streaming platforms': 'Streaming-Plattformen',
   'places to post': 'Orte zum Posten',
   'slash commands': 'Slash-Befehle',
@@ -323,6 +329,8 @@ window.I18N_DE = {
   // Suggestions To
   'Your chat has good ideas but you always struggle to remember them? Now your chat can write them down for you!': 'Dein Chat hat gute Ideen, aber du kannst sie dir nie merken? Jetzt schreibt dein Chat sie für dich auf!',
   "Viewers type !suggestion in Twitch, YouTube and Kick chat, and each suggestion lands in a Discord channel with the viewer's name, platform and time.": 'Zuschauer tippen !suggestion im Chat von Twitch, YouTube und Kick, und jeder Vorschlag landet in einem Discord-Kanal, mit Name, Plattform und Uhrzeit.',
+  "The same suggestions in a Stoat channel, each with the viewer's picture, name, platform and time.": 'Dieselben Vorschläge in einem Stoat-Kanal, jeweils mit Bild, Name, Plattform und Uhrzeit des Zuschauers.',
+  "The same suggestions in a GameVox channel, each with the viewer's name, platform and time.": 'Dieselben Vorschläge in einem GameVox-Kanal, jeweils mit Name, Plattform und Uhrzeit des Zuschauers.',
   'in Twitch, YouTube or Kick chat': 'im Chat von Twitch, YouTube oder Kick',
   'works out the platform': 'erkennt die Plattform',
   'Your server': 'Dein Server',

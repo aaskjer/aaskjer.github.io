@@ -1,0 +1,340 @@
+/*
+ * Stoat's web app (stoat.chat/app) in its default dark theme, as of December 2026: the colours
+ * are the Material You scheme it builds from its default accent #5470ec, the sizes those of its
+ * source (github.com/stoatchat/for-web). apps.js builds the app around a scene's messages.
+ */
+
+.st {
+  --rail: #292a2f;
+  --panel: #1b1b21;
+  --chat: #0d0e13;
+  --high: #292a2f;
+  --text: #e3e1e9;
+  --variant: #c6c5d0;
+  --muted: #90909a;
+  --line: #45464f;
+  --primary: #b9c3ff;
+  --container: #384379;
+  --on-container: #dde1ff;
+  display: flex;
+  height: 100%;
+  background: var(--rail);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', 'Segoe UI Emoji', sans-serif;
+}
+
+.st svg { flex: none; }
+
+/* ---------- shell ---------- */
+
+.st-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: 56px;
+}
+
+.st-rail hr { width: 32px; margin: 6px 0; border: 0; border-top: 1px solid var(--line); }
+
+.st-srv {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 7px 0;
+  border-radius: 50%;
+  background: var(--panel) center / cover;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.st-srv--tool { background: none; color: var(--variant); }
+.st-srv--end { margin-top: auto; margin-bottom: 12px; }
+.st-srv.me { background-image: url('../../assets/img/avatar.png'); }
+
+.st-srv.me::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--rail);
+  border-radius: 50%;
+  background: #3abf7e;
+}
+
+.st-srv.on::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  width: 8px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--text);
+}
+
+.st-side {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 248px;
+  border-radius: 16px 0 0 16px;
+  background: var(--panel);
+}
+
+.st-side__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  margin: 8px 8px 8px 15px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.st-side__head svg { margin-right: 10px; color: var(--variant); }
+
+.st-cat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px 4px 20px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: .5px;
+}
+
+.st-cat svg { transform: rotate(0); }
+
+.st-chan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin: 4px 8px 0;
+  padding: 0 8px;
+  border-radius: 28px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.st-chan.on { background: var(--container); color: var(--on-container); }
+
+.st-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+}
+
+.st-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 48px;
+  margin: 8px 8px 8px 0;
+  color: var(--variant);
+}
+
+.st-head b { flex: none; color: var(--text); font-size: 16px; font-weight: 600; letter-spacing: .15px; white-space: nowrap; }
+.st-head hr { height: 20px; margin: 0; border: 0; border-left: 1px solid var(--line); }
+.st-head > span { min-width: 0; overflow: hidden; color: var(--variant); font-size: 14px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.st-head__tools { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
+.st-head__tools i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.st-head__tools i.on { color: var(--text); }
+
+.st-search {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 240px;
+  height: 40px;
+  margin-left: 6px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--high);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.st-row { flex: 1; display: flex; min-height: 0; }
+
+.st-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin: 0 8px 8px 0;
+  padding: 0 8px 8px;
+  border-radius: 28px;
+  background: var(--chat);
+}
+
+.st-feed {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+.st-compose { display: flex; gap: 8px; flex: none; }
+
+.st-input {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 48px;
+  padding: 4px 8px;
+  border-radius: 28px 12px 12px 28px;
+  background: var(--high);
+  color: var(--variant);
+}
+
+.st-input i { display: grid; place-items: center; width: 40px; height: 40px; }
+.st-input span { flex: 1; padding-left: 4px; color: #888; font-size: 14px; }
+
+.st-send {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px 28px 28px 12px;
+  background: #222328;
+  color: #6b6b71;
+}
+
+.st-members {
+  flex: none;
+  width: 248px;
+  padding-right: 8px;
+}
+
+.st-members p { margin: 12px 14px 0; color: var(--muted); font-size: 11px; font-weight: 500; }
+.st-members h4 { margin: 0; padding: 28px 14px 4px; color: var(--muted); font-size: 11px; font-weight: 500; }
+
+.st-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.st-member b { font-weight: 500; }
+
+.st-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--a, var(--container)) center / cover;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.st-face.me { background-image: url('../../assets/img/avatar.png'); }
+
+.st-face::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: #3abf7e;
+}
+
+/* ---------- messages ---------- */
+
+.st-day {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.st-day::before,
+.st-day::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+
+.st-msg {
+  display: flex;
+  margin-top: 12px;
+  padding: 2px 15px 2px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.st-msg.cont { margin-top: 2px; }
+.st-msg__ava { display: flex; justify-content: flex-end; flex: none; width: 54px; padding: 2px 4px; }
+
+.st-ava {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--a, var(--container)) center / cover;
+}
+
+.st-ava--bsa { background: #1e1f22 url('../img/better-stream-announcements.png') center / 78% no-repeat; }
+.st-ava--suto { display: grid; place-items: center; background: linear-gradient(135deg, #e408db, #7c3aed); color: #fff; font: 700 12px/1 'Sora', sans-serif; }
+
+.st-msg__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.st-who { display: flex; align-items: center; gap: 8px; line-height: 20px; }
+.st-who b { color: var(--text); font-weight: 500; letter-spacing: .1px; }
+.st-who i { margin-left: -4px; color: var(--muted); }
+.st-who small { color: var(--muted); font-size: 12px; letter-spacing: .4px; }
+.st-text strong { font-weight: 700; }
+
+.st-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: fit-content;
+  max-width: 420px;
+  padding: 8px;
+  border-left: 4px solid var(--c, var(--primary));
+  border-radius: 12px;
+  background: var(--container);
+  color: var(--on-container);
+}
+
+.st-embed__title { display: flex; align-items: center; gap: 8px; font-size: 16px; white-space: nowrap; }
+.st-embed__title span { overflow: hidden; text-overflow: ellipsis; }
+.st-embed__title i { width: 14px; height: 14px; flex: none; background: var(--a) center / cover; }
+.st-embed__desc { font-size: 12px; line-height: 18px; white-space: pre-line; }
+.st-embed__desc strong { font-weight: 700; }
+.st-embed__desc a { color: var(--on-container); text-decoration: none; }
+
+.st-inline {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  border-radius: 50%;
+  vertical-align: -5px;
+  background: var(--a) center / cover;
+}

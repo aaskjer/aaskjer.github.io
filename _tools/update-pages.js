@@ -416,7 +416,8 @@ for (const p of projects.filter(x => x.page)) {
   // in German: the German of the About text, or else of the tagline in projects.js
   const taglineIn = T => T.pick(p.tagline, ownTagline);
   if (!GERMAN.has(p.tagline) && !GERMAN.has(ownTagline)) report.missing.push(`${p.repo}, its tagline: ${ownTagline}`);
-  for (const text of [p.description, p.preview, p.sceneAlt, ...(p.features || []), ...(p.needs || []).map(n => n.what)]) {
+  for (const text of [p.description, p.preview, p.sceneAlt, ...(p.moreScenes || []).map(s => s.sceneAlt), ...(p.features || []),
+                      ...(p.needs || []).map(n => n.what)]) {
     if (text && !GERMAN.has(text)) report.missing.push(`${p.repo}: ${text}`);
   }
   // the latest stable release, as on the site; a pre-release only while there is none

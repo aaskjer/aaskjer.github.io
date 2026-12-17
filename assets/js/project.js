@@ -181,7 +181,7 @@
                 <a href="?tab=try" data-tab="try" data-track="playground-link">${icon('play')}${esc(t('Try it in your browser'))}</a>` : ''}
               </div>
             </div>
-            ${picture ? `
+            ${p.scene && p.moreScenes ? scenes() : picture ? `
             <button class="card__shot project-shot" type="button" data-track="scene" data-full="${ROOT + esc(full)}"
                     data-caption="${esc(p.scene ? t('{name} · example scene with sample chat', { name: p.name }) : p.name)}" aria-label="${esc(t('Show a larger picture of {name}', { name: p.name }))}">
               <img src="${ROOT + esc(picture.replace(/(\.\w+)$/, p.scene ? '-thumb$1' : '$1'))}" alt="${esc(t(p.sceneAlt || p.name))}" width="960" height="540">
@@ -198,6 +198,30 @@
         <article class="md" id="doc" role="tabpanel"><p class="doc-status">${esc(t('Loading the documents from GitHub…'))}</p></article>
         <aside class="toc" id="toc" aria-label="${esc(t('On this page'))}"></aside>
       </div>`;
+  }
+
+  // A project that posts to several platforms shows its scene on each of them, one button per platform
+  // (moreScenes in projects.js); setupScenes() switches between them.
+  function scenes() {
+    const list = [{ label: p.sceneLabel || 'Discord', scene: p.scene, sceneAlt: p.sceneAlt }, ...p.moreScenes];
+    const slides = list.map((s, i) => `
+              <button class="card__shot project-shot scenes__slide" type="button" data-track="scene" data-full="${ROOT + esc(s.scene)}"${i ? ' aria-hidden="true" tabindex="-1"' : ''}
+                      data-caption="${esc(t('{name} on {platform} · example scene with sample chat', { name: p.name, platform: s.label }))}"
+                      aria-label="${esc(t('Show a larger picture of {name} on {platform}', { name: p.name, platform: s.label }))}">
+                <img src="${ROOT + esc(s.scene.replace(/(\.\w+)$/, '-thumb$1'))}" alt="${esc(t(s.sceneAlt || p.name))}" width="960" height="540"${i ? ' loading="lazy"' : ''}>
+                <span class="zoom">${icon('expand')}</span>
+              </button>`).join('');
+    const buttons = list.map((s, i) => `
+                <button class="scenes__tab chip chip--${slug(s.label)}" type="button" aria-pressed="${i ? 'false' : 'true'}" data-track="scene-${slug(s.label)}">${esc(s.label)}</button>`).join('');
+    return `
+            <div class="scenes" id="scenes">
+              <div class="scenes__stage">${slides}
+                <button class="scenes__arrow scenes__arrow--prev" type="button" aria-label="${esc(t('Previous platform'))}">${icon('back')}</button>
+                <button class="scenes__arrow scenes__arrow--next" type="button" aria-label="${esc(t('Next platform'))}">${icon('arrow')}</button>
+              </div>
+              <div class="scenes__tabs" role="group" aria-label="${esc(t('Platform'))}">${buttons}
+              </div>
+            </div>`;
   }
 
   /* ---------- install ---------- */
@@ -853,6 +877,48 @@
     dialog.addEventListener('close', () => img.removeAttribute('src'));
   }
 
+  // The platform slider of scenes(): the buttons and arrows switch, and until someone does, it moves on
+  // by itself every few seconds (not with reduced motion, and not while the pointer or focus is on it).
+  function setupScenes() {
+    const box = $('#scenes');
+    if (!box) return;
+    const slides = [...box.querySelectorAll('.scenes__slide')];
+    const tabs = [...box.querySelectorAll('.scenes__tab')];
+    let current = 0;
+    let timer = null;
+    const show = i => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((slide, n) => {
+        const on = n === current;
+        slide.classList.toggle('is-on', on);
+        slide.toggleAttribute('aria-hidden', !on);
+        slide.tabIndex = on ? 0 : -1;
+        if (on) slide.querySelector('img').loading = 'eager';
+      });
+      tabs.forEach((tab, n) => tab.setAttribute('aria-pressed', String(n === current)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const pick = i => { stop(); show(i); };
+    tabs.forEach((tab, n) => tab.addEventListener('click', () => pick(n)));
+    box.querySelector('.scenes__arrow--prev').addEventListener('click', () => pick(current - 1));
+    box.querySelector('.scenes__arrow--next').addEventListener('click', () => pick(current + 1));
+    box.querySelector('.scenes__tabs').addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      pick(current + step);
+      tabs[current].focus();
+    });
+    show(0);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let paused = false;
+    box.addEventListener('pointerenter', () => { paused = true; });
+    box.addEventListener('pointerleave', () => { paused = false; });
+    box.addEventListener('focusin', () => { paused = true; });
+    box.addEventListener('focusout', () => { paused = false; });
+    timer = setInterval(() => { if (!paused && !document.hidden) show(current + 1); }, 5000);
+  }
+
   // Same statistics as the start page (see privacy.html), with the project on every click.
   function setupStats() {
     if (!stats || !stats.websiteId) return;
@@ -872,6 +938,7 @@
   document.title = `${p.name} · aaskjer`;
   setupTheme();
   setupLightbox();
+  setupScenes();
   setupEvents();
   setupStats();
   $('#year').textContent = new Date().getFullYear();

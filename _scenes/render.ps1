@@ -2,6 +2,8 @@
   Renders the scene mockups in this folder to the pictures the site uses:
   assets/img/scenes/<name>.jpg (1600x900) and <name>-thumb.jpg (960x540).
   Pages named og-* are link previews instead: assets/img/<name>.jpg (1200x630).
+  A scene written <name>@<app> renders the page with ?app=<app> (Discord, Stoat or GameVox, see apps/)
+  to <name>-<app>.jpg: the other platforms of a scene whose plain picture shows Discord.
 
   Needs Google Chrome or Microsoft Edge, and Python for a local web server
   (the overlays load their sample game state over HTTP).
@@ -9,11 +11,13 @@
     powershell -ExecutionPolicy Bypass -File _scenes\render.ps1
     powershell -ExecutionPolicy Bypass -File _scenes\render.ps1 -Scene hangman-game
     powershell -ExecutionPolicy Bypass -File _scenes\render.ps1 -Scene og-home
+    powershell -ExecutionPolicy Bypass -File _scenes\render.ps1 -Scene suto@stoat
 #>
 param(
   # Hangman comes first: Better Stream Announcements shows its picture as the stream preview.
   [string[]] $Scene = @('hangman-game', 'battleship-game', 'blackjack-game', 'trivia-game', 'twitchsentry',
-                        'rhymetime', 'high-low-game', 'classic-chat-gamble', 'slot-machine-game', 'better-stream-announcements', 'sbreffix', 'suto',
+                        'rhymetime', 'high-low-game', 'classic-chat-gamble', 'slot-machine-game', 'better-stream-announcements', 'better-stream-announcements@stoat',
+                        'better-stream-announcements@gamevox', 'sbreffix', 'suto', 'suto@stoat', 'suto@gamevox',
                         'obsnotes', 'chatcalendar', 'gamecheck', 'autobotcheck', 'uiframework', 'og-home'),
   [int] $Port = 8765
 )
@@ -54,7 +58,10 @@ $server = Start-Process python -ArgumentList '-m', 'http.server', $Port, '--bind
   -PassThru -WindowStyle Hidden
 try {
   Start-Sleep -Seconds 1
-  foreach ($name in $Scene) {
+  foreach ($entry in $Scene) {
+    $page, $app = $entry -split '@', 2
+    $name = if ($app) { "$page-$app" } else { $page }
+    $query = if ($app) { "?app=$app" } else { '' }
     $png = Join-Path $work "$name.png"
     $preview = $name -like 'og-*'
     $size = if ($preview) { '1200,630' } else { '1600,900' }
@@ -62,7 +69,7 @@ try {
     # Chrome's own log goes to a file: it is noisy, and its error lines are not failures.
     $arguments = '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
                  "`"--user-data-dir=$work\profile`"", "--window-size=$size", '--virtual-time-budget=6000',
-                 "`"--screenshot=$png`"", "http://127.0.0.1:$Port/_scenes/$name.html"
+                 "`"--screenshot=$png`"", "http://127.0.0.1:$Port/_scenes/$page.html$query"
     Start-Process $browser -ArgumentList $arguments -Wait -WindowStyle Hidden `
       -RedirectStandardOutput (Join-Path $work 'browser.out') -RedirectStandardError (Join-Path $work 'browser.log')
     if (-not (Test-Path $png)) {

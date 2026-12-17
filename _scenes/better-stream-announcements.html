@@ -4,112 +4,188 @@
 <meta charset="utf-8">
 <title>Better Stream Announcements scene</title>
 <link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="apps/window.css">
+<link rel="stylesheet" href="apps/discord.css">
+<link rel="stylesheet" href="apps/stoat.css">
+<link rel="stylesheet" href="apps/gamevox.css">
 <style>
-  body { font-family: 'Segoe UI', 'Segoe UI Emoji', system-ui, sans-serif; }
-  .app { display: flex; width: 1280px; height: 720px; background: #1e1f22; zoom: 1.25; }
+  .bg {
+    background:
+      radial-gradient(900px 600px at 15% 10%, rgba(124, 58, 237, .32), transparent 70%),
+      radial-gradient(900px 600px at 95% 100%, rgba(37, 99, 235, .26), transparent 70%),
+      linear-gradient(160deg, #13102a, #08080f);
+  }
 
-  .rail { width: 72px; padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .rail i { width: 48px; height: 48px; border-radius: 50%; background: #313338; }
-  .rail i.on { border-radius: 16px; background: linear-gradient(135deg, #7c3aed, #2563eb); }
-  .rail hr { width: 32px; border: 0; border-top: 2px solid #35373c; margin: 2px 0; }
+  /* the game's box art: Twitch's "Just Chatting", drawn */
+  .boxart { position: relative; overflow: hidden; background: radial-gradient(circle at 30% 25%, #9b6bff, #4b1fa8 72%) !important; }
+  .boxart::before, .boxart::after { content: ''; position: absolute; border-radius: 22%/40%; }
+  .boxart::before { left: 15%; top: 24%; width: 56%; height: 22%; background: #fff; }
+  .boxart::after { right: 12%; top: 52%; width: 50%; height: 20%; background: #22d3ee; }
 
-  .side { width: 240px; background: #2b2d31; display: flex; flex-direction: column; }
-  .server { padding: 16px; font: 700 16px/1 'Sora', sans-serif; color: #f2f3f5; border-bottom: 1px solid #1f2023; }
-  .group { margin: 18px 16px 4px; color: #949ba4; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
-  .chan { margin: 1px 8px; padding: 6px 8px; border-radius: 4px; color: #949ba4; font-size: 16px; }
-  .chan::before { content: '#'; margin-right: 8px; color: #80848e; font-size: 19px; }
-  .chan.on { background: #404249; color: #f2f3f5; }
-
-  .main { flex: 1; display: flex; flex-direction: column; background: #313338; }
-  .top { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-bottom: 1px solid #26272b; color: #f2f3f5; font-size: 16px; font-weight: 600; }
-  .top::before { content: '#'; color: #80848e; font-size: 22px; font-weight: 400; }
-  .top span { padding-left: 12px; border-left: 1px solid #3f4147; color: #949ba4; font-weight: 400; font-size: 14px; }
-
-  .feed { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 18px 26px 0; overflow: hidden; }
-  .post { display: flex; gap: 16px; }
-  .ava { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #1e1f22 url('img/better-stream-announcements.png') center / 78% no-repeat; }
-  .who { display: flex; align-items: center; gap: 6px; }
-  .who b { color: #f2f3f5; font-size: 16px; font-weight: 600; }
-  .who em { padding: 1px 5px; border-radius: 3px; background: #5865f2; color: #fff; font: 600 10px/1.4 'Segoe UI', sans-serif; font-style: normal; }
-  .who small { margin-left: 2px; color: #949ba4; font-size: 12px; }
-  .content { margin: 2px 0; color: #dbdee1; font-size: 16px; }
-  .ping { padding: 0 2px; border-radius: 3px; background: rgba(88, 101, 242, .3); color: #c9cdfb; font-weight: 500; }
-
-  /* Discord's rich embed: text on the left, the thumbnail top right, image and footer across */
-  .embed { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 520px; margin-top: 2px; padding: 8px 16px 16px 12px; border-left: 4px solid var(--c); border-radius: 4px; background: #2b2d31; }
-  .embed > * { grid-column: 1; min-width: 0; }
-  .e-author { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #f2f3f5; font-size: 14px; font-weight: 600; }
-  .e-author img, .e-author i { width: 24px; height: 24px; border-radius: 50%; }
-  .e-author i { display: grid; place-items: center; background: #e67e22; color: #fff; font: 700 12px/1 'Segoe UI', sans-serif; font-style: normal; }
-  .e-title { margin-top: 8px; color: #00a8fc; font-size: 16px; font-weight: 600; line-height: 1.3; }
-  .e-desc { margin-top: 8px; color: #dbdee1; font-size: 14px; line-height: 1.4; }
-  .e-fields { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 8px 32px; margin: 8px 0 0; }
-  .e-fields dt { color: #f2f3f5; font-size: 14px; font-weight: 600; }
-  .e-fields dd { margin: 2px 0 0; color: #dbdee1; font-size: 14px; }
-  /* the game's box art, which Discord draws at most 80px tall in the top right corner */
-  .e-thumb { grid-column: 2; grid-row: 1 / 4; align-self: start; position: relative; width: 60px; height: 80px; margin: 8px 0 0 16px; border-radius: 4px; overflow: hidden;
-    background: radial-gradient(circle at 30% 25%, #9b6bff, #4b1fa8 72%); }
-  .e-thumb::before, .e-thumb::after { content: ''; position: absolute; border-radius: 9px; }
-  .e-thumb::before { left: 9px; top: 18px; width: 34px; height: 20px; background: #fff; }
-  .e-thumb::after { right: 8px; top: 42px; width: 30px; height: 18px; background: #22d3ee; }
-  .e-image { grid-column: 1 / -1; margin-top: 16px; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; background: #000 url('../assets/img/scenes/hangman-game.jpg') center / cover; }
-  .e-image.yt { background: linear-gradient(135deg, #3a2414, #1c120a 60%), #000; }
-  .e-foot { grid-column: 1 / -1; margin-top: 8px; color: #949ba4; font-size: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 14px; border-radius: 3px; background: #4e5058; color: #fff; font-size: 14px; font-weight: 500; }
-  .btn::after { content: '↗'; font-size: 13px; }
+  .preview { background-image: url('/assets/img/scenes/hangman-game.jpg') !important; }
+  .earlier { background-image: url('/assets/img/scenes/battleship-game.jpg') !important; }
 </style>
 </head>
 <body>
-<div class="app">
-  <nav class="rail"><i class="on"></i><hr><i></i><i></i><i></i></nav>
-  <aside class="side">
-    <div class="server">aaskjer's Community</div>
-    <div class="group">Streams</div>
-    <div class="chan on">live-now</div>
-    <div class="chan">stream-friends</div>
-    <div class="group">Community</div>
-    <div class="chan">general</div>
-    <div class="chan">clips</div>
-    <div class="chan">suggestions</div>
-  </aside>
-  <main class="main">
-    <div class="top">live-now <span>Go-live announcements</span></div>
-    <div class="feed">
-      <article class="post">
-        <div class="ava"></div>
-        <div>
-          <div class="who"><b>Better Stream Announcements</b><em>APP</em><small>Today at 20:02</small></div>
-          <div class="content"><span class="ping">@everyone</span></div>
-          <div class="embed" style="--c:#9146FF">
-            <div class="e-author"><img src="../assets/img/avatar.png" alt="">aaskjer is now live on Twitch!</div>
-            <div class="e-title">Chat games all night — !trivia !hangman !slots</div>
-            <dl class="e-fields">
+<div class="frame">
+  <div class="bg"></div>
+
+  <!-- what BsA v3 posts for a Twitch stream: a Components V2 card on Discord, the classic embed on
+       GameVox (ForGameVox: no buttons, the time in the footer) and text plus a text embed on Stoat
+       (ForStoat: the author line in the text, fields and footer as lines, no picture) -->
+  <div class="win" data-channel="live-now" style="left: 28px; top: 18px; width: 1544px; height: 864px">
+    <template data-app="discord">
+      <div class="dc-day">16 December 2026</div>
+      <article class="dc-msg">
+        <i class="dc-ava dc-ava--bsa"></i>
+        <div class="dc-who"><b>Better Stream Announcements</b><span class="dc-app">APP</span><small>Yesterday at 19:58</small></div>
+        <div class="dc-text"><span class="dc-ping">@everyone</span></div>
+        <div class="dc-card" style="--c: #9146ff">
+          <div class="dc-sec">
+            <div>
+              <div class="dc-text"><strong>aaskjer is now live on Twitch!</strong></div>
+              <div class="dc-h3"><a>Battleship rematch against chat</a></div>
+            </div>
+            <i class="dc-thumb" style="--a: url('/assets/img/avatar.png')"></i>
+          </div>
+          <hr class="dc-sep">
+          <div class="dc-sec">
+            <div class="dc-text">
+              <div>🎮 <strong>Just Chatting</strong></div>
+              <div>🟣 <a>Twitch</a> · 👥 31 watching</div>
+              <div>👥 <strong>31</strong> watching in total · ❤️ <strong>1,187</strong> followers</div>
+            </div>
+            <i class="dc-thumb boxart"></i>
+          </div>
+          <div class="dc-media earlier"></div>
+          <div class="dc-buttons"><span class="dc-button">Watch Stream</span></div>
+          <div class="dc-sub">BetterStreamAnnouncements · LIVE since <span class="dc-stamp">16 December 2026 at 19:58</span></div>
+        </div>
+      </article>
+      <div class="dc-day">17 December 2026</div>
+      <article class="dc-msg">
+        <i class="dc-ava dc-ava--bsa"></i>
+        <div class="dc-who"><b>Better Stream Announcements</b><span class="dc-app">APP</span><small>Today at 20:02</small></div>
+        <div class="dc-text"><span class="dc-ping">@everyone</span></div>
+        <div class="dc-card" style="--c: #9146ff">
+          <div class="dc-sec">
+            <div>
+              <div class="dc-text"><strong>aaskjer is now live on Twitch!</strong></div>
+              <div class="dc-h3"><a>Chat games all night with !trivia</a></div>
+            </div>
+            <i class="dc-thumb" style="--a: url('/assets/img/avatar.png')"></i>
+          </div>
+          <hr class="dc-sep">
+          <div class="dc-sec">
+            <div class="dc-text">
+              <div>🎮 <strong>Just Chatting</strong></div>
+              <div>🟣 <a>Twitch</a> · 👥 38 watching</div>
+              <div>👥 <strong>38</strong> watching in total · ❤️ <strong>1,204</strong> followers</div>
+            </div>
+            <i class="dc-thumb boxart"></i>
+          </div>
+          <div class="dc-media preview"></div>
+          <div class="dc-buttons"><span class="dc-button">Watch Stream</span></div>
+          <div class="dc-sub">BetterStreamAnnouncements · LIVE since <span class="dc-stamp">17 December 2026 at 20:02</span></div>
+        </div>
+      </article>
+    </template>
+
+    <template data-app="stoat">
+      <!-- Stoat's posts are short: one more earlier post fills the feed, so it reads as scrolled -->
+      <div class="st-day">15 December 2026</div>
+      <article class="st-msg">
+        <div class="st-msg__ava"><i class="st-ava st-ava--bsa"></i></div>
+        <div class="st-msg__body">
+          <div class="st-who"><b>Better Stream Announcements</b><i data-icon="cloud"></i><small>15/12/2026 20:05</small></div>
+          <div class="st-text">@everyone<br><strong>aaskjer is now live on Twitch!</strong></div>
+          <div class="st-embed" style="--c: #9146ff">
+            <div class="st-embed__title"><i style="--a: url('/assets/img/avatar.png')"></i><span>The chat casino is open: !slots and !blackjack</span></div>
+            <div class="st-embed__desc"><strong>Game:</strong> Just Chatting  •  <strong>Total viewers:</strong> 29  •  <strong>Followers:</strong> 1,175
+<strong>Platforms:</strong> 🟣 <a>Twitch</a> · 👥 29 watching
+
+<em>BetterStreamAnnouncements • LIVE since • 2026-12-15 20:05</em></div>
+          </div>
+        </div>
+      </article>
+      <div class="st-day">16 December 2026</div>
+      <article class="st-msg">
+        <div class="st-msg__ava"><i class="st-ava st-ava--bsa"></i></div>
+        <div class="st-msg__body">
+          <div class="st-who"><b>Better Stream Announcements</b><i data-icon="cloud"></i><small>Yesterday at 19:58</small></div>
+          <div class="st-text">@everyone<br><strong>aaskjer is now live on Twitch!</strong></div>
+          <div class="st-embed" style="--c: #9146ff">
+            <div class="st-embed__title"><i style="--a: url('/assets/img/avatar.png')"></i><span>Battleship rematch against chat</span></div>
+            <div class="st-embed__desc"><strong>Game:</strong> Just Chatting  •  <strong>Total viewers:</strong> 31  •  <strong>Followers:</strong> 1,187
+<strong>Platforms:</strong> 🟣 <a>Twitch</a> · 👥 31 watching
+
+<em>BetterStreamAnnouncements • LIVE since • 2026-12-16 19:58</em></div>
+          </div>
+        </div>
+      </article>
+      <div class="st-day">17 December 2026</div>
+      <article class="st-msg">
+        <div class="st-msg__ava"><i class="st-ava st-ava--bsa"></i></div>
+        <div class="st-msg__body">
+          <div class="st-who"><b>Better Stream Announcements</b><i data-icon="cloud"></i><small>Today at 20:02</small></div>
+          <div class="st-text">@everyone<br><strong>aaskjer is now live on Twitch!</strong></div>
+          <div class="st-embed" style="--c: #9146ff">
+            <div class="st-embed__title"><i style="--a: url('/assets/img/avatar.png')"></i><span>Chat games all night with !trivia</span></div>
+            <div class="st-embed__desc"><strong>Game:</strong> Just Chatting  •  <strong>Total viewers:</strong> 38  •  <strong>Followers:</strong> 1,204
+<strong>Platforms:</strong> 🟣 <a>Twitch</a> · 👥 38 watching
+
+<em>BetterStreamAnnouncements • LIVE since • 2026-12-17 20:02</em></div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template data-app="gamevox">
+      <div class="gv-day">December 16, 2026</div>
+      <article class="gv-msg">
+        <div class="gv-ava gv-ava--bsa"><i></i></div>
+        <div class="gv-who"><b>“Better Stream Announcements”</b><i data-icon="link" data-size="12"></i><small>19:58</small></div>
+        <div class="gv-text">@everyone</div>
+        <div class="gv-embed">
+          <div class="gv-embed__body">
+            <div class="gv-embed__author"><i style="--a: url('/assets/img/avatar.png')"></i>aaskjer is now live on Twitch!</div>
+            <div class="gv-embed__title">Battleship rematch against chat</div>
+            <dl class="gv-embed__fields">
               <div><dt>Game</dt><dd>Just Chatting</dd></div>
-              <div><dt>Viewers</dt><dd>38</dd></div>
-              <div><dt>Followers</dt><dd>1,204</dd></div>
+              <div><dt>Total viewers</dt><dd>31</dd></div>
+              <div><dt>Followers</dt><dd>1,187</dd></div>
+              <div class="wide"><dt>Platforms</dt><dd>🟣 [Twitch](https://www.twitch.tv/aaskjer) · 👥 31 watching</dd></div>
             </dl>
-            <div class="e-thumb" aria-hidden="true"></div>
-            <div class="e-image"></div>
-            <div class="e-foot">BetterStreamAnnouncements · LIVE since • Today at 20:02</div>
+            <div class="gv-embed__image earlier"></div>
+            <div class="gv-embed__foot">BetterStreamAnnouncements • LIVE since • 2026-12-16 19:58</div>
           </div>
-          <span class="btn">Watch Stream</span>
+          <i class="gv-embed__thumb boxart"></i>
         </div>
       </article>
-      <article class="post">
-        <div class="ava"></div>
-        <div>
-          <div class="who"><b>Better Stream Announcements</b><em>APP</em><small>Today at 20:15</small></div>
-          <div class="embed" style="--c:#FF0000">
-            <div class="e-author"><i>C</i>CozyKoala is now LIVE on YouTube!</div>
-            <div class="e-title">Cozy Sunday build stream</div>
-            <div class="e-desc"><i>Go check them out!</i> 🔥</div>
-            <div class="e-image yt"></div>
-            <div class="e-foot">BetterStreamAnnouncements · LIVE since • Today at 20:15</div>
+      <div class="gv-day">December 17, 2026</div>
+      <article class="gv-msg">
+        <div class="gv-ava gv-ava--bsa"><i></i></div>
+        <div class="gv-who"><b>“Better Stream Announcements”</b><i data-icon="link" data-size="12"></i><small>20:02</small></div>
+        <div class="gv-text">@everyone</div>
+        <div class="gv-embed">
+          <div class="gv-embed__body">
+            <div class="gv-embed__author"><i style="--a: url('/assets/img/avatar.png')"></i>aaskjer is now live on Twitch!</div>
+            <div class="gv-embed__title">Chat games all night with !trivia</div>
+            <dl class="gv-embed__fields">
+              <div><dt>Game</dt><dd>Just Chatting</dd></div>
+              <div><dt>Total viewers</dt><dd>38</dd></div>
+              <div><dt>Followers</dt><dd>1,204</dd></div>
+              <div class="wide"><dt>Platforms</dt><dd>🟣 [Twitch](https://www.twitch.tv/aaskjer) · 👥 38 watching</dd></div>
+            </dl>
+            <div class="gv-embed__image preview"></div>
+            <div class="gv-embed__foot">BetterStreamAnnouncements • LIVE since • 2026-12-17 20:02</div>
           </div>
+          <i class="gv-embed__thumb boxart"></i>
         </div>
       </article>
-    </div>
-  </main>
+    </template>
+  </div>
 </div>
+<script src="apps/apps.js"></script>
 </body>
 </html>
