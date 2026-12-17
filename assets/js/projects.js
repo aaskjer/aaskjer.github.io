@@ -149,7 +149,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.0.1', stars: 1, downloads: 79,
+      version: 'v3.0.1', stars: 1, downloads: 80,
     },
     {
       repo: 'SBRefFix',
