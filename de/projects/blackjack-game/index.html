@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/blackjack-game/">
-  <meta property="og:title" content="Blackjack Game  •  v17.5.5">
+  <meta property="og:title" content="Blackjack Game  •  v17.5.6">
   <meta property="og:description" content="Blackjack gegen den Dealer oder einen anderen Chatter, mit OBS-Overlay. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/blackjack-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v17.5.5">
+  <meta name="twitter:data1" content="v17.5.6">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"17.5.5","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"17.5.6","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.5">
+<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.6">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -313,6 +313,8 @@ UIFramework/lib/&lt;version&gt;/UIFramework.dll                     ← the sett
 </tr>
 </tbody></table>
 <p>Those are the defaults — your streamer may have bound them to other words.</p>
+<p>The words without a <code>!</code> count only as a message of their own: <code>stand</code> plays, &quot;stand still for a second&quot; is just
+chat. <code>join</code> may carry a bet (<code>join 500</code>). While no game is running, the game does not answer them at all.</p>
 <hr>
 <p><strong>Q: What bet shortcuts are there?</strong></p>
 <table>
@@ -767,6 +769,25 @@ deal in — the game never needs to know about it.</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>Everything worth knowing about, newest first.</p>
+<h2>[17.5.6] - 2026-12-18</h2>
+<h3>Changed</h3>
+<ul>
+<li><strong>Commands without arguments listen to the whole line.</strong> In the import, every command but <code>!blackjack</code>, <code>!bjduel</code>,
+<code>!house</code> and <code>join</code> has its Location set to Exact, so Streamer.bot no longer even runs the game for &quot;Stand nicht
+drin&quot;. The four that take a bet, a name or a rule set stay at Start. A game already installed keeps its commands
+as they are and is covered by the game&#39;s own check below; to switch it too, set Location to Exact on those
+commands in Streamer.bot or import the new file.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The commands without a <code>!</code> no longer answer ordinary chat.</strong> Streamer.bot hears <code>hit</code>, <code>stand</code>, <code>double</code>,
+<code>split</code>, <code>insurance</code>, <code>surrender</code>, <code>repeat</code>, <code>quit</code>, <code>join</code>, <code>deal</code> and <code>resettut</code> at the start of any line, so
+&quot;Stand nicht drin&quot; got &quot;nothing on the table&quot; back. The game now takes them only as a line of their own; <code>join</code>
+may carry a bet (<code>join 500</code>, <code>join all</code>). Anything else on the line and the game stays silent.</li>
+<li><strong>No game running, no answer.</strong> A lone <code>hit</code> or <code>stand</code> while no hand, duel or House table is running on that
+platform is passed over; &quot;nothing on the table&quot; goes out only while a game is on. <code>join</code> and <code>deal</code> without a
+table stay silent too.</li>
+</ul>
 <h2>[17.5.5] - 2026-12-14</h2>
 <h3>Changed</h3>
 <ul>

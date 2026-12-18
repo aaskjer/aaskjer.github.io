@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.1.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.3.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -326,6 +326,68 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.3.0] - 2026-12-18</h2>
+<p>A project can put sections side by side. The settings action stays 1.0.1. The host block&#39;s <code>Section</code> takes <code>tab</code> and
+<code>row</code>; a project refreshes it only to declare those.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Sections side by side, as the project declares them.</strong> <code>.Section(&quot;Twitch&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)</code> (in the schema <code>{ &quot;name&quot;, &quot;page&quot;, &quot;tab&quot;, &quot;row&quot; }</code> in <code>window.sections</code>): sections naming the
+same row, one after the other, share a line, as the customise mode puts them. <code>tab</code> keeps <code>row</code> and <code>keepFields</code>
+to one tab of the page, where two tabs have a section of one name. The user&#39;s layout has the last word, <code>&quot;&quot;</code> puts
+a section on a line of its own, and <em>Reset this section</em> and <em>Reset layout</em> bring the declared row back.
+<code>uiframework.layout.default.json</code> carries the row. A window before 3.3.0 shows the sections one under the other.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: <code>row</code> and <code>tab</code> on a section. <code>docs/Customize.md</code>: a section&#39;s <code>row</code> in the layout file and in
+<code>uiframework.layout.default.json</code> against the declared one.</li>
+</ul>
+<h2>[3.2.0] - 2026-12-18</h2>
+<p>The customise mode takes back its last change, puts a field into another section or a new one, gives a field half
+its line, stands sections one under the other beside a taller one, and a section can keep its fields while it moves
+as a whole. Two sections of one name on two tabs no longer share their entry in the layout file. The settings
+action stays 1.0.1. The host block&#39;s <code>Section</code> takes <code>keepFields</code>; a project refreshes it only to declare that.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Undo in the customise mode.</strong> Ctrl+Z, or the new arrow in the mode&#39;s bar, takes back the last change: the
+layout file and a language of the user&#39;s own go back to how they were before it, and the window shows the page the
+change was made on. It goes back up to 50 changes, one at a time, a <em>Reset layout</em> too; <em>Done</em> ends them. In a text
+box Ctrl+Z still takes back the typing. <em>Reset layout</em> has the arrow of the footer&#39;s <em>Reset all</em> now.</li>
+<li><strong>Move to section.</strong> A field&#39;s menu in the customise mode lists the other sections of its page (on a page with
+tabs, of its tab) and puts the field at the end of the one picked. <em>New section…</em> asks for a name and starts a
+section with the field, right under the one it was in. The name of a section the extension declares, as shown or
+as declared, brings that section back. A section whose fields had all been moved out of it could only be had again
+by resetting the whole layout or by editing the layout file.</li>
+<li><strong>Sections that keep their fields.</strong> <em>Keep its fields in it</em> in a heading&#39;s menu binds the fields to their section:
+they can be sorted within it, but none leaves it (by a drop, Alt+Up or Alt+Down, <em>Move to page</em>, <em>Move to
+section</em>), and no other field joins it. The section still moves with all its fields, and a lock behind its heading
+shows the bond. A project declares it with <code>.Section(&quot;SteamGrid DB&quot;, keepFields: true)</code> (in the schema
+<code>window.sections: [ { &quot;name&quot;, &quot;keepFields&quot;: true } ]</code>); the user turns it off or on per section, kept in the layout
+file as <code>keepFields</code>.</li>
+<li><strong>Sections one under the other beside a taller one.</strong> On a line of sections side by side, a section dropped on
+the top or bottom half of another goes above or under it in its column, instead of onto a line of its own above or
+below the whole line. Beside a tall section, two short ones can stand one under the other. The layout file keeps it
+as <code>under</code> with the section; <em>Move up</em>, <em>Move down</em> and <em>On a line of its own</em> still take a section out of the line.</li>
+<li><strong>Half width.</strong> <em>Half width</em> in a field&#39;s menu gives the field half its line in the customise mode, with no
+other field beside it; two such fields one after the other share a line. Kept in the layout file as <code>half</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A section of the same name on two tabs.</strong> The layout file kept a page&#39;s sections by their name alone. With a
+&quot;Discord&quot; section on two tabs of one page, a section put beside one of them was undone in the same save by the
+other, which stood alone, so nothing could stand beside Discord. Each tab&#39;s sections are kept apart now, under
+<code>sections.&lt;page&gt;/&lt;tab&gt;</code>. What a layout file holds from before goes to the section of that name on each tab when
+the customise mode is next turned on, so nothing set so far is lost; outside the mode it reads as before.</li>
+<li><strong>The edge of a tab in the customise mode.</strong> A step with Alt+Up or Alt+Down, or a drop below a tab&#39;s last field,
+could take a field into a section of another tab, and Move up or Move down took a section past the next tab&#39;s
+sections, where nothing visible changed. Fields and sections now stay within their tab.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Customize.md</code>: undo, <em>Move to section</em>, <em>New section…</em>, <em>Half width</em>, sections one under the other in a
+column, sections that keep their fields, the sections of a page with tabs, and <code>half</code>, <code>under</code> and <code>keepFields</code> in
+the layout file. <code>docs/Schema.md</code>: <code>keepFields</code> on a section.</li>
+</ul>
 <h2>[3.1.0] - 2026-12-18</h2>
 <p>The window no longer waits for a large log or for the values of the version before it, links are checked the same
 way everywhere, and errors that went unseen are logged. The settings action stays 1.0.1, and the host block needs
@@ -3529,7 +3591,8 @@ through the customise mode or a theme switch).</p>
 <li><strong>Which tab a setting is on</strong>: the first tab whose <code>fields</code> name it (keys, or patterns like <code>announce*</code>; they claim
 the setting for the page too, as a page&#39;s own <code>fields</code> do), else the tab its <code>tab:</code> names, else the page&#39;s first.
 A tab nothing ends up on is left out, unless it has a preview button of its own.</li>
-<li><strong>Sections</strong> are each tab&#39;s own: the same heading on two tabs is two sections, not one split by another.</li>
+<li><strong>Sections</strong> are each tab&#39;s own: the same heading on two tabs is two sections, not one split by another. The
+layout file keeps them apart as well (<code>sections.&lt;page&gt;/&lt;tab&gt;</code>, docs/Customize.md).</li>
 <li><strong>Keys</strong>: Tab reaches the strip on the tab that is open; Left and Right (Home, End) move along it and open the tab
 they land on. <strong>Ctrl+Tab</strong> and <strong>Ctrl+PageDown</strong> open the next tab of the page in front, <strong>Ctrl+Shift+Tab</strong> and
 <strong>Ctrl+PageUp</strong> the one before, from anywhere in the window.</li>
@@ -3656,6 +3719,25 @@ switch joins them.</p>
 </code></pre>
 <p><code>page</code> keeps it to the section of that name on that page; without it, every section of the name changes. In the
 schema <code>{ &quot;name&quot;, &quot;title&quot;, &quot;titleWhen&quot;, &quot;page&quot; }</code>, with a <code>showWhen</code> beside it or without.</p>
+<p>Fields that belong together can be bound to their section: in the customise mode none of them leaves it and no other
+field joins it, while the section still moves as a whole.</p>
+<pre><code class="language-csharp">    .Section(&quot;SteamGrid DB&quot;, keepFields: true)
+</code></pre>
+<p>In the schema <code>{ &quot;name&quot;: &quot;SteamGrid DB&quot;, &quot;keepFields&quot;: true }</code>, with <code>page</code> to keep it to one page. The user can let
+go of it in the customise mode (docs/Customize.md), and bind a section of their own the same way. A name no setting
+declares is listed under the red &quot;i&quot;.</p>
+<p>Sections can stand side by side: those naming the same <code>row</code>, one after the other in the page&#39;s order, share a line,
+as the customise mode puts them.</p>
+<pre><code class="language-csharp">    .Section(&quot;Twitch&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)
+    .Section(&quot;YouTube&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)
+    .Section(&quot;Kick&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)
+</code></pre>
+<p>In the schema <code>{ &quot;name&quot;: &quot;Twitch&quot;, &quot;page&quot;: &quot;friends&quot;, &quot;tab&quot;: &quot;platform&quot;, &quot;row&quot;: &quot;platforms1&quot; }</code>. <code>tab</code> keeps <code>row</code>
+and <code>keepFields</code> to the section of that name on that tab of the page, where two tabs have a section of one name;
+without it, the section of that name on every tab takes them. The user&#39;s layout has the last word: a row of their
+own, or <code>&quot;&quot;</code> for a line of its own. <em>Reset this section</em> and <em>Reset layout</em> bring the declared row back, and
+<code>uiframework.layout.default.json</code> carries it. A name no setting declares is listed under the red &quot;i&quot;. Before 3.3.0
+the window takes no <code>tab</code> and no <code>row</code> and shows the sections one under the other.</p>
 <h3>Languages</h3>
 <p>What a project declares is English. When the layout file names another language (<code>de</code>, <code>pt-BR</code>), the window
 translates what the conventions know. The texts of the conventions&#39; keys (<code>conventions/lang/de.json</code>, <code>keys</code>)
