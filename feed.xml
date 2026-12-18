@@ -5,9 +5,88 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-18T00:11:42Z</updated>
+  <updated>2026-12-18T10:57:00Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.1.0: UIFramework v3.1.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0</id>
+    <published>2026-12-18T10:57:00Z</published>
+    <updated>2026-12-18T10:57:00Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The window no longer waits for a large log or for the values of the version before it, links are checked the same
+way everywhere, and errors that went unseen are logged. The settings action stays 1.0.1, and the host block needs
+no refresh.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Read beside the window.&lt;/strong&gt; The Log page, Streamer.bot&amp;#39;s log page and the old values (&lt;code&gt;window.adopt&lt;/code&gt;) were read on
+the window&amp;#39;s thread: a large log, or a Streamer.bot folder with many backups, held the window at every open, here
+up to 1.5 seconds. They are read on another thread now. What is there in a moment shows at once, as before. A
+slower log says &amp;quot;Reading the log…&amp;quot; until it is in; old values that come later go into the fields the user has not
+changed in the meantime. What a file held is remembered while the file stays as it was, so the next open before the
+first save does not read it again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Links are checked.&lt;/strong&gt; A link the project declares (About, Help, its logo, a help text&amp;#39;s) goes through the check a
+project&amp;#39;s answer goes through (&lt;code&gt;Opener&lt;/code&gt;): a web address, a file or a folder opens; a program or another kind of
+address does not, and the log says so. The list of what Windows would run, mount or install is longer (&lt;code&gt;.ps1xml&lt;/code&gt;,
+&lt;code&gt;.msu&lt;/code&gt;, &lt;code&gt;.iso&lt;/code&gt;, &lt;code&gt;.rdp&lt;/code&gt;, &lt;code&gt;.py&lt;/code&gt; and more). A path on another computer (&lt;code&gt;\\server\share&lt;/code&gt;, &lt;code&gt;//server/share&lt;/code&gt;, a &lt;code&gt;file:&lt;/code&gt;
+address with a host) is refused before anything looks for it: looking alone signs the user in to that computer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Screen readers in the customise mode.&lt;/strong&gt; A field&amp;#39;s frame and a section heading, which the keyboard reaches there,
+are groups named by the field&amp;#39;s label and the heading&amp;#39;s title. A screen reader said nothing on them before.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Emote pictures&lt;/strong&gt; are decoded at the size they are shown. A lookup or a picture whose answer stops halfway gives up
+after 5 seconds; the picture is tried again the next time it is shown.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inside the DLL, nothing to notice.&lt;/strong&gt; Its code follows Microsoft&amp;#39;s C# conventions (&lt;code&gt;src/UIFramework/.editorconfig&lt;/code&gt;,
+checked by the build), every public member has a doc comment, and an error is caught by its kind where the code
+knows what can fail; where it calls into a project or runs on a thread of its own, it still catches everything and
+says why. CI builds with warnings as errors.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A list saved while the project wrote it.&lt;/strong&gt; When the swap of a save failed because the project was writing the
+list file, the next try wrote what the window had merged before, and the project&amp;#39;s new rows were lost. Each try
+merges with the file as it is then.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The shared update state&lt;/strong&gt; (&lt;code&gt;updates.json&lt;/code&gt;) was written over with an empty one when another program held it, and
+releases the user had put off or skipped were offered again. A held file is left alone and read again a few
+seconds later; only one that does not parse starts afresh.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A damaged settings file whose copy could not be made.&lt;/strong&gt; The dialog said the file was kept as &lt;code&gt;.broken&lt;/code&gt; even when
+the copy failed (a full disk, a read-only &lt;code&gt;.broken&lt;/code&gt;). It says so now, and the log has a line, for a damaged list
+file as well.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Errors that went unseen.&lt;/strong&gt; A search result that failed, and the building of the search&amp;#39;s entries, swallowed
+their error; it reaches the window&amp;#39;s handler now, which logs it and shows it under the red &amp;quot;i&amp;quot;. The log folder&amp;#39;s
+watcher no longer lets an error escape its thread. A window whose build failed is no longer kept in the list of
+windows whose tooltips the framework wraps, and the processes the framework starts for a link or a folder are
+disposed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: a project that reads a list file while the window saves it waits and looks again, as
+&lt;code&gt;UiSettings.Load&lt;/code&gt; does, and never writes a default file in its place.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7a5259d265fa50cca22bd013c664bce76a74493312e017721f922a0f9fc8088b&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0&quot;&gt;Download v3.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.0.4: UIFramework v3.0.4 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4</id>
+    <published>2026-12-18T10:36:26Z</published>
+    <updated>2026-12-18T10:36:26Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A dialog of the settings action no longer keeps Streamer.bot running after it closed. The settings action is
+1.0.1 now; &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, so a project on an older one goes on as it is and takes the new one with its
+next update. The host block carries the new number only, so refreshing it is optional.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A dialog of the settings action left open at exit.&lt;/strong&gt; The dialogs it waits on (fetch UIFramework, take a newer
+release, a download that failed, a window that cannot open) ran on a thread that kept Streamer.bot&amp;#39;s process alive
+while the box was unanswered: closing Streamer.bot then left the process running without its window until someone
+answered the box. Such a dialog now runs on a background thread, like the note that does not wait (a save the
+project did not hear of) already did, and closes with Streamer.bot. While Streamer.bot runs, the settings action
+still waits for the answer as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;27ab5cbdc61b02211dc89644edb79a338c886eabbf9b969b7cd85e0607559328&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4&quot;&gt;Download v3.0.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.0.3: UIFramework v3.0.3 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3"/>
@@ -789,37 +868,6 @@ window with tabs and preview buttons, written by the host block (a test keeps it
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.12.0&quot;&gt;Download v2.12.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v2.11.0: UIFramework v2.11.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0</id>
-    <published>2026-12-08T20:23:08Z</published>
-    <updated>2026-12-08T20:23:08Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The window works with a screen reader (Narrator, NVDA): the rail, the update pills, the status line, the search and
-a slider over stops say what they are and what changes. It comes with the DLL: the host block and the settings
-action stay as they are (0.4.0), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The rail for a screen reader.&lt;/strong&gt; A page&amp;#39;s item is read as a list item, &lt;em&gt;selected&lt;/em&gt; while its page is shown; a
-group&amp;#39;s heading as a button that expands and collapses. Before, neither was there for a screen reader at all:
-Tab and the arrows reached them, but it heard only the window&amp;#39;s title.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;What changes is read out.&lt;/strong&gt; The status line says a new text when it appears (&lt;em&gt;Saved&lt;/em&gt;, a failure, a count of
-changes); the one the window opens with it does not. While the cursor stays in the search box, the result Up and
-Down select is read with where it is, and so is &lt;em&gt;Nothing found&lt;/em&gt;; a letter more that leaves the same result first
-is not read again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A slider over stops says the stop.&lt;/strong&gt; Its value is the stop&amp;#39;s caption (&lt;em&gt;Gentle&lt;/em&gt;), not its index.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The update pills in the header are buttons.&lt;/strong&gt; Tab reaches them, Enter and Space open the releases page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A page found by the search takes the keyboard to its item in the rail.&lt;/strong&gt; Before, the keyboard was nowhere.&lt;/li&gt;
-&lt;li&gt;The project&amp;#39;s logo on About and the emote pictures beside their codes are passed over by a screen reader. Icon
-buttons are named by their tooltip, without their glyph read on its own. The colour picker&amp;#39;s presets are buttons.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;cb72c223cc5b0ba1e888630ca16bf77cf969fda9a473a67b4d7b86f1f95b8a76&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.11.0&quot;&gt;Download v2.11.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>Hangman Game v13.4.0: Several rounds in a row, a jackpot, three overlay designs</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0"/>
     <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0</id>
@@ -873,29 +921,6 @@ any reward, and the game answers only the IDs under &lt;em&gt;Reward ID&lt;/em&g
 reward is left alone: no refund, no chat line, nothing in the log.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0&quot;&gt;Download v13.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.10.0: UIFramework v2.10.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0</id>
-    <published>2026-12-06T17:53:23Z</published>
-    <updated>2026-12-06T17:53:23Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A name list takes a symbol by its name. It comes with the DLL: the host block and the settings action stay as they
-are (0.4.0), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A symbol goes into a name list by its name.&lt;/strong&gt; A &lt;code&gt;namelist&lt;/code&gt; whose &lt;code&gt;options&lt;/code&gt; name symbols, one character and a
-name each (&lt;code&gt;&amp;quot;,|Comma&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;&amp;#39;|Apostrophe&amp;quot;&lt;/code&gt;; several characters may share a name), takes a symbol typed on its own as
-that name, in the window&amp;#39;s language: a comma and Enter make the chip &lt;em&gt;Komma&lt;/em&gt; in a German window. A comma, a
-semicolon or an @ typed into the empty box is the symbol, not a separator; behind a name a comma still adds the
-name. A name that means a symbol the list has already (the character, its name in the declared language or the
-window&amp;#39;s, another character of the same name) is not added again. The list is stored as before, its names
-comma-separated, and a name list without such options works as it did. An older DLL takes the character as typed
-and a lone comma not at all.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;edd07ad8328b24744d378449a21acede83deff89f8e96a3d2c857b0cd4b6f57f&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0&quot;&gt;Download v2.10.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>TwitchSentry v4.1.0-beta.3: (TESTERS NEEDED) User History and user lists as Streamer.bot groups (pre-release)</title>

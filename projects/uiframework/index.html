@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.0.3">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.1.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -102,6 +102,7 @@
   
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases"></a>
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/actions/workflows/ci.yml"></a>
+  
   
   
 </p><p align="center">
@@ -203,6 +204,30 @@ UIFramework out.</li>
 <td>Higher or lower, with a scoreboard</td>
 </tr>
 </tbody></table>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/aaskjer/GameCheck">GameCheck</a></td>
+<td>Free and discounted games, demos and DLCs for any platform, posted to Discord</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aaskjer/Better-Stream-Announcements">Better Stream Announcements</a></td>
+<td>Your streams and your friends&#39; announced on Discord, Stoat and GameVox</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aaskjer/SuTo">Suggestions To</a></td>
+<td>Your chat&#39;s ideas written down on Discord, Stoat or GameVox</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aaskjer/OBSNotes">OBS Notes</a></td>
+<td>Your chat leaves notes in OBS for you</td>
+</tr>
+</tbody></table>
 <h2>🚀 Use it in your own project</h2>
 <p>Two files and nothing to install. <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md">docs/Getting-Started.md</a> sets up the demo game step
 by step, each step with the ready file to paste, then shows how to make it your own;
@@ -301,6 +326,54 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.1.0] - 2026-12-18</h2>
+<p>The window no longer waits for a large log or for the values of the version before it, links are checked the same
+way everywhere, and errors that went unseen are logged. The settings action stays 1.0.1, and the host block needs
+no refresh.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>Read beside the window.</strong> The Log page, Streamer.bot&#39;s log page and the old values (<code>window.adopt</code>) were read on
+the window&#39;s thread: a large log, or a Streamer.bot folder with many backups, held the window at every open, here
+up to 1.5 seconds. They are read on another thread now. What is there in a moment shows at once, as before. A
+slower log says &quot;Reading the log…&quot; until it is in; old values that come later go into the fields the user has not
+changed in the meantime. What a file held is remembered while the file stays as it was, so the next open before the
+first save does not read it again.</li>
+<li><strong>Links are checked.</strong> A link the project declares (About, Help, its logo, a help text&#39;s) goes through the check a
+project&#39;s answer goes through (<code>Opener</code>): a web address, a file or a folder opens; a program or another kind of
+address does not, and the log says so. The list of what Windows would run, mount or install is longer (<code>.ps1xml</code>,
+<code>.msu</code>, <code>.iso</code>, <code>.rdp</code>, <code>.py</code> and more). A path on another computer (<code>\\server\share</code>, <code>//server/share</code>, a <code>file:</code>
+address with a host) is refused before anything looks for it: looking alone signs the user in to that computer.</li>
+<li><strong>Screen readers in the customise mode.</strong> A field&#39;s frame and a section heading, which the keyboard reaches there,
+are groups named by the field&#39;s label and the heading&#39;s title. A screen reader said nothing on them before.</li>
+<li><strong>Emote pictures</strong> are decoded at the size they are shown. A lookup or a picture whose answer stops halfway gives up
+after 5 seconds; the picture is tried again the next time it is shown.</li>
+<li><strong>Inside the DLL, nothing to notice.</strong> Its code follows Microsoft&#39;s C# conventions (<code>src/UIFramework/.editorconfig</code>,
+checked by the build), every public member has a doc comment, and an error is caught by its kind where the code
+knows what can fail; where it calls into a project or runs on a thread of its own, it still catches everything and
+says why. CI builds with warnings as errors.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A list saved while the project wrote it.</strong> When the swap of a save failed because the project was writing the
+list file, the next try wrote what the window had merged before, and the project&#39;s new rows were lost. Each try
+merges with the file as it is then.</li>
+<li><strong>The shared update state</strong> (<code>updates.json</code>) was written over with an empty one when another program held it, and
+releases the user had put off or skipped were offered again. A held file is left alone and read again a few
+seconds later; only one that does not parse starts afresh.</li>
+<li><strong>A damaged settings file whose copy could not be made.</strong> The dialog said the file was kept as <code>.broken</code> even when
+the copy failed (a full disk, a read-only <code>.broken</code>). It says so now, and the log has a line, for a damaged list
+file as well.</li>
+<li><strong>Errors that went unseen.</strong> A search result that failed, and the building of the search&#39;s entries, swallowed
+their error; it reaches the window&#39;s handler now, which logs it and shows it under the red &quot;i&quot;. The log folder&#39;s
+watcher no longer lets an error escape its thread. A window whose build failed is no longer kept in the list of
+windows whose tooltips the framework wraps, and the processes the framework starts for a link or a folder are
+disposed.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: a project that reads a list file while the window saves it waits and looks again, as
+<code>UiSettings.Load</code> does, and never writes a default file in its place.</li>
+</ul>
 <h2>[3.0.4] - 2026-12-18</h2>
 <p>A dialog of the settings action no longer keeps Streamer.bot running after it closed. The settings action is
 1.0.1 now; <code>MinHostStub</code> stays 0.1.0, so a project on an older one goes on as it is and takes the new one with its
@@ -3851,6 +3924,13 @@ defaults</em>. A missing file shows the <code>default</code>, so the file the pr
 only copy. A save writes the file only when its value changed, so a list the project added to while the window was
 open keeps those entries; a value an older version kept in the settings file moves into the file with the first
 save.</p>
+<p><strong>Reading such a file in your own code:</strong> a save does not write into the file, it replaces it: the new text goes in
+beside it as <code>&lt;file&gt;.tmp</code> and is swapped in, and the old file becomes <code>&lt;file&gt;.bak</code>. For that moment the file is not
+there, or is held. So a project that reads its list file (on a chat command, say) waits a little instead of taking a
+missing file for an empty list, as <code>UiSettings.Load</code> does for the settings file: missing while a <code>.tmp</code> is beside it,
+look again every 40 ms, five times at most; still missing, read the <code>.bak</code>. A file that is held is read again the
+same way. Never write a fresh default file in its place: the window&#39;s next save keeps that as the <code>.bak</code>, and the
+backup of the user&#39;s list is gone.</p>
 <h2>Update notice</h2>
 <p>Streamers who do not open the settings every day still hear of updates: once per Streamer.bot start, one notice
 names what is new, for example <em>🔔 Updates are out: Hangman Game v13.2.0, UIFramework v1.4.0. Details are in
