@@ -20,12 +20,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/projects/uiframework/">
-  <meta property="og:title" content="UIFramework  •  v3.0.1">
+  <meta property="og:title" content="UIFramework  •  v3.3.0">
   <meta property="og:description" content="One settings window for every Streamer.bot chat game: declared in one table, with a tour, a log reader and self-updates.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/uiframework.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.0.1">
+  <meta name="twitter:data1" content="v3.3.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.3.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.4.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -326,6 +326,36 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.4.0] - 2026-12-18</h2>
+<p>Updates say whether they are a pre-release or a stable release, and a switch offers stable releases only. The
+settings action is 1.1.0 now; <code>MinHostStub</code> stays 0.1.0, so a project on an older one goes on as it is (every
+release offered, its kind not named) and takes the new one with its next update. The host block carries the new
+number only, so refreshing it is optional.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Stable releases only.</strong> A switch on every About page, kept for every extension in <code>UIFramework\loader.json</code>
+(<code>&quot;stableOnly&quot;: true</code>): the window&#39;s update pill, the update notice at the start and the settings action&#39;s update
+dialog (1.1.0) name only stable releases, of UIFramework and of each extension. A window that needs a newer
+UIFramework than the newest stable one still offers the pre-release it needs, and says it is one.</li>
+<li><strong><code>latest.json</code> names the kind</strong> (<code>prerelease</code>) and the newest stable release of its line (<code>stable</code>, with its
+<code>version</code>, <code>url</code>, <code>sha256</code> and <code>minHostStub</code>). The release workflow writes both; where the file names no stable
+release yet, it takes the newest one from GitHub&#39;s releases (3.0.1 for <code>lib/v3</code>).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Updates name their kind.</strong> The window&#39;s title and pill (<em>Update v3.7.0 (pre-release)</em>), the UIFramework pill,
+each update in the notice at the start (<em>Hangman Game v13.2.0 (pre-release), UIFramework v3.4.0 (stable)</em>) and
+the settings action&#39;s update dialog (<em>3.4.0, a pre-release</em>). A pre-release&#39;s dialog says where to switch to
+stable releases only.</li>
+<li>The notice&#39;s lines in the log put their own words after a dash (<em>- this Streamer.bot runs v13.1.1: &lt;link&gt;</em>), as
+the re-import line does, instead of a second pair of brackets.</li>
+<li>What <code>updates.json</code> kept from before 3.4.0 does not know the kinds: it is asked for again once.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Loader.md</code>: <code>stableOnly</code> in <code>loader.json</code>, <code>prerelease</code> and <code>stable</code> in <code>latest.json</code>. <code>docs/Schema.md</code> and
+<code>docs/Getting-Started.md</code>: the kind in the update notice and the switch.</li>
+</ul>
 <h2>[3.3.0] - 2026-12-18</h2>
 <p>A project can put sections side by side. The settings action stays 1.0.1. The host block&#39;s <code>Section</code> takes <code>tab</code> and
 <code>row</code>; a project refreshes it only to declare those.</p>
@@ -2885,6 +2915,10 @@ there themselves, in a folder named after its version; <em>Cancel</em> leaves ev
 <li><strong>Updates:</strong> when a newer framework release is out, the window asks before it downloads anything. <em>No</em> skips
 that version for every extension, and the update notice at the start no longer names it. <em>Cancel</em> (or closing
 the dialog) means &quot;not now&quot; and shows the version as a pill in the window&#39;s header until it is taken.</li>
+<li><strong>Stable releases only:</strong> the switch <em>Stable releases only</em> on any About page (<code>&quot;stableOnly&quot;: true</code> in
+<code>&lt;Streamer.bot&gt;\UIFramework\loader.json</code>) holds for every extension: the update dialog, the window&#39;s update pill
+and the update notice at the start name only stable releases. Without it they name each release&#39;s kind, a
+pre-release or a stable release. A window that needs a newer UIFramework still offers the pre-release it needs.</li>
 <li><strong>Turning the update check off:</strong> <code>{ &quot;autoUpdate&quot;: false }</code> in <code>&lt;Streamer.bot&gt;\UIFramework\loader.json</code> turns it
 off for every extension, and the update notice at the start then leaves UIFramework&#39;s releases out. For one
 extension alone, <code>&quot;autoUpdate&quot;: false</code> goes into its <code>uiframework.layout.json</code>, in the folder <code>UIFramework</code> next
@@ -4015,8 +4049,8 @@ same way. Never write a fresh default file in its place: the window&#39;s next s
 backup of the user&#39;s list is gone.</p>
 <h2>Update notice</h2>
 <p>Streamers who do not open the settings every day still hear of updates: once per Streamer.bot start, one notice
-names what is new, for example <em>🔔 Updates are out: Hangman Game v13.2.0, UIFramework v1.4.0. Details are in
-Streamer.bot&#39;s log.</em> The log has one line per update with its link. Each starts as the notice that names it does
+names what is new, for example <em>🔔 Updates are out: Hangman Game v13.2.0 (pre-release), UIFramework v3.4.0
+(stable). Details are in Streamer.bot&#39;s log.</em> The log has one line per update with its link. Each starts as the notice that names it does
 (the words before <code>{updates}</code> in the project&#39;s <code>chatText</code>, in its language, then the update), so a search for the
 chat line&#39;s words finds the lines beside Streamer.bot&#39;s copy of the message.</p>
 <ul>
@@ -4030,7 +4064,10 @@ the newest <code>UIFramework.dll</code> under <code>lib\</code> and the settings
 skipped that version or with the release check off (<code>skipVersion</code> or <code>&quot;autoUpdate&quot;: false</code> in
 <code>UIFramework\loader.json</code>, or in the <code>uiframework.layout.json</code> of every project of the run; see
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">Loader.md</a>); and *import it again* for a project whose settings action is older than that release
-needs (<code>minHostStub</code>; the window notes the settings action&#39;s version when it opens).</p>
+needs (<code>minHostStub</code>; the window notes the settings action&#39;s version when it opens). Each update says whether it
+is a pre-release or a stable release. With *Stable releases only* on an About page (<code>&quot;stableOnly&quot;: true</code> in
+<code>UIFramework\loader.json</code>) the notice names each one&#39;s newest stable release and leaves out one that has none
+newer than it runs.</p>
 </li>
 <li><p><strong>When:</strong> about 20 seconds after the first project starts, so every project that starts with Streamer.bot is in
 it, and once GitHub&#39;s answers are there (asked in the background at most twice a day, kept in
