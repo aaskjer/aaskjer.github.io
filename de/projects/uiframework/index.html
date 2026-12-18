@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.0.1">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.0.3">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -301,6 +301,54 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.0.4] - 2026-12-18</h2>
+<p>A dialog of the settings action no longer keeps Streamer.bot running after it closed. The settings action is
+1.0.1 now; <code>MinHostStub</code> stays 0.1.0, so a project on an older one goes on as it is and takes the new one with its
+next update. The host block carries the new number only, so refreshing it is optional.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A dialog of the settings action left open at exit.</strong> The dialogs it waits on (fetch UIFramework, take a newer
+release, a download that failed, a window that cannot open) ran on a thread that kept Streamer.bot&#39;s process alive
+while the box was unanswered: closing Streamer.bot then left the process running without its window until someone
+answered the box. Such a dialog now runs on a background thread, like the note that does not wait (a save the
+project did not hear of) already did, and closes with Streamer.bot. While Streamer.bot runs, the settings action
+still waits for the answer as before.</li>
+</ul>
+<h2>[3.0.3] - 2026-12-18</h2>
+<p>Three colours in a row fit on one line again, and a placeholder in a help text stands apart from the words around
+it. The settings action stays 1.0.0, and the host block needs no refresh.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>Placeholders in help texts.</strong> &quot;The currency&#39;s name in chat ({pointsName}).&quot; was hard to read: the round brackets
+and the placeholder&#39;s braces ran into each other. A placeholder a help text names, <code>{name}</code>, <code>{/name}</code> or <code>%name%</code>,
+now shows in a code font and the accent colour: in the tooltip, in the line under the field, in a note, above a
+list and beside a message on the Messages page. Nothing to change in a project and no new syntax; <code>{{</code> and <code>}}</code>
+stay as they are. The saved and translated texts, the search and what a screen reader says are unchanged.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Three colours in a row</strong> went onto two lines in a window of the default width once its page scrolled: the
+scroll bar left too little room, and the third colour stood alone under the other two. A colour&#39;s box is 8 pixels
+narrower now (84). It still shows every <code>#RRGGBB</code> whole, and a colour with an alpha such as <code>#80FF0000</code> as well.</li>
+</ul>
+<h2>[3.0.2] - 2026-12-17</h2>
+<p>Two faults in how the settings window looks. The settings action stays 1.0.0, and the host block needs no refresh.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Empty tooltips.</strong> A field without help showed an empty box when the mouse rested on it: a switch, a text or
+template field, a button, a table, any kind. Such a field has no tooltip now, and the window opens none whose text
+is empty.</li>
+<li><strong>A table without rows</strong> said &quot;Nothing here yet.&quot;, &quot;Asking the extension…&quot; or that the extension did not answer
+over its column headers, which hid their names. It says it under them now, inside the table&#39;s frame. A table with
+rows looks as before.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Inside the DLL, nothing to notice.</strong> The JSON reader that leaves a date as text is one (<code>JsonText</code>), what both
+forms of a list say and offer under their rows is one (<code>ListFooter</code>), and <code>ListFilter</code> no longer has a copy of
+<code>ListMerge.IsColumn</code>. A known key without options of its own gets a copy of the conventions&#39; options instead of
+their list itself, which the window translated in place.</li>
+</ul>
 <h2>[3.0.1] - 2026-12-14</h2>
 <p>A project on an older settings action opens its settings again beside a project on the new one, and a later major
 version gets no <code>latest.json</code> of its own. The settings action stays 1.0.0 (a comment in it changed), and the host
@@ -2799,7 +2847,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>help</code></td>
 <td>no</td>
-<td>one sentence, the field&#39;s tooltip (a tooltip has a fixed width and wraps); a line under the field once the user turns on <em>Help under fields</em> (customise bar, or the bulb of a locked window)</td>
+<td>one sentence, the field&#39;s tooltip (a tooltip has a fixed width and wraps); a line under the field once the user turns on <em>Help under fields</em> (customise bar, or the bulb of a locked window). A placeholder it names (<code>{name}</code>, <code>{/name}</code>, <code>%name%</code>) shows in a code font and the accent colour, in a note&#39;s text too; the text itself stays as written</td>
 </tr>
 <tr>
 <td><code>min</code>, <code>max</code></td>

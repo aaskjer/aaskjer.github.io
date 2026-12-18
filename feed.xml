@@ -5,9 +5,62 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-14T23:02:15Z</updated>
+  <updated>2026-12-18T00:11:42Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.0.3: UIFramework v3.0.3 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3</id>
+    <published>2026-12-18T00:11:42Z</published>
+    <updated>2026-12-18T00:11:42Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;Three colours in a row fit on one line again, and a placeholder in a help text stands apart from the words around
+it. The settings action stays 1.0.0, and the host block needs no refresh.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Placeholders in help texts.&lt;/strong&gt; &amp;quot;The currency&amp;#39;s name in chat ({pointsName}).&amp;quot; was hard to read: the round brackets
+and the placeholder&amp;#39;s braces ran into each other. A placeholder a help text names, &lt;code&gt;{name}&lt;/code&gt;, &lt;code&gt;{/name}&lt;/code&gt; or &lt;code&gt;%name%&lt;/code&gt;,
+now shows in a code font and the accent colour: in the tooltip, in the line under the field, in a note, above a
+list and beside a message on the Messages page. Nothing to change in a project and no new syntax; &lt;code&gt;{{&lt;/code&gt; and &lt;code&gt;}}&lt;/code&gt;
+stay as they are. The saved and translated texts, the search and what a screen reader says are unchanged.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Three colours in a row&lt;/strong&gt; went onto two lines in a window of the default width once its page scrolled: the
+scroll bar left too little room, and the third colour stood alone under the other two. A colour&amp;#39;s box is 8 pixels
+narrower now (84). It still shows every &lt;code&gt;#RRGGBB&lt;/code&gt; whole, and a colour with an alpha such as &lt;code&gt;#80FF0000&lt;/code&gt; as well.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;99708bf3da7a3d0c1718416510479ad26eeeff1c7964fdd663d55aa51104c935&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3&quot;&gt;Download v3.0.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.0.2: UIFramework v3.0.2 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2</id>
+    <published>2026-12-17T22:55:36Z</published>
+    <updated>2026-12-17T22:55:36Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;Two faults in how the settings window looks. The settings action stays 1.0.0, and the host block needs no refresh.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Empty tooltips.&lt;/strong&gt; A field without help showed an empty box when the mouse rested on it: a switch, a text or
+template field, a button, a table, any kind. Such a field has no tooltip now, and the window opens none whose text
+is empty.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A table without rows&lt;/strong&gt; said &amp;quot;Nothing here yet.&amp;quot;, &amp;quot;Asking the extension…&amp;quot; or that the extension did not answer
+over its column headers, which hid their names. It says it under them now, inside the table&amp;#39;s frame. A table with
+rows looks as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Inside the DLL, nothing to notice.&lt;/strong&gt; The JSON reader that leaves a date as text is one (&lt;code&gt;JsonText&lt;/code&gt;), what both
+forms of a list say and offer under their rows is one (&lt;code&gt;ListFooter&lt;/code&gt;), and &lt;code&gt;ListFilter&lt;/code&gt; no longer has a copy of
+&lt;code&gt;ListMerge.IsColumn&lt;/code&gt;. A known key without options of its own gets a copy of the conventions&amp;#39; options instead of
+their list itself, which the window translated in place.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;cc558778e19019cebed2644236f51f3cc2906af07a2c1023b5941a94e68aad58&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2&quot;&gt;Download v3.0.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1"/>
@@ -843,83 +896,6 @@ and a lone comma not at all.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;edd07ad8328b24744d378449a21acede83deff89f8e96a3d2c857b0cd4b6f57f&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.10.0&quot;&gt;Download v2.10.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.9.0: UIFramework v2.9.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.9.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.9.0</id>
-    <published>2026-12-04T12:01:56Z</published>
-    <updated>2026-12-04T12:01:56Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The window keeps its files in a folder of their own, &lt;code&gt;UIFramework&lt;/code&gt; next to the project&amp;#39;s settings file, and writes
-the layout the project declares beside the layout file, to read and copy from. The folder comes with the settings
-action 0.4.0. &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0: a project on an older settings action keeps its files where they were.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The declared layout as a file.&lt;/strong&gt; &lt;code&gt;uiframework.layout.default.json&lt;/code&gt; beside the layout file holds the window as
-the project declares it, in the layout file&amp;#39;s shape: every page, group, field and section with where it sits, an
-entry on each line. Whoever writes &lt;code&gt;uiframework.layout.json&lt;/code&gt; by hand copies an entry over and changes it there.
-The window writes the file anew when it opens and when the customise mode is left, and never reads it. Each
-entry has a &lt;code&gt;name&lt;/code&gt;, what the window calls the thing in its language; the layout file does not read it, so an
-entry copied as it is changes nothing and pins no name. A locked window names only what it reads.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s files lie in the folder &lt;code&gt;UIFramework&lt;/code&gt;&lt;/strong&gt; next to the settings file: &lt;code&gt;uiframework.layout.json&lt;/code&gt;, the
-languages of the user&amp;#39;s own (&lt;code&gt;uiframework.lang.&amp;lt;name&amp;gt;.json&lt;/code&gt;) and the declared layout. What an earlier version
-left next to the settings file moves there when the window opens; a file the folder has already is not replaced.
-This needs the settings action 0.4.0, which looks for the layout file there. With an older one everything stays
-next to the settings file, where that settings action keeps its note for the header pill, a skipped version and
-&lt;code&gt;autoUpdate&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Settings action 0.4.0.&lt;/strong&gt; It reads and writes the layout file where the UIFramework that shows the window looks
-for it: in the folder from 2.9.0 on, next to the settings file before. Nothing else changed, and no project has
-to follow.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;52c0b01cc29106c31ac8b0378cb2e6b17bf8bf1d140dde0993abff5254a04442&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.9.0&quot;&gt;Download v2.9.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v2.8.0: UIFramework v2.8.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0</id>
-    <published>2026-12-03T22:44:06Z</published>
-    <updated>2026-12-03T22:44:06Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The customise mode moves a whole section and sets sections side by side, and the names given in it are kept as a
-language of the user&amp;#39;s own. All of it comes with the DLL: the host block and the settings action stay as they are
-(0.3.5), and &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A section moves as a whole.&lt;/strong&gt; In the customise mode every heading has a handle: dragged, it takes the section
-along with all its fields. Dropped on the top or bottom half of another section it lands above or below it, on a
-page in the rail it moves to the end of that page. The heading&amp;#39;s menu has &lt;em&gt;Rename&lt;/em&gt;, &lt;em&gt;Move to page&lt;/em&gt;, &lt;em&gt;Move up&lt;/em&gt;,
-&lt;em&gt;Move down&lt;/em&gt; and &lt;em&gt;Reset this section&lt;/em&gt;, and Alt+Up and Alt+Down move the section from the keyboard. The fields
-before a page&amp;#39;s first heading stay on top.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sections side by side.&lt;/strong&gt; A section dropped on the left or right edge of another stands beside it, the two in
-columns of the same width; &lt;em&gt;Beside the section above&lt;/em&gt; and &lt;em&gt;On a line of its own&lt;/em&gt; in the heading&amp;#39;s menu do it
-without the mouse. Beside another section two numbers share a line instead of three and a switch has a line to
-itself. A window too narrow for the columns shows the sections under each other until there is room. The layout
-file keeps it as &lt;code&gt;sections.&amp;lt;page&amp;gt;.&amp;lt;name&amp;gt;.row&lt;/code&gt;; a locked window draws its sections as declared.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A language of the user&amp;#39;s own.&lt;/strong&gt; A name given in the customise mode (a field&amp;#39;s label, a section&amp;#39;s heading, the
-title of a page or of a group of pages) goes into &lt;code&gt;uiframework.lang.&amp;lt;name&amp;gt;.json&lt;/code&gt; next to the layout file. With
-the first name the window asks what the language should be called and switches to it. The language picker lists
-it under the others, and a right-click on the picker has &lt;em&gt;New language&lt;/em&gt;, &lt;em&gt;Rename this language&lt;/em&gt;, &lt;em&gt;Open its file&lt;/em&gt;
-and &lt;em&gt;Delete this language&lt;/em&gt;. The file has the shape of a conventions language file and is laid over the language
-the window was in; the layout file names it as &lt;code&gt;own:&amp;lt;name&amp;gt;&lt;/code&gt;. With another language picked the declared names show
-again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rename by a double click or F2&lt;/strong&gt;, on a field, a section&amp;#39;s heading and a page in the rail.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;sections&lt;/code&gt; and &lt;code&gt;groups&lt;/code&gt; in a language file&lt;/strong&gt;: a section&amp;#39;s heading by the name the project declares, ahead of
-&lt;code&gt;texts&lt;/code&gt;, and the heading of a group of pages by its id.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A name given in the customise mode no longer goes into the layout file&lt;/strong&gt;, except in a window whose project
-names its language (&lt;code&gt;InLanguage&lt;/code&gt;), which offers no other. Names a layout file holds from before still apply, on
-top of any language; what is renamed again loses its old name there. &lt;em&gt;Reset layout&lt;/em&gt; leaves the names in a
-language of the user&amp;#39;s own alone, and takes back the lines the sections share with the rest.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4890200c9d4603195a975bf9035b22dd532c00960959d8671674a6793353c096&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v2.8.0&quot;&gt;Download v2.8.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>TwitchSentry v4.1.0-beta.3: (TESTERS NEEDED) User History and user lists as Streamer.bot groups (pre-release)</title>
