@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/uiframework/">
-  <meta property="og:title" content="UIFramework  •  v3.3.0">
+  <meta property="og:title" content="UIFramework  •  v3.5.0">
   <meta property="og:description" content="Ein Einstellungsfenster für jedes Streamer.bot-Chat-Spiel: in einer Tabelle deklariert, mit Tour, Log-Leser und Selbst-Updates.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/uiframework.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.3.0">
+  <meta name="twitter:data1" content="v3.5.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.4.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.6.0">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -326,6 +326,68 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.6.0] - 2026-12-20</h2>
+<p>The window opens at the size it was closed with, and the customise mode shows and sets that size. Its hint is
+shorter. The About page says what the project does, has its credits as a table with links, and its sections beside
+the project&#39;s links. The settings action stays 1.1.0. The host block&#39;s <code>About</code> takes <code>description</code> and credits as
+<code>Credit</code> lines; a project refreshes it only to use them, and then sets <code>requires: &quot;3.6.0&quot;</code>.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>The window keeps its size.</strong> Closed, it writes its size into the layout file (<code>window.width</code>, <code>window.height</code>,
+and <code>window.maximized</code> where it was maximized) and opens with it next time, a locked window too. Closed at the
+size the extension declares, the file keeps none. A kept size is never smaller than the window&#39;s least, nor
+larger than the screen. Before, every window opened at the declared size.</li>
+<li><strong>The window&#39;s size in the customise mode.</strong> Beside <em>Help under fields</em> the bar shows the window&#39;s width and
+height, following it while it is resized. A size typed there the window takes at once (Enter, or leaving the
+box); the arrow beside it goes back to the declared size. <code>uiframework.layout.default.json</code> names the declared
+size under <code>window</code>.</li>
+<li><strong>What the project does, on its About page.</strong> <code>About(description: &quot;…&quot;)</code> (in the schema <code>about.description</code>) is a
+line under the version.</li>
+<li><strong>Credits as a table.</strong> <code>About(credits: new[] { Credit(&quot;Responsible&quot;, &quot;aaskjer&quot;), Credit(&quot;Built for&quot;, &quot;…&quot;) })</code> (in
+the schema <code>about.creditRows: [ { label, text } ]</code>) puts them in a box headed <em>Credits</em>, the labels grey in a
+column of their own, like an action&#39;s answer. Credits as one text under the name stay as they were.</li>
+<li><strong>Links in the description and the credits.</strong> <code>[Streamer.bot](https://streamer.bot)</code> in them is a link with its
+address as its tooltip.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The About page&#39;s links in two columns.</strong> The project&#39;s sections stand on the left; on the right, under
+<em>Project</em> (before: <em>Links</em>), <em>GitHub · Releases</em>, the project&#39;s own links, <em>Report something that looks wrong</em> and
+<em>UIFramework · Streamer.bot</em>, links that belong together on one line. A window too narrow for both has them under
+each other, and a project with only one of them has it over the full width. In <code>conventions/keys.json</code> an entry
+of <code>about.links</code> can be a list of links that share a line.</li>
+<li><strong>A shorter hint in the customise mode.</strong> It says that fields, headings and pages are dragged and have a menu
+(right-click or the Menu key); how a drop lands, the shortcuts and what the menus hold were said in the tooltips
+and the menus already. Four lines in a narrow window became two.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Customize.md</code>: the window&#39;s size in the bar, <code>window.width</code>, <code>window.height</code> and <code>window.maximized</code> in the
+layout file and in the declared layout. <code>docs/Schema.md</code>: the declared <code>width</code> and <code>height</code> are where the window
+starts, and the About page as it is now. <code>docs/Conventions.md</code>: links that share a line. The example game shows
+the description and the credits table.</li>
+</ul>
+<h2>[3.5.0] - 2026-12-20</h2>
+<p>Fields of half the width stand one under the other, and a number with no other number beside it is a real half.
+The settings action stays 1.1.0 and the host block is unchanged.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>Halves one under the other.</strong> A field of half the width dropped on the top or bottom half of another gets a
+line of its own, half the width, as a drop there does for any other field. Before, it slid up beside the half
+before it, so two halves could only share a line. Two halves one after the other that were never dragged still
+share one.</li>
+<li><strong>A number by itself is half the width.</strong> A number with no other number before or after it was drawn as one of
+three cells, two of them empty (a third of the line), or as one of two in a section beside another: half the
+width in look only. It is a field of half the width now, in every section where numbers share a line: it lines
+up with the other halves, shares a line with a half beside it, and <em>Half width</em> is ticked in its menu. Taken
+off, the number gets the whole line, kept in the layout file as <code>&quot;half&quot;: false</code>. Numbers that follow each other
+still share a line, three to it.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Customize.md</code>: halves one under the other, a number by itself, and <code>&quot;half&quot;: false</code> in the layout file.
+<code>docs/Schema.md</code>: a number by itself takes half the line.</li>
+</ul>
 <h2>[3.4.0] - 2026-12-18</h2>
 <p>Updates say whether they are a pre-release or a stable release, and a switch offers stable releases only. The
 settings action is 1.1.0 now; <code>MinHostStub</code> stays 0.1.0, so a project on an older one goes on as it is (every
@@ -3101,7 +3163,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>row</code></td>
 <td>no</td>
-<td>the name of a row: settings that name the same row one after the other share one line of the page, whatever their kind (a bet, a role and a Try button; a button takes the width it needs, an answer <code>panel</code> goes under the row); without it numbers sit three to a line, switches two, everything else alone. A window too narrow for the fields of a line puts them on more lines, each at least as wide as its control (a colour box with its swatch and button), instead of letting them run into each other; a UIFramework before 2.13.1 cut them off</td>
+<td>the name of a row: settings that name the same row one after the other share one line of the page, whatever their kind (a bet, a role and a Try button; a button takes the width it needs, an answer <code>panel</code> goes under the row); without it numbers sit three to a line, switches two, everything else alone; a number with no other number before or after it takes half the line. A window too narrow for the fields of a line puts them on more lines, each at least as wide as its control (a colour box with its swatch and button), instead of letting them run into each other; a UIFramework before 2.13.1 cut them off</td>
 </tr>
 <tr>
 <td><code>requires</code></td>
@@ -3496,7 +3558,8 @@ whatever order the window declares them in (a page of the project&#39;s own with
     .Samples(&quot;user&quot;, &quot;alice&quot;, &quot;bet&quot;, &quot;1,500&quot;, &quot;cards&quot;, &quot;🂫(10) 🂺(10)&quot;)
     .Answer(&quot;resetLeaderboard&quot;, &quot;The leaderboard is empty.&quot;)
     .Help(H(&quot;Playing a hand&quot;, Cmd(&quot;!blackjack &lt;bet&gt;&quot;, &quot;Deals you in.&quot;), &quot;A note.&quot;, Link(&quot;Guide&quot;, &quot;https://…&quot;)))
-    .About(credits: &quot;Responsible: aaskjer&quot;, links: new[] { Link(&quot;Discord&quot;, &quot;https://…&quot;) });
+    .About(credits: new[] { Credit(&quot;Responsible&quot;, &quot;aaskjer&quot;), Credit(&quot;Built for&quot;, &quot;[Streamer.bot](https://streamer.bot)&quot;) },
+        description: &quot;Blackjack for the chat.&quot;, links: new[] { Link(&quot;Discord&quot;, &quot;https://…&quot;) });
 </code></pre>
 <table>
 <thead>
@@ -3507,7 +3570,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </thead>
 <tbody><tr>
 <td><code>UiWindow(title, …)</code></td>
-<td>the window title and About heading; <code>releases</code> is <code>owner/repo</code> on GitHub (repository and releases links, the update check); <code>logo</code> a URL; <code>logPrefix</code> for the framework&#39;s log lines (default <code>[Title/Settings]</code>); <code>width</code>, <code>height</code>; <code>placeholderStyle: &quot;percent&quot;</code> for a project whose messages write <code>%user%</code> instead of <code>{user}</code> (in the schema <code>&quot;placeholderStyle&quot;: &quot;percent&quot;</code>); <code>requires: &quot;2.1.0&quot;</code> for the oldest UIFramework the window works with: a settings action from stub 0.3.3 on offers that update instead of opening the window with an older one, and without it the window stays closed (in the schema <code>&quot;requires&quot;</code>)</td>
+<td>the window title and About heading; <code>releases</code> is <code>owner/repo</code> on GitHub (repository and releases links, the update check); <code>logo</code> a URL; <code>logPrefix</code> for the framework&#39;s log lines (default <code>[Title/Settings]</code>); <code>width</code>, <code>height</code> (the size it opens with until the user closes it at another one, which the layout file keeps); <code>placeholderStyle: &quot;percent&quot;</code> for a project whose messages write <code>%user%</code> instead of <code>{user}</code> (in the schema <code>&quot;placeholderStyle&quot;: &quot;percent&quot;</code>); <code>requires: &quot;2.1.0&quot;</code> for the oldest UIFramework the window works with: a settings action from stub 0.3.3 on offers that update instead of opening the window with an older one, and without it the window stays closed (in the schema <code>&quot;requires&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>Pages(…)</code></td>
@@ -3562,8 +3625,8 @@ whatever order the window declares them in (a page of the project&#39;s own with
 <td>locks the layout: no customise mode (the pen button is gone, and with it export and import), and a user&#39;s renames, moves, hidden fields and accent colour in <code>uiframework.layout.json</code> are not applied. The theme stays the user&#39;s, and so do the language, picked in the footer when the window offers more than one, and the help under the fields (the bulb beside it). In the schema <code>&quot;locked&quot;: true</code></td>
 </tr>
 <tr>
-<td><code>About(credits, sections, links, streamerBotLink, defaultLinks)</code></td>
-<td>the About page: the project&#39;s credits under its name (none unless given), sections like help, the project&#39;s own links; <code>Tx</code> translates credits and link texts. It ends with the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: the UIFramework page, Streamer.bot, <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s); <code>defaultLinks: false</code> leaves them out, <code>streamerBotLink: false</code> only that one. The framework&#39;s logo sits faint in the page&#39;s bottom right corner (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove it. In the schema <code>about: { credits, sections, links: [ { text, url } ], defaultLinks, streamerBotLink }</code></td>
+<td><code>About(credits, sections, links, streamerBotLink, defaultLinks, description)</code></td>
+<td>the About page. <code>description</code>: what the project does, in a line under its version. <code>credits</code>: a text under the name, or (3.6.0) a table of <code>Credit(label, text)</code> lines in a box headed <em>Credits</em>, the labels grey in a column of their own; a <code>Note(text)</code> among them is a line without a label. In the description and in a credit, <code>[text](https://…)</code> is a link that shows its address as its tooltip. Under the credits stand two columns: the project&#39;s <code>sections</code> (like help) on the left, <em>Project</em> on the right with <em>GitHub · Releases</em> (from <code>releases</code>), the project&#39;s own <code>links</code>, and the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s, then <em>UIFramework · Streamer.bot</em>). A window too narrow for two columns has them under each other; a project with only one of them has it over the full width. <code>defaultLinks: false</code> leaves the framework&#39;s links out, <code>streamerBotLink: false</code> only that one; every address shows once. <code>Tx</code> translates the description, the credits, the sections and the link texts. The framework&#39;s logo sits faint in the page&#39;s bottom right corner (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove it. In the schema <code>about: { description, credits, creditRows: [ { label, text } ], sections, links: [ { text, url } ], defaultLinks, streamerBotLink }</code>; an older UIFramework leaves <code>description</code> and <code>creditRows</code> out, so a project that uses them sets <code>requires: &quot;3.6.0&quot;</code></td>
 </tr>
 <tr>
 <td><code>Tour(Tip(target, title, text), …)</code></td>
