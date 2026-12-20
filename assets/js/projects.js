@@ -109,7 +109,7 @@ window.SITE = {
         blocks: [{ features: true }],
         aside: [{ label: 'A few of its chat commands', commands: ['!Permit', '!CheckLink', '!Vote', '!AntiRaid', '!nuke'] }],
       },
-      version: 'v4.0.1', stars: 6, downloads: 141,
+      version: 'v4.0.1', stars: 6, downloads: 143,
     },
     {
       repo: 'Better-Stream-Announcements',
@@ -149,7 +149,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.1.0', stars: 1, downloads: 83,
+      version: 'v3.1.1', stars: 1, downloads: 84,
     },
     {
       repo: 'SBRefFix',
@@ -226,7 +226,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 256,
+      version: 'v3.5.0', stars: 0, downloads: 261,
     },
     {
       repo: 'SuTo',
@@ -432,7 +432,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!blackjack', '!bjduel', '!house', '!stats'] }],
       },
-      version: 'v17.5.6', stars: 2, downloads: 189,
+      version: 'v17.5.7', stars: 2, downloads: 192,
     },
     {
       repo: 'Classic-Chat-Gamble',

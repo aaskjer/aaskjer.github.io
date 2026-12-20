@@ -20,12 +20,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.1.0">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.1.1">
   <meta property="og:description" content="Go-live and stream-ended embeds in Discord, Stoat or GameVox, for you and your streamer friends. A free Streamer.bot extension.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.1.0">
+  <meta name="twitter:data1" content="v3.1.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.1.0","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":8,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.1.1","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.1.0">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.1.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -86,7 +86,7 @@
       <section class="md" data-doc="overview" data-label="Overview" data-file="README.md">
         <h2 class="doc-label">Overview</h2>
         <div class="doc-body"><p align="center">
-  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/BsA-Favicon.png" alt="Better Stream Announcements" width="230" height="300">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/BsA-Favicon.png" alt="Better Stream Announcements" width="210" height="280">
 </p><h1 align="center">Better Stream Announcements</h1><p align="center">
   <b>Livestream announcements for your channel and your streamer friends.</b><br>
   Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, straight from Streamer.bot.
@@ -128,7 +128,7 @@ themselves for announcements and roles.</li>
 and ISLIVE roles with Discord&#39;s own pickers, so nobody has to copy IDs by hand.</li>
 <li>⚙️ <strong>A settings window.</strong> Configuration, theming and troubleshooting without editing code, and a preview in your
 browser that shows an announcement before it goes out. A short tour shows you around on a new install, switches
-turn BsA&#39;s actions on and off right there, and Backup &amp; Restore keeps dated copies of your settings.</li>
+turn BsA&#39;s parts on and off right there and stay as you set them through updates, and Backup &amp; Restore keeps dated copies of your settings.</li>
 </ul>
 <hr>
 <h2>Credits</h2>
@@ -148,7 +148,7 @@ turn BsA&#39;s actions on and off right there, and Backup &amp; Restore keeps da
 <a href="https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Import-String.md">import string</a>. Click <code>Import</code>, then <code>Yes</code> on the popups that follow.</p>
 <p>An update works the same way: import the new version over the old one. Your settings live in a file of their own
 and stay as they are.</p>
-<p>You get sixteen actions in the group <code>[BsA] - Better Stream Announcements</code>, seven timers and a queue named <code>BsA</code>:</p>
+<p>You get sixteen actions in the group <code>[BsA] - Better Stream Announcements</code>, nine timers and a queue named <code>BsA</code>:</p>
 <table>
 <thead>
 <tr>
@@ -182,7 +182,7 @@ and stay as they are.</p>
 </tr>
 <tr>
 <td><code>[BsA] - Bot Presence</code></td>
-<td>Your own Discord, GameVox and Stoat bots: their connections, their status and the slash commands. Starts with Streamer.bot.</td>
+<td>Your own Discord, GameVox and Stoat bots: their connections, their status and the slash commands. Starts with Streamer.bot; its timer <code>[BsA] - Bot Presence</code> starts the bots again within two minutes when they are not running, after an import for example.</td>
 </tr>
 <tr>
 <td><code>[SF] - Presence Role Assign</code></td>
@@ -206,32 +206,36 @@ and stay as they are.</p>
 BsA asks to download <code>UIFramework.dll</code> from GitHub into Streamer.bot&#39;s folder; say <strong>Yes</strong> once and it is there for
 good, for every extension that uses it.</p>
 <h2>Switch On What You Use</h2>
-<p>Some things come switched off, so nothing is posted before you have set it up:</p>
+<p>Every action and timer comes switched on: leave them so in Streamer.bot. What runs is decided by the switches in the
+Settings window, which are saved with your settings, so an update never changes them. These start switched off, so
+nothing is posted before you have set it up:</p>
 <ul>
-<li><strong><code>Broadcaster Online</code> and <code>Broadcaster Offline</code>.</strong> If BsA should announce your own stream, switch on
-<strong>Announce My Stream</strong> on <a href="#online">Broadcaster → Online</a> and <strong>Edit Or Post When I End</strong> on
-<a href="#offline">Broadcaster → Offline</a> once Discord, GameVox or Stoat has somewhere to post
-(<a href="#where-announcements-go">Where Announcements Go</a>). Check them again after an update, since the import can bring
-them back switched off.</li>
-<li><strong><code>Broadcaster (Other Platforms)</code>.</strong> If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
-<a href="#platforms">Broadcaster → Platforms</a> and switch on <strong>Check My Other Platforms</strong> there. That switches on the action
-and its timer <code>[BsA\BA] - Other Platforms</code> together. The import switches it off again as well.</li>
-<li><strong>Owncast, Rumble, Picarto and TikTok.</strong> Twitch, YouTube and Kick come switched on, the other four Streamer Friends
-platforms off. Switch on the ones you use under <a href="#platforms-1">Streamer Friends → Platforms</a>. An import over an
-existing install switches those four off again, so check them after an update too.</li>
+<li><strong>Your own stream.</strong> If BsA should announce it, switch on <strong>Announce My Stream</strong> on <a href="#online">Broadcaster → Online</a>
+and <strong>Edit Or Post When I End</strong> on <a href="#offline">Broadcaster → Offline</a> once Discord, GameVox or Stoat has somewhere to
+post (<a href="#where-announcements-go">Where Announcements Go</a>).</li>
+<li><strong>Your other platforms.</strong> If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
+<a href="#platforms">Broadcaster → Platforms</a> and switch on <strong>Check My Other Platforms</strong> there.</li>
+<li><strong>Streamer Friends.</strong> Switch on the platforms your friends stream on, <strong>Check Twitch</strong> to <strong>Check TikTok</strong>, under
+<a href="#platforms-1">Streamer Friends → Platforms</a>.</li>
 </ul>
-<p>A platform&#39;s timer follows its action: whenever the Settings window opens Home or saves, the <code>[BsA\SF]</code> timer of a
-platform that is switched on starts, and the one of a platform that is switched off stops. YouTube fires every 700
-seconds to stay inside Google&#39;s API quota, the others every 400. A platform with nobody on its list says so once in the
-log and does nothing else.</p>
+<p><strong>Run The Bot</strong>, <strong>Answer /streamerfriends</strong>, <strong>Watch Discord Presence</strong> and <strong>Run Custom Crosspost</strong> start switched
+on; they do nothing until a bot has its token.</p>
+<p><code>[BsA] - Bot Presence</code> has a timer of its own: every two minutes it starts the bots if they are not running, so they
+come back by themselves after an import, or within two minutes of switching on <strong>Run The Bot</strong>. A running bot, or one
+without a token, costs it nothing.</p>
+<p>The <code>[BsA\SF]</code> timers fire whether their platform is switched on or not; a platform that is switched off says so once
+in the log and does nothing else, as does one with nobody on its list. YouTube fires every 700 seconds to stay inside
+Google&#39;s API quota, the others every 400.</p>
 <hr>
 <h1>Setup</h1>
 <p>Go to <code>Actions</code>, select <code>[BsA] - .Settings</code>, right-click the <code>Test</code> trigger and choose <code>Test Trigger</code>. That opens the
 Settings window. The first time, a short <a href="#tour">tour</a> shows you around.</p>
 <p>The pages sit in a sidebar: <strong>Home</strong>, <strong>Broadcaster</strong>, <strong>Streamer Friends</strong>, <strong>Discord</strong>, <strong>GameVox</strong> and <strong>Stoat</strong> on
 top, <strong>Backup &amp; Restore</strong>, <strong>Status Log</strong> and <strong>About</strong> at the bottom. Every page but Home and the bottom three has its
-tabs along the top. The two pills in the header say at a glance whether your own announcements and the Streamer Friends ones
-have somewhere to post.</p>
+tabs along the top. The pills in the header say where your own announcements and the Streamer Friends ones go
+(<strong>Broadcaster → Discord · Stoat</strong>; the tooltip says whether by bot or webhook), or what keeps them from going out:
+switched off (<strong>Broadcaster: off</strong>, <strong>Friends: off</strong>) or nowhere to post. A third pill shows only while a bot has a
+channel but no token (<strong>Discord bot: no token</strong>).</p>
 <p><code>Ctrl+F</code> or the magnifying glass finds any setting, note or page by a word in its name or help, and takes you there.
 <code>Ctrl+S</code> or <strong>Save</strong> saves and keeps the window open, <strong>Save &amp; Exit</strong> closes it, <strong>Cancel</strong> drops what you changed. The
 footer counts your unsaved changes, and a dot marks every tab that holds some. The buttons at the bottom left switch
@@ -243,9 +247,8 @@ Discord webhook?</strong>, <strong>How do I make a GameVox bot?</strong> or a qu
 depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it. A link
 under a field opens the page where you get that key. Every setting is stored in <code>Announcements\Discord\settings.json</code>
 next to Streamer.bot.</p>
-<p><strong>Switches that turn a BsA action on or off</strong> (Announce My Stream, Check Twitch, Run The Bot and the like) act in
-Streamer.bot right away and are not part of Save. <strong>Run The Bot</strong> on the Discord, GameVox and Stoat pages is one and the
-same switch: <code>[BsA] - Bot Presence</code> runs all three bots.</p>
+<p><strong>Run The Bot</strong> on the Discord, GameVox and Stoat pages runs that platform&#39;s bot only: switched off, it goes offline;
+switched on, it comes online within two minutes. <strong>Answer /streamerfriends</strong> is the same per platform.</p>
 <p>The four tabs that shape a message, <strong>Broadcaster</strong> and <strong>Streamer Friends</strong> → <strong>Online</strong> and <strong>Offline</strong>, have
 <strong>Preview in Browser</strong> at the top right. It opens your browser with the message as Discord would show it, with the
 settings as they are in the window, unsaved ones included. Nothing is posted.</p>
@@ -256,11 +259,11 @@ admins from Discord&#39;s own menus, so you never copy an ID by hand. It needs <
 pages, search, Save and the Status Log. <strong>Next</strong> goes on, <code>Esc</code> ends it, and the <strong>?</strong> at the top right
 starts it again.</p>
 <h2>Home</h2>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/home.png" alt="Home page" width="680"></p><p><strong>Right Now</strong> says whether BsA has somewhere to post, who is live, where announcements go, how many Streamer Friends
-each platform has and what your bot does; while nothing is set up to post, it points to the Discord, GameVox and Stoat
-pages. It
-follows the window as you type. <strong>Today</strong> counts the announcements, warnings and errors in today&#39;s log and names the
-last problem. <strong>Help And Links</strong> leads to this guide, the FAQ and the BsA thread on the Streamer.bot Discord.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/home.png" alt="Home page" width="680"></p><p><strong>Right Now</strong> says whether BsA is ready to post, who is live (by name up to three, else per platform) and what it
+posted last, and where. <strong>Today</strong> counts the announcements, warnings and errors in today&#39;s log and names the last
+problem, its times in your own. <strong>Setup</strong> lists where announcements go, which bots have a token, how many Streamer
+Friends you have and the extras that are switched on. Right Now and Setup follow the window as you type. <strong>Help And
+Links</strong> leads to this guide, the FAQ and the BsA thread on the Streamer.bot Discord.</p>
 <h2>Where Announcements Go</h2>
 <p>BsA posts to three places, each with a page of its own, and each one works on its own:</p>
 <ul>
@@ -358,8 +361,8 @@ here take <code>{user}</code>, <code>{title}</code>, <code>{game}</code> and <co
 <h2>Streamer Friends</h2>
 <h3>Platforms</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-platforms.png" alt="Streamer Friends Platforms tab" width="680"></p><p>The platforms BsA checks for your friends. Where they are announced is set on the Discord, GameVox and Stoat pages,
-in their <strong>Streamer Friends</strong> sections (<a href="#where-announcements-go">Where Announcements Go</a>). <strong>Check Twitch</strong>, <strong>Check YouTube</strong> and so on switch a platform&#39;s action on or off, and its
-timer follows (see <a href="#switch-on-what-you-use">Switch On What You Use</a>). The keys they need:</p>
+in their <strong>Streamer Friends</strong> sections (<a href="#where-announcements-go">Where Announcements Go</a>). <strong>Check Twitch</strong>, <strong>Check YouTube</strong> and so on switch a platform on or off
+(see <a href="#switch-on-what-you-use">Switch On What You Use</a>). The keys they need:</p>
 <ul>
 <li><strong>Twitch:</strong> a Client ID and Client Secret of your own Twitch app. Streamer.bot&#39;s login only covers your own channel, not
 other people&#39;s.</li>
@@ -442,8 +445,8 @@ makes the ended message&#39;s title a link to the friend&#39;s channel; off, it 
 <h2>Discord</h2>
 <p><strong>Webhooks</strong> and the bot&#39;s channels are explained under <a href="#where-announcements-go">Where Announcements Go</a>.</p>
 <h3>Bot</h3>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/discord-bot.png" alt="Discord Bot tab" width="680"></p><p>Your own Discord bot: the channels it posts into, then <strong>Run The Bot</strong>, its token, your <strong>Server ID</strong> and the bot admins
-(users or roles; while empty, everyone with <strong>Manage Server</strong> counts as one). Below that, the status and activity it
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/discord-bot.png" alt="Discord Bot tab" width="680"></p><p>Your own Discord bot: <strong>Run The Bot</strong>, its token, your <strong>Server ID</strong> and the bot admins (users or roles; while empty,
+everyone with <strong>Manage Server</strong> counts as one), then the channels it posts into. Below that, the status and activity it
 shows (<strong>Set Bot Presence</strong>), and its name, avatar, banner and description (<strong>Bot Profile</strong>): with <strong>Manage Bot Profile</strong> off, BsA
 leaves them as they are on Discord. A webhook alone needs none of this, but the bot is what runs the slash commands and
 the roles, and its token is what turns a <code>@name</code> in a stream title into a mention.</p>
@@ -454,7 +457,7 @@ after inviting the bot again. How to make the bot: <a href="#create-a-discord-bo
 <li><strong>Answer /streamerfriends</strong> runs Self-Assign; with <strong>Members May Link Themselves</strong>, members add themselves to Streamer
 Friends with <code>/streamerfriends link</code>. Limit it to roles with <strong>Exclusive Role ID(s)</strong> (e.g. <code>Members</code>) if not
 literally everybody should be able to. These settings are Discord&#39;s; GameVox and Stoat have their own.</li>
-<li><strong>Watch Discord Presence</strong> with <strong>Enable Check For Discord Presence</strong> gives the ISLIVE roles below to members whose
+<li><strong>Watch Discord Presence</strong> gives the ISLIVE roles below to members whose
 Discord shows them as streaming. It runs apart from the Streamer Friends checks; a role is only ever taken back by the
 side that gave it.</li>
 </ul>
@@ -468,7 +471,7 @@ ones are taken, while the ones that exist keep running. Each subscription picks 
 There, paste it into <strong>Recovery Code To Restore</strong> and click <strong>Restore From Code</strong>.</p>
 <h2>GameVox</h2>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/gamevox-bot.png" alt="GameVox Bot tab" width="680"></p><p>The same as Discord, for your GameVox server, with or without Discord: a webhook on <strong>Webhooks</strong>, or your own GameVox
-bot on <strong>Bot</strong>, with its channels, token, <strong>Server ID</strong>, admins and the status and activity it shows. The bot answers
+bot on <strong>Bot</strong>, with its token, <strong>Server ID</strong>, admins, channels and the status and activity it shows. The bot answers
 <code>/bsa help</code>, <code>status</code> and <code>refresh-presence</code>, and <code>/streamerfriends</code>. Its name and picture are set in GameVox&#39;s
 developer portal. How to make it: <a href="#create-a-gamevox-bot">Create A GameVox Bot</a>.</p>
 <p><strong>Role Assign</strong> holds <code>/streamerfriends</code> for GameVox: its own <strong>Members May Link Themselves</strong>, channels, roles and admin
@@ -646,7 +649,7 @@ channel, a member or a role and copy its ID</li>
 <p>Check, in this order:</p>
 <ol>
 <li><strong>Status Log</strong> in the Settings window. It usually says why in one line.</li>
-<li><strong>The actions <code>Broadcaster Online</code> and <code>Broadcaster Offline</code> are enabled</strong> in Streamer.bot: <strong>Announce My Stream</strong> on Broadcaster → Online and <strong>Edit Or Post When I End</strong> on Broadcaster → Offline switch them. They come switched off in the import, so nothing goes out before you&#39;ve set things up.</li>
+<li><strong>Announce My Stream is on</strong> (Broadcaster → Online), and <strong>Edit Or Post When I End</strong> (Broadcaster → Offline) for the end of the stream. Both start switched off, so nothing goes out before you&#39;ve set things up. Their actions, <code>Broadcaster Online</code> and <code>Broadcaster Offline</code>, stay enabled in Streamer.bot.</li>
 <li><strong>Filter by Category / Filter by Title</strong> (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.</li>
 <li>A <strong>20-minute cooldown</strong> after your last announcement keeps a shaky reconnect from posting twice. That&#39;s intentional; only the hidden <code>BA_SkipCooldown</code> debug flag bypasses it (Broadcaster → Online → Debug &amp; Testing, visible once <strong>Show Debug / Testing Sections</strong> is on under Backup &amp; Restore → Window).</li>
 <li>Nowhere to post: no bot channel (<strong>Bot</strong> tab, with that bot&#39;s token) and no webhook (<strong>Webhooks</strong> tab) on the Discord, GameVox or Stoat page, or the ones you set up are switched off there (<strong>Post Through The Bot</strong>, <strong>Post Through The Webhook</strong>). <strong>Home → Right Now</strong> says so in its first line.</li>
@@ -683,7 +686,7 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 <h2>👥 Streamer Friends</h2>
 <p><strong>Q: Which platforms can Streamer Friends announce?</strong></p>
 <p>Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok. Each platform is its own action with its own friends list, Discord map and ISLIVE role. TikTok is the one without a public API: its liveness comes from TikTok&#39;s public live data, which TikTok can change at any time.</p>
-<p>Twitch, YouTube and Kick come switched on, Owncast, Rumble, Picarto and TikTok off: switch on the ones you use with <strong>Check Owncast</strong> and so on under <strong>Streamer Friends → Platforms</strong>. An import over an existing install switches those four off again. A platform&#39;s timer follows its switch, and a platform with nobody on its list says so once in the log and stays quiet after that.</p>
+<p>All seven start switched off: switch on the ones you use with <strong>Check Twitch</strong> and so on under <strong>Streamer Friends → Platforms</strong>. The switches are saved with your settings, so an import never changes them. A platform that is switched off, or has nobody on its list, says so once in the log and stays quiet after that.</p>
 <p><strong>Q: How do I give one friend a text of their own?</strong></p>
 <p>In that platform&#39;s <code>Streamer Friends (…)</code> action, add a <code>Set Argument</code> sub-action to the group <code>Custom Messages</code>, name the variable after the friend plus <code>Message</code> and put the text in its value: <code>%aaskjerMessage%</code> for the friend <code>aaskjer</code>. Upper and lower case don&#39;t matter, so <code>%MauriceWeberMessage%</code> finds the Twitch login <code>mauriceweber</code>. A YouTube <code>@handle</code> goes in without the <code>@</code>, an Owncast friend by the server&#39;s host name, a Rumble friend by their display name. The text replaces <strong>Generic Description</strong> for that friend on the live message and on the ended one, and takes the same placeholders. Before v3.0.0 the name had to match exactly, and the ended message ignored it.</p>
 <p><strong>Q: My friend&#39;s ISLIVE role never gets assigned — why?</strong></p>
@@ -866,6 +869,8 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 <p><strong>Q: My bot is stuck offline and the presence never updates, no matter what I change.</strong></p>
 <p>Start with <code>/bsa status</code>. It shows the connection, whether the presence is switched on, whether the settings watcher is still alive, and any error that stopped the session. Then go down this list:</p>
 <ul>
+<li><strong>An import, or saving the bot&#39;s script, took it offline (before v3.1.1).</strong> Either unloads the code that runs the bots, and up to v3.1.0 only the next start of Streamer.bot ran it again. Since v3.1.1 the timer <code>[BsA] - Bot Presence</code> starts the bots again within two minutes; check that it is there and switched on under <strong>Settings → Timed Actions</strong> in Streamer.bot.</li>
+<li><strong>Run The Bot is off</strong> on that platform&#39;s Bot tab. The bot goes offline within two minutes of switching it off and comes back as soon after switching it on.</li>
 <li><strong>Privileged intents got switched off.</strong> The usual reason a bot that worked yesterday is offline today. Discord refuses the connection outright (close code <code>4014</code>) when the bot asks for an intent the application isn&#39;t approved for, and it revokes them by itself once an unverified bot passes 100 servers. BsA then reconnects without them, so the bot still comes online and the slash commands keep working; the log and <code>/bsa status</code> say so. Presence Role Assign stays without data until you turn the intents back on in the Developer Portal and restart the action.</li>
 <li><strong>Status is set to &quot;Offline&quot;.</strong> Under <strong>Bot Presence</strong> (Discord → Bot) that means Discord&#39;s <em>invisible</em>, which looks exactly like a dead bot. Pick <strong>Online</strong> for the green dot.</li>
 <li><strong>Activity Type is &quot;Streaming&quot; without a usable Stream URL.</strong> Discord quietly drops a Streaming activity unless it carries a <code>twitch.tv</code> or <code>youtube.com</code> link, leaving the bot with no activity line at all. BsA falls back to <em>Playing</em> and logs why.</li>
@@ -949,6 +954,30 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.1.1 — Imports Keep Your Switches, Bots Come Back, A Tidier Home</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Switch on once what you use.</strong> The switches in the Settings window are saved with your settings now, instead of switching the actions in Streamer.bot. After this update they start from their defaults: <strong>Announce My Stream</strong>, <strong>Edit Or Post When I End</strong>, <strong>Check My Other Platforms</strong> and every Streamer Friends platform, <strong>Check Twitch</strong> to <strong>Check TikTok</strong>, are off; <strong>Run The Bot</strong>, <strong>Answer /streamerfriends</strong>, <strong>Watch Discord Presence</strong> and <strong>Run Custom Crosspost</strong> are on. Open the Settings window, switch on what you use and save. From then on an import never changes them.</li>
+<li><strong>Every BsA action and timer comes switched on, and stays on.</strong> Leave them so in Streamer.bot: BsA decides by your switches what runs, and an action switched off there does nothing. <code>[BsA] - Bot Presence</code> gets a timer of its own, <code>[BsA] - Bot Presence</code>. Your other settings stay as they are.</li>
+<li><strong>The Settings window needs UIFramework 3.6.0</strong>, for the new About page. <code>[BsA] - .Settings</code> offers the update when the window opens.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>A tidier Home page.</strong> <strong>Right Now</strong> has three lines: whether BsA is ready, who is live (by name up to three, else per platform) and what it posted last, and where, without message IDs. <strong>Today</strong> counts announcements, warnings and errors and names the last problem, its UTC times in your own. A new box, <strong>Setup</strong>, lists where announcements go, which bots have a token, how many Streamer Friends you have and the extras that are switched on. A layout of your own still wins: <strong>Reset layout</strong> in the edit mode (the pencil at the bottom left) brings the new one.</li>
+<li><strong>The bot comes first on the Bot tabs.</strong> On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels. Under GameVox → Bot Presence, <strong>Set Bot Presence</strong> and <strong>Activity Type</strong> share a line.</li>
+<li><strong>Switches that are settings.</strong> <strong>Announce My Stream</strong>, <strong>Check Twitch</strong> to <strong>Check TikTok</strong>, <strong>Run The Bot</strong> and the other switches are saved in <code>settings.json</code> and read by the scripts, so they are part of Save and Cancel like everything else. <strong>Run The Bot</strong> and <strong>Answer /streamerfriends</strong> now work per platform: switched off on the GameVox page, only the GameVox bot goes offline or stops answering. <strong>/streamerfriends</strong> and <strong>/crosspost</strong> switched off say so instead of not answering, and <strong>Run Custom Crosspost</strong> off holds every announcement back from the subscriptions. <strong>Enable Check For Discord Presence</strong> is now <strong>Watch Discord Presence</strong>, one switch where there were two. Home → <strong>Setup</strong> names a bot or a platform that is switched off.</li>
+<li><strong>Header pills that say something.</strong> The pills for your own stream and your friends name where the announcements go (<strong>Broadcaster → Discord · Stoat</strong>, by bot or webhook in the tooltip), or what keeps them from going out: switched off (<strong>Broadcaster: off</strong>, <strong>Friends: off</strong>) or nowhere to post. A third pill shows only while a bot has a channel but no token (<strong>Discord bot: no token</strong>).</li>
+<li><strong>The Settings window opens smaller</strong>, at 750 × 700 instead of 940 × 700. It still widens by itself when the header needs more room.</li>
+<li><strong>A new About page.</strong> Under the version, a line on what BsA does; the credits (Responsible, Built for, Thanks) with links to Streamer.bot, nate1280 and Sorylokan; and the links in two columns, <strong>Help</strong> (Setup Guide, FAQ, BsA on the Streamer.bot Discord) and <strong>Project</strong> (GitHub, Releases, reporting a problem, UIFramework, Streamer.bot).</li>
+<li><strong>&quot;Twitch isn&#39;t missing&quot;</strong> on Broadcaster → Platforms moved from Kick to YouTube.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The bots come back by themselves after an import.</strong> An import, or a save of the <code>[BsA] - Bot Presence</code> script, unloads the code that runs the Discord, GameVox and Stoat bots, and only the next start of Streamer.bot ran it again, so the bots stayed offline until then. The timer <code>[BsA] - Bot Presence</code> now looks every two minutes and starts them when they are not running; a running bot costs it nothing and it says nothing then. A bot that was stopped, or whose token was refused, is left as it is, and a missing token is said once instead of every two minutes.</li>
+<li><strong>An import no longer switches anything on or off.</strong> Streamer.bot sets every action and timer as the import has them, so each update switched Owncast, Rumble, Picarto, TikTok and your own announcements off again, and a platform you had switched off, such as Kick, back on. The import now brings everything switched on, and your switches in <code>settings.json</code> decide.</li>
+<li><strong>Stable releases only</strong> on the About page now holds for BsA too: <code>[BsA] - .Settings</code> offers a UIFramework update only once it is a stable release, and its question says whether an update is a pre-release. The settings action is UIFramework&#39;s settings action 1.1.0 (it was 1.0.1).</li>
+<li><strong>Run The Bot switched on starts the bot, and switched off stops it,</strong> within two minutes and without a restart of Streamer.bot. Before, it only switched the action, so a bot waited for Streamer.bot&#39;s next start, and one switched off stayed online until then.</li>
+</ul>
 <h2>v3.1.0 — GameVox and Stoat Bots</h2>
 <h3>Upgrade notes</h3>
 <ul>

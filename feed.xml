@@ -5,9 +5,142 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-20T00:50:00Z</updated>
+  <updated>2026-12-20T03:08:51Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Blackjack Game v17.5.7: One pair of switches</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.7"/>
+    <id>https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.7</id>
+    <published>2026-12-20T03:08:51Z</published>
+    <updated>2026-12-20T03:08:51Z</updated>
+    <category term="Blackjack-Game" label="Blackjack Game"/>
+    <content type="html">&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;One Bot account and one Send as /me on the Messages page.&lt;/strong&gt; The two cooldown replies had no group, so the
+window showed the cooldown&amp;#39;s own pair of switches a second time above the message picker. The replies are now
+listed under Cooldown in the picker, and while one of them is picked, the switches below the chat preview are the
+cooldown&amp;#39;s. Your settings stay as they are.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.7&quot;&gt;Download v17.5.7&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>TwitchSentry v4.1.0-beta.5: (TESTERS NEEDED) Custom triggers for your own Streamer.bot actions (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5"/>
+    <id>https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5</id>
+    <published>2026-12-20T02:53:40Z</published>
+    <updated>2026-12-20T02:53:40Z</updated>
+    <category term="TwitchSentry" label="TwitchSentry"/>
+    <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
+&lt;hr&gt;
+&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;✨ Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Custom triggers: under Custom → TwitchSentry in Streamer.bot, 52 triggers start your own actions when TwitchSentry
+acts, in seven groups: Moderation, Raids And Waves, AutoMod, Links And Permits, Voting, Stream and System.&lt;ul&gt;
+&lt;li&gt;Each moderation trigger fires once per viewer, once Twitch accepted the action: Message Deleted, User Timed Out,
+User Banned, User Restricted, User Monitored, User Warned, User Blocked, and Any Action for all of them.&lt;/li&gt;
+&lt;li&gt;Every trigger hands over &lt;code&gt;tsModule&lt;/code&gt;, &lt;code&gt;tsModuleName&lt;/code&gt; and &lt;code&gt;tsTestMode&lt;/code&gt;. A viewer comes as &lt;code&gt;tsUser&lt;/code&gt;, &lt;code&gt;tsUserLogin&lt;/code&gt;
+and &lt;code&gt;tsUserId&lt;/code&gt;, and as Streamer.bot&amp;#39;s own &lt;code&gt;user&lt;/code&gt;, &lt;code&gt;userName&lt;/code&gt; and &lt;code&gt;userId&lt;/code&gt;. Each line of an alert&amp;#39;s text comes
+under its own argument, such as &lt;code&gt;tsRaisedFor&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The Manual lists what each trigger hands over, the window&amp;#39;s too, on its new tab Custom Triggers.&lt;/li&gt;
+&lt;li&gt;In test mode the moderation triggers fire for what test mode held back, with &lt;code&gt;tsTestMode&lt;/code&gt; True.&lt;/li&gt;
+&lt;li&gt;They fire whatever the notification switches say.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5&quot;&gt;Download v4.1.0-beta.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.7.1: UIFramework v3.7.1 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.1</id>
+    <published>2026-12-20T02:43:04Z</published>
+    <updated>2026-12-20T02:43:04Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;In the customise mode every section stands in a light frame. The settings action stays 1.1.0 and the host block is
+unchanged.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sections framed in the customise mode.&lt;/strong&gt; A section&amp;#39;s heading and its fields stand in a light frame, so it shows
+at a glance which fields belong to which section, also where sections stand side by side. The edge a dragged
+section would go to is still marked in the accent colour, and nothing inside the frame moves for it. Outside the
+customise mode nothing changes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A test of a retried save failed now and then.&lt;/strong&gt; Its helper thread raced the save&amp;#39;s retry. The test now does the
+project&amp;#39;s part between the failed swap and the retry, through &lt;code&gt;SettingsStore.BeforeRetry&lt;/code&gt;, a hook for tests that
+waits 40 ms as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Customize.md&lt;/code&gt;: the frame around a section.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;be43187993bbaf530bf961ed65fbf2b54b25624ed10acb87b2302f29f17e18c4&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.1&quot;&gt;Download v3.7.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.7.0: UIFramework v3.7.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.0</id>
+    <published>2026-12-20T02:00:54Z</published>
+    <updated>2026-12-20T02:00:54Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;On the About page, what a project needs or how to support it stands over the full width between the credits and
+the two columns of links. The settings action stays 1.1.0. The host block&amp;#39;s &lt;code&gt;UiSection&lt;/code&gt; takes &lt;code&gt;Wide()&lt;/code&gt;; a project
+refreshes it only to declare that.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wide sections on the About page.&lt;/strong&gt; A section with more than links (a note, a command), such as &lt;em&gt;Needs a points
+system&lt;/em&gt;, stands over the full width under the credits, in the order the project declares them; as many as it
+likes. A section of links only, such as &lt;em&gt;Help&lt;/em&gt;, stays in the left column beside &lt;em&gt;Project&lt;/em&gt;. &lt;code&gt;H(...).Wide()&lt;/code&gt; puts a
+section over the full width whatever its lines, &lt;code&gt;.Wide(false)&lt;/code&gt; in the column (in the schema &lt;code&gt;&amp;quot;wide&amp;quot;&lt;/code&gt; on the
+section). An older UIFramework leaves every section in the column.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tabs declared for the About page&lt;/strong&gt; put a page of fields in its place, without the framework&amp;#39;s watermark. They
+are left out now, with a problem that says so.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: wide sections, and that nothing a project declares removes or covers the watermark.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7f2fb9b6b8b0d90de2ff035f3cb862f7d58e04724e0e31f7a34b71b5e5f66a6b&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.0&quot;&gt;Download v3.7.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Better Stream Announcements v3.1.1: Imports Keep Your Switches, Bots Come Back, A Tidier Home</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.1"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.1</id>
+    <published>2026-12-20T01:53:14Z</published>
+    <updated>2026-12-20T01:53:14Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;An import no longer switches anything on or off, the Discord, GameVox and Stoat bots come back by themselves after one, and the Settings window got a tidier Home page.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Switch on once what you use.&lt;/strong&gt; The switches in the Settings window are saved with your settings now, instead of switching the actions in Streamer.bot. After this update they start from their defaults: &lt;strong&gt;Announce My Stream&lt;/strong&gt;, &lt;strong&gt;Edit Or Post When I End&lt;/strong&gt;, &lt;strong&gt;Check My Other Platforms&lt;/strong&gt; and every Streamer Friends platform (&lt;strong&gt;Check Twitch&lt;/strong&gt; to &lt;strong&gt;Check TikTok&lt;/strong&gt;) are off; &lt;strong&gt;Run The Bot&lt;/strong&gt;, &lt;strong&gt;Answer /streamerfriends&lt;/strong&gt;, &lt;strong&gt;Watch Discord Presence&lt;/strong&gt; and &lt;strong&gt;Run Custom Crosspost&lt;/strong&gt; are on. Open the Settings window, switch on what you use and save. From then on an import never changes them.&lt;/p&gt;
+&lt;p&gt;Every BsA action and timer comes switched on: leave them so in Streamer.bot. Your other settings stay as they are. &lt;strong&gt;The Settings window needs UIFramework 3.6.0&lt;/strong&gt;, for the new About page; &lt;code&gt;[BsA] - .Settings&lt;/code&gt; offers the update when the window opens.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A tidier Home page.&lt;/strong&gt; &lt;strong&gt;Right Now&lt;/strong&gt; says whether BsA is ready, who is live and what it posted last; &lt;strong&gt;Today&lt;/strong&gt; counts the day&amp;#39;s announcements, warnings and errors; the new &lt;strong&gt;Setup&lt;/strong&gt; box lists where announcements go, your bots, your Streamer Friends and the extras that are on. A layout of your own still wins: &lt;strong&gt;Reset layout&lt;/strong&gt; in the edit mode (the pencil at the bottom left) brings the new one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Switches that are settings,&lt;/strong&gt; saved in &lt;code&gt;settings.json&lt;/code&gt; and part of Save and Cancel. &lt;strong&gt;Run The Bot&lt;/strong&gt; and &lt;strong&gt;Answer /streamerfriends&lt;/strong&gt; work per platform; &lt;strong&gt;/streamerfriends&lt;/strong&gt; and &lt;strong&gt;/crosspost&lt;/strong&gt; switched off say so; &lt;strong&gt;Watch Discord Presence&lt;/strong&gt; is one switch where there were two.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Header pills that say something:&lt;/strong&gt; where your own and your friends&amp;#39; announcements go, or what keeps them from going out (switched off, nowhere to post), and a third pill while a bot has a channel but no token.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A new About page:&lt;/strong&gt; a line on what BsA does, the credits with links to Streamer.bot, nate1280 and Sorylokan, and the links in two columns, Help and Project.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The bot comes first on the Bot tabs&lt;/strong&gt; of Discord, GameVox and Stoat, above the Broadcaster and Streamer Friends channels. On GameVox, Set Bot Presence and Activity Type share a line.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The bots come back by themselves after an import.&lt;/strong&gt; An import, or a save of the &lt;code&gt;[BsA] - Bot Presence&lt;/code&gt; script, unloads the code that runs the bots, and only Streamer.bot&amp;#39;s next start ran it again. The timer &lt;code&gt;[BsA] - Bot Presence&lt;/code&gt; now starts them within two minutes when they are not running, and says nothing while they are.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An import no longer switches anything on or off.&lt;/strong&gt; Each update switched Owncast, Rumble, Picarto, TikTok and your own announcements off again, and a platform you had switched off, such as Kick, back on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stable releases only&lt;/strong&gt; on the About page now holds for BsA&amp;#39;s UIFramework updates too.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Run The Bot starts and stops the bot&lt;/strong&gt; within two minutes, instead of waiting for Streamer.bot&amp;#39;s next start.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.1&quot;&gt;Download v3.1.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.6.0: UIFramework v3.6.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.6.0"/>
@@ -375,33 +508,6 @@ narrower now (84). It still shows every &lt;code&gt;#RRGGBB&lt;/code&gt; whole, 
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3&quot;&gt;Download v3.0.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v3.0.2: UIFramework v3.0.2 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2</id>
-    <published>2026-12-17T22:55:36Z</published>
-    <updated>2026-12-17T22:55:36Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Two faults in how the settings window looks. The settings action stays 1.0.0, and the host block needs no refresh.&lt;/p&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Empty tooltips.&lt;/strong&gt; A field without help showed an empty box when the mouse rested on it: a switch, a text or
-template field, a button, a table, any kind. Such a field has no tooltip now, and the window opens none whose text
-is empty.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A table without rows&lt;/strong&gt; said &amp;quot;Nothing here yet.&amp;quot;, &amp;quot;Asking the extension…&amp;quot; or that the extension did not answer
-over its column headers, which hid their names. It says it under them now, inside the table&amp;#39;s frame. A table with
-rows looks as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Inside the DLL, nothing to notice.&lt;/strong&gt; The JSON reader that leaves a date as text is one (&lt;code&gt;JsonText&lt;/code&gt;), what both
-forms of a list say and offer under their rows is one (&lt;code&gt;ListFooter&lt;/code&gt;), and &lt;code&gt;ListFilter&lt;/code&gt; no longer has a copy of
-&lt;code&gt;ListMerge.IsColumn&lt;/code&gt;. A known key without options of its own gets a copy of the conventions&amp;#39; options instead of
-their list itself, which the window translated in place.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;cc558778e19019cebed2644236f51f3cc2906af07a2c1023b5941a94e68aad58&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.2&quot;&gt;Download v3.0.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1"/>
     <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.0.1</id>
@@ -608,38 +714,6 @@ window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code
 no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5&quot;&gt;Download v17.5.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.0.1: UIFramework v3.0.1</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1</id>
-    <published>2026-12-14T09:56:42Z</published>
-    <updated>2026-12-14T09:56:42Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A project on an older settings action opens its settings again beside a project on the new one, and a later major
-version gets no &lt;code&gt;latest.json&lt;/code&gt; of its own. The settings action stays 1.0.0 (a comment in it changed), and the host
-block needs no refresh.&lt;/p&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Older settings actions beside a project on v3.&lt;/strong&gt; 3.0.0 asked for the settings action 1.0.0. Only one UIFramework
-runs in a Streamer.bot, so wherever one project had loaded 3.0.0, the settings of every project on an older
-settings action stayed shut until its developer updated it. 3.0.1 serves every published settings action again:
-&lt;code&gt;MinHostStub&lt;/code&gt; is back at 0.1.0, and a project on an older one uses 3.x once another project has installed it,
-until its developer ships the new one. Back in the DLL for that: the layout file, the declared layout and the
-user&amp;#39;s own languages next to the settings file for a settings action before 0.4.0, the lock on a field with
-&lt;code&gt;global&lt;/code&gt; for one without globals (before 0.3.3) with its text &lt;code&gt;field.global.locked&lt;/code&gt;, and the pass for one that
-names no version. &lt;code&gt;UpdateNotices.Due&lt;/code&gt; is back too, which the host block of 1.3.0 asks for its update notice. The
-two readers of older files that 3.0.0 dropped stay out.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;One &lt;code&gt;latest.json&lt;/code&gt; from 3.0.0 on.&lt;/strong&gt; A later major version gets no line of its own: the release workflow writes a
-4.x to &lt;code&gt;lib/v3/latest.json&lt;/code&gt; too, where the settings action 1.0.0 and the DLL&amp;#39;s own update check read. Which
-settings action may take a release is said by its &lt;code&gt;minHostStub&lt;/code&gt; alone. &lt;code&gt;lib/v1/&lt;/code&gt; and &lt;code&gt;lib/v2/&lt;/code&gt; stay as the
-settings actions before 1.0.0 read them, so those are offered no 3.x themselves.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;a7081f87bf5cfe179b642bbbc4dbe2156d22788e107d8f4831deff51905b3fcc&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.1&quot;&gt;Download v3.0.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.0.0: A New Settings Window and Components V2 Cards</title>
@@ -1018,85 +1092,5 @@ reward is left alone: no refund, no chat line, nothing in the log.&lt;/li&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3&quot;&gt;Download v4.1.0-beta.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Suggestions To v2.2.0: SuTo v2.2.0: the window follows your actions, live</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.2.0"/>
-    <id>https://github.com/aaskjer/SuTo/releases/tag/v2.2.0</id>
-    <published>2026-11-28T14:54:48Z</published>
-    <updated>2026-11-28T14:54:48Z</updated>
-    <category term="SuTo" label="Suggestions To"/>
-    <content type="html">&lt;h1&gt;🔌 The window follows your actions, live&lt;/h1&gt;
-&lt;p&gt;Disable or delete one of SuTo&amp;#39;s actions in Streamer.bot, and the settings window shows it within a moment, also while it is open.&lt;/p&gt;
-&lt;h2&gt;New&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A server&amp;#39;s page is greyed out while its action cannot post.&lt;/strong&gt; Nothing disappears: every switch, box and button stays where it is, greyed out. The switch at the top, &lt;em&gt;Post suggestions to …&lt;/em&gt;, shows off and says why underneath: the action is disabled in Streamer.bot, or it is not there.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;It follows live.&lt;/strong&gt; Enable the action again and the page is back, the switch as you had set it. No need to open the settings again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The pill in the header&lt;/strong&gt; reads &lt;em&gt;action off&lt;/em&gt; or &lt;em&gt;action missing&lt;/em&gt; for that server.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Changed&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Your settings are not touched by any of this: a page that is greyed out keeps its values, and nothing counts as an unsaved change.&lt;/li&gt;
-&lt;li&gt;The page of such a server is no longer shown as locked text, as in 2.1.0.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h1&gt;🔄 Updating from 2.1.0&lt;/h1&gt;
-&lt;p&gt;Import the new version over the old one. Streamer.bot switches the three commands off with every import: in &lt;strong&gt;Commands&lt;/strong&gt;, right-click the ones you use → &lt;strong&gt;Enabled&lt;/strong&gt;.&lt;/p&gt;
-&lt;h1&gt;📦 Install&lt;/h1&gt;
-&lt;p&gt;Download &lt;strong&gt;&lt;code&gt;SuggestionsTo.sb&lt;/code&gt;&lt;/strong&gt; below and drag it into Streamer.bot&amp;#39;s &lt;strong&gt;Import&lt;/strong&gt; window, or paste the string from &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Import-String.md&quot;&gt;Import-String.md&lt;/a&gt;. Then enable the command of your server, open &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; and switch the server on, as in the &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install&quot;&gt;Setup Guide&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The window needs UIFramework 2.7.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens, and offers the update when an older one is there.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.2.0&quot;&gt;Download v2.2.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Suggestions To v2.1.0: SuTo v2.1.0: a fixed picture per platform, on every server</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.1.0"/>
-    <id>https://github.com/aaskjer/SuTo/releases/tag/v2.1.0</id>
-    <published>2026-11-28T13:58:30Z</published>
-    <updated>2026-11-28T13:58:30Z</updated>
-    <category term="SuTo" label="Suggestions To"/>
-    <content type="html">&lt;h1&gt;🖼️ A fixed picture per platform, on every server&lt;/h1&gt;
-&lt;p&gt;Discord and GameVox get what only Stoat had: a picture of your choice in place of the viewer&amp;#39;s avatar.&lt;/p&gt;
-&lt;h2&gt;New&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Pictures (optional)&lt;/strong&gt; on the Discord and the GameVox page: &lt;em&gt;From Twitch&lt;/em&gt;, &lt;em&gt;From YouTube&lt;/em&gt;, &lt;em&gt;From Kick&lt;/em&gt;. The web address of a picture that stands beside the name of every suggestion from that platform, instead of the viewer&amp;#39;s avatar. Empty, as it starts: the viewer&amp;#39;s own avatar. The three fields are greyed out while &lt;strong&gt;Avatar and name under the post&lt;/strong&gt; is off, since no picture is shown then.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Nothing else changes. Your settings stay as they are.&lt;/p&gt;
-&lt;h1&gt;🔄 Updating from 2.0.0&lt;/h1&gt;
-&lt;p&gt;Import the new version over the old one. Streamer.bot switches the three commands off with every import: in &lt;strong&gt;Commands&lt;/strong&gt;, right-click the ones you use → &lt;strong&gt;Enabled&lt;/strong&gt;.&lt;/p&gt;
-&lt;h1&gt;📦 Install&lt;/h1&gt;
-&lt;p&gt;Download &lt;strong&gt;&lt;code&gt;SuggestionsTo.sb&lt;/code&gt;&lt;/strong&gt; below and drag it into Streamer.bot&amp;#39;s &lt;strong&gt;Import&lt;/strong&gt; window, or paste the string from &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Import-String.md&quot;&gt;Import-String.md&lt;/a&gt;. Then enable the command of your server, open &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; and switch the server on, as in the &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install&quot;&gt;Setup Guide&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The window needs UIFramework 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.1.0&quot;&gt;Download v2.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Suggestions To v2.0.0: SuTo v2.0.0: the settings window</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/SuTo/releases/tag/v2.0.0"/>
-    <id>https://github.com/aaskjer/SuTo/releases/tag/v2.0.0</id>
-    <published>2026-11-28T12:47:42Z</published>
-    <updated>2026-11-28T12:47:42Z</updated>
-    <category term="SuTo" label="Suggestions To"/>
-    <content type="html">&lt;h1&gt;🪟 The settings are a window now&lt;/h1&gt;
-&lt;p&gt;No more Set Argument sub-actions: SuTo has a settings window, built with &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot&quot;&gt;UIFramework for streamer.bot&lt;/a&gt;. Open it from the action &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; (right-click its trigger &lt;strong&gt;Test&lt;/strong&gt; → &lt;em&gt;Test Trigger&lt;/em&gt;).&lt;/p&gt;
-&lt;h2&gt;New&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A settings window&lt;/strong&gt;: a page per server, the answer in chat, SuTo&amp;#39;s lines from Streamer.bot&amp;#39;s log, and a help page. The settings live in &lt;code&gt;Suggestions To\SuTo-Settings.json&lt;/code&gt;, which no import touches.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A switch per server.&lt;/strong&gt; &lt;em&gt;Post suggestions to Discord / Stoat / GameVox&lt;/em&gt; decides where a suggestion goes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Send a test suggestion.&lt;/strong&gt; A button on every server page posts a test under your name and says whether it arrived, or why not.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;One confirmation per suggestion&lt;/strong&gt;, however many servers it went to. The texts are on the &lt;strong&gt;Messages&lt;/strong&gt; page, one per platform; an empty text sends none. On Twitch it can go out as a &lt;code&gt;/me&lt;/code&gt; action (&lt;strong&gt;Send as /me&lt;/strong&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A page that says when it cannot work.&lt;/strong&gt; A server whose action is disabled or deleted in Streamer.bot shows its page locked, and its pill in the header reads &lt;em&gt;action off&lt;/em&gt; or &lt;em&gt;action missing&lt;/em&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A check before saving&lt;/strong&gt;: a server that is switched on without a webhook, a URL that is none, a forum webhook without a thread, a thread ID that is not a number, a time format that is none.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Changed&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;The &lt;strong&gt;Set Argument&lt;/strong&gt; sub-actions and the switch with the Send Message sub-actions are gone from the three actions. Two actions come with the window: &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; opens it, &lt;strong&gt;[SuTo] Settings Host&lt;/strong&gt; answers it. Do not delete or disable the second one: the window does not open without it.&lt;/li&gt;
-&lt;li&gt;The log names settings by what the window calls them.&lt;/li&gt;
-&lt;li&gt;A copy of an action can still post somewhere else: a Set Argument named like a key of the settings file (&lt;code&gt;discordWebhookUrl&lt;/code&gt;, &lt;code&gt;discordSuggestionTemplate&lt;/code&gt; …) wins over the file. The argument names of 1.0.0 (&lt;code&gt;suggestionTemplate&lt;/code&gt;, &lt;code&gt;showFooter&lt;/code&gt; …) are no longer read.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h1&gt;🔄 Updating from 1.0.0&lt;/h1&gt;
-&lt;p&gt;Import the new version over the old one and open the settings. The first time, the window takes the values of your Set Arguments and the chat texts from Streamer.bot&amp;#39;s own backup of your actions and shows them as unsaved changes; a webhook you never set stays empty. Switch on the servers you post to, look the values over and press &lt;strong&gt;Save&lt;/strong&gt;; until then nothing is posted.&lt;/p&gt;
-&lt;p&gt;Streamer.bot switches the three commands off with the import, as with every import: in &lt;strong&gt;Commands&lt;/strong&gt;, right-click the ones you use → &lt;strong&gt;Enabled&lt;/strong&gt;. The &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#updating-from-100&quot;&gt;Setup Guide&lt;/a&gt; has the details.&lt;/p&gt;
-&lt;h1&gt;📦 Install&lt;/h1&gt;
-&lt;p&gt;Download &lt;strong&gt;&lt;code&gt;SuggestionsTo.sb&lt;/code&gt;&lt;/strong&gt; below and drag it into Streamer.bot&amp;#39;s &lt;strong&gt;Import&lt;/strong&gt; window, or paste the string from &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Import-String.md&quot;&gt;Import-String.md&lt;/a&gt;. Then enable the command of your server, open &lt;strong&gt;[SuTo] Settings&lt;/strong&gt; and switch the server on, as in the &lt;a href=&quot;https://github.com/aaskjer/SuTo/blob/main/Setup-Guide.md#install&quot;&gt;Setup Guide&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The window needs UIFramework 2.6.0 or newer. It is not part of the import: the settings action downloads it the first time the window opens.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/SuTo/releases/tag/v2.0.0&quot;&gt;Download v2.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/suto/&quot;&gt;Suggestions To on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

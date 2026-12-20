@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/blackjack-game/">
-  <meta property="og:title" content="Blackjack Game  •  v17.5.6">
+  <meta property="og:title" content="Blackjack Game  •  v17.5.7">
   <meta property="og:description" content="Blackjack gegen den Dealer oder einen anderen Chatter, mit OBS-Overlay. Eine kostenlose Streamer.bot-Erweiterung für Twitch, YouTube und Kick.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/blackjack-game.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v17.5.6">
+  <meta name="twitter:data1" content="v17.5.7">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"17.5.6","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"17.5.7","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":["!blackjack","!bjduel","!accept","!decline","!house","!stats","!AllStats","!SetFreeBlackjack","!EndFreeBlackjack"],"words":["hit","double","split","stand","repeat","resettut","ResetTutorial","quit","insurance","surrender","deal","join"],"timers":0,"sites":["github.com","raw.githubusercontent.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.6">
+<body data-repo="Blackjack-Game" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v17.5.7">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -769,6 +769,14 @@ deal in — the game never needs to know about it.</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>Everything worth knowing about, newest first.</p>
+<h2>[17.5.7] - 2026-12-20</h2>
+<h3>Fixed</h3>
+<ul>
+<li><strong>One Bot account and one Send as /me on the Messages page.</strong> The two cooldown replies had no group, so the
+window showed the cooldown&#39;s own pair of switches a second time above the message picker. The replies are now
+listed under Cooldown in the picker, and while one of them is picked, the switches below the chat preview are the
+cooldown&#39;s. Your settings stay as they are.</li>
+</ul>
 <h2>[17.5.6] - 2026-12-18</h2>
 <h3>Changed</h3>
 <ul>

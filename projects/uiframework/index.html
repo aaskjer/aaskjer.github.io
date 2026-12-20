@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.6.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.7.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -138,7 +138,8 @@ Anyone can correct a translation with the
 form, and French and Brazilian Portuguese need it most: both are new, and no native speaker has read them yet.</li>
 <li>🎨 <strong>A customise mode.</strong> Users drag fields into a new order or onto another page, move whole sections and set
 them side by side, sort the pages, and rename or hide fields and pages with a right-click. They also pick the
-theme and the accent colour, and can have each field&#39;s help as a line under it instead of a tooltip. All of it
+theme, the accent colour and the size the window opens at (it keeps the last one anyway), and can have each
+field&#39;s help as a line under it instead of a tooltip. All of it
 lives in the project&#39;s <code>uiframework.layout.json</code>, the names they give in a language file of their own beside
 it, and both survive every import of the project; <code>Lock()</code> turns the mode off for a project that wants its window exactly
 as declared.</li>
@@ -151,7 +152,8 @@ lines, only while the stream is live, or inside Twitch&#39;s ad breaks. The help
 methods for <em>Execute C# Method</em> once; the Help page lists them with their arguments, and a button fires a
 trigger with sample values.</li>
 <li>📜 <strong>Log, help and about pages.</strong> A filterable log reader for the project&#39;s log files, a help page from your
-notes and commands, an about page with your links. Mistakes in the schema sit behind a red <strong>i</strong> in the header.</li>
+notes and commands, an about page with what the project does, its credits as a table, sections of your own (a
+points system, how to support you) and your links. Mistakes in the schema sit behind a red <strong>i</strong> in the header.</li>
 <li>🔔 <strong>Tells you about updates.</strong> Once per Streamer.bot start, one notice names new releases of the extensions
 built on it and of UIFramework, in every connected chat or, while no broadcaster account is connected, as a
 Windows notification. Each project picks the texts and where they go; the switch on its About page leaves
@@ -161,8 +163,9 @@ that project out.</li>
 UIFramework out.</li>
 </ul>
 <p align="center">
-  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/customize-dark.png" width="40%" alt="The customise mode">
-  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/emotes-youtube-dark.png" width="48%" alt="A list of emotes with their pictures">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/customize-dark.png" width="30%" alt="The customise mode, every section in a frame">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/about-dark.png" width="34%" alt="An About page with a description and credits as a table">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/emotes-youtube-dark.png" width="34%" alt="A list of emotes with their pictures">
 </p><h2>🎮 Built on it</h2>
 <table>
 <thead>
@@ -284,7 +287,7 @@ examples/Tabs/            a window with tabs and preview buttons, as its host bl
 hosts/&lt;name&gt;/             for each of the eight games: schema.json, what it answers, with the window (read by the
                           tests and the screenshots), and HostBlock.cs, the game&#39;s table and window in the current host
                           block, without the block&#39;s comments (a game takes it over with its next release);
-                          hosts/gamecheck has the schema.json alone
+                          hosts/gamecheck, hosts/obsnotes and hosts/suto have the schema.json alone
 conventions/              keys.json, lang/&lt;code&gt;.json and emotes/, embedded into the DLL
 assets/logo/              the logo, the wordmark and the mark in several sizes (its README says which file is for
                           what); the two logo PNGs are embedded into the DLL for the About page
@@ -326,6 +329,47 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.7.1] - 2026-12-20</h2>
+<p>In the customise mode every section stands in a light frame. The settings action stays 1.1.0 and the host block is
+unchanged.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>Sections framed in the customise mode.</strong> A section&#39;s heading and its fields stand in a light frame, so it shows
+at a glance which fields belong to which section, also where sections stand side by side. The edge a dragged
+section would go to is still marked in the accent colour, and nothing inside the frame moves for it. Outside the
+customise mode nothing changes.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A test of a retried save failed now and then.</strong> Its helper thread raced the save&#39;s retry. The test now does the
+project&#39;s part between the failed swap and the retry, through <code>SettingsStore.BeforeRetry</code>, a hook for tests that
+waits 40 ms as before.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Customize.md</code>: the frame around a section.</li>
+</ul>
+<h2>[3.7.0] - 2026-12-20</h2>
+<p>On the About page, what a project needs or how to support it stands over the full width between the credits and
+the two columns of links. The settings action stays 1.1.0. The host block&#39;s <code>UiSection</code> takes <code>Wide()</code>; a project
+refreshes it only to declare that.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Wide sections on the About page.</strong> A section with more than links (a note, a command), such as <em>Needs a points
+system</em>, stands over the full width under the credits, in the order the project declares them; as many as it
+likes. A section of links only, such as <em>Help</em>, stays in the left column beside <em>Project</em>. <code>H(...).Wide()</code> puts a
+section over the full width whatever its lines, <code>.Wide(false)</code> in the column (in the schema <code>&quot;wide&quot;</code> on the
+section). An older UIFramework leaves every section in the column.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Tabs declared for the About page</strong> put a page of fields in its place, without the framework&#39;s watermark. They
+are left out now, with a problem that says so.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: wide sections, and that nothing a project declares removes or covers the watermark.</li>
+</ul>
 <h2>[3.6.0] - 2026-12-20</h2>
 <p>The window opens at the size it was closed with, and the customise mode shows and sets that size. Its hint is
 shorter. The About page says what the project does, has its credits as a table with links, and its sections beside
@@ -2802,7 +2846,7 @@ with a repository and credits of your own:</p>
     .Pages(P(&quot;game&quot;, &quot;Game&quot;, &quot;dice&quot;), &quot;messages&quot;, &quot;help&quot;, &quot;about&quot;)
     .Cooldowns(C(&quot;!roll&quot;, &quot;globalCooldown&quot;, &quot;userCooldown&quot;))
     .Help(H(&quot;Playing&quot;, Cmd(&quot;!roll&quot;, &quot;Rolls the die once.&quot;)))
-    .About(credits: &quot;By you.&quot;);
+    .About(credits: new[] { Credit(&quot;Made by&quot;, &quot;you&quot;) }, description: &quot;One command, one die.&quot;);
 </code></pre>
 <p><code>releases</code> is your GitHub repository. It gives the About page its links, the window its check for a new
 version of your project, and your project a place in the update notice once per Streamer.bot start (<code>Init()</code>,
@@ -2810,7 +2854,8 @@ see <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/
 every save, the settings action sets its global and per-user cooldown from those two keys. Without it they are
 just numbers in the file. Name the command by its text (<code>&quot;!roll&quot;</code>), its name, or its id (right-click the
 command in Streamer.bot to copy it). For a project you ship, the id is the safer choice: an export and import
-keep it, and it still holds when a streamer renames the command.</p>
+keep it, and it still holds when a streamer renames the command. <code>About</code> puts what the project does under its
+version and the credits in a table, one <code>Credit(label, text)</code> a row; <code>[text](https://…)</code> in either is a link.</p>
 </li>
 <li><p><strong>Your code,</strong> in <code>CPHInline</code>: read the settings with <code>UiSettings.Load(SettingsFile, CPH.LogWarn)</code>, then
 <code>s.Int(&quot;sides&quot;)</code>, <code>s.Bool(&quot;useBot&quot;)</code>, <code>s.String(&quot;msgRoll&quot;)</code>. A damaged file gives the backup of the last save,
@@ -3626,7 +3671,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </tr>
 <tr>
 <td><code>About(credits, sections, links, streamerBotLink, defaultLinks, description)</code></td>
-<td>the About page. <code>description</code>: what the project does, in a line under its version. <code>credits</code>: a text under the name, or (3.6.0) a table of <code>Credit(label, text)</code> lines in a box headed <em>Credits</em>, the labels grey in a column of their own; a <code>Note(text)</code> among them is a line without a label. In the description and in a credit, <code>[text](https://…)</code> is a link that shows its address as its tooltip. Under the credits stand two columns: the project&#39;s <code>sections</code> (like help) on the left, <em>Project</em> on the right with <em>GitHub · Releases</em> (from <code>releases</code>), the project&#39;s own <code>links</code>, and the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s, then <em>UIFramework · Streamer.bot</em>). A window too narrow for two columns has them under each other; a project with only one of them has it over the full width. <code>defaultLinks: false</code> leaves the framework&#39;s links out, <code>streamerBotLink: false</code> only that one; every address shows once. <code>Tx</code> translates the description, the credits, the sections and the link texts. The framework&#39;s logo sits faint in the page&#39;s bottom right corner (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove it. In the schema <code>about: { description, credits, creditRows: [ { label, text } ], sections, links: [ { text, url } ], defaultLinks, streamerBotLink }</code>; an older UIFramework leaves <code>description</code> and <code>creditRows</code> out, so a project that uses them sets <code>requires: &quot;3.6.0&quot;</code></td>
+<td>the About page. <code>description</code>: what the project does, in a line under its version. <code>credits</code>: a text under the name, or (3.6.0) a table of <code>Credit(label, text)</code> lines in a box headed <em>Credits</em>, the labels grey in a column of their own; a <code>Note(text)</code> among them is a line without a label. In the description and in a credit, <code>[text](https://…)</code> is a link that shows its address as its tooltip. Under the credits stand the project&#39;s <code>sections</code> with more than links (a note, a command: what it needs, how to support it) over the full width, in the order declared (3.7.0). Then two columns: its sections of links only (like help) on the left, <em>Project</em> on the right with <em>GitHub · Releases</em> (from <code>releases</code>), the project&#39;s own <code>links</code>, and the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s, then <em>UIFramework · Streamer.bot</em>). A window too narrow for two columns has them under each other; a project with only one of them has it over the full width. <code>defaultLinks: false</code> leaves the framework&#39;s links out, <code>streamerBotLink: false</code> only that one; every address shows once. <code>Tx</code> translates the description, the credits, the sections and the link texts. <code>H(...).Wide()</code> puts a section over the full width whatever its lines, <code>.Wide(false)</code> in the left column (in the schema <code>&quot;wide&quot;: true</code> or <code>false</code> on the section). The framework&#39;s logo sits faint in the page&#39;s bottom right corner, under everything else on the page (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove or cover it, and tabs declared for <code>about</code> are left out. In the schema <code>about: { description, credits, creditRows: [ { label, text } ], sections: [ { heading, lines, wide } ], links: [ { text, url } ], defaultLinks, streamerBotLink }</code>; an older UIFramework leaves <code>description</code> and <code>creditRows</code> out, so a project that uses them sets <code>requires: &quot;3.6.0&quot;</code></td>
 </tr>
 <tr>
 <td><code>Tour(Tip(target, title, text), …)</code></td>
@@ -3649,7 +3694,8 @@ whatever order the window declares them in (a page of the project&#39;s own with
 <td>what the old version shipped where the user was to put a value of their own (<code>&quot;&lt;&lt; YOUR_* &gt;&gt;&quot;</code>): <code>Adopt</code> leaves out a value that still reads so</td>
 </tr>
 </tbody></table>
-<h3>The colours of the results</h3>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/docs/images/about-dark.png" width="420" alt="The demo's About page: its description, its credits as a table, the links and the framework's mark in the corner"></p>
+<p align="center"><sub>The demo's About page: a <code>description</code>, <code>Credit</code> rows in a box, the links under <i>Project</i>, the mark in the corner.</sub></p><h3>The colours of the results</h3>
 <p>The Log page shows each line&#39;s result as a pill. Unless the project says otherwise, it colours a result by the words
 in it: green for <em>win</em>, <em>jackpot</em>, <em>correct</em>, <em>solved</em>, <em>blackjack</em>; grey for <em>loss</em>, <em>lose</em>, <em>bust</em>, <em>wrong</em>,
 <em>fail</em>; amber for <em>push</em>, <em>tie</em>, <em>draw</em>; the accent for everything else. A project whose results read differently

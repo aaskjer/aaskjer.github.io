@@ -40,7 +40,7 @@
   <script src="../../../assets/js/search.js" defer></script>
   <script type="application/json" id="import-facts">{"version":"4.0.1","made":"1.0.7","min":"1.0.7","actions":21,"code":21,"commands":["!Permit","!EndPermit","!Vote","!EndVoting","!CheckLink","!AMAdd","!AMList","!AMRemove","!EGAdd","!EGList","!EGRemove","!EUAdd","!EUList","!EURemove","!KWAdd","!KWList","!KWRemove","!TLDAdd","!TLDList","!TLDRemove","!VEGAdd","!VEGList","!VEGRemove","!VEUAdd","!VEUList","!VEURemove","!WLAdd","!WLList","!WLRemove","!bwadd","!bwlist","!bwremove","!tsUndo","!AntiRaid","!FollowWave","!nuke","!HateRaid"],"words":[],"timers":1,"sites":["discord.com","gamevox.com","iana.org","ipqualityscore.com","ntfy.sh","raw.githubusercontent.com","stoat.chat","twitch.tv","twitchsentry.workers.dev","virustotal.com"],"updateCheck":true}</script>
 </head>
-<body data-repo="TwitchSentry" data-files="FAQ.md|Manual.md|README.md|Utilities/Comparison.md|Utilities/Import-String.md" data-release="v4.1.0-beta.4">
+<body data-repo="TwitchSentry" data-files="FAQ.md|Manual.md|README.md|Utilities/Comparison.md|Utilities/Import-String.md" data-release="v4.1.0-beta.5">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -156,7 +156,8 @@ clean-chat and status logs show what happened and why, and the <a href="https://
 what was done to each viewer, by TwitchSentry and by your moderators.</li>
 <li>🎛️ <strong>Control from anywhere.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#profiles">Profiles</a> set how strict everything is in one choice, and
 <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#test-mode">test mode</a> tries your settings out without punishing anyone. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#deck-buttons">Deck Buttons</a>
-on a Stream Deck, a Streamer.bot Deck or the OBS dock switch profiles and modules. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#notifications">Notifications</a> go to Discord, Stoat or
+on a Stream Deck, a Streamer.bot Deck or the OBS dock switch profiles and modules. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#custom-triggers">Custom triggers</a>
+start your own Streamer.bot actions when TwitchSentry bans, arms a protection or switches a module. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#notifications">Notifications</a> go to Discord, Stoat or
 GameVox webhooks, ntfy or Windows, with a summary when the stream ends. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#offline-protection">Offline Protection</a>
 sets chat modes when the stream ends. <em>Work in Progress</em></li>
 <li>🌍 <strong>Five languages.</strong> The window and the chat messages come in English, German, Spanish, French and
@@ -1402,7 +1403,7 @@ particular (an escalation notice, say) always takes the third form.</li>
 <hr>
 <h1>Help</h1>
 <h2>Manual</h2>
-<img loading="lazy" width="926" alt="Manual" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/manual.png" /><p>Five tabs. <strong>Getting Started</strong> has five first steps, with a link to their page where they have one, a pointer to the <a href="#first-run">welcome questions</a>, and what to do when something goes wrong. <strong>Pages</strong> holds the longer explanation behind every card with a <strong>?</strong> in its corner, page by page in the order of the sidebar. <strong>Terms</strong> explains the words the window uses, from <em>Score</em> to <em>Shield Mode</em>, A to Z with a filter, and links each one to the page and card it belongs to. <strong>Commands</strong> lists every <a href="#chat-commands">chat command</a>. <strong>Deck Buttons</strong> lists every argument a <a href="#deck-buttons">deck key</a> or the OBS dock can send, each with the values it takes: the modules, the profiles (yours as well), the exemptions, the Always Allowed switches, where alerts go and the placeholders for a key&#39;s title.</p>
+<img loading="lazy" width="926" alt="Manual" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/manual.png" /><p>Six tabs. <strong>Getting Started</strong> has five first steps, with a link to their page where they have one, a pointer to the <a href="#first-run">welcome questions</a>, and what to do when something goes wrong. <strong>Pages</strong> holds the longer explanation behind every card with a <strong>?</strong> in its corner, page by page in the order of the sidebar. <strong>Terms</strong> explains the words the window uses, from <em>Score</em> to <em>Shield Mode</em>, A to Z with a filter, and links each one to the page and card it belongs to. <strong>Commands</strong> lists every <a href="#chat-commands">chat command</a>. <strong>Deck Buttons</strong> lists every argument a <a href="#deck-buttons">deck key</a> or the OBS dock can send, each with the values it takes: the modules, the profiles (yours as well), the exemptions, the Always Allowed switches, where alerts go and the placeholders for a key&#39;s title. <strong>Custom Triggers</strong> lists every <a href="#custom-triggers">custom trigger</a> by its sub-menu, with the arguments it hands over and what they hold.</p>
 <img loading="lazy" width="926" alt="Manual, Terms tab" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/manual-terms.png" /><p>A <strong>?</strong> opens the Manual at its card&#39;s section on the Pages tab and lights it up for a moment; <strong>← Back to …</strong> at the top takes you back to the page you came from, scrolled to where you left it. Opened from the sidebar or from Home, the Manual has no back button.</p>
 <p>Installing TwitchSentry and where the files live are covered only here, in the online manual, which the Manual page links to.</p>
 <h2>Backup &amp; Restore</h2>
@@ -1881,6 +1882,345 @@ a key counts down in the strip, as it does from the menu.</p>
 </tr>
 </tbody></table>
 <hr>
+<h1>Custom triggers</h1>
+<p>Streamer.bot lists TwitchSentry&#39;s triggers under <strong>Custom → TwitchSentry</strong> when it adds a trigger to an action. With one, your own actions follow what TwitchSentry does, such as a sound on every ban, an OBS scene for a lockdown or a message to your Discord when a vote passes. They fire whatever the <a href="#notifications">notification</a> switches say, and an action of yours never holds TwitchSentry up. In a sub-action, an argument is used as <code>%tsUser%</code>; in C#, as <code>args[&quot;tsUser&quot;]</code>. The settings window lists the same on the <a href="#manual">Manual page</a>, tab <strong>Custom Triggers</strong>.</p>
+<img loading="lazy" width="926" alt="Manual, Custom Triggers tab" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/screenshots/manual-custom-triggers.png" /><p><strong>Every trigger</strong> hands over these, besides Streamer.bot&#39;s own (<code>triggerName</code> is <em>Custom Code Event</em>, <code>triggerCategory</code> <em>Custom</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tsEvent</code></td>
+<td>The trigger&#39;s event name, such as <code>tsUserBanned</code></td>
+</tr>
+<tr>
+<td><code>tsModule</code></td>
+<td>Where it came from, by its inner name: <code>SpamFilter</code>, <code>LinkFilter</code>, <code>MessageFilter</code>, <code>WordFilter</code>, <code>RaidProtection</code>, <code>HateRaidProtection</code>, <code>FollowWaveProtection</code>, <code>SilentBotProtection</code> (also for the Viewbot Alarm), <code>BotList</code>, <code>OfflineProtection</code>, <code>StreamSummary</code>, <code>AutoMod</code>, <code>TwitchWarn</code>, <code>Permit</code>, <code>CheckLink</code>, <code>Vote</code>, <code>SpamLearner</code>, <code>ChatCommands</code>, <code>Moderators</code>, <code>UserHistory</code>, <code>Deck</code> or <code>Settings</code></td>
+</tr>
+<tr>
+<td><code>tsModuleName</code></td>
+<td>The same as the window names it: <em>Spam Scoring</em>, <em>Link Filter</em>, <em>Voting</em>, <em>Deck Buttons</em> and so on</td>
+</tr>
+<tr>
+<td><code>tsTestMode</code></td>
+<td><code>True</code> while <a href="#test-mode">test mode</a> runs, else <code>False</code></td>
+</tr>
+</tbody></table>
+<p><strong>A viewer</strong>, where the trigger is about one, comes twice:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tsUser</code></td>
+<td>The name as TwitchSentry knows it</td>
+</tr>
+<tr>
+<td><code>tsUserLogin</code></td>
+<td>The login in small letters. Empty when the name is a display name in another script</td>
+</tr>
+<tr>
+<td><code>tsUserId</code></td>
+<td>The Twitch user id. Empty where the module does not know it, noted below</td>
+</tr>
+<tr>
+<td><code>user</code>, <code>userName</code>, <code>userId</code></td>
+<td>The same three under Streamer.bot&#39;s own names, so a sub-action aimed at the user (Add User to Group, for example) finds them. Each is left out when it is empty</td>
+</tr>
+</tbody></table>
+<p><strong>The triggers that come from a notification</strong> carry its text as well: <code>tsDetail</code> holds it whole, and each line <em>Label: value</em> also comes as an argument of its own, <code>Viewers: 120</code> as <code>tsViewers</code>. A line whose name another argument already has stays in <code>tsDetail</code> only. <code>tsAction</code> is the notification&#39;s word in small letters, such as <code>armed</code> or <code>permit_self</code>. Where it names a number of accounts instead of one viewer, <code>tsCount</code> holds the number; where it names one viewer, <code>tsCount</code> is 1. The tables below list the lines each one has; one in brackets is there only sometimes.</p>
+<h3>Moderation</h3>
+<p>Each fires once per viewer, after Twitch accepted the action, and in test mode for what test mode held back (<code>tsTestMode</code> <code>True</code>). A wave of 30 bans fires <em>User Banned</em> 30 times.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Fires when</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Message Deleted</td>
+<td>TwitchSentry deleted a message</td>
+<td>Viewer (<code>tsUser</code> is the name shown, <code>tsUserId</code> empty), <code>tsMessageId</code>; <code>tsAction</code> <code>delete</code></td>
+</tr>
+<tr>
+<td>User Timed Out</td>
+<td>…timed a viewer out</td>
+<td>Viewer, <code>tsSeconds</code> (the length), <code>tsReason</code>, <code>tsMessage</code> (the message it acted on, where there is one), <code>tsWaveSize</code>; <code>tsAction</code> <code>timeout</code></td>
+</tr>
+<tr>
+<td>User Banned</td>
+<td>…banned a viewer</td>
+<td>As User Timed Out, <code>tsSeconds</code> 0; <code>tsAction</code> <code>ban</code></td>
+</tr>
+<tr>
+<td>User Restricted</td>
+<td>…restricted a viewer</td>
+<td>As User Banned; <code>tsAction</code> <code>restrict</code></td>
+</tr>
+<tr>
+<td>User Monitored</td>
+<td>…put a viewer under monitoring</td>
+<td>As User Banned; <code>tsAction</code> <code>monitor</code></td>
+</tr>
+<tr>
+<td>User Warned</td>
+<td>…gave a Twitch warning</td>
+<td>Viewer (<code>tsUserId</code> empty), <code>tsReason</code> (the warning&#39;s text); <code>tsAction</code> <code>warn</code></td>
+</tr>
+<tr>
+<td>User Blocked</td>
+<td>…blocked an account</td>
+<td>As User Banned; <code>tsAction</code> <code>block</code></td>
+</tr>
+<tr>
+<td>Any Action</td>
+<td>With each of the seven above</td>
+<td>The same arguments; <code>tsAction</code> says which</td>
+</tr>
+<tr>
+<td>Action Undone</td>
+<td><code>!tsundo</code>, a deck button or the Action Log took an action back</td>
+<td>Viewer (<code>tsUserId</code> empty for a wave), <code>tsUndoneAction</code> (<code>timeout</code>, <code>ban</code>, <code>restrict</code>, <code>monitor</code> or <code>block</code>), <code>tsReason</code> (the action&#39;s own), <code>tsModerator</code> (a moderator&#39;s name, <code>deck button</code> or <code>settings window</code>), <code>tsWaveSize</code>; <code>tsModule</code> is where the action came from; <code>tsAction</code> <code>undo</code></td>
+</tr>
+<tr>
+<td>Action Refused</td>
+<td>Twitch refused an action</td>
+<td>Viewer or <code>tsCount</code>, <code>tsAction</code> (such as <code>ban_refused</code>), <code>tsRefusedAction</code> (<code>ban</code>), and the lines of the module&#39;s notification</td>
+</tr>
+<tr>
+<td>Nuke</td>
+<td><code>!nuke</code> removed messages</td>
+<td><code>tsModerator</code>, <code>tsPhrase</code>, <code>tsLookedBack</code> (<code>60s</code>), <code>tsMessages</code> (how many), <code>tsAccounts</code> (their names, 25 at most). Each account also fires User Timed Out or Message Deleted</td>
+</tr>
+<tr>
+<td>Moderator Action</td>
+<td>A moderator acted on a viewer in Twitch, outside TwitchSentry</td>
+<td>Viewer, <code>tsAction</code> (<code>ban</code>, <code>timeout</code>, <code>unban</code>, <code>untimeout</code>, <code>delete</code> or <code>warn</code>), <code>tsModerator</code>, (<code>tsDuration</code>), (<code>tsReason</code>), (<code>tsSharedChat</code>), (<code>tsMessage</code>)</td>
+</tr>
+</tbody></table>
+<p><code>tsWaveSize</code> is 1, or the number of accounts acted on together. <code>tsMessageId</code> is empty for everything but Message Deleted.</p>
+<h3>Raids And Waves</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Raid Protection Armed</td>
+<td><code>tsRaider</code>; from a raid <code>tsViewers</code> and <code>tsWindow</code> (<code>120s</code>), armed by hand <code>tsModerator</code> and <code>tsWindow</code></td>
+</tr>
+<tr>
+<td>Raid Protection Disarmed</td>
+<td><code>tsRaider</code>, <code>tsReason</code> (<code>Raid window expired</code> or <code>Disarmed by</code> <em>name</em>), <code>tsByHand</code> (<code>True</code>/<code>False</code>)</td>
+</tr>
+<tr>
+<td>Hate Raid Lockdown Started</td>
+<td>(<code>tsCount</code>, the accounts acted on), <code>tsTriggers</code> (the signals), <code>tsArrivals</code>, (<code>tsAccounts</code>), <code>tsShieldMode</code>, (<code>tsChatModes</code>), (<code>tsQueuesPaused</code>), (<code>tsChat</code>), (<code>tsRaider</code>)</td>
+</tr>
+<tr>
+<td>Hate Raid Lockdown Lifted</td>
+<td><code>tsLifted</code> (why), <code>tsLasted</code> (<code>12 min</code>), (<code>tsShieldMode</code>), (<code>tsChatModesLifted</code>), (<code>tsQueuesResumed</code>)</td>
+</tr>
+<tr>
+<td>Hate Listed Account</td>
+<td>Viewer, <code>tsAction</code> (<code>report</code>, <code>monitored</code>, <code>block</code>, <code>ban</code> or <code>restrict</code>), <code>tsList</code>, <code>tsSeen</code> (where the account showed up). Anything but a report also fires its moderation trigger</td>
+</tr>
+<tr>
+<td>Follow Wave Armed</td>
+<td>From a wave: viewer (the follow that tipped it), <code>tsAccounts</code> (<code>12 in 60s</code>), <code>tsThreshold</code>; armed by hand: <code>tsModerator</code>, <code>tsWindow</code></td>
+</tr>
+<tr>
+<td>Follow Wave Disarmed</td>
+<td><code>tsReason</code> (<code>Wave window expired</code> or <code>Disarmed by</code> <em>name</em>), <code>tsByHand</code></td>
+</tr>
+<tr>
+<td>Shield Mode On</td>
+<td><code>tsRaisedFor</code>; <code>tsModule</code> is Raid, Follow Wave or Hate Raid Protection; <code>tsAction</code> <code>shield_on</code></td>
+</tr>
+<tr>
+<td>Shield Mode Off</td>
+<td><code>tsLifted</code>; <code>tsAction</code> <code>shield_off</code></td>
+</tr>
+<tr>
+<td>Viewbot Alarm Started</td>
+<td><code>tsCount</code> (the viewers it rose by), <code>tsViewers</code> (<code>100 → 140 within 3 min</code>), <code>tsInChat</code> (<code>12 → 13</code>), <code>tsRaid</code>, <code>tsEvidence</code> (the evidence file)</td>
+</tr>
+<tr>
+<td>Viewbot Alarm Over</td>
+<td><code>tsCount</code> (the viewers it fell by), <code>tsViewers</code> (<code>140 at the peak → 100</code>), <code>tsLasted</code>, <code>tsInChat</code>, <code>tsEvidence</code></td>
+</tr>
+<tr>
+<td>Silent Bots Found</td>
+<td>One account: viewer; several: <code>tsCount</code> and <code>tsAccounts</code>. <code>tsCreated</code> (the days the accounts were made), <code>tsTriggers</code>; <code>tsAction</code> <code>sb_report</code> or <code>sb_ban</code>. A ban also fires User Banned</td>
+</tr>
+</tbody></table>
+<h3>AutoMod</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Held Message Allowed</td>
+<td>Viewer, <code>tsCategory</code>, <code>tsLevel</code>, <code>tsAllowedBy</code>, <code>tsMessage</code>; for a restricted account <code>tsLowTrustStatus</code> instead of category and level</td>
+</tr>
+<tr>
+<td>Held Message Denied</td>
+<td>Viewer and the lines of the module that denied it: from AutoMod <code>tsCategory</code>, <code>tsLevel</code>, <code>tsMessage</code>; from the Link Filter <code>tsLinks</code>, <code>tsTriggers</code>, <code>tsMessage</code>, (<code>tsSharedChat</code>); <code>tsAction</code> such as <code>automod_deny</code> or <code>deny</code></td>
+</tr>
+<tr>
+<td>Restricted User Blocked</td>
+<td>Viewer, <code>tsLowTrustStatus</code>, <code>tsMessage</code></td>
+</tr>
+<tr>
+<td>Ban Evader Caught</td>
+<td>Viewer, <code>tsAction</code> (<code>evader_ban</code>, <code>evader_restrict</code> or <code>evader_report</code>), <code>tsTriggers</code>, <code>tsLowTrustStatus</code>, <code>tsMessage</code></td>
+</tr>
+<tr>
+<td>Unban Request</td>
+<td>Viewer, <code>tsRequest</code> (the request&#39;s text), <code>tsWhatTwitchSentryHas</code> (what the account did here)</td>
+</tr>
+</tbody></table>
+<p>In test mode, Held Message Allowed and Denied carry only the viewer and <code>tsReason</code>, with <code>tsAction</code> <code>allow</code> or <code>deny</code>.</p>
+<h3>Links And Permits</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Link Malicious, Link Suspicious</td>
+<td>Viewer (who asked), <code>tsURL</code>, <code>tsFlaggedBy</code>, <code>tsVirusTotal</code> (<code>3 malicious, 1 suspicious</code>), (<code>tsIPQualityScore</code>), <code>tsMessage</code>, <code>tsScan</code></td>
+</tr>
+<tr>
+<td>Permit Granted</td>
+<td>Viewer, <code>tsDuration</code> (<code>60s</code>), and <code>tsModerator</code> (a name or <code>deck button</code>) or <code>tsGrantedBy</code> (Channel Points); <code>tsAction</code> <code>permit_grant</code> or <code>permit_self</code></td>
+</tr>
+<tr>
+<td>Permit Expired</td>
+<td>Viewer, <code>tsLasted</code>, <code>tsEnded</code></td>
+</tr>
+<tr>
+<td>Permit Revoked</td>
+<td>One viewer: viewer and <code>tsModerator</code>; all of them: <code>tsCount</code>, <code>tsUsers</code> (their names) and <code>tsModerator</code>; <code>tsAction</code> <code>permit_revoke</code> or <code>permit_revoke_all</code></td>
+</tr>
+</tbody></table>
+<h3>Voting</h3>
+<p>The viewer is the one voted on.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vote Started</td>
+<td>Viewer, <code>tsVoter</code> (who started it), <code>tsVoters</code>, <code>tsVotes</code> (1), <code>tsRequired</code>, <code>tsWindowSeconds</code></td>
+</tr>
+<tr>
+<td>Vote Passed</td>
+<td>Viewer, <code>tsVoter</code> (the last vote), <code>tsVoters</code> (everyone who voted), <code>tsVotes</code>, <code>tsRequired</code>, <code>tsWindowSeconds</code>, <code>tsAction</code> (<code>ban</code> or <code>timeout</code>). The ban or timeout fires its own trigger as well</td>
+</tr>
+<tr>
+<td>Vote Ended</td>
+<td>Viewer, <code>tsModerator</code> (who ended it with <code>!endvote</code>)</td>
+</tr>
+</tbody></table>
+<h3>Stream</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Offline Modes On</td>
+<td><code>tsModes</code> (the chat modes switched on), <code>tsReason</code>, (<code>tsNotSwitchedOn</code>)</td>
+</tr>
+<tr>
+<td>Offline Modes Off</td>
+<td><code>tsModes</code>, <code>tsReason</code>, (<code>tsStillOn</code>)</td>
+</tr>
+<tr>
+<td>Stream Summary</td>
+<td><code>tsStream</code> (length and times), (<code>tsRemoved</code>), (<code>tsAlso</code>), (<code>tsByModule</code>), (<code>tsAccounts</code>), (<code>tsProtection</code>), (<code>tsRefusedByTwitch</code>), (<code>tsSpamFeedPatterns</code>), (<code>tsQuiet</code>)</td>
+</tr>
+</tbody></table>
+<h3>System</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Test Mode On</td>
+<td><code>tsUntil</code> (local time, <code>2026-12-19 17:23:42</code>), <code>tsMinutes</code>; <code>tsTestMode</code> <code>True</code></td>
+</tr>
+<tr>
+<td>Test Mode Off</td>
+<td>Only the four above</td>
+</tr>
+<tr>
+<td>Panic On</td>
+<td><code>tsProfile</code> (<code>Under Attack</code>)</td>
+</tr>
+<tr>
+<td>Panic Off</td>
+<td><code>tsProfile</code> (the profile it went back to, empty when it put back the settings from before)</td>
+</tr>
+<tr>
+<td>Profile Switched</td>
+<td><code>tsProfile</code>, <code>tsPreviousProfile</code></td>
+</tr>
+<tr>
+<td>Module Switched</td>
+<td><code>tsOn</code> (<code>True</code>/<code>False</code>), <code>tsSwitch</code> (the setting&#39;s key, such as <code>useRaidFlood</code>); <code>tsModule</code> names the module, <code>ViewbotAlarm</code> included</td>
+</tr>
+<tr>
+<td>List Changed</td>
+<td><code>tsModerator</code>, <code>tsList</code>, <code>tsEntry</code>; <code>tsAction</code> <code>add</code> or <code>remove</code></td>
+</tr>
+<tr>
+<td>Word Sync</td>
+<td><code>tsChanges</code>, <code>tsDetails</code></td>
+</tr>
+<tr>
+<td>Spam Learner Applied</td>
+<td><code>tsDomains</code>, <code>tsPhrases</code>, <code>tsTLDs</code> (each as <code>+2</code>)</td>
+</tr>
+<tr>
+<td>Feed Patterns Waiting</td>
+<td><code>tsPattern</code>, <code>tsWouldHaveCounted</code>, <code>tsArmIt</code></td>
+</tr>
+<tr>
+<td>Update Available</td>
+<td><code>tsTag</code> (<code>v4.2.0</code>), <code>tsTitle</code>, <code>tsPreRelease</code> (<code>True</code>/<code>False</code>), <code>tsUrl</code>. Once per release, when the update check finds it: at start with <strong>On New Releases</strong> on, or when the window opens</td>
+</tr>
+<tr>
+<td>Deck Problem</td>
+<td><code>tsText</code> (what the deck button could not do)</td>
+</tr>
+</tbody></table>
+<p>Test mode, a profile and a module switch are noticed within five seconds, wherever they were changed, from half a minute after Streamer.bot starts.</p>
+<hr>
 <h1>Languages</h1>
 <table>
 <thead>
@@ -2343,7 +2683,28 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
       </section>
       <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body" lang="en"><p>Aus den <a href="https://github.com/aaskjer/TwitchSentry/releases">Releases auf GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.4 — (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock</h2><p class="release__date">12. Dezember 2026 · Vorabversion</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
+        <div class="doc-body" lang="en"><p>Aus den <a href="https://github.com/aaskjer/TwitchSentry/releases">Releases auf GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.5 — (TESTERS NEEDED) Custom triggers for your own Streamer.bot actions</h2><p class="release__date">20. Dezember 2026 · Vorabversion</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
+<hr>
+<h5>⚠️ Older versions</h5>
+<ul>
+<li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
+</ul>
+<h5>✨ Added</h5>
+<ul>
+<li>Custom triggers: under Custom → TwitchSentry in Streamer.bot, 52 triggers start your own actions when TwitchSentry
+acts, in seven groups: Moderation, Raids And Waves, AutoMod, Links And Permits, Voting, Stream and System.<ul>
+<li>Each moderation trigger fires once per viewer, once Twitch accepted the action: Message Deleted, User Timed Out,
+User Banned, User Restricted, User Monitored, User Warned, User Blocked, and Any Action for all of them.</li>
+<li>Every trigger hands over <code>tsModule</code>, <code>tsModuleName</code> and <code>tsTestMode</code>. A viewer comes as <code>tsUser</code>, <code>tsUserLogin</code>
+and <code>tsUserId</code>, and as Streamer.bot&#39;s own <code>user</code>, <code>userName</code> and <code>userId</code>. Each line of an alert&#39;s text comes
+under its own argument, such as <code>tsRaisedFor</code>.</li>
+<li>The Manual lists what each trigger hands over, the window&#39;s too, on its new tab Custom Triggers.</li>
+<li>In test mode the moderation triggers fire for what test mode held back, with <code>tsTestMode</code> True.</li>
+<li>They fire whatever the notification switches say.</li>
+</ul>
+</li>
+</ul>
+<h2 data-prerelease>v4.1.0-beta.4 — (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock</h2><p class="release__date">12. Dezember 2026 · Vorabversion</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
 <h5>✨ Added</h5>
 <ul>
