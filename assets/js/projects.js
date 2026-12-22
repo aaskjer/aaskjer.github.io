@@ -226,7 +226,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 269,
+      version: 'v3.5.0', stars: 0, downloads: 270,
     },
     {
       repo: 'SuTo',
