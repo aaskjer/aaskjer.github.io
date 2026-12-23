@@ -46,6 +46,9 @@
     { id: 'changelog', label: 'Changelog', file: 'CHANGELOG.md' },
     ...(p && p.moreDocs || []),
   ];
+  // Where a document may be: the path the project's `docs` in projects.js names, then the usual one.
+  // The first that exists is shown, and links to either open its tab (update-pages.js does the same).
+  const placesOf = doc => [p && p.docs && p.docs[doc.id], doc.file].filter(Boolean);
   const IMPORT_FILE = p && p.importString || 'Import-String.md';
   // The documents the repository has, as _tools/update-pages.js found them (lower case → real name),
   // so no request goes to a file that is not there. A page not rebuilt yet has no list and asks for all.
@@ -56,6 +59,8 @@
   const fileIn = file => FILES ? FILES.get(file.toLowerCase()) || null : file;
   // The German file of a document, README.de.md for README.md, where the repository has one.
   const germanOf = file => lang === 'de' && FILES && FILES.get(file.toLowerCase().replace(/\.md$/, '.de.md')) || null;
+  // the file the page shows for each place of a document, the one to use first
+  const filesOf = doc => placesOf(doc).map(file => germanOf(file) || fileIn(file)).filter(Boolean);
   const isGerman = file => /\.de\.md$/i.test(file || '');
   // a document's name whatever its language, so a link to Manual.md finds the tab that shows Manual.de.md
   const anyLanguage = file => file.toLowerCase().replace(/\.de\.md$/, '.md');
@@ -297,10 +302,11 @@
 
   function install() {
     const guide = p.guide && GUIDE_TABS[p.guide.href.toLowerCase()];
+    const hasGuide = guide && filesOf(DOCS.find(doc => doc.id === guide)).length > 0;
     // "Follow the setup guide.", with a link to its tab where the page has one
     const follow = esc(t(guide === 'manual' ? 'Follow the {a}manual{/a}.' : 'Follow the {a}setup guide{/a}.'))
-      .replace('{a}', guide && fileIn(p.guide.href) ? `<a href="?tab=${guide}" data-tab="${guide}" data-track="install-guide">` : '')
-      .replace('{/a}', guide && fileIn(p.guide.href) ? '</a>' : '');
+      .replace('{a}', hasGuide ? `<a href="?tab=${guide}" data-tab="${guide}" data-track="install-guide">` : '')
+      .replace('{/a}', hasGuide ? '</a>' : '');
     const download = p.download === false ? ''
       : `<a class="btn btn--primary" href="${esc(p.download || `${REPO_URL}/releases/latest`)}" data-track="download">${icon('download')}${esc(t(p.downloadLabel || 'Download'))}</a>`;
     const steps = FACTS || fileIn(IMPORT_FILE)
@@ -478,7 +484,8 @@
   // `path` is relative to the folder of the document it appears in, so ../FAQ.md works too.
   function docForPath(path, from) {
     const file = anyLanguage(decodeURIComponent(new URL(path || 'README.md', `https://repo/${dirOf(from)}`).pathname.slice(1)));
-    return available.find(d => anyLanguage(d.file) === file);
+    const places = DOCS.map(doc => placesOf(doc).map(anyLanguage)).find(list => list.includes(file)) || [file];
+    return available.find(d => places.includes(anyLanguage(d.file)));
   }
 
   // The tab of a split document that holds the heading `anchor`; `doc` itself otherwise.
@@ -780,8 +787,13 @@
     } else {
       let failed = false;
       const loaded = (await Promise.all(DOCS.map(async doc => {
-        const file = germanOf(doc.file) || fileIn(doc.file);
-        const res = file && await fetch(RAW + file).catch(() => null);
+        let file = null;
+        let res = null;
+        for (file of filesOf(doc)) {
+          res = await fetch(RAW + file).catch(() => null);
+          // not at this place: the next one
+          if (!res || res.status !== 404) break;
+        }
         if (res && res.ok) return { ...doc, file, lang: isGerman(file) ? 'de' : 'en', text: await res.text() };
         if (file) failed = true;
         if (doc.id === 'changelog') return { ...doc, html: await changelogFromGitHub() };
