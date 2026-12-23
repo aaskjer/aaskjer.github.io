@@ -107,8 +107,9 @@ window.SITE = {
       guide: { label: 'Manual', href: 'Manual.md' },
       importString: 'Utilities/Import-String.md',
       moreDocs: [{ id: 'comparison', label: 'Comparison', file: 'Utilities/Comparison.md' }],
-      // the root's Manual.md only points to the one in Docs/, for settings windows that open the old address
-      docs: { manual: 'Docs/Manual.md', changelog: 'Docs/CHANGELOG.md', comparison: 'Docs/Comparison.md' },
+      // the root's Manual.md only points to the one in Docs/, for settings windows that open the old address;
+      // FAQ.md moves there with the next stable release
+      docs: { manual: 'Docs/Manual.md', faq: 'Docs/FAQ.md', changelog: 'Docs/CHANGELOG.md', comparison: 'Docs/Comparison.md' },
       spotlight: {
         accent: '#9146ff',
         blocks: [{ features: true }],
