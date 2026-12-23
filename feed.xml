@@ -5,9 +5,33 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-20T03:08:51Z</updated>
+  <updated>2026-12-23T15:59:04Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.7.2: UIFramework v3.7.2 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.2"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.2</id>
+    <published>2026-12-23T15:59:04Z</published>
+    <updated>2026-12-23T15:59:04Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;In Streamer.bot&amp;#39;s log each line of the update notice stands under the project it is about. The settings action stays
+1.1.0. The new prefix needs the refreshed host block; a project takes it with its own next update.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Updates in the log under the wrong project.&lt;/strong&gt; One project delivers the notice for all of them, and its action&amp;#39;s
+name stood in front of every line, so an update of Hangman Game read &lt;code&gt;[PresencePoints] Update: …&lt;/code&gt;. Now it reads
+&lt;code&gt;[Hangman Game] Update: …&lt;/code&gt;, by the title of the project&amp;#39;s window, and UIFramework&amp;#39;s own update
+&lt;code&gt;[UIFramework] Update: …&lt;/code&gt;. While the project that delivers the notice still has an older host block, its action&amp;#39;s
+name stays in front. The notice in chat and the Windows toast are unchanged.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: what stands in front of the update lines in the log.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;31f5a42d7188b5252be2766fe1f9e69ad2f8476b15b4982f340c011a37c2a44f&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.2&quot;&gt;Download v3.7.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Blackjack Game v17.5.7: One pair of switches</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.7"/>
@@ -57,6 +81,8 @@ under its own argument, such as &lt;code&gt;tsRaisedFor&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Deck Buttons, Hate Raid Protection and Silent Bot Protection are excluded from Streamer.bot&amp;#39;s action history:
 they run in the background all the time and only filled it up. Applies when &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; is imported.&lt;/li&gt;
 &lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;p&gt;SHA-256 of TwitchSentry-pre-release.sb: &lt;code&gt;ec2b0a9a5aace5f9a22b566fabc6d365524a97f656772e7458596141f5a48146&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/blob/main/Docs/CHANGELOG.md#v410-beta5---2026-12-20&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md&quot;&gt;Manual&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5&quot;&gt;Download v4.1.0-beta.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
@@ -485,32 +511,6 @@ still waits for the answer as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;27ab5cbdc61b02211dc89644edb79a338c886eabbf9b969b7cd85e0607559328&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4&quot;&gt;Download v3.0.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.0.3: UIFramework v3.0.3 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3</id>
-    <published>2026-12-18T00:11:42Z</published>
-    <updated>2026-12-18T00:11:42Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Three colours in a row fit on one line again, and a placeholder in a help text stands apart from the words around
-it. The settings action stays 1.0.0, and the host block needs no refresh.&lt;/p&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Placeholders in help texts.&lt;/strong&gt; &amp;quot;The currency&amp;#39;s name in chat ({pointsName}).&amp;quot; was hard to read: the round brackets
-and the placeholder&amp;#39;s braces ran into each other. A placeholder a help text names, &lt;code&gt;{name}&lt;/code&gt;, &lt;code&gt;{/name}&lt;/code&gt; or &lt;code&gt;%name%&lt;/code&gt;,
-now shows in a code font and the accent colour: in the tooltip, in the line under the field, in a note, above a
-list and beside a message on the Messages page. Nothing to change in a project and no new syntax; &lt;code&gt;{{&lt;/code&gt; and &lt;code&gt;}}&lt;/code&gt;
-stay as they are. The saved and translated texts, the search and what a screen reader says are unchanged.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Three colours in a row&lt;/strong&gt; went onto two lines in a window of the default width once its page scrolled: the
-scroll bar left too little room, and the third colour stood alone under the other two. A colour&amp;#39;s box is 8 pixels
-narrower now (84). It still shows every &lt;code&gt;#RRGGBB&lt;/code&gt; whole, and a colour with an alpha such as &lt;code&gt;#80FF0000&lt;/code&gt; as well.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;99708bf3da7a3d0c1718416510479ad26eeeff1c7964fdd663d55aa51104c935&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.3&quot;&gt;Download v3.0.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>

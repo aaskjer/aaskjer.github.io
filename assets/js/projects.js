@@ -114,7 +114,7 @@ window.SITE = {
         blocks: [{ features: true }],
         aside: [{ label: 'A few of its chat commands', commands: ['!Permit', '!CheckLink', '!Vote', '!AntiRaid', '!nuke'] }],
       },
-      version: 'v4.0.1', stars: 6, downloads: 142,
+      version: 'v4.0.1', stars: 6, downloads: 143,
     },
     {
       repo: 'Better-Stream-Announcements',
@@ -231,7 +231,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 274,
+      version: 'v3.5.0', stars: 0, downloads: 276,
     },
     {
       repo: 'SuTo',
@@ -469,7 +469,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v25.2.4', stars: 1, downloads: 180,
+      version: 'v25.2.4', stars: 1, downloads: 181,
     },
     {
       repo: 'Trivia-Game',

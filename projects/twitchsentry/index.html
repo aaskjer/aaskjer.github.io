@@ -40,7 +40,7 @@
   <script src="../../assets/js/search.js" defer></script>
   <script type="application/json" id="import-facts">{"version":"4.0.1","made":"1.0.7","min":"1.0.7","actions":21,"code":21,"commands":["!Permit","!EndPermit","!Vote","!EndVoting","!CheckLink","!AMAdd","!AMList","!AMRemove","!EGAdd","!EGList","!EGRemove","!EUAdd","!EUList","!EURemove","!KWAdd","!KWList","!KWRemove","!TLDAdd","!TLDList","!TLDRemove","!VEGAdd","!VEGList","!VEGRemove","!VEUAdd","!VEUList","!VEURemove","!WLAdd","!WLList","!WLRemove","!bwadd","!bwlist","!bwremove","!tsUndo","!AntiRaid","!FollowWave","!nuke","!HateRaid"],"words":[],"timers":1,"sites":["discord.com","gamevox.com","iana.org","ipqualityscore.com","ntfy.sh","raw.githubusercontent.com","stoat.chat","twitch.tv","twitchsentry.workers.dev","virustotal.com"],"updateCheck":true}</script>
 </head>
-<body data-repo="TwitchSentry" data-files="FAQ.md|Manual.md|README.md|Utilities/Comparison.md|Utilities/Import-String.md" data-release="v4.1.0-beta.5">
+<body data-repo="TwitchSentry" data-files="Docs/CHANGELOG.md|Docs/Comparison.md|Docs/Manual.md|FAQ.md|Manual.md|README.md|Utilities/Import-String.md" data-release="v4.1.0-beta.5">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -110,9 +110,10 @@
   
 </p><p align="center">
   <a href="https://github.com/aaskjer/TwitchSentry/releases"><b>Download</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md"><b>Manual</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md"><b>Manual</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Utilities/Comparison.md"><b>Comparison</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Comparison.md"><b>Comparison</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/CHANGELOG.md"><b>Changelog</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Utilities/Import-String.md"><b>Import String</b></a>
 </p><p align="center">
   <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/TwitchSentry/main/Utilities/preview/TwitchSentry-preview.gif" alt="TwitchSentry at work: a scam advert, a link from a stranger, a flooder, a raid's bot swarm and a wave of fake followers" width="880">
@@ -122,43 +123,43 @@
 every decision. It runs entirely inside Streamer.bot on Windows, with nothing to pay for and no extra .dll file.</p>
 <h2>✨ Highlights</h2>
 <ul>
-<li>🕵️ <strong>Spam that reads like an advert.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#spam-scoring">Spam Scoring</a> looks for the parts of an
+<li>🕵️ <strong>Spam that reads like an advert.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#spam-scoring">Spam Scoring</a> looks for the parts of an
 advert — somewhere to go, something on offer, a way to redeem it, the @handle a bot signs with, wording
 already seen in spam — and acts when enough of them fit together, or on a whole wave of new accounts sharing
-one address or the same words. The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#link-filter">Link Filter</a> blocks links from viewers you have not trusted.
+one address or the same words. The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#link-filter">Link Filter</a> blocks links from viewers you have not trusted.
 Both are always on.</li>
-<li>💬 <strong>How people chat, not just what.</strong> The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#message-filter">Message Filter</a> watches account age,
+<li>💬 <strong>How people chat, not just what.</strong> The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#message-filter">Message Filter</a> watches account age,
 ALL CAPS, emote spam, flooding, repeats and code injection, and optionally repeated words, symbol spam, mass
 mentions, walls of text, ASCII art and Zalgo text. The
-<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#word-filter">Word Filter</a> finds your terms through their disguises and stays in
+<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#word-filter">Word Filter</a> finds your terms through their disguises and stays in
 step with Twitch&#39;s Blocked Terms.</li>
-<li>🌊 <strong>Protection against waves.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#raid-protection">Raid Protection</a> arms itself after an incoming
-raid and watches for accounts posting the same line. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#hate-raid-protection">Hate Raid Protection</a>
-locks chat down and lifts the lock again. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#follow-wave-protection">Follow Wave Protection</a> judges
-every account in a burst of follows, and <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#silent-bot-protection">Silent Bot Protection</a> catches silent
-accounts from known bot waves. Its <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#viewbot-alarm">Viewbot Alarm</a> tells you when the viewer count
+<li>🌊 <strong>Protection against waves.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#raid-protection">Raid Protection</a> arms itself after an incoming
+raid and watches for accounts posting the same line. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#hate-raid-protection">Hate Raid Protection</a>
+locks chat down and lifts the lock again. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#follow-wave-protection">Follow Wave Protection</a> judges
+every account in a burst of follows, and <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#silent-bot-protection">Silent Bot Protection</a> catches silent
+accounts from known bot waves. Its <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#viewbot-alarm">Viewbot Alarm</a> tells you when the viewer count
 jumps without anybody new in chat.</li>
-<li>🧠 <strong>Learns from your channel and others.</strong> The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#shared-bot-list">Shared Bot List</a> bans accounts
-other TwitchSentry channels identified as bots. The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#spam-learner">Spam Learner</a> mines removed
+<li>🧠 <strong>Learns from your channel and others.</strong> The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#shared-bot-list">Shared Bot List</a> bans accounts
+other TwitchSentry channels identified as bots. The <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#spam-learner">Spam Learner</a> mines removed
 messages for new keywords, phrases and domain endings and proposes them for review, and new spam wording
-and detection patterns arrive through the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#known-patterns">spam feed</a> every ten minutes.</li>
-<li>🤖 <strong>Clears the AutoMod queue.</strong> TwitchSentry answers the messages Twitch&#39;s <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#automod">AutoMod</a>
+and detection patterns arrive through the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#known-patterns">spam feed</a> every ten minutes.</li>
+<li>🤖 <strong>Clears the AutoMod queue.</strong> TwitchSentry answers the messages Twitch&#39;s <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#automod">AutoMod</a>
 holds back and denies the held links and Blocked Terms your rules would remove. Allowed links, permits, exempt
 viewers and terms no entry matches wait for your moderators on purpose: TwitchSentry never approves a held
 link or term. It also catches what AutoMod has nothing to say about:
 raid swarms, follow-bot waves and sales pitches that only show up in the fifth message.</li>
-<li>⚠️ <strong>Escalation and exceptions.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#twitch-warn">Twitch Warn</a> escalates from warnings to a timeout,
-ban or restriction. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#permit">Permit</a> grants a time-limited link exception, and
-<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#check-link">Check Link</a> scans URLs with VirusTotal and IPQualityScore.
-<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#voting">Voting</a> lets chat vote someone out, never anyone above VIP.</li>
+<li>⚠️ <strong>Escalation and exceptions.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#twitch-warn">Twitch Warn</a> escalates from warnings to a timeout,
+ban or restriction. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#permit">Permit</a> grants a time-limited link exception, and
+<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#check-link">Check Link</a> scans URLs with VirusTotal and IPQualityScore.
+<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#voting">Voting</a> lets chat vote someone out, never anyone above VIP.</li>
 <li>↩️ <strong>Undo for every module.</strong> <code>!tsundo</code> takes back the last action, whichever module took it. Action, spam,
-clean-chat and status logs show what happened and why, and the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#user-history">User History</a> keeps
+clean-chat and status logs show what happened and why, and the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#user-history">User History</a> keeps
 what was done to each viewer, by TwitchSentry and by your moderators.</li>
-<li>🎛️ <strong>Control from anywhere.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#profiles">Profiles</a> set how strict everything is in one choice, and
-<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#test-mode">test mode</a> tries your settings out without punishing anyone. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#deck-buttons">Deck Buttons</a>
-on a Stream Deck, a Streamer.bot Deck or the OBS dock switch profiles and modules. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#custom-triggers">Custom triggers</a>
-start your own Streamer.bot actions when TwitchSentry bans, arms a protection or switches a module. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#notifications">Notifications</a> go to Discord, Stoat or
-GameVox webhooks, ntfy or Windows, with a summary when the stream ends. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#offline-protection">Offline Protection</a>
+<li>🎛️ <strong>Control from anywhere.</strong> <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#profiles">Profiles</a> set how strict everything is in one choice, and
+<a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#test-mode">test mode</a> tries your settings out without punishing anyone. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#deck-buttons">Deck Buttons</a>
+on a Stream Deck, a Streamer.bot Deck or the OBS dock switch profiles and modules. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#custom-triggers">Custom triggers</a>
+start your own Streamer.bot actions when TwitchSentry bans, arms a protection or switches a module. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#notifications">Notifications</a> go to Discord, Stoat or
+GameVox webhooks, ntfy or Windows, with a summary when the stream ends. <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#offline-protection">Offline Protection</a>
 sets chat modes when the stream ends. <em>Work in Progress</em></li>
 <li>🌍 <strong>Five languages.</strong> The window and the chat messages come in English, German, Spanish, French and
 Brazilian Portuguese, with community translations on top. Messages can use the pronouns viewers set on
@@ -184,11 +185,11 @@ pronouns.alejo.io.</li>
 </ul>
 </div>
       </section>
-      <section class="md" data-doc="manual" data-label="Manual" data-file="Manual.md">
+      <section class="md" data-doc="manual" data-label="Manual" data-file="Docs/Manual.md">
         <h2 class="doc-label">Manual</h2>
         <div class="doc-body"><h1>🛡️ TwitchSentry — Manual</h1>
 <p>Every page of the settings window, what each module decides, and why. If you are here to find out what TwitchSentry is or how to install it, start on the <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/README.md">overview page</a></strong>.</p>
-<p><strong><a href="https://github.com/aaskjer/TwitchSentry/tree/main">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md">FAQ</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/releases">Changelog</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/issues">Report a problem</a></strong></p>
+<p><strong><a href="https://github.com/aaskjer/TwitchSentry/tree/main">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md">FAQ</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/CHANGELOG.md">Changelog</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/issues">Report a problem</a></strong></p>
 <p>Everything is configured from one window. There is no config file you are expected to edit by hand, and nothing you have to sign up for: the two link-scanning services, the Twitch application behind the Chat Bot badge and a Discord bot of your own are all optional and free.</p>
 <hr>
 <h1>Import</h1>
@@ -2309,7 +2310,7 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <p>Its <strong>✕</strong> hides it for good. ☰ → <strong>Options...</strong> → <em>Notices</em> lists every hidden notice: <strong>Show Again</strong> brings one back, <strong>Show All Again</strong> all of them.</p>
 <hr>
 <p><strong>Q: Where is the longer explanation of a setting?</strong></p>
-<p>The <strong>?</strong> in a card&#39;s corner opens the <strong>Manual</strong> page (under Help) at that card&#39;s section, and <strong>← Back to …</strong> takes you back. The Manual&#39;s <strong>Terms</strong> tab explains the words the window uses, each with a link to where it is, and its <strong>Deck Buttons</strong> tab lists every deck argument with its values. Installing and where the files live are in the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md">online Manual</a>.</p>
+<p>The <strong>?</strong> in a card&#39;s corner opens the <strong>Manual</strong> page (under Help) at that card&#39;s section, and <strong>← Back to …</strong> takes you back. The Manual&#39;s <strong>Terms</strong> tab explains the words the window uses, each with a link to where it is, and its <strong>Deck Buttons</strong> tab lists every deck argument with its values. Installing and where the files live are in the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md">online Manual</a>.</p>
 <hr>
 <h2>🧭 Commands</h2>
 <p>A moderator&#39;s command is never scanned as ordinary chat, because moderators are exempt from the filters; for a viewer&#39;s, see <em>Can a command be flagged as a violation?</em> under Message Filter. <strong>Allow Chat Commands</strong> and <strong>Allow Whisper Commands</strong> on General Settings decide where the list commands (<code>!wladd</code> to <code>!bwlist</code>) are accepted. <code>!tsundo</code> in chat works even with <strong>Allow Chat Commands</strong> off.</p>
@@ -2433,16 +2434,16 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <hr>
 <h2>🎛️ Deck Buttons</h2>
 <p><strong>Q: Can I switch things from a Stream Deck or a Streamer.bot Deck?</strong></p>
-<p>Yes. A key runs the <strong><code>[TS] - Deck</code></strong> action with an argument: <code>tsPanic</code> (the panic button: Under Attack and Raid Protection armed, and everything back as it was on the next press), <code>tsProfile</code> (switch profile), <code>tsModule</code> (module on/off), <code>tsNotify</code> (a Notifications tab on/off), <code>tsExempt</code> (Followers/Subscribers/VIPs), <code>tsAllow</code> (an Always Allowed switch), <code>tsAutoMod</code> and <code>tsSilentBot</code> (what those modules do), <code>tsTestMode</code>, <code>tsRaid</code>, <code>tsFollowWave</code> and <code>tsHateRaid</code> (arm or lock down now), <code>tsUndo</code> and <code>tsForget</code>, and <code>tsPermit</code>, <code>tsPermitDeny</code>, <code>tsPermitRevoke</code> and <code>tsPermitForget</code> for permits. One key can carry several. Every argument with the values it takes is on the <strong>Deck Buttons</strong> tab of the Manual page in the settings window; setup and examples: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#deck-buttons">Manual → Deck buttons</a>.</p>
+<p>Yes. A key runs the <strong><code>[TS] - Deck</code></strong> action with an argument: <code>tsPanic</code> (the panic button: Under Attack and Raid Protection armed, and everything back as it was on the next press), <code>tsProfile</code> (switch profile), <code>tsModule</code> (module on/off), <code>tsNotify</code> (a Notifications tab on/off), <code>tsExempt</code> (Followers/Subscribers/VIPs), <code>tsAllow</code> (an Always Allowed switch), <code>tsAutoMod</code> and <code>tsSilentBot</code> (what those modules do), <code>tsTestMode</code>, <code>tsRaid</code>, <code>tsFollowWave</code> and <code>tsHateRaid</code> (arm or lock down now), <code>tsUndo</code> and <code>tsForget</code>, and <code>tsPermit</code>, <code>tsPermitDeny</code>, <code>tsPermitRevoke</code> and <code>tsPermitForget</code> for permits. One key can carry several. Every argument with the values it takes is on the <strong>Deck Buttons</strong> tab of the Manual page in the settings window; setup and examples: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#deck-buttons">Manual → Deck buttons</a>.</p>
 <hr>
 <p><strong>Q: Does the settings window notice a key press?</strong></p>
 <p>Yes. Within a couple of seconds its notice strip says so and offers <strong>Reload</strong>. Saving without reloading keeps what the key changed.</p>
 <hr>
 <p><strong>Q: Can a key show whether a module is on?</strong></p>
-<p>Yes: with <code>tsTitle = auto</code> it shows the name and <strong>On</strong> or <strong>Off</strong> after every press, or words of your own with placeholders such as <code>{state:LIVE|OFF}</code>. <code>tsColor = auto</code> colours it too, and an <em>Action Switch</em> key always shows the side that is true. Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#a-key-that-shows-what-it-switched">Manual → A key that shows what it switched</a>.</p>
+<p>Yes: with <code>tsTitle = auto</code> it shows the name and <strong>On</strong> or <strong>Off</strong> after every press, or words of your own with placeholders such as <code>{state:LIVE|OFF}</code>. <code>tsColor = auto</code> colours it too, and an <em>Action Switch</em> key always shows the side that is true. Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#a-key-that-shows-what-it-switched">Manual → A key that shows what it switched</a>.</p>
 <hr>
 <p><strong>Q: Can I use the buttons inside OBS?</strong></p>
-<p>Yes. ☰ → <strong>Options...</strong> → <em>OBS Dock</em> → <strong>Set Up OBS Dock</strong> writes a dock page and puts its address on the clipboard; in OBS paste it under <strong>Docks → Custom Browser Docks</strong>, with <em>TwitchSentry</em> as the name. OBS takes a dock only from that menu, so TwitchSentry cannot add it for you. It needs Streamer.bot&#39;s <strong>WebSocket Server</strong> (Servers/Clients) running. At the top it shows which chat modes are on and who holds them, with <strong>Lift All</strong>, and what happened today; below, five tabs: <strong>Buttons</strong> (the panic button and up to 24 buttons you set up yourself with ✎: Test Mode, Undo, a profile, a chat mode, a module&#39;s switch or one of its functions, a Notifications tab, an exemption or an Always Allowed switch), <strong>Chat</strong> (Twitch&#39;s chat modes, Clear Chat and a nuke), <strong>Viewer</strong> (a viewer looked up in the User History, with timeout, ban, permit and trust buttons), <strong>Log</strong> (what TwitchSentry and the moderators did, with Undo, and the permits) and <strong>Settings</strong> (every switch). Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#the-obs-dock">Manual → The OBS dock</a>.</p>
+<p>Yes. ☰ → <strong>Options...</strong> → <em>OBS Dock</em> → <strong>Set Up OBS Dock</strong> writes a dock page and puts its address on the clipboard; in OBS paste it under <strong>Docks → Custom Browser Docks</strong>, with <em>TwitchSentry</em> as the name. OBS takes a dock only from that menu, so TwitchSentry cannot add it for you. It needs Streamer.bot&#39;s <strong>WebSocket Server</strong> (Servers/Clients) running. At the top it shows which chat modes are on and who holds them, with <strong>Lift All</strong>, and what happened today; below, five tabs: <strong>Buttons</strong> (the panic button and up to 24 buttons you set up yourself with ✎: Test Mode, Undo, a profile, a chat mode, a module&#39;s switch or one of its functions, a Notifications tab, an exemption or an Always Allowed switch), <strong>Chat</strong> (Twitch&#39;s chat modes, Clear Chat and a nuke), <strong>Viewer</strong> (a viewer looked up in the User History, with timeout, ban, permit and trust buttons), <strong>Log</strong> (what TwitchSentry and the moderators did, with Undo, and the permits) and <strong>Settings</strong> (every switch). Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#the-obs-dock">Manual → The OBS dock</a>.</p>
 <hr>
 <h2>⚖️ Profiles</h2>
 <p><strong>Q: What is the difference between a profile and a backup?</strong></p>
@@ -2465,7 +2466,7 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <hr>
 <h2>💬 Message Filter</h2>
 <p><strong>Q: What does it check?</strong></p>
-<p><em>How</em> someone chats: account age, caps, repeated characters and words, emote spam, flooding or repeated messages, symbol spam, long messages, mass mentions, ASCII art, Zalgo text and code injection. Each check has its own switch; untick all of them to switch the filter off. A list of words you do not want in chat is the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#word-filter">Word Filter</a>&#39;s job.</p>
+<p><em>How</em> someone chats: account age, caps, repeated characters and words, emote spam, flooding or repeated messages, symbol spam, long messages, mass mentions, ASCII art, Zalgo text and code injection. Each check has its own switch; untick all of them to switch the filter off. A list of words you do not want in chat is the <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#word-filter">Word Filter</a>&#39;s job.</p>
 <p>People shout and spam emotes when something good happens, so someone with at least <em>Known After</em> (15) messages here needs two signals on the same message; anyone with fewer can be acted on for one. A young account only makes the other signals weigh more, and regulars need more against them than strangers. <strong>Require Two Signals</strong> and <strong>Act On Account Age Alone</strong> under Expert Tuning change that balance; with the latter on, a young account can be acted on by itself from the <em>Strict</em> step of the slider up.</p>
 <hr>
 <p><strong>Q: Can it remove ASCII art?</strong></p>
@@ -2655,7 +2656,7 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <p>Yes. ☰ → <strong>Change Language</strong> → <em>Chat Messages</em>, pick one, <strong>Download</strong> it if needed, then <strong>Use This Language</strong>: English, German, Spanish, French and Brazilian Portuguese ship, chosen apart from the window&#39;s language. Messages you changed yourself keep your wording; if there are any, TwitchSentry lists them and replaces only the ones you tick. Each message can still be changed on its module&#39;s <strong>Messages</strong> tab.</p>
 <hr>
 <p><strong>Q: Can a chat message use a viewer&#39;s pronouns?</strong></p>
-<p>Yes, for viewers who set theirs on <a href="https://pronouns.alejo.io">pronouns.alejo.io</a>. Switch on <strong>Use Viewer Pronouns</strong> (General Settings → Behavior) and put <code>{pronoun:he|she|they}</code> into a message, with the words your language needs: the first form is for he/him, the second for she/her, the third for they/them and anyone not known. Other pronouns (xe/xem, fae/faer, it/its…) get the first form with their own words, as long as it is English. Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md#speaking-of-a-viewer-by-their-pronouns">Manual → pronouns</a>.</p>
+<p>Yes, for viewers who set theirs on <a href="https://pronouns.alejo.io">pronouns.alejo.io</a>. Switch on <strong>Use Viewer Pronouns</strong> (General Settings → Behavior) and put <code>{pronoun:he|she|they}</code> into a message, with the words your language needs: the first form is for he/him, the second for she/her, the third for they/them and anyone not known. Other pronouns (xe/xem, fae/faer, it/its…) get the first form with their own words, as long as it is English. Details: <a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md#speaking-of-a-viewer-by-their-pronouns">Manual → pronouns</a>.</p>
 <hr>
 <p><strong>Q: Can I fix or write a translation?</strong></p>
 <p>Yes. Texts that read badly: ☰ → <strong>Change Language</strong> → <em>Improve This Translation...</em>, or right-click the text in the window. The texts stand page by page; write the better wording into their boxes, and they go out together, with or without a GitHub account, and reach everyone within minutes once accepted. A whole language: ☰ → <strong>Share With Others...</strong> → <em>A complete translation file</em>. Both work for chat messages too (<em>Chat Messages</em>, <em>Chat messages</em>). The files live in <code>TwitchSentry/Settings/Language/</code>, the chat languages in its <code>Chat</code> folder (📁 on each tab of the Change Language dialog); each key is the exact English text, each value its translation, and placeholders like <code>{user}</code> stay as they are. Languages on this PC are kept current from GitHub every ten minutes, so a file of your own belongs under an unused code.</p>
@@ -2681,15 +2682,19 @@ TwitchSentry/Backups/                                ← backups, unless Backup 
 <p>Partially, yes. It was built with heavy AI assistance and input from the Streamer.bot community, and it is tested against real chat before it ships. AI-assisted code can have bugs, so please <a href="https://github.com/aaskjer/TwitchSentry/issues">open an issue</a> when you find one.</p>
 </div>
       </section>
-      <section class="md" data-doc="changelog" data-label="Changelog" data-file="CHANGELOG.md">
+      <section class="md" data-doc="changelog" data-label="Changelog" data-file="Docs/CHANGELOG.md">
         <h2 class="doc-label">Changelog</h2>
-        <div class="doc-body"><p>From the <a href="https://github.com/aaskjer/TwitchSentry/releases">releases on GitHub</a>.</p><h2 data-prerelease>v4.1.0-beta.5 — (TESTERS NEEDED) Custom triggers for your own Streamer.bot actions</h2><p class="release__date">December 20, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
+        <div class="doc-body"><h1>📋 TwitchSentry — Changelog</h1>
+<p>Everything that changed, release by release, newest first. The <a href="https://github.com/aaskjer/TwitchSentry/releases">releases</a> carry the short version and the download.</p>
+<p><strong><a href="https://github.com/aaskjer/TwitchSentry/tree/main">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md">Manual</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md">FAQ</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Comparison.md">Comparison</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/issues">Report a problem</a></strong></p>
 <hr>
-<h5>⚠️ Older versions</h5>
+<h2>v4.1.0-beta.5 - 2026-12-20</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5">Custom triggers for your own Streamer.bot actions</a> · pre-release</p>
+<h3>⚠️ Older versions</h3>
 <ul>
 <li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
 </ul>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li>Custom triggers: under Custom → TwitchSentry in Streamer.bot, 52 triggers start your own actions when TwitchSentry
 acts, in seven groups: Moderation, Raids And Waves, AutoMod, Links And Permits, Voting, Stream and System.<ul>
@@ -2704,14 +2709,15 @@ under its own argument, such as <code>tsRaisedFor</code>.</li>
 </ul>
 </li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li>Deck Buttons, Hate Raid Protection and Silent Bot Protection are excluded from Streamer.bot&#39;s action history:
 they run in the background all the time and only filled it up. Applies when <code>TwitchSentry-pre-release.sb</code> is imported.</li>
 </ul>
-<h2 data-prerelease>v4.1.0-beta.4 — (TESTERS NEEDED) Improve A Translation, Shared Chat guests and a new OBS dock</h2><p class="release__date">December 12, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
-<h5>✨ Added</h5>
+<h2>v4.1.0-beta.4 - 2026-12-12</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4">Improve A Translation, Shared Chat guests and a new OBS dock</a> · pre-release</p>
+<h3>✨ Added</h3>
 <ul>
 <li>User History: &#39;Log Moderators&#39; Actions&#39;, on by default, writes what moderators do by hand into the Action Log
 under &#39;Moderators&#39;, with the moderator&#39;s name: bans, timeouts, warnings, unbans, lifted timeouts and deleted
@@ -2845,7 +2851,7 @@ since it would end your part in it, and say so in the Action Log and the alert.<
 </ul>
 </li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li>Link Filter: an alert no longer gives &#39;The whitelist is empty, so every link counts&#39; as a reason.<ul>
 <li>When the removed link&#39;s site is also on the spam lists Spam Scoring reads, the alert and the Action Log say so
@@ -2919,31 +2925,32 @@ Action Log and in the viewer&#39;s User History. Files already written stay in t
 </ul>
 </li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li>Fixed window texts: the Commands tab names the Link Filter for the whitelist, the Deck Buttons tab lists <code>tsNotify</code>
 in the order a key runs it and <code>{until}</code> includes the follow wave window, ntfy&#39;s High priority includes viewer
 spikes, &#39;On New Releases&#39; says translations are checked every ten minutes.</li>
 </ul>
-<h5>⚠️ Older versions</h5>
+<h3>⚠️ Older versions</h3>
 <ul>
 <li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
 </ul>
-<h5>⚠️ Import again</h5>
+<h3>⚠️ Import again</h3>
 <ul>
 <li>The <code>[TS] - User History</code> action has five more triggers, sixteen in all, for what moderators do by hand. Import <code>TwitchSentry-pre-release.sb</code> again; replacing the scripts alone is not enough.</li>
 </ul>
-<h2 data-prerelease>v4.1.0-beta.3 — (TESTERS NEEDED) User History and user lists as Streamer.bot groups</h2><p class="release__date">November 28, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
-<h5>⚠️ Older versions</h5>
+<h2>v4.1.0-beta.3 - 2026-11-28</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3">User History and user lists as Streamer.bot groups</a> · pre-release</p>
+<h3>⚠️ Older versions</h3>
 <ul>
 <li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.</li>
 </ul>
-<h5>⚠️ Import again</h5>
+<h3>⚠️ Import again</h3>
 <ul>
 <li>This release has a new action, <code>[TS] - User History</code>, with eleven triggers. Import <code>TwitchSentry-pre-release.sb</code> again; replacing the scripts alone is not enough.</li>
 </ul>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li>User History: a new page under Results. Every ban, timeout, deleted message, warning, restriction and unban is kept per viewer, by TwitchSentry and by your moderators, in <code>Settings/user-history.jsonl</code>.<ul>
 <li>Nothing is removed: an entry is marked Lifted, Expired, Acknowledged or, by hand, Invalid. &#39;Counts&#39; and &#39;Note&#39; can be changed in the list and are saved at once.</li>
@@ -2961,13 +2968,14 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 </ul>
 </li>
 </ul>
-<h2 data-prerelease>v4.1.0-beta.2 — (TESTERS NEEDED) Live spam feed, held links and stream summary</h2><p class="release__date">November 27, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
-<h5>⚠️ Older versions</h5>
+<h2>v4.1.0-beta.2 - 2026-11-27</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.2">Live spam feed, held links and stream summary</a> · pre-release</p>
+<h3>⚠️ Older versions</h3>
 <ul>
 <li>v4.1.0-beta.1 and earlier take the spam feed from <code>main</code> without any SHA256 check. For security reasons that copy leaves <code>main</code> with the release after next at the latest, and those versions get no more spam feed updates. Update before then.</li>
 </ul>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li>Spam feed and language files arrive within about a quarter of an hour from the new <code>feed</code> branch, checked every ten minutes from Streamer.bot&#39;s start, with no window to open.<ul>
 <li>Every downloaded file must match the SHA256 and size in the feed&#39;s manifest, or it is not used.</li>
@@ -2992,7 +3000,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 </ul>
 </li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li>Message Filter → Code Injection: &#39;Code Injection Check Enabled&#39; is now on by default: a chat message can carry code into an overlay, as shown in a published proof of concept against OBS. An install that had it off gets it switched on once at Streamer.bot&#39;s start; turned off after that, it stays off.</li>
 <li>Logs start a new file every day instead of every month: <code>action-log-2026-11-24.txt</code> and so on, for the Spam Log, blocked followers, Silent Bot finds and the evidence files too. Each line lands in the day it is dated.<ul>
@@ -3013,7 +3021,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li>Voting also asks Twitch&#39;s moderator and VIP lists before a vote acts, so &#39;never anyone above VIP&#39; no longer rests on one account lookup.</li>
 <li>Voting, Twitch Warn and AutoMod fall back on the window&#39;s defaults when a key is missing from configs.json.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li>The share dialog checks the spam feed it downloads against the feed&#39;s manifest.</li>
 <li>AutoMod&#39;s Whitelist no longer lets a held link or one of your Blocked Terms through.</li>
@@ -3033,9 +3041,10 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li>Spam Scoring: the shipped <code>discord.gg</code> whitelist entry no longer hides Discord invite waves; on shared hosts a whitelist entry allows only the pages it names, as in the Link Filter.</li>
 <li>Spam Scoring: an account in a bot wave or text wave whose message another filter already removed still gets the wave&#39;s timeout or ban, and is reported to the Shared Bot List.</li>
 </ul>
-<h2 data-prerelease>v4.1.0-beta.1 — (TESTERS NEEDED) Bot waves, text waves, viewbot alarm and Silent Bot Protection</h2><p class="release__date">November 15, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
 <hr>
-<h5>✨ Added</h5>
+<h2>v4.1.0-beta.1 - 2026-11-15</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.1">Bot waves, text waves, viewbot alarm and Silent Bot Protection</a> · pre-release</p>
+<h3>✨ Added</h3>
 <ul>
 <li><p><strong>Bot wave check</strong>: the Spam Filter counts the brand-new chatters whose first message names the same address within a window (60 s and 5 senders by default, more during a raid, scaled with its size). Once enough share one, that address is decisive for everyone still in the window: the messages already posted get the Default Action in one go, with one undo entry for all of them, every further message naming it goes, and the Spam Learner adds the address to the spam domains. Regulars are never touched, Twitch links and the Link Filter&#39;s allowed domains never count. On by default (Spam Scoring → Bot Wave: &#39;Detect Bot Waves&#39;); the shared bot list gets the wave&#39;s accounts with the reason <code>bot_wave</code>.</p>
 </li>
@@ -3050,7 +3059,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><p><strong><code>!permitme</code></strong>: viewers can ask for a link permit in chat. The request waits on the OBS dock&#39;s Permit list and for a <code>tsPermit</code> key like a Channel Points request, and a moderator&#39;s <code>!permit</code> answers it too. Off by default (Permit → Chat Requests: &#39;Accept !permitme&#39;).</p>
 </li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><p><strong>LurkBot Filter is now Silent Bot Protection</strong>: it now covers two kinds of bots that never write, the silent accounts in the viewer list and the viewbots behind a viewer spike. Everything carries the new name: the page, alerts and their switches, the Twitch ban reason, <code>Logs/silentbot-finds.txt</code> (the old file and its monthly copies are renamed), the settings (<code>sb*</code>, <code>useSilentBotProtection</code>, taken over from <code>lb*</code> once), the deck (<code>tsSilentBot</code>, <code>tsModule &quot;Silent Bot Protection&quot;</code>; the old names no longer work). The Shared Bot List keeps its public file <code>lurkbots.json</code>, so older versions keep their bans.</p>
 </li>
@@ -3063,21 +3072,27 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><p><strong>Spam feed v7</strong>: the pirate-streaming wave of 2026-10-31 (<code>dovie .tv</code>, eight sentences in rotation from brand-new accounts): the domain and its wordings join the shared lists, so the hidden address and the pitch make two categories and the message goes.</p>
 </li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><p><strong>Bot wave bar after a raid</strong>: the Spam Filter kept scaling its bot wave bar with the last raid Raid Protection had seen, long after the raid window had closed, so after a big raid a wave needed far more senders until the next raid. It now counts a raid only while Raid Protection&#39;s window is open or for five minutes after any raid, and Raid Protection clears the size when it disarms.</p>
 </li>
 <li><p><strong>Streamer.bot Deck buttons</strong>: <code>[TS] - Deck</code> recognises the deck a button sits on, so a press that went wrong shows a notification on that deck. A button that names its item with <code>tsDeckItemId</code> carries its title and colour, and the import redraws such buttons every 10 seconds. A Deck switch whose sides pass the argument as a Boolean carries its title and colour on both sides and turns itself when the state changes elsewhere.</p>
 </li>
 </ul>
-<h2>v4.0.1 — Update and language notifications</h2><p class="release__date">October 23, 2026</p><h5>✨ Added</h5>
+<hr>
+<h2>v4.0.1 - 2026-10-23</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.0.1">Update and language notifications</a></p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Update notification at start</strong>: when Streamer.bot starts, TwitchSentry looks for a new release and shows a Windows notification, without the settings window having to be opened (Windows Notifications → Updates Notify: &#39;On New Releases&#39;).</li>
 <li><strong>Language updates announced</strong>: the same notification tells you when the window&#39;s or the chat&#39;s language has a newer translation; opening the settings window installs it and says so.</li>
 <li><strong>Translators in About</strong>: the About page names every translator the published languages credit, a new one included, without waiting for a release.</li>
 <li><strong>Language code in share tickets</strong>: a translation or complete-language ticket opened from the window carries the language code in its title.</li>
 </ul>
-<h2>v4.0.0 — New features, fixes, QoL</h2><p class="release__date">October 20, 2026</p><h5>✨ Added</h5>
+<hr>
+<h2>v4.0.0 - 2026-10-20</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.0.0">New features, fixes, QoL</a></p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Hate Raid Protection</strong>: a new module (off by default) that recognises a hate raid in a burst of arrivals with signs of hate and locks the chat down until it has calmed down. <code>!hateraid</code>, a deck key and the OBS dock start or lift a lockdown by hand.</li>
 <li><strong>Shared Bot List</strong>: bots the filters identify are reported to a public list on GitHub, and accounts several channels reported are banned in yours too. Only the account is shared, never a message or the channel.</li>
@@ -3106,7 +3121,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Dates in the window&#39;s language</strong>: each language file sets its date format in <code>&quot;__dateFormat&quot;</code> (<code>dd.MM.yyyy</code> in German); logs and files keep <code>yyyy-MM-dd</code>.</li>
 <li><strong>Options window</strong> (☰ → <em>Options...</em>): tabs for Test Mode, hidden notices and the OBS dock. Each hidden notice can be brought back on its own, at once and without reopening the window.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>Home rebuilt</strong>: one line says whether TwitchSentry is watching or in test mode, with the profile beneath; every module and alert channel is a chip that follows its switch and opens its page; <em>Start Here</em> has the five first steps with a button each and a link to Getting Started, and can be hidden; activity counters and compact help tiles replace the Jump To tiles.</li>
 <li><strong>Easy mode shows less</strong>: the Spam Learner&#39;s tuning, the pattern and conversation lists on Known Patterns, the statistics columns on Suggestions and Check Link&#39;s scanner limits move to expert mode, and <em>controls N settings</em> counts only the rows on screen.</li>
@@ -3136,7 +3151,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>How does this work?</strong> replaces <em>How this works</em> above every folded explanation.</li>
 <li><strong>☰ menu shorter</strong>: Test Duration and Test Notice moved from General Settings to ☰ → Options, and so did <em>Set Up OBS Dock</em> and <em>Show hidden notices again</em>. Test Mode stays in the menu as well.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><strong>Exclude Subscribers</strong> works again in eight modules which wasn&#39;t the case before because of a typo.</li>
 <li><strong>First Message Only</strong> on the Message Filter no longer switches the account age check off.</li>
@@ -3171,11 +3186,10 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Deck keys</strong> start Raid, Hate Raid and Follow Wave Protection and Permit only through those actions, never through another action of the same name.</li>
 <li><strong>OBS dock</strong> no longer lists entries older than 12 hours, which its ✕ could not remove and Grant Permit still granted.</li>
 </ul>
-<h2 data-prerelease>v3.2.0-beta.2 — (TESTERS NEEDED) Added new features, ironed out bugs and many improvements</h2><p class="release__date">October 15, 2026 · pre-release</p><h3>This is a <strong>BETA</strong>! <strong>PLEASE</strong> test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken or are intentionally not working right now, have misleading description or work unexpectedly. Happy to hear about feedback <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</h3>
-<h3>Important</h3>
-<p><strong>Import should be fine</strong> But in case it won&#39;t work for you, <em>you know the drill</em>: To get everything to work, you need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
 <hr>
-<h5>✨ Added</h5>
+<h2>v3.2.0-beta.2 - 2026-10-15</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v3.2.0-beta.2">Added new features, ironed out bugs and many improvements</a> · pre-release</p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Shared Bot List</strong>: a new page and action (<strong>BotList</strong>, on a timer). Accounts the Spam Filter (a decisive hit), the LurkBot Filter (name shape, bot day and bare profile together) and FollowBot and Raid Protection (follow waves, swarms with spam wording) identify are reported to a public list on GitHub, one each for spam bots, LurkBots and bot waves; only the account goes, never a chat message or the channel. Accounts at least two channels reported are banned here too, a few per round, never moderators, VIPs, partners, affiliates or exempted viewers. A removal requested through <em>Report...</em> lifts those bans again. Test mode reports and bans nothing, unbanning an account takes its report back, and Discord and Windows notifications have a switch of their own.</li>
 <li><strong>Hand-Off Phrases and Service Offers on Known Patterns</strong>: the two lists the spam feed fills can be read and edited in the window.</li>
@@ -3184,7 +3198,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Expert mode is pointed out</strong>: a page with expert-only settings says so under its last card while expert mode is off.</li>
 <li><strong>Credits name every source</strong>: About &amp; Links and the README list the data and services TwitchSentry uses, from the stop-word lists and Unicode&#39;s lookalike letters to the pronoun lookup.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>GUI</strong><ul>
 <li><strong>Tabs instead of Messages pages</strong>: each module&#39;s chat texts are on a <em>Messages</em> tab of its own page, and the MESSAGES group is gone. The search box opens the tab that holds what it found.</li>
@@ -3206,7 +3220,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Blocked and found accounts are files</strong>: FollowBot Protection writes its blocks to <code>followbot-blocks.txt</code>, LurkBot Filter its finds to <code>lurkbot-finds.txt</code>, both in the Logs folder with a new file each month. The pages have an <em>Open Folder</em> button instead of the lists, and <em>Keep At Most</em> is gone. The lists an install already has move into the files the first time the settings window opens.</li>
 <li><strong>Raid Protection on Strict and Very strict acts on a single signal</strong> when <em>Require Two Signals</em> is off: those steps now have a score threshold of 1.0. An install on either step takes it over with the next Save.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><strong>Exclude Subscribers</strong> somehow had no effect in some of the modules: they asked Streamer.bot for an argument that did not exist.</li>
 <li><strong>Exclude Followers fixed</strong>: the follower list is pretty unreliable at times, so from now on, TwichSentry read from Twitch when Streamer.bot starts and kept in <code>Cache/followers.txt</code>, so an unfollow drops out there. A new follow counts the moment it arrives, unless FollowBot Protection takes the account for a bot.</li>
@@ -3245,7 +3259,10 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 </ul>
 </li>
 </ul>
-<h2 data-prerelease>v3.2.0-beta.1 — Offline Protection, Lurkbotfilter, Wordfilter and more</h2><p class="release__date">October 6, 2026 · pre-release</p><h5>✨ Added</h5>
+<hr>
+<h2>v3.2.0-beta.1 - 2026-10-06</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v3.2.0-beta.1">Offline Protection, Lurkbotfilter, Wordfilter and more</a> · pre-release</p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>ASCII art check</strong>: the Message Filter can remove pictures drawn out of Braille dots (⣿⠄) or block and box characters (█▀═), from raids, bots and viewers alike. Off by default; a rule rather than a score, so regulars are caught too, while exemptions and permits still apply.</li>
 <li><strong>Fancy-font spam is read back</strong>: letters from other alphabets that only look Latin (Cherokee, Lisu, Greek, Cyrillic, Canadian syllabics, boxed, circled and struck-through letters, invisible padding) are read as the letters they show before the spam lists are checked, in the Spam Filter, the Spam Learner and Raid Protection.</li>
@@ -3272,7 +3289,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>How this works on every page</strong>: each page has a one-line explanation under its title.</li>
 <li><strong>Every Discord alert as a Windows notification</strong>: Windows Notifications has the same switches as Discord Alerts, all off by default and independent of Discord. What one module reports within a few seconds arrives as one notification.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>Repeated characters have their own switch</strong>: <code>aaaaaaa</code> and <code>!!!!!!!</code> moved out of the caps check into the new Repetition Spam card. An install keeps what its caps switch said, and a stretched letter no longer counts towards the caps ratio as well.</li>
 <li><strong>Group names on Discord Alerts and Windows Notifications lead with the module</strong>: <em>Chat Commands Notify</em> instead of <em>Notify Chat Commands</em>.</li>
@@ -3281,29 +3298,31 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>AutoMod Action and LurkBot Action sit under their module</strong> in the OBS dock, on a rail, and fade while the module is off; the button editor lists them the same way.</li>
 <li><strong>Unbans on Twitch reach the undo list</strong>: when a moderator unbans a viewer or lifts a timeout on Twitch, the entry drops off Recent Actions and <code>!tsundo</code> by itself.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><strong>Undo on a Recent Actions row takes back that row</strong>: before, it took back the viewer&#39;s newest entry, and did nothing on a <code>!nuke</code> row.</li>
 <li><strong>Message Filter timeouts and bans no longer read <code>({reason})</code></strong>: the reason in the spam wording is now filled in with what the message tripped.</li>
 <li><strong>No more &quot;Unable to convert ... Emote ... to String&quot; log errors</strong>: the Message Filter and the Spam Filter read Streamer.bot&#39;s emote list as a list, so emotes in a row are counted again and emote names are no longer scanned as words.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p><strong>Import should be fine this time</strong> But in case it won&#39;t work for, <em>you know the drill</em>: To get everything to work, you need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<p>This is a <strong>BETA</strong>! <strong>PLEASE</strong> do not use it as daily driver! Some translations may be missing, features can be broken or work unexpectedly. If you want to give feedback, i&#39;m happy to hear it <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</p>
-<h2>v3.1.0 — OBS Dock support!</h2><p class="release__date">September 30, 2026</p><h5>✨ Added</h5>
+<h2>v3.1.0 - 2026-09-30</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v3.1.0">OBS Dock support!</a></p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>OBS dock</strong>: ☰ → <em>Set Up OBS Dock</em> writes a page for OBS&#39;s <em>Docks → Custom Browser Docks</em> with the panic button, four big buttons of your own (profiles by default, set up with ✎), test mode, Raid Protection, every module and exemption, and Undo for the last five actions, in sections that fold away. It talks to Streamer.bot&#39;s WebSocket Server and runs <code>[TS] - Deck</code>.</li>
 <li><strong>Deck keys that show what they switched</strong>: <code>tsTitle</code> (<code>auto</code>, or words of your own with <code>{state}</code>, <code>{profile}</code>, <code>{until}</code>, <code>{last}</code>, <code>{name}</code>) and <code>tsColor</code> on a Stream Deck key.</li>
 <li><strong><code>tsState</code></strong>: a deck press that changes nothing and only writes where everything stands, for the dock or a status key.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>Action Switch keys follow the real state</strong>: after a press a Stream Deck switch key shows the side that is true, and a press that failed flips it back.</li>
 <li><strong>Panic button that ends again</strong>: <code>tsPanic</code> switches to Under Attack and arms Raid Protection, and the next press puts back every setting as it was before and disarms it. The dock&#39;s panic button works this way.</li>
 <li><strong>[TS] - Decks Support</strong> changed to <code>[TS] - Deck</code></li>
 </ul>
-<img loading="lazy" width="462" height="658" alt="obs64_aCHW75Gnjv" src="https://github.com/user-attachments/assets/cddb7db4-ab66-4649-b48f-a64c1e9da42f" /><h2>v3.0.0 — Next big step: Github integration, Community support and more</h2><p class="release__date">September 26, 2026</p><h5>✨ Added</h5>
+<hr>
+<h2>v3.0.0 - 2026-09-26</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v3.0.0">Next big step: Github integration, Community support and more</a></p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Share With Others...: a complete translation file.</strong> For a language TwitchSentry does not have yet, or to bring an existing one up to date after an update added new texts. Pick the finished file and the form on GitHub opens ready for it.</li>
 <li><strong>Windows Notifications page</strong> (Setup): Windows notifications for a new TwitchSentry release and for a deck button that could not do what it was asked (both on by default), and for what a deck button just did (off by default), with a master switch and <strong>Show A Test Notification</strong>. They show while the settings window is closed too, carrying TwitchSentry&#39;s icon once the window has cached it. A profile never carries these switches.</li>
@@ -3311,7 +3330,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Manual page</strong> (Help): the longer explanations behind the settings cards, page by page, and a list of every chat command. A <strong>?</strong> in a card&#39;s corner opens its section, and <strong>← Back to …</strong> returns to the page where you left it. Short <em>How this works</em> texts moved there; longer ones stay on the card in a shorter form. Home&#39;s <em>Manual</em> link opens this page, and the page links to the online manual. Set-up traps (the Channel Points queue setting, a test notification Windows holds back) stay visible on their card.</li>
 <li><strong>Two new notices in the settings window:</strong> a TwitchSentry command that is missing from Streamer.bot&#39;s Commands tab, and a <strong>Flood Repeat</strong> below 3 (Message Filter and Raid Protection), where ordinary writing like <strong>he<em>ll</em>o</strong> or <em>!!</em> already counts as character spam.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>Discord alerts read the same in every module.</strong> The action is one word in capitals: DELETED, TIMEOUT, BANNED, WARNED, RESTRICTED, BLOCKED and so on, instead of a mix of <em>DELETE</em>, <em>Message deleted</em> and <em>Timed out</em>. A refusal reads <em>TIMEOUT REFUSED</em>. Titles name the module as the window does (<em>Link Filter — Action Taken</em>, <em>Check Link — Malicious Link</em>), and values like <code>VT malicious=3</code> read as <em>VirusTotal: 3 malicious</em>.</li>
 <li><strong>Discord Alerts</strong> is drawn in Discord&#39;s own blurple instead of purple, so it no longer reads like the Twitch pages (AutoMod, Twitch Warn).</li>
@@ -3322,7 +3341,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>A new action-log.txt and violation-log.txt every month.</strong> The month before stays in the Logs folder as <em>action-log-2026-09.txt</em> and so on, and nothing is deleted. Action Log and Violation Log show the current month, Home&#39;s all-time count still includes the earlier ones, and the Spam Learner reads back across the change of month.</li>
 <li><strong>The whisper notice names the switch it means:</strong> <em>General Settings → Behavior: &#39;Allow Whisper Commands&#39;</em>, <em>Check Link → Scans Someone Asks For: &#39;Allow Whisper&#39;</em>, or both, instead of only <em>Whisper commands are on</em>.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><strong><code>!tsundo</code> in chat no longer depends on Allow Chat Commands.</strong> With that switch off, it answered <em>This command is not available here</em>; the switch is about editing TwitchSentry&#39;s lists from chat, and who may undo is still the Streamer.bot command&#39;s own permission.</li>
 <li><strong><code>!tsundo</code> and a deck&#39;s undo</strong> wrote the original action&#39;s timestamp straight into the <em>Issued</em> field of the action log (and the Discord alert) as a raw UTC value instead of local time, so it could show a date that did not match the rest of the entry, especially close to local midnight. It is converted before it is logged now.</li>
@@ -3341,9 +3360,9 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong><code>!wladd</code></strong> no longer turns every domain down when the Link Filter wrote the shared domain-ending cache.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p><strong>Import should be fine this time</strong> i found a workaround that should ease the whole import hassle for you guys. But in case it won&#39;t work for you for any reason, <em>you know the drill</em>: To get everything to work, you need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<h2 data-prerelease>v2.1.0-beta.2 — Small fixes and adjustments</h2><p class="release__date">September 18, 2026 · pre-release</p><h5>✨ Added</h5>
+<h2>v2.1.0-beta.2 - 2026-09-18</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v2.1.0-beta.2">Small fixes and adjustments</a> · pre-release</p>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Twitch Warn: Warning Escalation card.</strong> The escalation settings moved out of <em>Behavior</em> into a card of their own, with:<ul>
 <li><strong>Restrict</strong> as a third choice in the <strong>Escalation Action</strong> dropdown: the viewer stays in chat, but their messages only reach the moderators. Its chat message is <em>Restriction (Escalated)</em> on the Warn Messages page.</li>
@@ -3353,16 +3372,59 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 </ul>
 </li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li>The update notice offers the newest release, stable or pre-release, so a beta install is no longer pointed at the older stable one. A beta&#39;s notice carries <strong>Ignore Betas</strong>: from then on only stable releases are offered, and a newer stable one takes the notice&#39;s place at once. <em>Show hidden notices again</em> in the ☰ menu brings betas back. <code>updateChannel</code> is removed.</li>
 <li><strong>Spam Feed card:</strong> <em>Share With Other Streamers...</em> sits beside <em>Receive New Entries</em>, in the same tile style.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p>For testing purposes, this build was exported from streamer.bot v1.0.4 with compiling errors there. But it indeed worked on a local v1.0.7 for me, so i guess it should work for you aswell.</p>
-<p>This is a <strong>BETA</strong>! <strong>PLEASE</strong> do not use it as daily driver! Some translations may be missing, features can be broken or work unexpectedly. If you want to give feedback, i&#39;m happy to hear it <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</p>
-<h2>v2.0.0 — (Major) GUI Redesign, improving reliability and new Follower Protection!</h2><p class="release__date">September 5, 2026</p><h5>✨ Added</h5>
+<h2>v2.1.0-beta.1 - September 2026</h2>
+<p>This pre-release is no longer among the releases on GitHub; the releases after it carry everything below.</p>
+<h3>🔒 Security</h3>
+<ul>
+<li>A profile never carries a credential: webhook addresses and API keys are left out of an export and refused in an import.</li>
+</ul>
+<h3>✨ Added</h3>
+<ul>
+<li>Profiles in the ☰ menu: Relaxed, Balanced, Strict, Under Attack and Just Chatting switch the sensitivity and what goes
+with it in one click. Your own settings can be saved under a name, shared and imported, and each profile lists what it
+would change before you pick it.</li>
+<li>Deck buttons: the action <code>[TS] - Deck</code> switches profiles, modules, exemptions and test mode, arms Raid Protection and
+undoes the last action from a Stream Deck or a Streamer.bot Deck.</li>
+<li>The spam feed: new viewer-selling sites and phrases reach the block lists without a new version. &#39;Receive New Entries&#39;
+switches it off, and an entry you delete stays deleted.</li>
+<li>&#39;Share With Others...&#39;: block list entries, profiles and better translations go to GitHub through a form that is filled
+in already.</li>
+<li>Twitch Warn: Restrict as a third escalation action, monitoring from the final warning, and warnings given by moderators
+can count.</li>
+<li>A Home page, the first page of the window.</li>
+<li>Suggestions are approved where they are listed.</li>
+<li>&#39;Report...&#39; in the ☰ menu opens a bug or an idea on GitHub with your setup filled in.</li>
+<li>Discord alerts: ten switches where there were three, wording that reads as a sentence, a burst arrives as one message,
+and alerts for an allowed AutoMod message and an expired permit.</li>
+</ul>
+<h3>🔧 Changed</h3>
+<ul>
+<li>The Action Log is always written.</li>
+<li>The block lists carry the July 2026 Stop The Bots list and seven more viewer-selling domains.</li>
+<li>Spam Filter: a new account that asks to be added on Discord, or pitches several goods in one message, is caught.</li>
+<li>Always Allowed moved to General Settings and is split by whose link it is, with twelve switches.</li>
+<li>Raid Protection has one name everywhere, Follower Protection is called Follow Protection, and page names are English in
+every language.</li>
+<li>Pre-releases are announced to every install and can be ignored with one click.</li>
+</ul>
+<h3>🐛 Fixed</h3>
+<ul>
+<li>A YouTube channel whose name only starts with yours no longer counts as yours.</li>
+<li>Discord alerts from Follow Protection are sent in the right character set.</li>
+<li>A moderation action Twitch refused is no longer reported as done.</li>
+<li>A settings window left open no longer undoes changes made outside it on its second save.</li>
+<li>An unreadable settings file no longer keeps the window from opening, and the window cannot be open twice.</li>
+</ul>
+<hr>
+<h2>v2.0.0 - 2026-09-05</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v2.0.0">(Major) GUI Redesign, improving reliability and new Follower Protection!</a></p>
+<h3>✨ Added</h3>
 <ul>
 <li>GUI Redesign helping users to understand all functions more quickly.<ul>
 <li>Module header bands with a working master switch.</li>
@@ -3383,8 +3445,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>New reply &quot;File Could Not Be Read&quot;</strong> (<code>sccFileUnreadable</code>) — sent when a chat command could not read <code>configs.json</code> or <code>spam.json</code> and therefore changed nothing.</li>
 <li><strong>Follower Protection</strong> is a new action filter that block and report accounts of follower waves. Since this Filter is considered WIP for now, it does report by default, rather then take action immidiately. If you&#39;re satisfied with it, you can activate it in the settings.</li>
 </ul>
-<hr>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong>Every check on the Message Filter and Raid Protection is its own verdict.</strong> All four hits weigh <strong>1.5</strong>, which is exactly the threshold at Normal, so crossing one is the whole answer there and above; Relaxed and Very relaxed still ask for two. <strong>Require Two Signals</strong> restores the pairing.</li>
 <li><strong>A young account is a risk factor, not evidence.</strong> It multiplies whatever else the message tripped instead of scoring on its own, so a viewer under thirty days old is no longer actionable on their first message. <strong>Act On Account Age Alone</strong> restores the old behaviour.</li>
@@ -3403,8 +3464,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><strong>Restricted-user log lines are prefixed <code>[TwitchSentry/AutoMod]</code></strong>, so they land under AutoMod in the Action Log.</li>
 <li><strong>Buttons size to their label</strong>, so &quot;Speichern &amp; Schließen&quot; no longer renders as &quot;Speichern &amp; S…&quot;. The escalation-order tooltips and the X&#39;s tooltip are gone; the ladder and the X explain themselves.</li>
 </ul>
-<hr>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li>Rare case a switching the theme or the language could crashed the window.  The build-time lists were never emptied between openings, so the second window set properties on the first one&#39;s controls, on a thread that no longer existed. Cleared at the start of every build.</li>
 <li><strong>Two in-memory maps grew without limit.</strong> The Message Filter&#39;s trust counter only ever swept entries at one message or below, so a chat where everyone had spoken twice was never trimmed, and it kept exactly the entries worth dropping. Lowest counts go first now; the Spam Filter&#39;s chatter map goes by age.</li>
@@ -3421,9 +3481,9 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li>Chat Commands read and wrote outside one file gate, so a settings save landing between the two silently discarded the entry it had just confirmed.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p><em>You know the drill</em>: To get everything to work, you might need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<h2 data-prerelease>v1.4.1-beta.1 — (Beta) - Conversation, Design, Selling, Discord detection and updated defaults</h2><p class="release__date">August 21, 2026 · pre-release</p><h5>Viewer and Follower-Selling Domains</h5>
+<h2>v1.4.1-beta.1 - 2026-08-21</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.4.1-beta.1">(Beta) - Conversation, Design, Selling, Discord detection and updated defaults</a> · pre-release</p>
+<h4>Viewer and Follower-Selling Domains</h4>
 <p>Added detection for the following 12 domains associated with viewer- and follower-selling services:</p>
 <ul>
 <li><code>bigfollows</code></li>
@@ -3445,7 +3505,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><code>Check out mystrm.store for followers</code></li>
 </ul>
 <p>These messages previously scored <code>0.00</code> and now correctly score <code>1.00</code> for the relevant destination category.</p>
-<h5>Design and Discord Detection</h5>
+<h4>Design and Discord Detection</h4>
 <p>Added separate <code>Design</code> and <code>Discord</code> categories.</p>
 <p>The following unambiguous pitches are decisive on their own, including when used by a new viewer:</p>
 <ul>
@@ -3469,7 +3529,7 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li>The six Discord-related variants</li>
 <li><code>Send me a whisper</code></li>
 </ul>
-<h5>Viewer and Follower Phrase Matching</h5>
+<h4>Viewer and Follower Phrase Matching</h4>
 <p>Improved phrase matching by adding:</p>
 <ul>
 <li><code>Cheap view</code></li>
@@ -3489,11 +3549,11 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <li><code>Best followers</code></li>
 <li><code>Real viewers</code></li>
 </ul>
-<h4>Added Detection Category</h4>
-<h5>Social Engineering / Conversation Spam</h5>
+<h3>Added Detection Category</h3>
+<h4>Social Engineering / Conversation Spam</h4>
 <p>Added a new <code>Approach</code> category for social engineering and conversation-based spam.</p>
 <p>This category is intentionally weaker than a normal category to reduce false positives.</p>
-<h5>Detection Rules</h5>
+<h4>Detection Rules</h4>
 <ul>
 <li>A single beat never triggers anything on its own. Rapport is friendly by definition.</li>
 <li>Two different beats within the configured time window add the <code>Approach</code> category as an indicator only.</li>
@@ -3505,27 +3565,24 @@ spikes, &#39;On New Releases&#39; says translations are checked every ten minute
 <pre><code class="language-text">Questioning → Criticism → Pitch
 </code></pre>
 <p>There is no harmless interpretation for this sequence in the context of the detector: the sender first asks questions, then points out or creates a problem, and finally presents an offer.</p>
-<h5>Direction-Aware Detection</h5>
+<h4>Direction-Aware Detection</h4>
 <p>Beat direction now matters, rather than simply checking whether all beats occurred.</p>
 <p>A beat only counts when it appears after the preceding beat in the sequence. For example:</p>
 <pre><code class="language-text">&quot;Your overlay is great&quot; today
 &quot;I&#39;m actually a designer&quot; next week
 </code></pre>
 <p>This does not trigger the sequence because the messages do not form a valid directional progression within the relevant context.</p>
-<h5>Trust-Level Handling</h5>
+<h4>Trust-Level Handling</h4>
 <p>The existing trust-level behavior remains unchanged.</p>
 <p>Regular viewers with 25 or more messages never lose trust based solely on indicators. A trusted viewer must explicitly attempt to sell or promote something before the detector can take action.</p>
-<hr>
 <p>Also some other fixes i missed in the major update, they will ship to the next stable.</p>
 <hr>
-<h3>Important</h3>
-<p><em>You know the drill</em>: To get everything to work, you might need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<p>This is a <strong>BETA</strong>! It may bug out even more then a stable would <em>cough</em> or has features that may not survive this phase. <strong>PLEASE</strong> do <em>not</em> update to this if you do not want to give feedback. If you do want to give feedback, i&#39;m happy to hear it <a href="https://github.com/aaskjer/TwitchSentry/issues">here</a>!</p>
-<h2>v1.4.0 — (Major Update) Changes are always fun right?</h2><p class="release__date">August 20, 2026</p><p><code>Check Link</code> was reading a good deal of ordinary conversation as web addresses, and paying a scanning service for the same answer over and over. This release teaches it what a link actually looks like, and lets it remember what it has already been told.
+<h2>v1.4.0 - 2026-08-20</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.4.0">(Major Update) Changes are always fun right?</a></p>
+<p><code>Check Link</code> was reading a good deal of ordinary conversation as web addresses, and paying a scanning service for the same answer over and over. This release teaches it what a link actually looks like, and lets it remember what it has already been told.
 Permits were built for one viewer at a time and trusted a sleeping timer to end them. This release is about making them hold several people at once, end on their own, and finally deliver the Channel Points feature the settings window has been advertising.
 It also works through the switches that were saved but never read by anything. AutoMod&#39;s own on/off box was one of them — and a single AutoMod decision could quietly take the Link Filter, the Spam Filter and Check Link down with it for the rest of the stream.</p>
-<hr>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li>Self-permits actually work now. The settings window has offered <strong>Allow Self-Permit</strong>, a duration and a Reward ID for some time, but nothing read them — turning it on probably did nothing at all. Redeeming the reward now grants a permit, and the points should come back whenever it cannot: the viewer already holds a permit, or the feature is switched off. Set the reward up with <strong>Skip Reward Requests Queue</strong> turned OFF, which is what allows Twitch to refund it; a reward that skips the queue is spent the moment it is redeemed. A successful redemption is marked complete instead of sitting in the queue, and a redemption from some other reward pointed at the same action is left strictly alone — Still considered WIP, so if it still doesn&#39;t work, i&#39;m sorry.</li>
 <li>Several viewers can hold a permit at the same time, each with its own countdown, so permits granted at different moments end at different moments. Previously the second one was refused outright until the first ran out.</li>
@@ -3537,7 +3594,7 @@ It also works through the switches that were saved but never read by anything. A
 <li>Malicious links are now written out unclickable. When the bot reports a bad link it posts it as <code>example[.]com</code> rather than as a working address. It is a moderator, so nothing filters what it says, and repeating a live scam link back into chat — seconds after deleting the message that carried it — handed it out again from an account your viewers trust. <strong>Defang Links In Chat</strong>, on the Check Link page, turns this off if you would rather they stayed clickable.</li>
 <li>The two whispered Check Link replies can now be edited and translated. <em>Check Unavailable</em> and <em>No Link Found</em> were fixed English text with no way to change them; they sit under <strong>Whispered Replies</strong> on the Scan Messages page.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li>One AutoMod decision could switch off the rest of the moderation. While TwitchSentry is acting on a message it sets an internal marker, and the Link Filter, the Spam Filter and Check Link all stand down while they can see it. AutoMod set that marker and — on the deny path, which is the one it takes by default, never handed it back. From the first held message it denied, those three modules ignored every message in chat until AutoMod happened to approve one, which for most channels means the rest of the stream. Every way out of the module now returns the marker, including one that fails part-way through, and the handover to Twitch Warn is the only case that keeps it, because Twitch Warn is what gives it back.</li>
 <li>A restricted user&#39;s held message could sit in Twitch&#39;s queue forever. With Twitch Warn switched on, a message held from a restricted user was neither approved nor denied: the viewer got their warning and the message stayed pending, waiting on a moderator nobody had told. It is denied now, the same as on the ordinary AutoMod path.</li>
@@ -3563,24 +3620,23 @@ It also works through the switches that were saved but never read by anything. A
 <li>Whispering the bot a link does nothing while Check Link is switched off. The whisper route used to ignore the module&#39;s own on/off switch and scan anyway.</li>
 <li>Also the GUI went through a little restyling and i hope you like it as i do</li>
 </ul>
-<h5>🌍 Translations</h5>
+<h3>🌍 Translations</h3>
 <p>TwitchSentry&#39;s settings window speaks German, Spanish, French and Brazilian Portuguese, with English as the reference every other file is measured against. All of it lives in the <code>Language</code> folder.</p>
 <p>If you find a string that reads wrong, or awkward, or is still English where it shouldn&#39;t be, a correction is genuinely welcome! And so is a new language! Nothing about it needs a developer: the files are plain text, one English sentence to one translated sentence.</p>
 <hr>
-<h3>Important</h3>
-<p><em>You know the drill</em>: To get everything to work, you might need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<h2>v1.3.1 — Another day, another Patch with a lot fixes somehow not showed up till now...</h2><p class="release__date">August 14, 2026</p><h5>⚠️ Read this before updating</h5>
+<h2>v1.3.1 - 2026-08-14</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.3.1">Another day, another Patch with a lot fixes somehow not showed up till now...</a></p>
+<h3>⚠️ Read this before updating</h3>
 <p><strong>Expect fewer deletions.</strong> Four kinds of perfectly ordinary message were being removed and are now left alone. If your chat is emote-heavy, or speaks anything other than plain English, you will notice the difference straight away.
 Nothing was loosened for actual spam. Every spam message we tested against — viewer-selling, gift-code scams, disguised links — is still caught, and still with the same score it had before.</p>
-<hr>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li>The link filter now tells you <em>why</em> it removed a link. Until now its alert showed the link and the message but never what made that text count as a link in the first place, so if you disagreed with a deletion there was nothing to go on. Alerts now read <strong>user → action → links → reason → message</strong>, and the Action Log has matching columns.</li>
 <li>The reason is usually the domain ending that was recognised, such as <code>.moi</code> or <code>.de</code>. Two others can appear, and each explains a lot at a glance:</li>
 <li><strong>Your allow-list is empty</strong> — which is why <em>every</em> link is being removed, not just this one.</li>
 <li><strong>The list of known domain endings could not be loaded</strong> — the filter then treats anything merely shaped like a web address as one, which accounts for a sudden run of strange deletions.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li>A message of nothing but 🔥 or 😂 was being deleted even when MessageFilter was off, with a stated reason that made no sense. It only ever hit people chatting from Android or iPhone, because phones send real emoji while desktop chatters mostly send Twitch&#39;s own emote names. The <code>SpamFilter</code> now ignores emotes completely — emoji, Twitch emotes, flags, skin tones, all of it — and a message that is nothing but emotes is skipped entirely. Genuine emote spam is still handled by the message filter&#39;s emote check, which is built for exactly that.</li>
 <li>Ordinary sentences were mistaken for hidden web addresses, because a word followed by a dot, a space and a domain ending is one of the ways people disguise a link and also how every sentence in every language is written. A great many domain endings double as everyday words: <strong>de, to, me, us, io, au, eu, ca, ai</strong>. The filter now works out whether that word is being used as a word, and lets the sentence stand when it is. Disguised links are still caught: an address that ends the message, or one using an ending nobody writes as a word, is treated exactly as before.</li>
@@ -3588,7 +3644,7 @@ Nothing was loosened for actual spam. Every spam message we tested against — v
 <li>One very common way of hiding a link was never caught at all. Written as &quot;discord (.) gg&quot;, it went straight through. Not any more.</li>
 <li>Spelling a keyword out with emoji between the letters used to defeat the filter completely. It now reads as the word it is.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li>A keyword like &quot;ai&quot; was firing on &quot;said&quot; and &quot;again&quot;; &quot;de&quot; fired on &quot;werden&quot;. A keyword now has to start at the beginning of a word. Word <em>endings</em> still behave exactly as before, so &quot;viewer&quot; still catches &quot;viewers&quot; and &quot;follow&quot; still catches &quot;followers&quot;.
 <strong>Worth knowing:</strong> a keyword no longer matches inside a compound word, which mostly affects German. If you count on a short keyword being found inside a longer joined-up word, add that longer word to your keyword list too.</li>
@@ -3596,21 +3652,23 @@ Nothing was loosened for actual spam. Every spam message we tested against — v
 <li>Raid Flood webhook notifications got split into 2 separate embeds, one for the <code>ARMED</code> messages and one for <code>Actions Taken</code> to be able to disable them separately, which wasn&#39;t possible first.</li>
 <li>Some other minor fixes.</li>
 </ul>
-<h5>📝 Notes</h5>
+<h3>📝 Notes</h3>
 <ul>
 <li>Nothing in your settings needs changing. No setting was added, renamed or removed.</li>
 <li>The link filter&#39;s two new columns stay empty for everything already in your Action Log, and fill in from the next action onwards.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p><em>You know the drill</em>: To get everything to work, you need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in all actions!</p>
-<p>This is <em><strong>not</strong></em> an issue of my projects, it&#39;s an issue of <code>streamer.bot</code> that was introduced in <code>1.0.5</code> stable and is still present.</p>
-<h2>v1.2.2 — Hotfix - it's always something...</h2><p class="release__date">August 13, 2026</p><ul>
+<h2>v1.2.2 - 2026-08-13</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.2.2">Hotfix - it&#39;s always something...</a></p>
+<ul>
 <li>Emotes coming from phones (iphone/android) won&#39;t get blocked anymore as obfuscated spam.</li>
 <li><code>Reply in chat</code> is now <code>true</code> by default.</li>
 <li><code>Emote Min. Count</code> in <code>MessageFilter</code> is raised from 4 to 6 as default.</li>
 </ul>
-<h2>v1.2.1 — A round of fixes for things that looked like they worked but didn't</h2><p class="release__date">August 12, 2026</p><h5>⚠️ Read this before updating</h5>
+<hr>
+<h2>v1.2.1 - 2026-08-12</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.2.1">A round of fixes for things that looked like they worked but didn&#39;t</a></p>
+<h3>⚠️ Read this before updating</h3>
 <p>Four fixes change what TwitchSentry actually does. None of them need you to touch your config, but if any of these were set, chat behaviour will change on the next message.</p>
 <p><strong>&quot;Ignore Shared Chat&quot; was doing nothing somehow, but now it works.</strong>
 Messages from other streamers&#39; viewers during a Shared Chat session were <em>always</em> skipped, whatever the toggle said. If you had it switched <strong>off</strong>, those viewers were still being ignored; they will now be moderated like your own chat. Leave it on to keep the old behaviour.</p>
@@ -3621,8 +3679,7 @@ The GUI has always said &quot;one per line&quot;, but every module split on comm
 <p><strong>Flood violations get their own wording.</strong>
 Timeouts and bans triggered by message flooding were posting the spam/advertising text. They now use the four <code>ff…</code> messages, which were in <code>messages.json</code> all along but unused. Check <strong>Messages → Filter Messages</strong> if you had customised the spam wording and want the flood wording to match.</p>
 <p>One cosmetic fix: a few log lines were filed under the wrong module name (Spam Filter writing as <code>LinkFilter</code>, Twitch Warn as <code>SpamFilter</code>). That&#39;s corrected, so the Action Log&#39;s module dropdown will show slightly different entries for new lines than for old ones.</p>
-<hr>
-<h5>✨ Added</h5>
+<h3>✨ Added</h3>
 <ul>
 <li><strong>Rebuilt settings navigation.</strong> The old two-level tab bar (six tabs, three of which opened a second row of tabs) is replaced by a grouped sidebar with 27 pages across 7 sections — Setup, Filters, Spam, Modules, Messages, Results and Help.</li>
 <li><strong>Search.</strong> Filter the sidebar by page name, section, setting label or setting key. <code>Ctrl+F</code> jumps to the box, <code>Esc</code> clears it.</li>
@@ -3635,7 +3692,7 @@ Timeouts and bans triggered by message flooding were posting the spam/advertisin
 <li><strong>Folder buttons</strong> on the Action Log and Suggestions toolbars.</li>
 <li><strong>New editable settings:</strong> the four flood timeout/ban messages (<code>ffTimeoutReason</code>, <code>ffTimeoutMessage</code>, <code>ffBanReason</code>, <code>ffBanMessage</code>) now appear under <strong>Messages → Filter Messages</strong>.</li>
 </ul>
-<h5>🔧 Changed</h5>
+<h3>🔧 Changed</h3>
 <ul>
 <li><strong><code>sccUnknownField</code> is now actually sent.</strong> Whisper a <code>!</code>-prefixed command TwitchSentry doesn&#39;t recognise and you get this reply, with <code>{validFields}</code> filled in from the real command list. It only applies to whispers — an unrecognised command typed in chat never reaches the script, because Streamer.bot only fires the action for commands it knows. Its default text now reads &quot;Unknown command&quot; rather than &quot;Unknown field&quot;; a customised message is left untouched.</li>
 <li><strong>Exemption tooltips corrected.</strong> They claimed to be &quot;a global default for all modules&quot;. They now name the six modules that actually implement them, and note that Check Link and Permits don&#39;t moderate at all while Voting keeps its own separate list.</li>
@@ -3644,36 +3701,33 @@ Timeouts and bans triggered by message flooding were posting the spam/advertisin
 <li><strong>Switching theme no longer discards edits.</strong> It used to save only the theme flag, throwing away anything typed on other pages; it now saves the whole window first.</li>
 <li><strong>Suggestions and Action Log columns size to their content</strong> and scroll sideways instead of being squeezed until the text is cut off. Columns are also draggable now.</li>
 </ul>
-<h5>🐛 Fixed</h5>
+<h3>🐛 Fixed</h3>
 <ul>
 <li><strong>Chat Commands didn&#39;t compile.</strong> <code>SendDiscordWebhook</code> referenced an <code>HttpClient</code> belonging to a different class in the same file. Discord alerts for config changes could never have worked.</li>
 <li><strong>Check Link and Voting never created the <code>Logs</code> folder</strong> before appending to it. On a fresh install neither wrote to <code>action-log.txt</code> at all until some other module happened to create the folder first.</li>
 <li>Removed a duplicated, unreachable permission check in Chat Commands.</li>
 <li>Two log lines shipped with a literal <code>[TwitchSentry/&lt;Module&gt;]</code> placeholder instead of a module name.</li>
 </ul>
-<h5>🧹 Removed</h5>
+<h3>🧹 Removed</h3>
 <p>Dead code, none of it reachable: Raid Protection&#39;s entire unused state-tracking block (enum, key and both accessors), <code>DenyWithWarn()</code> in AutoMod, <code>SaveMessages()</code> in Chat Commands, <code>GetState()</code> in Message Filter, <code>EnsureDir()</code> and three unused fields in Voting, five never-assigned <code>_ignoreSharedChatGuests</code> fields, and the Action Log&#39;s Spam Learner column profile — which could never fire, because the Spam Learner writes to <code>violation-log.txt</code> and never to <code>action-log.txt</code>.</p>
-<hr>
-<h5>📝 Notes</h5>
+<h3>📝 Notes</h3>
 <ul>
 <li>Nothing in your <code>configs.json</code>, <code>messages.json</code> or <code>spam.json</code> needs changing. No settings were renamed or removed.</li>
 <li>Spam Learner entries still don&#39;t appear in the Action Log. The column layout for them existed but was never reachable, so it was removed rather than left as a stub — if you&#39;d like the learner to write there, that&#39;s a small addition for a future release.</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p><em>As it&#39;s still broken:</em>  To get everything to work, you need to go into each action, expand <code>No Touchy!</code> , open <code>Execute Code</code>, press <code>Find Refs</code> at the bottom left and hit <code>OK</code> in <strong>all actions</strong>!</p>
-<p>This is not an issue of my projects, it&#39;s an issue of streamer.bot that was introduced in 1.0.5 stable and is still present.</p>
-<h2>v1.2.0 — New GUI &amp; New Features</h2><p class="release__date">August 11, 2026</p><ul>
+<h2>v1.2.0 - 2026-08-11</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.2.0">New GUI &amp; New Features</a></p>
+<ul>
 <li>Moved from beta to stable</li>
 <li>Reworked GUI</li>
 <li>Fixed some minor typos</li>
 <li>Fixed some minor bugs</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p>Make sure you are running the current stable <code>1.0.7</code> of streamer.bot.
-Since there seem to be an ongoin issue with exporting stuff since <code>sb 1.0.4</code>, you need to go through all actions, click on their <code>Execute Code</code>, click on <code>Find Refs</code> and <code>Ok</code></p>
-<h2 data-prerelease>v1.1.2-beta.2 — Spam Learner overhaul, performance and other fixes</h2><p class="release__date">August 1, 2026 · pre-release</p><h4>🧠 SpamLearner changes</h4>
+<h2>v1.1.2-beta.2 - 2026-08-01</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.1.2-beta.2">Spam Learner overhaul, performance and other fixes</a> · pre-release</p>
+<h3>🧠 SpamLearner changes</h3>
 <ul>
 <li>The spam learner now only looks at messages that were flagged for their actual content (a keyword match, a spam pattern, a blocked link) — not messages flagged for behavior like posting too fast, using excessive caps, or having a brand-new account. Behavior and vocabulary are different things, and mixing them was the main cause of unrelated, everyday words getting suggested as &quot;spam.&quot;</li>
 <li>Using a moderator command (<code>!checklink</code>, <code>!wladd</code>, etc.) — or any other command you&#39;ve set up in Streamer.bot had rare chances of being flagged. There&#39;s no longer risks being scanned as regular chat or fed into the learner anymore.</li>
@@ -3683,46 +3737,44 @@ Since there seem to be an ongoin issue with exporting stuff since <code>sb 1.0.4
 <li>Messages containing gift-code-style strings now boost the confidence of everything mined from them, making genuine scam messages easier to spot.</li>
 <li>Google, YouTube, Twitch, Discord, Steam, and similar platforms can no longer be auto-suggested as blocked domain endings.</li>
 </ul>
-<h4>🔒 Command &amp; Account Safety</h4>
+<h3>🔒 Command &amp; Account Safety</h3>
 <ul>
 <li>TwitchSentry now reliably recognizes every command it — and Streamer.bot — knows about, so using a command never accidentally triggers moderation action against you.</li>
 <li>Your broadcaster and bot accounts are automatically exempt from all scanning modules (Spam Filter, Message Filter, Link Filter), even if the bot account isn&#39;t set as a moderator.</li>
 <li>Fixed a gap where a message starting with <code>!</code> could skip spam scanning entirely, regardless of its actual content.</li>
 </ul>
-<h4>💬 Discord Alerts</h4>
+<h3>💬 Discord Alerts</h3>
 <p>TwitchSentry can send moderation alerts directly to a Discord channel via a webhook — deletions, timeouts, bans, raid escalations, spam-learner activity, and more, configurable per event type in the Discord Mod Notifications tab. This release improves how those alerts look:</p>
 <ul>
 <li>Alerts now include the TwitchSentry icon.</li>
 <li>Each alert is broken into clearly labeled fields (User, Action, Score, Triggers, Message, etc.) instead of one dense block of text, making them much faster to read at a glance.</li>
 </ul>
-<h4>🎨 Tooltips &amp; GUI Rework</h4>
+<h3>🎨 Tooltips &amp; GUI Rework</h3>
 <ul>
 <li>Every tooltip across every settings tab has been rewritten in plain language, so you can configure TwitchSentry confidently without needing to understand how it works under the hood.</li>
 <li>Some tabs and child tabs got renamed and newly sorted</li>
 <li>Default window size changed being bigger</li>
 </ul>
-<h4>⚡ Performance</h4>
+<h3>⚡ Performance</h3>
 <p>Account-age lookups and spam-detection pattern matching aswell some other lookups are now cached instead of being recomputed on every single chat message.</p>
 <hr>
-<h3>Important</h3>
-<p>A <strong>beta</strong> is <strong>not</strong> stream ready and can contain bugs and may act unexpected. Pls report issues!
-Testing is highly appreciated!</p>
-<h2 data-prerelease>v1.1.2-beta.1 — Beta Update</h2><p class="release__date">July 28, 2026 · pre-release</p><p>I decided to start beta releases for testing purposes</p>
+<h2>v1.1.2-beta.1 - 2026-07-28</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.1.2-beta.1">Beta Update</a> · pre-release</p>
+<p>I decided to start beta releases for testing purposes</p>
 <ul>
 <li>Merely to comply with the latest streamer.bot beta releases</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p>A <strong>beta</strong> is <strong>not</strong> stream ready and only for testing purposes</p>
-<h2>v1.1.1 — Service Update</h2><p class="release__date">July 28, 2026</p><ul>
+<h2>v1.1.1 - 2026-07-28</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.1.1">Service Update</a></p>
+<ul>
 <li>Updated to run again fully on streamer.bot stable 1.0.4. Didn&#39;t expected issues with compiling in beta.</li>
 <li>Updated notification handle for stable and beta</li>
 </ul>
 <hr>
-<h3>Important</h3>
-<p>You don&#39;t need to update to this version if you can help yourself!
-Go to <code>.[TS] - Settings</code> expand the group, open <code>Execute Code</code> and press <code>Find Refs</code> at the bottom of the window. Somehow the beta removed a necessary reference needed to load the GUI and this step will fix it.</p>
-<h2>v1.1.0 — Ignore Shared Chat, Raid Filter and more</h2><p class="release__date">July 24, 2026</p><ul>
+<h2>v1.1.0 - 2026-07-24</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.1.0">Ignore Shared Chat, Raid Filter and more</a></p>
+<ul>
 <li><code>Ignore Shared Chat</code> added to <code>General</code> tab. All chat filters now detect Twitch Shared Chat sessions and ignore messages from guest broadcasters&#39; channels (<code>isFromSharedChatGuest</code> with source-ID fallback). Viewers from partnered streams can no longer be accidentally moderated or warned.</li>
 <li><code>RaidFilter</code> (new script) added to <code>Chat Filter</code> tab. A stricter flood layer armed automatically by incoming raids for a configurable window. Includes per-user velocity/duplicate checks, cross-user swarm detection (multiple accounts posting near-identical messages), a minimum-raid-viewer gate for friendly raids, window extension while spam continues, and its own action defaulting to timeout. Respects users that are vip, sub or exempt for any reason based on your settings in <code>General</code>.<ul>
 <li><code>RaidFilter</code> selects Twitch chat modes based on the dominant spam pattern of the wave (emote spam → slow first, coordinated messages → follower-only first, caps floods → emote-only first), applies them on first violation or optionally on arm, and lifts them automatically when the raid window expires.</li>
@@ -3737,12 +3789,14 @@ Changed<ul>
 <li>Some minor fixes, tooltip rewrites and typos ironed out.</li>
 <li>Up to date with streamer.bot 1.0.5 beta.</li>
 </ul>
-<hr>
-<h4>Important</h4>
+<h3>Important</h3>
 <p>This update adds <em>a lot</em> of new options! Make sure to run the GUI check the default settings and hit save once!
 As always: hover with your mouse over options &gt; tooltips explain the functions
 Also as always: please let me know about issues :)</p>
-<h2>v1.0.5 — Updated GUI and added Mass Spam Protection</h2><p class="release__date">July 21, 2026</p><ul>
+<hr>
+<h2>v1.0.5 - 2026-07-21</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.5">Updated GUI and added Mass Spam Protection</a></p>
+<ul>
 <li>Updated the GUI: <code>Link Filter</code> is now a child tab of <code>Chat Filter</code>.</li>
 <li>Fixed some typos.</li>
 <li>Updated the Update notification window.</li>
@@ -3777,11 +3831,17 @@ Enabled <code>Mass Spam Filter</code> escalates violations into enabling chat mo
 </tr>
 </tbody></table>
 <p>So basically, you enable the modes you want to use and the script itself decides the best way by the pattern and score it reads.</p>
-<h2>v1.0.4 — Hotfix</h2><p class="release__date">June 25, 2026</p><ul>
+<hr>
+<h2>v1.0.4 - 2026-06-25</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.4">v1.0.4 - Hotfix</a></p>
+<ul>
 <li>Minor fixes</li>
 <li>Update notification fix</li>
 </ul>
-<h2>v1.0.3 — Bugfixes and Enhancements</h2><p class="release__date">June 21, 2026</p><ul>
+<hr>
+<h2>v1.0.3 - 2026-06-21</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.3">v1.0.3 - Bugfixes and Enhancements</a></p>
+<ul>
 <li>Fixed: Forgot to replace some placeholder Tooltips and Labels.</li>
 <li>Fixed: <code>[TS] - ChatCommands</code> responded to any command in whisper messages even unrelated ones.</li>
 <li>Fixed: <code>CheckLink</code> blocked other Scripts by occuping SentryState for too long.</li>
@@ -3792,7 +3852,10 @@ Enabled <code>Mass Spam Filter</code> escalates violations into enabling chat mo
 <li><code>Use IPQS</code> is not active on default anymore.</li>
 <li>Some Code-Cleanup and Typos.</li>
 </ul>
-<h2>v1.0.2 — Important Bugfixes</h2><p class="release__date">June 17, 2026</p><ul>
+<hr>
+<h2>v1.0.2 - 2026-06-17</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.2">v1.0.2 - Important Bugfixes</a></p>
+<ul>
 <li>Fixed: In <code>LinkFilter</code> some domains and subdomains got ignored while in the whitelist because of some logic errors.</li>
 <li>Fixed: The <code>CheckLink</code> command was not specified in <code>LinkFilter</code> and any message starting with  <code>!</code> blocked <code>LinkFilter</code> from working.</li>
 <li>Fixed: <code>AutoMod</code> - The <code>TwitchWarn</code> logic was commented out for testing purposes and wasn&#39;t reactivated.</li>
@@ -3826,20 +3889,26 @@ spacedUrlTlds
 !TLDList
 </code></pre>
 <p>Note: Commands can be edited for chat but are hardcoded for whisper messages due to twitch quirks</p>
-<h2>v1.0.1 — Minor Bugfixes and Adjustments</h2><p class="release__date">June 5, 2026</p><ul>
+<hr>
+<h2>v1.0.1 - 2026-06-05</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.1">v1.0.1 - Minor Bugfixes and Adjustments</a></p>
+<ul>
 <li>Added a Whitelist to <code>AutoMod</code> so it automatically allows messages with words or phrases found that are considered harmless.</li>
 <li><code>TwitchWarn</code> is now also wired up to <code>AutoMod</code>. If a users message is removed, the user also receive a warn.</li>
 <li>Minor bugfixes and fixed typos.</li>
 </ul>
-<h2>v1.0.0</h2><p class="release__date">June 4, 2026</p><p>Initial release of the successor of TwitchLinkGuard. Same same, but different.</p>
+<hr>
+<h2>v1.0.0 - 2026-06-04</h2>
+<p><a href="https://github.com/aaskjer/TwitchSentry/releases/tag/v1.0.0">Release</a></p>
+<p>Initial release of the successor of TwitchLinkGuard. Same same, but different.</p>
 </div>
       </section>
-      <section class="md" data-doc="comparison" data-label="Comparison" data-file="Utilities/Comparison.md">
+      <section class="md" data-doc="comparison" data-label="Comparison" data-file="Docs/Comparison.md">
         <h2 class="doc-label">Comparison</h2>
         <div class="doc-body"><h1>⚖️ TwitchSentry — Comparison</h1>
 <p>Not sure TwitchSentry is the right tool for you, or want to see how it compares with the bots you already know?
 Here it stands next to eleven other moderation tools that streamers commonly use.</p>
-<p><strong><a href="https://github.com/aaskjer/TwitchSentry/tree/main">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/Manual.md">Manual</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md">FAQ</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/issues">Report a problem</a></strong></p>
+<p><strong><a href="https://github.com/aaskjer/TwitchSentry/tree/main">Overview</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md">Manual</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/blob/main/FAQ.md">FAQ</a></strong> · <strong><a href="https://github.com/aaskjer/TwitchSentry/issues">Report a problem</a></strong></p>
 <blockquote>
 <p>Compiled in October 2026 from each tool&#39;s public documentation, last checked on 23 November 2026. This page comes from the TwitchSentry project, so its weak spots are listed on purpose. Something wrong or out of date? <a href="https://github.com/aaskjer/TwitchSentry/issues">Open an issue</a> and it gets corrected.</p>
 </blockquote>
