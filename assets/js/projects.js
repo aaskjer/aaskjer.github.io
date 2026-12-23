@@ -32,9 +32,10 @@
  *              box shows one of them too: the first `facts`, else `commands`, `list`, `flow`, `code`,
  *              `letters` or `logos` (cardBlock in main.js)
  *   screenshot picture the Featured box shows instead of the scene (`screenshotFull` is what a
- *              click on it opens)
+ *              click on the project page's picture opens)
  *   scene      picture on top of the card, `sceneAlt` describes it; the card shows the
- *              smaller copy next to it (name-thumb.jpg), a click opens the full one
+ *              smaller copy next to it (name-thumb.jpg), a click on the project page's
+ *              picture opens the full one
  *   moreScenes for a project that posts to more than one platform: the same scene on the others,
  *              [{ label, scene, sceneAlt }] (rendered as name@app, see _scenes/README.md). The page
  *              shows them as a slider with one button per platform, `sceneLabel` names the first

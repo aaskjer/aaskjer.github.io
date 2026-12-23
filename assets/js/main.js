@@ -196,17 +196,15 @@
     return `<span class="badges">${badge(p)}${preBadge(p)}${newBadge(p)}${label}</span>`;
   }
 
-  // The picture on top of a card; a click opens the full-size version in the lightbox.
+  // The picture on top of a card; a click goes where the title link goes. Out of the tab order,
+  // because the title is the same link.
   function shot(p) {
     if (!p.scene) return '';
-    const name = p.name || p.repo;
     const thumb = p.scene.replace(/(\.\w+)$/, '-thumb$1');
     return `
-        <button class="card__shot" type="button" data-track="scene" data-full="${esc(ROOT + p.scene)}" data-size="1600x900"
-                data-caption="${esc(t('{name} · example scene with sample chat', { name }))}" aria-label="${esc(t('Show a larger picture of {name}', { name }))}">
+        <a class="card__shot" href="${esc(projectUrl(p))}" tabindex="-1" data-track="${p.page ? 'project' : 'repo'}">
           <img src="${esc(ROOT + thumb)}" alt="${esc(t(p.sceneAlt || ''))}" width="960" height="540" loading="lazy" decoding="async">
-          <span class="zoom">${icon('expand')}</span>
-        </button>`;
+        </a>`;
   }
 
   // A card in the lists: picture, name, the description in two lines (with "More" when it is
@@ -242,22 +240,18 @@
     if (p.screenshot) return `
         <figure class="spotlight__shot">
           <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(ROOT + (p.screenshotFull || p.screenshot))}" data-size="${p.screenshotFull ? '940x1461' : '940x640'}"
-                  data-caption="${esc(t('{name} · settings window', { name }))}" aria-label="${esc(t('Show the whole {name} settings window', { name }))}">
+          <a class="shot-link" href="${esc(projectUrl(p))}" tabindex="-1" data-track="${p.page ? 'project' : 'repo'}">
             <img src="${esc(ROOT + p.screenshot)}" alt="${esc(t('The {name} settings window', { name }))}" width="940" height="640" loading="lazy" decoding="async">
-            <span class="zoom">${icon('expand')}</span>
-          </button>
+          </a>
         </figure>`;
     if (!p.scene) return '';
     const thumb = p.scene.replace(/(\.\w+)$/, '-thumb$1');
     return `
         <figure class="spotlight__shot">
-          <button class="shot-zoom" type="button" data-track="scene" data-full="${esc(ROOT + p.scene)}" data-size="1600x900"
-                  data-caption="${esc(t('{name} · example scene with sample chat', { name }))}" aria-label="${esc(t('Show a larger picture of {name}', { name }))}">
+          <a class="shot-link" href="${esc(projectUrl(p))}" tabindex="-1" data-track="${p.page ? 'project' : 'repo'}">
             <img src="${esc(ROOT + thumb)}" srcset="${esc(ROOT + thumb)} 960w, ${esc(ROOT + p.scene)} 1600w" sizes="(max-width: 900px) 92vw, 640px"
                  alt="${esc(t(p.sceneAlt || ''))}" width="960" height="540" loading="lazy" decoding="async">
-            <span class="zoom">${icon('expand')}</span>
-          </button>
+          </a>
         </figure>`;
   }
 
@@ -816,30 +810,6 @@
     toggle.addEventListener('click', () => apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
   }
 
-  // One shared dialog shows any picture that has a data-full attribute at full size.
-  function setupLightbox() {
-    const dialog = $('#lightbox');
-    const img = dialog.querySelector('img');
-    const caption = dialog.querySelector('.lightbox__caption');
-    document.addEventListener('click', event => {
-      const trigger = event.target.closest('[data-full]');
-      if (!trigger) return;
-      // Sized up front from the known dimensions, fitted to the window, so the dialog does
-      // not jump while the picture loads. Without a size the CSS limits alone apply.
-      const [w, h] = (trigger.dataset.size || '').split('x').map(Number);
-      const fit = w && h ? Math.min(1, (innerWidth * 0.94 - 2) / w, (innerHeight * 0.94 - 58) / h) : 0;
-      img.style.width = fit ? Math.floor(w * fit) + 'px' : '';
-      img.style.height = fit ? Math.floor(h * fit) + 'px' : '';
-      img.src = trigger.dataset.full;
-      img.alt = trigger.querySelector('img')?.alt || '';
-      caption.textContent = trigger.dataset.caption || '';
-      dialog.showModal();
-    });
-    // a click on the dimmed backdrop lands on the dialog element itself
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => img.removeAttribute('src'));
-  }
-
   // Visitor statistics with Umami: no cookies, nothing that identifies a visitor (see
   // privacy.html). Clicks on anything marked with data-track count as events named after
   // the action ("download", "scene", ...), with the project as a property where there is one.
@@ -910,7 +880,6 @@
   setupTheme();
   setupNav();
   setupDemos();
-  setupLightbox();
   setupStats();
   $('#year').textContent = new Date().getFullYear();
   // The Featured box stays hidden until the releases and the download history are in (or failed),

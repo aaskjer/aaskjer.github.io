@@ -986,14 +986,12 @@ main > .section::before {
   outline-offset: -3px;
 }
 
-.shot-zoom {
-  position: relative;
+a.card__shot {
+  cursor: pointer;
+}
+
+.shot-link {
   display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
 }
 
 .zoom {
@@ -1017,9 +1015,7 @@ main > .section::before {
 }
 
 .card__shot:hover .zoom,
-.card__shot:focus-visible .zoom,
-.shot-zoom:hover .zoom,
-.shot-zoom:focus-visible .zoom {
+.card__shot:focus-visible .zoom {
   opacity: 1;
 }
 
@@ -1436,7 +1432,6 @@ main > .section::before {
   }
 
   .grid > .card:has(.card__shot) .tile,
-  .grid > .card .zoom,
   .grid > .card .chips,
   .grid > .card .actions,
   .grid > .card .badge--dev,

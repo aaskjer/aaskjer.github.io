@@ -62,8 +62,6 @@ window.I18N_DE = {
   'Show a larger picture of {name} on {platform}': 'Größeres Bild von {name} auf {platform} zeigen',
   'Previous platform': 'Vorherige Plattform',
   'Next platform': 'Nächste Plattform',
-  '{name} · settings window': '{name} · Einstellungsfenster',
-  'Show the whole {name} settings window': 'Das ganze Einstellungsfenster von {name} zeigen',
   'The {name} settings window': 'Das Einstellungsfenster von {name}',
   'More': 'Mehr',
   'Less': 'Weniger',
