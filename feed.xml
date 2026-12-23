@@ -111,7 +111,8 @@ under its own argument, such as &lt;code&gt;tsRaisedFor&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Deck Buttons, Hate Raid Protection and Silent Bot Protection are excluded from Streamer.bot&amp;#39;s action history:
 they run in the background all the time and only filled it up. Applies when &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; is imported.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;!-- release footer --&gt;&lt;p&gt;SHA-256 of TwitchSentry-pre-release.sb: &lt;code&gt;ec2b0a9a5aace5f9a22b566fabc6d365524a97f656772e7458596141f5a48146&lt;/code&gt;&lt;/p&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of TwitchSentry-pre-release.sb: &lt;code&gt;ec2b0a9a5aace5f9a22b566fabc6d365524a97f656772e7458596141f5a48146&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/blob/main/Docs/CHANGELOG.md#v410-beta5---2026-12-20&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/blob/main/Docs/Manual.md&quot;&gt;Manual&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.5&quot;&gt;Download v4.1.0-beta.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
