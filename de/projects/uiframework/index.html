@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.7.2">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.7.3">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -332,6 +332,27 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.7.3] - 2026-12-23</h2>
+<p>Export and import no longer lose settings or save wrong ones. The settings action stays 1.1.0 and the host block is
+unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>An export over the settings file destroyed the settings.</strong> Export no longer writes over the settings file, a
+list&#39;s own file, a <code>.bak</code> of these or the layout file; a dialog asks for another name.</li>
+<li><strong>An import saved values it should refuse.</strong> A setting no field shows (a <code>hidden</code> one) is held to its declaration:
+its kind, <code>min</code> and <code>max</code>, its options, its columns. A list with a row or a cell it cannot hold is refused as a
+whole, and the dialog names the row and the column.</li>
+<li><strong>An import refused a <code>pairs</code> list from a settings file.</strong> There it is stored as text, and is now taken as that.</li>
+<li><strong>An import of a file whose <code>host</code> is no text failed without a message.</strong> It counts as no host name now.</li>
+<li><strong>A damaged settings file could replace a good <code>.bak</code>.</strong> One that is JSON but no object (<code>[1,2]</code>, <code>null</code>) no longer
+becomes the <code>.bak</code> on the next save.</li>
+<li><strong>Editing a row in a small list dropped what no column shows, in every row.</strong> The row editor keeps these properties
+now, as the table does.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: what an export does not write over, what an import checks, and what a list&#39;s row keeps.</li>
+</ul>
 <h2>[3.7.2] - 2026-12-23</h2>
 <p>In Streamer.bot&#39;s log each line of the update notice stands under the project it is about. The settings action stays
 1.1.0. The new prefix needs the refreshed host block; a project takes it with its own next update.</p>
@@ -3539,7 +3560,7 @@ settings action passes itself.</p>
 <td><code>list</code></td>
 <td>array</td>
 <td>row editor: a cell per column, remove, <em>Add row</em>, <em>Restore defaults</em>; with a <code>text</code> column or more than three columns a table instead, edited in place: one line per row, a click into a cell edits it, a <code>bool</code> column is a checkbox in every row, a search box above, Delete removes the picked rows</td>
-<td><code>columns</code> required; empty rows are dropped on save; with <code>file</code>/<code>field</code> in a file of its own; in the table a row keeps the properties no column shows</td>
+<td><code>columns</code> required; empty rows are dropped on save; with <code>file</code>/<code>field</code> in a file of its own; a row keeps the properties no column shows</td>
 </tr>
 <tr>
 <td><code>table</code></td>
@@ -4472,16 +4493,18 @@ project&#39;s <code>test</code> is not asked. A project with an older host block
 <p>The customise mode&#39;s bar (the pen, bottom left) has <em>Export</em> and <em>Import</em>: Export writes the saved settings
 (transient ones left out, values from files of their own included) as
 <code>{ &quot;uiframework&quot;: &quot;settings&quot;, &quot;host&quot;, &quot;version&quot;, &quot;exported&quot;, &quot;settings&quot;: { … } }</code> to a file of the user&#39;s
-choosing; Import takes the settings of such a file, or of a settings file itself, into the saved ones after asking
+choosing, but not over the settings file, a list&#39;s own file, a <code>.bak</code> of these or the layout file; Import takes the settings of such a file, or of a settings file itself, into the saved ones after asking
 (old keys through the aliases, read as the settings file is read), keeps the file as it was as <code>.bak</code> and rebuilds
 the window on them. What the imported file does not name keeps its value, also what the project wrote while the
 window was open. A file of another host asks; what the window does not know is skipped.</p>
 <p>An import is checked like a save. Every value goes through the field that shows its key: a number beyond the
 field&#39;s or the slider&#39;s limits is pulled into them, a token, path, colour or emote loses the spaces at either end as
 a save drops them, and a value the field could not hold (text for a number, an option the dropdown or a stop the
-slider does not have, anything but a list for a list) is not taken. Neither is a <code>readOnly</code> setting, which the
-project writes and the user only reads. The dialog names what is not taken and why. Then the project&#39;s <code>validate</code>
-is asked, as before a save, and the user may decline what it warns of.</p>
+slider does not have, anything but a list for a list, a row whose cell its column could not hold) is not taken. A
+setting no field shows, such as a <code>hidden</code> one, is held to its declaration in the same way: its kind, <code>min</code> and <code>max</code>,
+its options, its columns. Not taken either is a <code>readOnly</code> setting, which the project writes and the user only
+reads. The dialog names what is not taken and why. Then the project&#39;s <code>validate</code> is asked, as before a save, and the
+user may decline what it warns of.</p>
 </div>
       </section>
       </div>

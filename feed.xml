@@ -5,9 +5,39 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-23T15:59:04Z</updated>
+  <updated>2026-12-23T16:58:33Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.7.3: UIFramework v3.7.3 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.3"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.3</id>
+    <published>2026-12-23T16:58:33Z</published>
+    <updated>2026-12-23T16:58:33Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;Export and import no longer lose settings or save wrong ones. The settings action stays 1.1.0 and the host block is
+unchanged.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;An export over the settings file destroyed the settings.&lt;/strong&gt; Export no longer writes over the settings file, a
+list&amp;#39;s own file, a &lt;code&gt;.bak&lt;/code&gt; of these or the layout file; a dialog asks for another name.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An import saved values it should refuse.&lt;/strong&gt; A setting no field shows (a &lt;code&gt;hidden&lt;/code&gt; one) is held to its declaration:
+its kind, &lt;code&gt;min&lt;/code&gt; and &lt;code&gt;max&lt;/code&gt;, its options, its columns. A list with a row or a cell it cannot hold is refused as a
+whole, and the dialog names the row and the column.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An import refused a &lt;code&gt;pairs&lt;/code&gt; list from a settings file.&lt;/strong&gt; There it is stored as text, and is now taken as that.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An import of a file whose &lt;code&gt;host&lt;/code&gt; is no text failed without a message.&lt;/strong&gt; It counts as no host name now.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A damaged settings file could replace a good &lt;code&gt;.bak&lt;/code&gt;.&lt;/strong&gt; One that is JSON but no object (&lt;code&gt;[1,2]&lt;/code&gt;, &lt;code&gt;null&lt;/code&gt;) no longer
+becomes the &lt;code&gt;.bak&lt;/code&gt; on the next save.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Editing a row in a small list dropped what no column shows, in every row.&lt;/strong&gt; The row editor keeps these properties
+now, as the table does.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: what an export does not write over, what an import checks, and what a list&amp;#39;s row keeps.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4fae321beda6b27d20ba0bc5f3d1422cb665a9564caed9eba9904ffcf76e5e73&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.3&quot;&gt;Download v3.7.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.7.2: UIFramework v3.7.2 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.2"/>
@@ -489,28 +519,6 @@ disposed.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7a5259d265fa50cca22bd013c664bce76a74493312e017721f922a0f9fc8088b&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0&quot;&gt;Download v3.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.0.4: UIFramework v3.0.4 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4</id>
-    <published>2026-12-18T10:36:26Z</published>
-    <updated>2026-12-18T10:36:26Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A dialog of the settings action no longer keeps Streamer.bot running after it closed. The settings action is
-1.0.1 now; &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, so a project on an older one goes on as it is and takes the new one with its
-next update. The host block carries the new number only, so refreshing it is optional.&lt;/p&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A dialog of the settings action left open at exit.&lt;/strong&gt; The dialogs it waits on (fetch UIFramework, take a newer
-release, a download that failed, a window that cannot open) ran on a thread that kept Streamer.bot&amp;#39;s process alive
-while the box was unanswered: closing Streamer.bot then left the process running without its window until someone
-answered the box. Such a dialog now runs on a background thread, like the note that does not wait (a save the
-project did not hear of) already did, and closes with Streamer.bot. While Streamer.bot runs, the settings action
-still waits for the answer as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;27ab5cbdc61b02211dc89644edb79a338c886eabbf9b969b7cd85e0607559328&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.0.4&quot;&gt;Download v3.0.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>
