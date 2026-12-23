@@ -48,6 +48,9 @@
  *              in one of them starts another tab there (see TAB_MARKER in project.js). The Changelog tab is always
  *              there: CHANGELOG.md, or else the release notes, or else the commit history. A copy button
  *              for Import-String.md (`importString` if the file is somewhere else)
+ *   docs       for a repository that keeps documents somewhere else: { id: path } by tab ('overview', 'setup',
+ *              'manual', 'faq', 'changelog' or the id of one in `moreDocs`). Where that file does not
+ *              exist, the usual one is shown; links to either path open the tab
  *   description  for projects with a page: the text search engines show for it
  *   preview    for projects with a page: the text under a shared link to it, next to the
  *              `screenshot` (or else the `scene`)
@@ -104,6 +107,8 @@ window.SITE = {
       guide: { label: 'Manual', href: 'Manual.md' },
       importString: 'Utilities/Import-String.md',
       moreDocs: [{ id: 'comparison', label: 'Comparison', file: 'Utilities/Comparison.md' }],
+      // the root's Manual.md only points to the one in Docs/, for settings windows that open the old address
+      docs: { manual: 'Docs/Manual.md', changelog: 'Docs/CHANGELOG.md', comparison: 'Docs/Comparison.md' },
       spotlight: {
         accent: '#9146ff',
         blocks: [{ features: true }],

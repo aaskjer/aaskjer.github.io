@@ -72,6 +72,9 @@ const DOCS = [
   { id: 'faq', label: 'FAQ', file: 'FAQ.md' },
   { id: 'changelog', label: 'Changelog', file: 'CHANGELOG.md' },
 ];
+// Where a document may be: the path the project's `docs` in projects.js names, then the usual one.
+// The first that exists is shown, as in project.js.
+const placesOf = (p, doc) => [p.docs && p.docs[doc.id], doc.file].filter(Boolean);
 // A line `<!-- tab: Setup -->` starts another tab there, as in project.js.
 const TAB_MARKER = /^<!--[ \t]*tab:[ \t]*(.+?)[ \t]*-->[ \t]*\r?$/gim;
 
@@ -444,7 +447,7 @@ for (const p of projects.filter(x => x.page)) {
   const germanName = file => file.replace(/\.md$/i, '.de.md');
   let files = null;
   try {
-    const wanted = new Set(docList.flatMap(d => [d.file, germanName(d.file)]).concat(importFile).map(f => f.toLowerCase()));
+    const wanted = new Set(docList.flatMap(d => placesOf(p, d)).flatMap(f => [f, germanName(f)]).concat(importFile).map(f => f.toLowerCase()));
     const { tree } = await getJSON(`https://api.github.com/repos/${user}/${p.repo}/git/trees/main?recursive=1`);
     files = tree.filter(t => t.type === 'blob' && wanted.has(t.path.toLowerCase())).map(t => t.path);
   } catch (e) {
@@ -467,8 +470,9 @@ for (const p of projects.filter(x => x.page)) {
       try {
         const loaded = [];
         for (const doc of docList) {
-          const german = T.lang === 'de' && fileIn(germanName(doc.file));
-          const file = german || fileIn(doc.file);
+          const place = placesOf(p, doc).find(f => (T.lang === 'de' && fileIn(germanName(f))) || fileIn(f));
+          const german = place && T.lang === 'de' && fileIn(germanName(place));
+          const file = german || (place && fileIn(place));
           if (file) loaded.push({ ...doc, file, lang: german ? 'de' : 'en', text: await textOf(file) });
           else if (doc.id === 'changelog' && releases && releases.length) loaded.push({ ...doc, lang: 'en', html: releaseNotes(p, releases, T) });
         }
