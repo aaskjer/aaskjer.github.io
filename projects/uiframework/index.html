@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.7.3">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -332,6 +332,43 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.8.1] - 2026-12-24</h2>
+<p>A group taken out of a <code>grouplist</code> no longer opens the list of groups over the names left. The settings action stays
+1.1.0 and the host block is unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Taking a group out opened the list of groups.</strong> Since 3.8.0 the names stand under the box, so the list lay over
+them and had to be closed before the next one could be taken out. The cursor still goes to the box; the list stays
+closed until the box is typed in or clicked, or Down is pressed.</li>
+</ul>
+<h2>[3.8.0] - 2026-12-24</h2>
+<p>A name list can ask what a name belongs to, a platform for one, and its names stand under its box. The window&#39;s
+release check gives GitHub ten seconds instead of three. The settings action stays 1.1.0 and the host block is
+unchanged.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>A dropdown before a name list&#39;s box.</strong> A <code>namelist</code> or a <code>grouplist</code> whose <code>options</code> have values of more than one
+character (<code>&quot;twitch|Twitch&quot;</code>, <code>&quot;youtube|YouTube&quot;</code>, <code>&quot;kick|Kick&quot;</code>) shows them in a dropdown before the box, on one
+line with it. A name is stored with the value picked (<code>kick:alice</code>) and shown as <code>Kick: alice</code>; a group taken for one
+is still suggested for the others. Names stored without one stay as they are. Options of one character name symbols,
+as before.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The names of a list stand under its box.</strong> They stood before it and pushed the box on, to the side and down a line,
+with every name added. Now the box stays where it is, in every <code>namelist</code> and <code>grouplist</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong><code>Version check failed</code> in the log after a Streamer.bot start.</strong> A window opened in Streamer.bot&#39;s first minute
+could log <code>Version check failed</code> with a cancelled task and show no update, though GitHub had answered at once:
+Streamer.bot is busy then, and the answer was handled after the three seconds the check waited. It waits ten now.
+The check runs beside the window, so the window opens as fast as before.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: the <code>options</code> that say what the names of a <code>namelist</code> or a <code>grouplist</code> belong to.</li>
+</ul>
 <h2>[3.7.3] - 2026-12-23</h2>
 <p>Export and import no longer lose settings or save wrong ones. The settings action stays 1.1.0 and the host block is
 unchanged.</p>
@@ -3182,7 +3219,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>options</code></td>
 <td>no</td>
-<td>the choices of <code>options</code> or a <code>slider</code>, the symbols of a <code>namelist</code>: <code>[&quot;a&quot;, &quot;b&quot;]</code>, with labels <code>[{ &quot;value&quot;: &quot;a&quot;, &quot;label&quot;: &quot;Label A&quot; }]</code>; the host block&#39;s short form `&quot;a</td>
+<td>the choices of <code>options</code> or a <code>slider</code>, the symbols of a <code>namelist</code>, or what the names of a <code>namelist</code> or a <code>grouplist</code> belong to: <code>[&quot;a&quot;, &quot;b&quot;]</code>, with labels <code>[{ &quot;value&quot;: &quot;a&quot;, &quot;label&quot;: &quot;Label A&quot; }]</code>; the host block&#39;s short form `&quot;a</td>
 </tr>
 <tr>
 <td><code>optionsFrom</code></td>
@@ -3505,14 +3542,14 @@ settings action passes itself.</p>
 <tr>
 <td><code>namelist</code></td>
 <td>string</td>
-<td>chips, Enter adds one</td>
-<td>stored comma-separated. <code>options</code> of one character and a name each (<code>&quot;,|Comma&quot;</code>, <code>&quot;&#39;|Apostrophe&quot;</code>; several characters may share a name) name symbols: one typed on its own goes in as its name, in the window&#39;s language, and a comma, a semicolon or an @ typed into the empty box is the symbol, not a separator. A name that means a symbol the list has already (the character, its name, another character of that name) is not added again. From 2.10.0 on; an older DLL takes the character as typed and a lone comma not at all</td>
+<td>a box, Enter adds a name; the names as chips under it</td>
+<td>stored comma-separated. <code>options</code> of one character and a name each (<code>&quot;,|Comma&quot;</code>, <code>&quot;&#39;|Apostrophe&quot;</code>; several characters may share a name) name symbols: one typed on its own goes in as its name, in the window&#39;s language, and a comma, a semicolon or an @ typed into the empty box is the symbol, not a separator. A name that means a symbol the list has already (the character, its name, another character of that name) is not added again. From 2.10.0 on; an older DLL takes the character as typed and a lone comma not at all. <code>options</code> whose values all have more than one character (<code>&quot;twitch|Twitch&quot;</code>, <code>&quot;kick|Kick&quot;</code>) say what a name belongs to: a dropdown stands before the box, on one line with it, and a name is stored with the value picked, <code>twitch:alice,kick:bob</code>; its chip reads <code>Twitch: alice</code>. A name typed with one of the values (<code>kick:bob</code>) keeps that one, and a stored name without one stays as it is. From 3.8.0 on; an older DLL shows the plain list, where the value has to be typed</td>
 </tr>
 <tr>
 <td><code>grouplist</code></td>
 <td>string</td>
 <td>chips with Streamer.bot&#39;s groups suggested</td>
-<td>stored comma-separated; the groups come from the settings action (stub 0.3.2 and on), asked once when a group field first gets the cursor; Up/Down and Enter or a click add one, and a typed name goes in as typed. With an older settings action the field takes typed names only</td>
+<td>stored comma-separated; the groups come from the settings action (stub 0.3.2 and on), asked once when a group field first gets the cursor; Up/Down and Enter or a click add one, and a typed name goes in as typed. With an older settings action the field takes typed names only. <code>options</code> say what a group belongs to, as for a <code>namelist</code> (3.8.0)</td>
 </tr>
 <tr>
 <td><code>multi</code></td>

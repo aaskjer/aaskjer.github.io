@@ -5,9 +5,99 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-23T16:58:33Z</updated>
+  <updated>2026-12-24T13:59:28Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.8.1: UIFramework v3.8.1 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1</id>
+    <published>2026-12-24T13:59:28Z</published>
+    <updated>2026-12-24T13:59:28Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A group taken out of a &lt;code&gt;grouplist&lt;/code&gt; no longer opens the list of groups over the names left. The settings action stays
+1.1.0 and the host block is unchanged.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Taking a group out opened the list of groups.&lt;/strong&gt; Since 3.8.0 the names stand under the box, so the list lay over
+them and had to be closed before the next one could be taken out. The cursor still goes to the box; the list stays
+closed until the box is typed in or clicked, or Down is pressed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;c049f5b1ff9c3d31b697dd53c3893ceb4846db7e9146588ebdc733aeb4890f85&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1&quot;&gt;Download v3.8.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Better Stream Announcements v3.1.2: Uptime on Live Announcements, Stricter With What Others Send</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2</id>
+    <published>2026-12-24T13:06:08Z</published>
+    <updated>2026-12-24T13:06:08Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;The live announcement can show how long the stream has been running, and BsA is stricter with what members and platforms send it.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Nothing to redo.&lt;/strong&gt; Import it over the old version; your settings and your switches stay as they are.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Is your bot in more than one server? Save the Server ID&lt;/strong&gt; on the Discord, GameVox or Stoat page: &lt;code&gt;/bsa&lt;/code&gt; and &lt;code&gt;/streamerfriends&lt;/code&gt; now answer on BsA&amp;#39;s own server only, which is the saved one or, while none is saved, the only server the bot is in. And look at &lt;strong&gt;Admin User/Role (IDs)&lt;/strong&gt;: an entry that is no ID now closes &lt;code&gt;/bsa&lt;/code&gt; to everyone until it is corrected.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Uptime on the live announcement.&lt;/strong&gt; &lt;strong&gt;Show Uptime&lt;/strong&gt;, beside &lt;strong&gt;Include Viewer Count&lt;/strong&gt; on Broadcaster → Online and on Streamer Friends → Online, adds how long the stream has been running: &amp;quot;⏱️ Uptime &lt;strong&gt;3h 12m&lt;/strong&gt;&amp;quot; under the viewer count on a card, an &lt;strong&gt;Uptime&lt;/strong&gt; field on a classic embed, and the same line on a multistream card. GameVox and Stoat get it as text. The ended message keeps its &amp;quot;Live for 3h 12m&amp;quot;.&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;It is the time as of the announcement&amp;#39;s last update,&lt;/strong&gt; like the viewer count beside it. So it needs &lt;strong&gt;Update Announcements&lt;/strong&gt;, is greyed out without it, and is left out in a stream&amp;#39;s first minute.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Streamer Friends:&lt;/strong&gt; updated with every check of the platform.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your own stream:&lt;/strong&gt; on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you&amp;#39;re live. Twitch, YouTube and Kick tell BsA when your stream starts and when it ends, so that announcement isn&amp;#39;t edited in between and shows no uptime; a multistream card gets it when another platform joins.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A member&amp;#39;s link could make BsA call addresses on your PC or in your home network.&lt;/strong&gt; An Owncast server a member links with &lt;code&gt;/streamerfriends link&lt;/code&gt;, the logo that server names, a Rumble API URL and a picture uploaded to Stoat are now fetched from the public internet only, every redirect is checked, and an answer over the size limit is not read. An Owncast server you typed into the friends list yourself may still be one at home.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A linked account could become another member&amp;#39;s.&lt;/strong&gt; &lt;code&gt;/streamerfriends link&lt;/code&gt; now takes only what an account can be: letters, digits, &lt;code&gt;_&lt;/code&gt;, &lt;code&gt;.&lt;/code&gt; and &lt;code&gt;-&lt;/code&gt;; for Owncast a server address and nothing after it; for Rumble a rumble.com link.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A stream title could ping your server.&lt;/strong&gt; &lt;code&gt;@everyone&lt;/code&gt;, &lt;code&gt;@here&lt;/code&gt; and role, member or channel mentions in a friend&amp;#39;s name, title or game now show as typed and ping no one, and &lt;code&gt;](&lt;/code&gt; can no longer turn a name into a link.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;/bsa&lt;/code&gt; worked from any server the bot is in.&lt;/strong&gt; Manage Server on another server was taken for permission on yours. On GameVox and Stoat the same holds.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A GameVox or Stoat member&amp;#39;s link was lost,&lt;/strong&gt; and anyone could link the account anew.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;/streamerfriends unlink&lt;/code&gt; took friends off the list that you had entered yourself.&lt;/strong&gt; Unlinking takes back the link only.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One wrong name in the Twitch friends list cost every friend the check.&lt;/strong&gt; Such an entry is now left out and named in the log.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A post too long for Discord was refused on every try.&lt;/strong&gt; Every announcement is cut to Discord&amp;#39;s limits before it goes out.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;945ab8994ae13ddf763d64155cb00cc7bedfe4b8ed93a7f7650bac090a7036b3&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v312--uptime-on-live-announcements-stricter-with-what-others-send&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2&quot;&gt;Download v3.1.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.8.0: UIFramework v3.8.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0</id>
+    <published>2026-12-24T13:00:55Z</published>
+    <updated>2026-12-24T13:00:55Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A name list can ask what a name belongs to, a platform for one, and its names stand under its box. The window&amp;#39;s
+release check gives GitHub ten seconds instead of three. The settings action stays 1.1.0 and the host block is
+unchanged.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A dropdown before a name list&amp;#39;s box.&lt;/strong&gt; A &lt;code&gt;namelist&lt;/code&gt; or a &lt;code&gt;grouplist&lt;/code&gt; whose &lt;code&gt;options&lt;/code&gt; have values of more than one
+character (&lt;code&gt;&amp;quot;twitch|Twitch&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;youtube|YouTube&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;kick|Kick&amp;quot;&lt;/code&gt;) shows them in a dropdown before the box, on one
+line with it. A name is stored with the value picked (&lt;code&gt;kick:alice&lt;/code&gt;) and shown as &lt;code&gt;Kick: alice&lt;/code&gt;; a group taken for one
+is still suggested for the others. Names stored without one stay as they are. Options of one character name symbols,
+as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The names of a list stand under its box.&lt;/strong&gt; They stood before it and pushed the box on, to the side and down a line,
+with every name added. Now the box stays where it is, in every &lt;code&gt;namelist&lt;/code&gt; and &lt;code&gt;grouplist&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Version check failed&lt;/code&gt; in the log after a Streamer.bot start.&lt;/strong&gt; A window opened in Streamer.bot&amp;#39;s first minute
+could log &lt;code&gt;Version check failed&lt;/code&gt; with a cancelled task and show no update, though GitHub had answered at once:
+Streamer.bot is busy then, and the answer was handled after the three seconds the check waited. It waits ten now.
+The check runs beside the window, so the window opens as fast as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: the &lt;code&gt;options&lt;/code&gt; that say what the names of a &lt;code&gt;namelist&lt;/code&gt; or a &lt;code&gt;grouplist&lt;/code&gt; belong to.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7d3681a8a0262b74bfed349cfbaa0d74f01783a01e43cde76adc35397b8011be&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0&quot;&gt;Download v3.8.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.7.3: UIFramework v3.7.3 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.7.3"/>
@@ -408,118 +498,6 @@ platform is passed over; &amp;quot;nothing on the table&amp;quot; goes out only 
 table stay silent too.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.6&quot;&gt;Download v17.5.6&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.2.0: UIFramework v3.2.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.2.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.2.0</id>
-    <published>2026-12-18T17:12:43Z</published>
-    <updated>2026-12-18T17:12:43Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The customise mode takes back its last change, puts a field into another section or a new one, gives a field half
-its line, stands sections one under the other beside a taller one, and a section can keep its fields while it moves
-as a whole. Two sections of one name on two tabs no longer share their entry in the layout file. The settings
-action stays 1.0.1. The host block&amp;#39;s &lt;code&gt;Section&lt;/code&gt; takes &lt;code&gt;keepFields&lt;/code&gt;; a project refreshes it only to declare that.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Undo in the customise mode.&lt;/strong&gt; Ctrl+Z, or the new arrow in the mode&amp;#39;s bar, takes back the last change: the
-layout file and a language of the user&amp;#39;s own go back to how they were before it, and the window shows the page the
-change was made on. It goes back up to 50 changes, one at a time, a &lt;em&gt;Reset layout&lt;/em&gt; too; &lt;em&gt;Done&lt;/em&gt; ends them. In a text
-box Ctrl+Z still takes back the typing. &lt;em&gt;Reset layout&lt;/em&gt; has the arrow of the footer&amp;#39;s &lt;em&gt;Reset all&lt;/em&gt; now.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Move to section.&lt;/strong&gt; A field&amp;#39;s menu in the customise mode lists the other sections of its page (on a page with
-tabs, of its tab) and puts the field at the end of the one picked. &lt;em&gt;New section…&lt;/em&gt; asks for a name and starts a
-section with the field, right under the one it was in. The name of a section the extension declares, as shown or
-as declared, brings that section back. A section whose fields had all been moved out of it could only be had again
-by resetting the whole layout or by editing the layout file.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sections that keep their fields.&lt;/strong&gt; &lt;em&gt;Keep its fields in it&lt;/em&gt; in a heading&amp;#39;s menu binds the fields to their section:
-they can be sorted within it, but none leaves it (by a drop, Alt+Up or Alt+Down, &lt;em&gt;Move to page&lt;/em&gt;, &lt;em&gt;Move to
-section&lt;/em&gt;), and no other field joins it. The section still moves with all its fields, and a lock behind its heading
-shows the bond. A project declares it with &lt;code&gt;.Section(&amp;quot;SteamGrid DB&amp;quot;, keepFields: true)&lt;/code&gt; (in the schema
-&lt;code&gt;window.sections: [ { &amp;quot;name&amp;quot;, &amp;quot;keepFields&amp;quot;: true } ]&lt;/code&gt;); the user turns it off or on per section, kept in the layout
-file as &lt;code&gt;keepFields&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sections one under the other beside a taller one.&lt;/strong&gt; On a line of sections side by side, a section dropped on
-the top or bottom half of another goes above or under it in its column, instead of onto a line of its own above or
-below the whole line. Beside a tall section, two short ones can stand one under the other. The layout file keeps it
-as &lt;code&gt;under&lt;/code&gt; with the section; &lt;em&gt;Move up&lt;/em&gt;, &lt;em&gt;Move down&lt;/em&gt; and &lt;em&gt;On a line of its own&lt;/em&gt; still take a section out of the line.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Half width.&lt;/strong&gt; &lt;em&gt;Half width&lt;/em&gt; in a field&amp;#39;s menu gives the field half its line in the customise mode, with no
-other field beside it; two such fields one after the other share a line. Kept in the layout file as &lt;code&gt;half&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A section of the same name on two tabs.&lt;/strong&gt; The layout file kept a page&amp;#39;s sections by their name alone. With a
-&amp;quot;Discord&amp;quot; section on two tabs of one page, a section put beside one of them was undone in the same save by the
-other, which stood alone, so nothing could stand beside Discord. Each tab&amp;#39;s sections are kept apart now, under
-&lt;code&gt;sections.&amp;lt;page&amp;gt;/&amp;lt;tab&amp;gt;&lt;/code&gt;. What a layout file holds from before goes to the section of that name on each tab when
-the customise mode is next turned on, so nothing set so far is lost; outside the mode it reads as before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The edge of a tab in the customise mode.&lt;/strong&gt; A step with Alt+Up or Alt+Down, or a drop below a tab&amp;#39;s last field,
-could take a field into a section of another tab, and Move up or Move down took a section past the next tab&amp;#39;s
-sections, where nothing visible changed. Fields and sections now stay within their tab.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Customize.md&lt;/code&gt;: undo, &lt;em&gt;Move to section&lt;/em&gt;, &lt;em&gt;New section…&lt;/em&gt;, &lt;em&gt;Half width&lt;/em&gt;, sections one under the other in a
-column, sections that keep their fields, the sections of a page with tabs, and &lt;code&gt;half&lt;/code&gt;, &lt;code&gt;under&lt;/code&gt; and &lt;code&gt;keepFields&lt;/code&gt; in
-the layout file. &lt;code&gt;docs/Schema.md&lt;/code&gt;: &lt;code&gt;keepFields&lt;/code&gt; on a section.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;b9146e6d0487c0f77a78ccd6bc1cb67ba5a6447a589459af7eba5fd1ff906cc9&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.2.0&quot;&gt;Download v3.2.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.1.0: UIFramework v3.1.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0</id>
-    <published>2026-12-18T10:57:00Z</published>
-    <updated>2026-12-18T10:57:00Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The window no longer waits for a large log or for the values of the version before it, links are checked the same
-way everywhere, and errors that went unseen are logged. The settings action stays 1.0.1, and the host block needs
-no refresh.&lt;/p&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Read beside the window.&lt;/strong&gt; The Log page, Streamer.bot&amp;#39;s log page and the old values (&lt;code&gt;window.adopt&lt;/code&gt;) were read on
-the window&amp;#39;s thread: a large log, or a Streamer.bot folder with many backups, held the window at every open, here
-up to 1.5 seconds. They are read on another thread now. What is there in a moment shows at once, as before. A
-slower log says &amp;quot;Reading the log…&amp;quot; until it is in; old values that come later go into the fields the user has not
-changed in the meantime. What a file held is remembered while the file stays as it was, so the next open before the
-first save does not read it again.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Links are checked.&lt;/strong&gt; A link the project declares (About, Help, its logo, a help text&amp;#39;s) goes through the check a
-project&amp;#39;s answer goes through (&lt;code&gt;Opener&lt;/code&gt;): a web address, a file or a folder opens; a program or another kind of
-address does not, and the log says so. The list of what Windows would run, mount or install is longer (&lt;code&gt;.ps1xml&lt;/code&gt;,
-&lt;code&gt;.msu&lt;/code&gt;, &lt;code&gt;.iso&lt;/code&gt;, &lt;code&gt;.rdp&lt;/code&gt;, &lt;code&gt;.py&lt;/code&gt; and more). A path on another computer (&lt;code&gt;\\server\share&lt;/code&gt;, &lt;code&gt;//server/share&lt;/code&gt;, a &lt;code&gt;file:&lt;/code&gt;
-address with a host) is refused before anything looks for it: looking alone signs the user in to that computer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Screen readers in the customise mode.&lt;/strong&gt; A field&amp;#39;s frame and a section heading, which the keyboard reaches there,
-are groups named by the field&amp;#39;s label and the heading&amp;#39;s title. A screen reader said nothing on them before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Emote pictures&lt;/strong&gt; are decoded at the size they are shown. A lookup or a picture whose answer stops halfway gives up
-after 5 seconds; the picture is tried again the next time it is shown.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Inside the DLL, nothing to notice.&lt;/strong&gt; Its code follows Microsoft&amp;#39;s C# conventions (&lt;code&gt;src/UIFramework/.editorconfig&lt;/code&gt;,
-checked by the build), every public member has a doc comment, and an error is caught by its kind where the code
-knows what can fail; where it calls into a project or runs on a thread of its own, it still catches everything and
-says why. CI builds with warnings as errors.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A list saved while the project wrote it.&lt;/strong&gt; When the swap of a save failed because the project was writing the
-list file, the next try wrote what the window had merged before, and the project&amp;#39;s new rows were lost. Each try
-merges with the file as it is then.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The shared update state&lt;/strong&gt; (&lt;code&gt;updates.json&lt;/code&gt;) was written over with an empty one when another program held it, and
-releases the user had put off or skipped were offered again. A held file is left alone and read again a few
-seconds later; only one that does not parse starts afresh.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A damaged settings file whose copy could not be made.&lt;/strong&gt; The dialog said the file was kept as &lt;code&gt;.broken&lt;/code&gt; even when
-the copy failed (a full disk, a read-only &lt;code&gt;.broken&lt;/code&gt;). It says so now, and the log has a line, for a damaged list
-file as well.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Errors that went unseen.&lt;/strong&gt; A search result that failed, and the building of the search&amp;#39;s entries, swallowed
-their error; it reaches the window&amp;#39;s handler now, which logs it and shows it under the red &amp;quot;i&amp;quot;. The log folder&amp;#39;s
-watcher no longer lets an error escape its thread. A window whose build failed is no longer kept in the list of
-windows whose tooltips the framework wraps, and the processes the framework starts for a link or a folder are
-disposed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: a project that reads a list file while the window saves it waits and looks again, as
-&lt;code&gt;UiSettings.Load&lt;/code&gt; does, and never writes a default file in its place.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7a5259d265fa50cca22bd013c664bce76a74493312e017721f922a0f9fc8088b&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.1.0&quot;&gt;Download v3.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.0.1: Mentions in Stream Titles, and UIFramework 3</title>
@@ -1069,42 +1047,5 @@ any reward, and the game answers only the IDs under &lt;em&gt;Reward ID&lt;/em&g
 reward is left alone: no refund, no chat line, nothing in the log.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0&quot;&gt;Download v13.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>TwitchSentry v4.1.0-beta.3: (TESTERS NEEDED) User History and user lists as Streamer.bot groups (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3"/>
-    <id>https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3</id>
-    <published>2026-11-28T23:38:25Z</published>
-    <updated>2026-11-28T23:38:25Z</updated>
-    <category term="TwitchSentry" label="TwitchSentry"/>
-    <content type="html">&lt;h1&gt;This is a &lt;strong&gt;BETA&lt;/strong&gt;! &lt;strong&gt;PLEASE&lt;/strong&gt; test it out as much as you can, but do not use it as daily driver! Some translations may be missing, some features can be broken, intentionally not working, have misleading description or crash unexpectedly. Happy to hear about feedback &lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/issues&quot;&gt;here&lt;/a&gt;!&lt;/h1&gt;
-&lt;hr&gt;
-&lt;h3&gt;⚠️ Older versions&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;v4.1.0-beta.1 and earlier take the spam feed from &lt;code&gt;main&lt;/code&gt; without any SHA256 check. For security reasons that copy leaves &lt;code&gt;main&lt;/code&gt; with the next stable release, and from then on those versions get no more spam feed updates. Until then nothing changes for them.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;⚠️ Import again&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;This release has a new action, &lt;code&gt;[TS] - User History&lt;/code&gt;, with eleven triggers. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;✨ Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;User History: a new page under Results. Every ban, timeout, deleted message, warning, restriction and unban is kept per viewer, by TwitchSentry and by your moderators, in &lt;code&gt;Settings/user-history.jsonl&lt;/code&gt;.&lt;ul&gt;
-&lt;li&gt;Nothing is removed: an entry is marked Lifted, Expired, Acknowledged or, by hand, Invalid. &amp;#39;Counts&amp;#39; and &amp;#39;Note&amp;#39; can be changed in the list and are saved at once.&lt;/li&gt;
-&lt;li&gt;User History → Viewers: &amp;#39;Reset Viewer...&amp;#39; sets a viewer back to 0. Their entries move to &lt;code&gt;Settings/user-history.bak&lt;/code&gt; and stay there, the list notes when, and their user variables count from 0 again.&lt;/li&gt;
-&lt;li&gt;The history follows the viewer&amp;#39;s ID; names are compared with Twitch each time the stream goes live, and earlier names stay searchable.&lt;/li&gt;
-&lt;li&gt;User History → Recording: &amp;#39;Write To Streamer.bot User Variables&amp;#39; (on) copies it into &lt;code&gt;ts_bans&lt;/code&gt;, &lt;code&gt;ts_timeouts&lt;/code&gt;, &lt;code&gt;ts_deletes&lt;/code&gt;, &lt;code&gt;ts_warns&lt;/code&gt; and &lt;code&gt;ts_history&lt;/code&gt;, where Streamer.bot shows it and your other actions can read it. The copy is made once TwitchSentry has taken no action for half a minute.&lt;/li&gt;
-&lt;li&gt;User History → Recording: &amp;#39;Keep A User History&amp;#39; (on) switches the recording off altogether; what is already written stays.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;User lists as Streamer.bot groups: &amp;#39;Exclude Single Users&amp;#39;, &amp;#39;Trusted Users&amp;#39;, &amp;#39;Trusted Raiders&amp;#39; and Voting&amp;#39;s &amp;#39;Excluded Users&amp;#39; are also kept as the groups &lt;code&gt;TwitchSentry Excluded&lt;/code&gt;, &lt;code&gt;TwitchSentry Trusted&lt;/code&gt;, &lt;code&gt;TwitchSentry Trusted Raiders&lt;/code&gt; and &lt;code&gt;TwitchSentry Vote Excluded&lt;/code&gt;, for your other actions to read.&lt;ul&gt;
-&lt;li&gt;The list decides: a name added or removed in the window or by chat command is added to or removed from its group, never the other way round.&lt;/li&gt;
-&lt;li&gt;A group changed in Streamer.bot is asked about when the settings window opens: keep the list or take the group&amp;#39;s, per list.&lt;/li&gt;
-&lt;li&gt;While &lt;code&gt;configs.json&lt;/code&gt; is missing or does not hold a list, the modules go by the group, and the window offers its names back.&lt;/li&gt;
-&lt;li&gt;Streamer.bot only takes viewers it has already seen into a group; other names wait and are tried again.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.3&quot;&gt;Download v4.1.0-beta.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

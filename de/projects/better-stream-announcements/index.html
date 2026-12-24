@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.1.1">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.1.2">
   <meta property="og:description" content="Embeds zum Streamstart und Streamende in Discord, Stoat oder GameVox, für dich und befreundete Streamer. Eine kostenlose Streamer.bot-Erweiterung.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.1.1">
+  <meta name="twitter:data1" content="v3.1.2">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.1.1","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.1.2","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.1.1">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.1.2">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -104,7 +104,7 @@
   <a href="https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md"><b>FAQ</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Import-String.md"><b>Import String</b></a>
 </p><p align="center">
-  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: go-live notifications broken down in the Status Log, then posted to Discord as one Components V2 card for a Twitch and YouTube multistream, to Stoat and to GameVox" width="880">
+  <img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: go-live notifications broken down in the Status Log, then posted to Discord as one Components V2 card for a Twitch and YouTube multistream, to Stoat, where the post is kept current with viewers and uptime, and to GameVox" width="880">
 </p><hr>
 <h2>📖 Overview</h2>
 <p>Better Stream Announcements posts go-live and stream-ended announcements to Discord, Stoat or GameVox.
@@ -332,7 +332,10 @@ has a key field of its own, so each works without the other; the same key can go
 report no game; <strong>Game From Title</strong> takes it from your stream title instead, from the first part in brackets that
 looks like a game: <code>Hardcore day 3 [Minecraft]</code>, and the same with <code>( )</code>, <code>{ }</code>, <code>|pipes without spaces|</code> or
 <code>-- --</code>. Tags like <code>[DE]</code>, <code>[18+]</code>, <code>(Day 3)</code> or <code>(!discord)</code> are skipped. With a SteamGridDB key the game brings
-its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.</li>
+its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.
+<strong>Show Uptime</strong> adds how long you&#39;ve been live under the viewer count, as of the post&#39;s last update, so it needs
+<strong>Update Announcements</strong>. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
+shows on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you&#39;re live.</li>
 <li><strong>Embed Style:</strong> keep the post up to date while you stream (<strong>Update Announcements</strong>), publish it to the servers that
 follow your announcement channel (<strong>Auto Crosspost</strong>), the card or the classic embed (<strong>Components V2 Layout</strong>), one
 card for all platforms when you multistream (<strong>One Card for Multistreams</strong>), the <strong>Watch</strong> button, and where the side
@@ -415,6 +418,8 @@ that platform.</p>
 <strong>Components V2 Layout</strong> (a card with a <strong>Watch Stream</strong> button, or the classic embed), the side bar&#39;s color (each friend&#39;s
 profile color, a random one or a color per platform), and a <strong>Hypeline Message</strong>, <strong>Custom Stream Title</strong> and <strong>Generic
 Description</strong> for everyone, with <code>{user}</code>, <code>{title}</code>, <code>{game}</code>, <code>{url}</code> and <code>{viewers}</code> filled in for each friend.
+<strong>Show Uptime</strong> adds how long the friend has been live under the viewer count, updated with every check; it needs
+<strong>Update Announcements</strong>.
 <strong>Game From Title</strong> works as on Broadcaster → Online: for a friend on YouTube, Picarto, Owncast, Rumble or TikTok, the
 game comes from a bracketed part of their stream title, with its box art when there&#39;s a SteamGridDB key under
 Streamer Friends → Platforms.</p>
@@ -682,6 +687,10 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 <p><strong>Q: How does BsA know how long the stream ran?</strong></p>
 <p>It asks the platform. <strong>Show Stream Length</strong> on Broadcaster → Offline counts from when Twitch, YouTube or Kick says your stream started, which Broadcaster Online notes when it announces the stream, so a late announcement doesn&#39;t make the stream look shorter. On YouTube it also asks when the broadcast ended, because Streamer.bot only notices that at its next check; Twitch and Kick tell Streamer.bot right away, so the offline event marks the end. When a platform doesn&#39;t answer (no Google API key, no Kick app), BsA counts from its own announcement as before. A multistream card shows the length of the platform that ended last.</p>
 <p>For a Streamer Friend, the start is the platform&#39;s too (Picarto doesn&#39;t say, so there it&#39;s when BsA first saw the stream). The end is the last check that saw the stream live, or, on YouTube and Owncast, the end the platform reports.</p>
+<p><strong>Q: Can the live announcement show how long the stream has been running?</strong></p>
+<p>Yes, since v3.1.2: switch on <strong>Show Uptime</strong> on <strong>Broadcaster → Online</strong> or <strong>Streamer Friends → Online</strong>. It adds &quot;Uptime 3h 12m&quot; under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs <strong>Update Announcements</strong>; in a stream&#39;s first minute it is left out. The ended message says &quot;Live for 3h 12m&quot; instead (<strong>Show Stream Length</strong>).</p>
+<p><strong>Q: Show Uptime is on, but my own Twitch, YouTube or Kick announcement shows none.</strong></p>
+<p>Those three tell BsA when your stream starts and when it ends, and nothing in between, so BsA doesn&#39;t edit that announcement while you&#39;re live. The uptime shows on your Picarto, Owncast, Rumble and TikTok announcements, which BsA checks itself while you&#39;re live, and on every Streamer Friend&#39;s.</p>
 <hr>
 <h2>👥 Streamer Friends</h2>
 <p><strong>Q: Which platforms can Streamer Friends announce?</strong></p>
@@ -864,6 +873,8 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 </ul>
 <p><strong>Q: Why does <code>/bsa reload-profile</code> sometimes say it&#39;s rate-limited?</strong></p>
 <p>Discord rate-limits profile updates. After a successful update, BsA waits a short cooldown (about 30 seconds, longer if Discord asks for it with a 429) before allowing the next one. That applies no matter where the update came from: the command, the GUI&#39;s Save or the file watcher.</p>
+<p><strong>Q: <code>/bsa</code> answers &quot;BsA is set up for a different server&quot; or &quot;BsA has no server saved yet&quot;.</strong></p>
+<p>Since v3.1.2 <code>/bsa</code> and <code>/streamerfriends</code> work on BsA&#39;s own server only: the one saved as <strong>Server ID</strong> on the Discord page (GameVox and Stoat have their own), or, while none is saved, the only server the bot is in. A bot that is in several servers needs the ID saved; then it answers there and nowhere else. If <strong>Admin User/Role (IDs)</strong> holds something that is no ID, <code>/bsa</code> is closed to everyone until that is corrected.</p>
 <p><strong>Q: What Discord permissions/intents does the bot need?</strong></p>
 <p>Under <strong>Privileged Gateway Intents</strong> in the Discord Developer Portal, turn on <strong>Presence Intent</strong> and <strong>Server Members Intent</strong>. Without the Presence Intent, Presence Role Assign has nothing to work with. <strong>Message Content Intent</strong> isn&#39;t needed anymore: commands arrive as slash commands. When inviting the bot, tick the scopes <strong>bot</strong> and <strong>applications.commands</strong>.</p>
 <p><strong>Q: My bot is stuck offline and the presence never updates, no matter what I change.</strong></p>
@@ -954,6 +965,38 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.1.2 — Uptime on Live Announcements, Stricter With What Others Send</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: thirteen of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Custom Crosspost, Bot Presence, Self Role Assign and the Settings window). Your settings and your switches stay as they are.</li>
+<li><strong>Is your bot in more than one server? Save the Server ID.</strong> <code>/bsa</code> and <code>/streamerfriends</code> now answer only on BsA&#39;s own server: the one saved as <strong>Server ID</strong> on the Discord, GameVox or Stoat page or, while none is saved, the only server the bot is in. In several servers without a saved ID, the bot answers that the ID is missing.</li>
+<li><strong>Look at Admin User/Role (IDs).</strong> An entry there that is no ID used to count as no entry, which left <code>/bsa</code> to everyone with Manage Server. Now it closes <code>/bsa</code> to everyone until it is corrected, and the log says so.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li><strong>Uptime on the live announcement.</strong> <strong>Show Uptime</strong>, beside <strong>Include Viewer Count</strong> on Broadcaster → Online and on Streamer Friends → Online, adds how long the stream has been running: &quot;⏱️ Uptime <strong>3h 12m</strong>&quot; under the viewer count on a card, an <strong>Uptime</strong> field on a classic embed, and the same line on a multistream card. GameVox and Stoat get it as text. The ended message keeps its &quot;Live for 3h 12m&quot;.<ul>
+<li><strong>It is the time as of the announcement&#39;s last update,</strong> like the viewer count beside it. So it needs <strong>Update Announcements</strong>, is greyed out without it, and is left out in a stream&#39;s first minute.</li>
+<li><strong>Streamer Friends:</strong> updated with every check of the platform.</li>
+<li><strong>Your own stream:</strong> on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you&#39;re live. Twitch, YouTube and Kick tell BsA when your stream starts and when it ends, so that announcement isn&#39;t edited in between and shows no uptime; a multistream card gets it when another platform joins.</li>
+</ul>
+</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A member&#39;s link could make BsA call addresses on your PC or in your home network.</strong> An Owncast server a member links with <code>/streamerfriends link</code>, the logo that server names, a Rumble API URL and a picture uploaded to Stoat were fetched wherever they pointed, redirects included. Now they are fetched from the public internet only, every redirect is checked, and an answer over the size limit is not read. A Rumble entry is asked at rumble.com only. An Owncast server you typed into the friends list yourself may still be one at home.</li>
+<li><strong>A linked account could become another member&#39;s.</strong> The friends lists are comma lists with <code>:</code> or <code>|</code> between an account and its member, and an account name that carried one of them turned into a second entry or changed someone else&#39;s. <code>/streamerfriends link</code> now takes only what an account can be: letters, digits, <code>_</code>, <code>.</code> and <code>-</code>; for Owncast a server address and nothing after it; for Rumble a rumble.com link.</li>
+<li><strong>A stream title could ping your server.</strong> A friend&#39;s name, title and game are text somebody else wrote. <code>@everyone</code>, <code>@here</code> and role, member or channel mentions in it now show as typed and ping no one, <code>](</code> can no longer turn a name into a link, and a title is one line of a sane length. A role that is listed but not mentioned (<strong>Mention @Role(s)</strong> off) can no longer be pinged by a text that names it.</li>
+<li><strong><code>/bsa</code> worked from any server the bot is in.</strong> Manage Server on another server was taken for permission on yours, so <code>/bsa setup</code> from there could name its own bot admins. The upgrade notes say what counts as BsA&#39;s own server now. On GameVox and Stoat the same holds, and the server owner who may use it is the owner of BsA&#39;s own server.</li>
+<li><strong>A GameVox or Stoat member&#39;s link was lost.</strong> On platforms that put a <code>:</code> between account and member, the member&#39;s mark was read as part of the account name: the member&#39;s own link was never found again, and anyone could link the account anew.</li>
+<li><strong><code>/streamerfriends unlink</code> took friends off the list that you had entered yourself.</strong> An account that was on your list before a member linked it stays there; unlinking takes back the link only.</li>
+<li><strong>One wrong name in the Twitch friends list cost every friend the check.</strong> Twitch refuses a whole request when one login in it is no login (a link, a name with a space). Such an entry is now left out and named in the log.</li>
+<li><strong>A post too long for Discord was refused on every try.</strong> Every announcement is cut to Discord&#39;s limits before it goes out, the longest text first: 4000 characters on a card, each part&#39;s own limit on a classic embed.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide:</strong> Show Uptime on Broadcaster → Online and Streamer Friends → Online, with new pictures of both tabs.</li>
+<li><strong>FAQ:</strong> the uptime, and why your own Twitch, YouTube or Kick announcement shows none; what <code>/bsa</code> wants when the bot is in several servers.</li>
+</ul>
 <h2>v3.1.1 — Imports Keep Your Switches, Bots Come Back, A Tidier Home</h2>
 <h3>Upgrade notes</h3>
 <ul>
