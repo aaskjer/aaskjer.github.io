@@ -5,9 +5,49 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-24T13:59:28Z</updated>
+  <updated>2026-12-25T16:05:30Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Better Stream Announcements v3.1.3: Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3</id>
+    <published>2026-12-25T16:05:30Z</published>
+    <updated>2026-12-25T16:05:30Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;An ended message can show the game&amp;#39;s box art and the profile picture together, a Picarto announcement on Stoat gets its preview picture, and each of your own platforms has a switch.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Nothing to redo.&lt;/strong&gt; Import it over the old version; your settings and your switches stay as they are.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Installed v3.1.3 on its first day? Import it once more.&lt;/strong&gt; The download was replaced on 2026-12-25, a few hours after the release: it now also brings the platform switches below. The version number is the same, so an install that already says v3.1.3 shows no update notice.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Check My Other Platforms is now four switches.&lt;/strong&gt; &lt;strong&gt;Announce Picarto&lt;/strong&gt;, &lt;strong&gt;Announce Owncast&lt;/strong&gt;, &lt;strong&gt;Announce Rumble&lt;/strong&gt; and &lt;strong&gt;Announce TikTok&lt;/strong&gt; on Broadcaster → Platforms each take over what &lt;strong&gt;Check My Other Platforms&lt;/strong&gt; was set to, so nothing stops or starts with the update. Switch off the ones you don&amp;#39;t stream on.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Want the profile picture on ended messages? Switch it on.&lt;/strong&gt; &lt;strong&gt;Include Profile Picture&lt;/strong&gt; on Broadcaster → Offline and Streamer Friends → Offline now decides whether the picture is there at all, and it starts switched off. Before, the small picture beside the name was on every ended message, whatever the switch said.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A switch for each of your own platforms.&lt;/strong&gt; Broadcaster → Platforms has &lt;strong&gt;Announce Twitch&lt;/strong&gt;, &lt;strong&gt;Announce YouTube&lt;/strong&gt;, &lt;strong&gt;Announce Kick&lt;/strong&gt;, &lt;strong&gt;Announce Picarto&lt;/strong&gt;, &lt;strong&gt;Announce Owncast&lt;/strong&gt;, &lt;strong&gt;Announce Rumble&lt;/strong&gt; and &lt;strong&gt;Announce TikTok&lt;/strong&gt;, as Streamer Friends has its Check switches. A platform you switch off is left out, and what you entered for it stays: the key, the channel, the API URL. Before, the only way to leave a platform out was to empty its fields.&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Twitch, YouTube and Kick start switched on,&lt;/strong&gt; as they were always announced. &lt;strong&gt;Picarto, Owncast, Rumble and TikTok start switched off&lt;/strong&gt; on a new install and take over the old switch on an update.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Switched off while you&amp;#39;re live there:&lt;/strong&gt; the announcement that is up is still ended, not left live.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Announce My Stream&lt;/strong&gt; (Online tab) still switches all of your announcements at once.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Box art and profile picture, both on one ended message.&lt;/strong&gt; &lt;strong&gt;Include Game Box Art&lt;/strong&gt; and &lt;strong&gt;Include Profile Picture&lt;/strong&gt; shared one place for a picture: with both switched on, a friend&amp;#39;s ended message showed the profile picture and no box art, your own the box art alone. Now each switch decides on its own:&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Both on:&lt;/strong&gt; a card (Components V2) shows the profile picture beside the title and the box art beside game and stream length. A classic embed has one place for a picture: the box art takes it and the profile picture sits small beside the name. GameVox and Stoat get the same.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One on:&lt;/strong&gt; that one is the picture.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Off means not in the message.&lt;/strong&gt; A game without box art leaves the place empty unless &lt;strong&gt;Include Profile Picture&lt;/strong&gt; is on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preview in Browser&lt;/strong&gt; draws the ended message the same way.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A Picarto announcement on Stoat had no preview picture.&lt;/strong&gt; Stoat shows a picture only when the bot uploads it, so BsA fetches it first. That fetch named no program it came from, and Picarto&amp;#39;s picture server answers such a request with a check page instead of the picture. BsA now names itself on every fetch of this kind.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;8206a04780754e1a65a50e31c6814b1497e8389adf38619cb709fe241c0258f4&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v313--box-art-and-profile-picture-on-ended-messages-picarto-pictures-on-stoat&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3&quot;&gt;Download v3.1.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.8.1: UIFramework v3.8.1 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1"/>
@@ -992,60 +1032,5 @@ spikes, &amp;#39;On New Releases&amp;#39; says translations are checked every te
 &lt;li&gt;The &lt;code&gt;[TS] - User History&lt;/code&gt; action has five more triggers, sixteen in all, for what moderators do by hand. Import &lt;code&gt;TwitchSentry-pre-release.sb&lt;/code&gt; again; replacing the scripts alone is not enough.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/TwitchSentry/releases/tag/v4.1.0-beta.4&quot;&gt;Download v4.1.0-beta.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/twitchsentry/&quot;&gt;TwitchSentry on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Hangman Game v13.4.0: Several rounds in a row, a jackpot, three overlay designs</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0"/>
-    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0</id>
-    <published>2026-12-06T20:28:09Z</published>
-    <updated>2026-12-06T20:28:09Z</updated>
-    <category term="Hangman-Game" label="Hangman Game"/>
-    <content type="html">&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Several rounds in a row.&lt;/strong&gt; &lt;code&gt;!hm 3&lt;/code&gt; plays three rounds one after the other, &lt;code&gt;!hm blitz 3&lt;/code&gt; three blitz rounds.
-&lt;em&gt;Max per command&lt;/em&gt; (5) caps the number and &lt;em&gt;Pause between rounds&lt;/em&gt; (10 s) sets the gap; chat gets a line as the run
-starts, a header before each round and one at the end. The rest of a run is dropped when a moderator stops it, when
-a round runs out without a single guess, or when no word is left. Switch it off with &lt;em&gt;Allow several rounds in a row&lt;/em&gt;
-on the Game page and every start plays one round, as before. &lt;code&gt;StartRound&lt;/code&gt; takes the number as &lt;code&gt;hangmanRounds&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A second channel point reward for several rounds&lt;/strong&gt; (Twitch), beside the one that starts a single round: &lt;em&gt;Reward ID
-(several rounds)&lt;/em&gt; and &lt;em&gt;Max per redeem&lt;/em&gt; on the Access page. With &lt;em&gt;Require Viewer to Enter Text&lt;/em&gt; on the reward, viewers
-type the number of rounds; without it every redemption plays the maximum. The stake is spread over the rounds.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A jackpot.&lt;/strong&gt; Every round chat loses or lets run out, with at least one guess in it, adds a share of what its win
-would have paid (&lt;em&gt;Grows per lost round by&lt;/em&gt;, 50 %). It is won only at the end of a run of at least &lt;em&gt;Only from this
-many rounds&lt;/em&gt; (3), by whoever found the most letters or solved the most words in it (&lt;em&gt;The pot goes to&lt;/em&gt;); a tie
-shares it. A single round never wins it, and Free mode leaves it alone. Each platform has its own pot, kept across
-restarts of Streamer.bot.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wrong guesses can cost points in Evil Hangman.&lt;/strong&gt; With &lt;em&gt;Wrong guesses cost points&lt;/em&gt; on, a wrong guess takes what a
-right letter would have paid, &lt;em&gt;Penalty&lt;/em&gt; percent of it (100 %), once per life it costs, times the blitz multiplier
-in a blitz round, and never more than the viewer has.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Symbols left out&lt;/strong&gt; on the Words page: characters chat never sees in a word, neither masked nor in clear, and
-never has to guess. Apostrophes are on the list from the start, so &lt;em&gt;don&amp;#39;t&lt;/em&gt; plays as &lt;code&gt;_ _ _ _&lt;/code&gt;. Type a symbol and
-press Enter, and it is listed by its name: a comma becomes &lt;em&gt;Comma&lt;/em&gt; (UIFramework 2.10.0, which the window fetches by
-itself).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Three designs for the overlay,&lt;/strong&gt; under &lt;em&gt;Design&lt;/em&gt; on the Overlay page: &lt;em&gt;Classic&lt;/em&gt; is the figure beside the word, as
-before; &lt;em&gt;Lower third&lt;/em&gt; is a bar along the bottom edge of the source; &lt;em&gt;Minimal&lt;/em&gt; sets the letters on lines with nothing
-behind them. Lower third and Minimal leave the figure out, the hearts count the lives.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The overlay shows the time left&lt;/strong&gt; with a bar that turns red for the last seconds (those of the time reminder,
-else 10), which round of a run is on, and the jackpot while it can be won. Each has its own switch under &lt;em&gt;Show on overlay&lt;/em&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The check before saving asks about&lt;/strong&gt; one reward ID used for both rewards, a jackpot while several rounds are off,
-runs too short for the jackpot to be won, and a penalty while letters pay nothing.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The round&amp;#39;s clock stands still while Evil Hangman&amp;#39;s glitch plays,&lt;/strong&gt; on the overlay and in the game, so chat has
-the time it had left for the new word. The time reminder waits for the glitch too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The demo and the sample round give the swapped word its own hint,&lt;/strong&gt; instead of keeping the one of the word before.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Only letters count as a word&amp;#39;s length.&lt;/strong&gt; Apostrophes, hyphens and digits no longer add to the length bonus, hold
-back the hint threshold or raise the length in the log.&lt;/li&gt;
-&lt;li&gt;The overlay is version 13 and replaces an older copy on the next round.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A channel point reward starts a round right after the import.&lt;/strong&gt; The game action had no &lt;em&gt;Reward Redemption&lt;/em&gt;
-trigger, so a redemption only reached the game once you had added one yourself. The import now brings one, set to
-any reward, and the game answers only the IDs under &lt;em&gt;Reward ID&lt;/em&gt; and &lt;em&gt;Reward ID (several rounds)&lt;/em&gt;. Every other
-reward is left alone: no refund, no chat line, nothing in the log.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.0&quot;&gt;Download v13.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>
