@@ -5,9 +5,36 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-25T16:05:30Z</updated>
+  <updated>2026-12-25T23:11:12Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.8.2: UIFramework v3.8.2 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.2"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.2</id>
+    <published>2026-12-25T23:11:12Z</published>
+    <updated>2026-12-25T23:11:12Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;On a page the user sorted, what a project adds in an update shows where the project declares it. The settings action
+stays 1.1.0 and the host block is unchanged.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A new field stood at the end of its section on a page the user had sorted.&lt;/strong&gt; Whoever had dragged a field on a page
+found a switch an update puts on top of a section below the fields it switches, and a new section at the end of the
+page. A new field now goes behind the nearest one the project declares before it in its section, or on top when it is
+declared first; a new section goes behind the one declared before it, or above the first. What the user sorted keeps
+its order, and nothing new goes between two fields or sections that stand side by side. &lt;em&gt;Reset this field&lt;/em&gt; gives a
+field back to the same place.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;On a page with tabs, a new field could go by a section of the same name on another tab.&lt;/strong&gt; Each tab is placed on its
+own now.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Customize.md&lt;/code&gt;: where a field without an order goes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;a6cfd53678d6ae079bc1603922893ed6ac8023272560ad927130e3772ef48635&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.2&quot;&gt;Download v3.8.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.1.3: Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3"/>
@@ -486,31 +513,6 @@ the re-import line does, instead of a second pair of brackets.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Full details in the &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.0&quot;&gt;Download v3.1.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.3.0: UIFramework v3.3.0</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.3.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.3.0</id>
-    <published>2026-12-18T18:45:28Z</published>
-    <updated>2026-12-18T18:45:28Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A project can put sections side by side. The settings action stays 1.0.1. The host block&amp;#39;s &lt;code&gt;Section&lt;/code&gt; takes &lt;code&gt;tab&lt;/code&gt; and
-&lt;code&gt;row&lt;/code&gt;; a project refreshes it only to declare those.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Sections side by side, as the project declares them.&lt;/strong&gt; &lt;code&gt;.Section(&amp;quot;Twitch&amp;quot;, page: &amp;quot;friends&amp;quot;, tab: &amp;quot;platform&amp;quot;, row: &amp;quot;platforms1&amp;quot;)&lt;/code&gt; (in the schema &lt;code&gt;{ &amp;quot;name&amp;quot;, &amp;quot;page&amp;quot;, &amp;quot;tab&amp;quot;, &amp;quot;row&amp;quot; }&lt;/code&gt; in &lt;code&gt;window.sections&lt;/code&gt;): sections naming the
-same row, one after the other, share a line, as the customise mode puts them. &lt;code&gt;tab&lt;/code&gt; keeps &lt;code&gt;row&lt;/code&gt; and &lt;code&gt;keepFields&lt;/code&gt;
-to one tab of the page, where two tabs have a section of one name. The user&amp;#39;s layout has the last word, &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; puts
-a section on a line of its own, and &lt;em&gt;Reset this section&lt;/em&gt; and &lt;em&gt;Reset layout&lt;/em&gt; bring the declared row back.
-&lt;code&gt;uiframework.layout.default.json&lt;/code&gt; carries the row. A window before 3.3.0 shows the sections one under the other.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: &lt;code&gt;row&lt;/code&gt; and &lt;code&gt;tab&lt;/code&gt; on a section. &lt;code&gt;docs/Customize.md&lt;/code&gt;: a section&amp;#39;s &lt;code&gt;row&lt;/code&gt; in the layout file and in
-&lt;code&gt;uiframework.layout.default.json&lt;/code&gt; against the declared one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;468e71556d239df5c79610eba69c740092b226101ec98db9f794a05b4d5de54a&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.3.0&quot;&gt;Download v3.3.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Blackjack Game v17.5.6: Chat stays chat</title>
