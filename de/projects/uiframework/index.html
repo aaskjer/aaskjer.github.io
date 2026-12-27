@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.4">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.7">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -332,6 +332,89 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.8.7] - 2026-12-27</h2>
+<p>A section dropped above a pinned one no longer slips out of sight. The settings action stays 1.1.0 and the host block is
+unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A drop with no room stays where it was.</strong> A section dropped above a pinned one, where nothing can go, was put below
+that whole line, often outside the visible part of the window, as if it were gone. Now nothing moves, and the pointer
+shows during the drag that it cannot go there. The same holds below a section pinned to the bottom.</li>
+</ul>
+<h2>[3.8.6] - 2026-12-27</h2>
+<p>Pinning a section no longer pins the ones beside it, and changes in the customise mode show several times faster. The
+settings action stays 1.1.0 and the host block is unchanged.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Sections of half the width.</strong> <em>Half width</em> in a section&#39;s menu leaves the other half of its line empty. Taken away
+from another, a section keeps the width it had beside it, and so does the one left behind; until now both filled the
+line at once. Two halves can stand one under the other, on either side. The layout file keeps it in
+<code>sections.&lt;page&gt;.&lt;name&gt;.half</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>A pin holds one section.</strong> The pin of a section held its whole line, and every pin on that line was coloured. Now only
+the section clicked is pinned; those beside it can be moved, swapped or pinned themselves. The pinned one keeps its
+column and its width when they go: the column they leave stays empty and takes a section dropped there. The layout
+file keeps this in <code>sections.&lt;page&gt;.&lt;name&gt;.column</code>, <code>.columns</code> and <code>.depth</code>.</li>
+<li><strong>A faster customise mode.</strong> Every change (a pin, <em>Keep its fields in it</em>, a move) builds the window anew, and most of that
+time went into the menus of all fields. A menu is now put together as it opens. In a window with some 340 fields
+a change took about 5 seconds and now takes about 0.4.</li>
+</ul>
+<h2>[3.8.5] - 2026-12-27</h2>
+<p>Sections can be pinned, fields can stand under no heading again, and pills, chips, notes and the About page take more
+from a project. The settings action stays 1.1.0. The host block&#39;s <code>Section</code> takes <code>under</code> and <code>pin</code>, <code>Section</code> and
+<code>S</code> take <code>style</code>, <code>S</code> takes <code>files</code>; a project refreshes it only to declare one of them.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Pinned sections.</strong> In the customise mode the pin in the corner of a section&#39;s frame keeps it on the line it is on,
+<em>Pin to the top</em> and <em>Pin to the bottom</em> in its menu at an end of its page, whatever is moved around it. At the
+bottom it stands at the window&#39;s lower edge while the page is short, and at the end of a long one. It keeps its place
+and its width without any field too. A project declares it with <code>.Section(&quot;Help And Links&quot;, pin: &quot;bottom&quot;)</code> (<code>&quot;top&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;here&quot;</code>); the user can let go of it.</li>
+<li><strong>Swap.</strong> <em>Swap with</em> in the menu of a field and of a section, or a drop with Ctrl held, has the two change places,
+each with the other&#39;s section, line and width.</li>
+<li><strong>Fields on Messages, Help, Log and About.</strong> <em>Move to page</em> and the rail offer these pages too, for fields and sections.
+The project&#39;s switches on the About page can be sorted.</li>
+<li><strong>A box for <em>Keep its fields in it</em></strong> in the corner of a section&#39;s frame, beside the pin: the menu&#39;s entry with one
+click. It takes the place of the lock behind the heading.</li>
+<li><strong>Bold, italic, underlined, struck through.</strong> <em>Style</em> in the menu of a field and of a section&#39;s heading writes the
+label of a field, a switch or a button, or the heading, in any of the four or several together. A project declares it
+with <code>style</code> (<code>S(..., style: &quot;bold&quot;)</code>, <code>.Section(&quot;Setup&quot;, style: &quot;bold underline&quot;)</code>).</li>
+<li><strong>A path that is a file.</strong> <code>files: &quot;png,jpg,webp&quot;</code> on a <code>path</code> setting always opens the file dialog, also while the field
+is empty or holds a web address, with those kinds first (<code>&quot;*&quot;</code>: any file).</li>
+<li><strong>Red.</strong> <code>error</code> is a <code>tone</code> for a line in an action&#39;s answer and for a header pill, and a colour for the results of the
+Log page (<code>log.styles</code>). An older UIFramework shows it grey or leaves the colour out.</li>
+<li><strong>Placeholder chips under a text field.</strong> <code>placeholders</code> works on a field of kind <code>string</code> or <code>text</code> too, on any page:
+a chip for each under the field, a click writes it at the caret.</li>
+<li><strong>Move to a tab.</strong> <em>Move to page</em> in the customise mode opens the tabs of a page that has them, for a section and for
+a field, the other tabs of its own page included. The layout file keeps the tab in <code>fields.&lt;key&gt;.tab</code>.</li>
+<li><strong>Sections one under the other beside a tall one, declared.</strong> <code>.Section(..., row: &quot;r&quot;, under: true)</code> puts a section below
+the one before it in the row, in its column, which so far only the customise mode could do.</li>
+<li><strong>Switches on the About page.</strong> A <code>bool</code> setting on the page <code>about</code> without a section stands under <em>Stable releases
+only</em>, in the same look, instead of above the page.</li>
+<li><strong>A layout from an answer.</strong> An action&#39;s answer can carry <code>layout</code>, the JSON of a layout file, for a project whose
+restore brings one back.</li>
+<li><strong>A note that stands out.</strong> A note on a page whose text begins with 💡 or ⚠️ is a box with a coloured bar and a symbol,
+and the first of several lines is its heading. Every other note stays grey text.</li>
+<li><strong>The search finds more.</strong> A dropdown by its choices, and a folded note by its label and its text; going to the note
+opens it.</li>
+<li><strong>A text field&#39;s default text is checked</strong> for placeholders its <code>placeholders</code> do not list, as a message&#39;s is.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A field could not be put among those without a heading.</strong> Dropped on or beside a field before the first heading, it
+kept its section and pulled the fields after it in as well. It stands under no heading now, <em>Move up</em> included.</li>
+<li><strong>A third field landed on a line of two.</strong> A field dropped beside one that had left a shared line joined the old
+neighbour too.</li>
+<li><strong><em>Half width</em> stayed greyed out</strong> for a field whose neighbours on the line had been moved away.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Customize.md</code>: pinned sections, swapping, fields on the framework&#39;s own pages, <em>Move to page</em> with tabs,
+<code>fields.&lt;key&gt;.tab</code>, <em>Style</em>, and <code>pin</code>, <code>at</code> and <code>order</code> of a section.</li>
+<li><code>docs/Schema.md</code>: the tone <code>error</code>, notes that stand out, <code>placeholders</code> on a text field, <code>style</code>, <code>files</code>, and <code>under</code> and
+<code>pin</code> for a section.</li>
+</ul>
 <h2>[3.8.4] - 2026-12-27</h2>
 <p>The Status Log can always be filtered for errors and warnings. The settings action stays 1.1.0 and the host block is
 unchanged.</p>
@@ -3271,7 +3354,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>placeholders</code></td>
 <td>no</td>
-<td>for <code>template</code>: the names without braces, shown as chips</td>
+<td>for <code>template</code>, and from 3.8.5 for a text field (<code>string</code>, <code>text</code>): the names without braces, shown as chips; a click writes one at the caret</td>
 </tr>
 <tr>
 <td><code>placeholderStyle</code></td>
@@ -3379,6 +3462,16 @@ conventions cannot know.</p>
 <td>a switch carries a &quot;Twitch only&quot; pill; any other field with a label says &quot;(Twitch only)&quot; in it (a reward&#39;s id, a button)</td>
 </tr>
 <tr>
+<td><code>files</code></td>
+<td>no</td>
+<td>for a <code>path</code> that holds a file: the extensions its dialog offers first, <code>&quot;png,jpg,webp&quot;</code>, or <code>&quot;*&quot;</code> for any file. The browse button opens the file dialog even while the field is empty; a web address in the field stays allowed. From 3.8.5; an older window tells a file from a folder by the value and the default</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>no</td>
+<td>how the label is written: <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strikethrough</code>, or several in one text (<code>&quot;bold italic&quot;</code>), on a field, a switch, a button and a folded note. A list and an open note show no label. From 3.8.5; an older window shows it as usual</td>
+</tr>
+<tr>
 <td><code>transient</code></td>
 <td>no</td>
 <td>true: shown, never saved, never counted as a change; only a live snapshot for the project carries it (the inputs of a Try button)</td>
@@ -3482,10 +3575,10 @@ is the stop <code>&quot;2.0&quot;</code>. Numbers are written and compared with 
 <p>A list&#39;s <code>columns</code> are objects in the schema, <code>{ &quot;key&quot;: &quot;word&quot;, &quot;kind&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Word&quot;, &quot;readOnly&quot;: true, &quot;platform&quot;: &quot;kick&quot; }</code>; the host block&#39;s <code>&quot;word|text|Word|readonly&quot;</code> is read from a schema written by hand too. So is
 <code>shows</code> as the host block takes it, <code>[&quot;igdb: igdbClientId, igdbClientSecret&quot;]</code>.</p>
 <p>What the red <strong>i</strong> names in a declaration, beyond a key or an option that does not exist: <code>panel</code>, <code>auto</code> or
-<code>confirm</code> on a field that is no button; <code>placeholders</code> on one that is no message; a <code>platform</code> other than twitch,
-youtube or kick; a <code>{placeholder}</code> in a message&#39;s default text that its <code>placeholders</code> do not list (a
+<code>confirm</code> on a field that is no button; <code>placeholders</code> on one that is no message and no text; a <code>platform</code> other than twitch,
+youtube or kick; a <code>{placeholder}</code> in a message&#39;s or a text field&#39;s default text that its <code>placeholders</code> do not list (a
 <code>%placeholder%</code> in the percent style); a <code>placeholderStyle</code> that is neither <code>braces</code> nor <code>percent</code>, or one on a field
-that is no message; a field the project locks that is no setting; <code>every</code> on anything but an <code>auto</code> action,
+that is no message and no text with placeholders; a field the project locks that is no setting; <code>every</code> on anything but an <code>auto</code> action,
 <code>saveFirst</code> on anything but a button; a <code>hint</code> on anything but a one-line text field; a <code>country</code> whose default is
 neither a code nor empty, or which offers a code that is none; a state of a header pill whose condition names no
 setting, or whose tone is none; another title for a section no setting is in; a <code>format</code> on
@@ -3651,7 +3744,7 @@ settings action passes itself.</p>
 <td><code>note</code></td>
 <td>–</td>
 <td>a paragraph on the page (<code>help</code>, else a text <code>default</code>); with a <code>label</code>, a fold: the label as a heading with an arrow, the text hidden until it is clicked</td>
-<td>no value; explains what follows; http(s) addresses are links, and <code>[words](https://…)</code> is a link that reads as the words. A fold suits an explanation only some users need (how to make a webhook); it starts closed each time the page is built, and Enter or Space on its heading opens it too. A UIFramework before 2.13.0 shows the text open, without the label</td>
+<td>no value; explains what follows; http(s) addresses are links, and <code>[words](https://…)</code> is a link that reads as the words. A fold suits an explanation only some users need (how to make a webhook); it starts closed each time the page is built, and Enter or Space on its heading opens it too. A UIFramework before 2.13.0 shows the text open, without the label. A note without a label whose text begins with 💡 or ⚠️ stands out (from 3.8.5): a box with a bar and a symbol in the accent&#39;s colour or in amber in place of the emoji, the first of several lines as its heading. For the few notes a user should not miss; an older UIFramework shows the text with its emoji</td>
 </tr>
 <tr>
 <td><code>action</code></td>
@@ -3682,7 +3775,7 @@ a picture its text), after its <code>text</code> when there is one.</p>
              { &quot;pill&quot;: &quot;Paused&quot;, &quot;tone&quot;: &quot;warn&quot; } ] }
 </code></pre>
 <p>The parts stand in that order: <code>label</code>, <code>pill</code>, <code>text</code>, and with <code>copy: true</code> a small button that puts the text
-on the clipboard. The labels of one box share a column. <code>tone</code> is <code>ok</code> (green), <code>warn</code> (amber) or <code>muted</code> (grey,
+on the clipboard. The labels of one box share a column. <code>tone</code> is <code>ok</code> (green), <code>warn</code> (amber), <code>error</code> (red, from 3.8.5) or <code>muted</code> (grey,
 also for anything else). With <code>every</code> on an <code>auto</code> action the box follows what the project reports.</p>
 </li>
 <li><p><code>bar</code> is a stacked bar with a legend, in the same box.</p>
@@ -3695,6 +3788,11 @@ one), so an import can fill the list it merged into.</p>
 <li><p><code>copy</code> puts one field&#39;s value into another inside the window, as if typed: <code>&quot;copy&quot;: { &quot;salesKey&quot;: &quot;freeKey&quot; }</code>,
 the field it goes to first. The project names the two fields and never sees the value, so this is the way to copy
 a secret, which reaches the project only as <code>&quot;&quot;</code> or <code>&quot;*&quot;</code>. The value is the one the window holds, saved or not.</p>
+</li>
+<li><p><code>layout</code> is the JSON of a layout file (<code>uiframework.layout.json</code>, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>) that takes the place
+of the window&#39;s, such as one from a backup. The window writes it at once and shows it from its next opening on; a
+project that swaps the file itself loses it when the open window writes its own. A UIFramework before 3.8.5 ignores
+it.</p>
 </li>
 <li><p><code>status</code> is the line for the footer, with a box or without.</p>
 </li>
@@ -3761,7 +3859,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </tr>
 <tr>
 <td><code>Pill(State(when, text, tone, tooltip), …)</code></td>
-<td>a pill in the header that says one of several things: the first state whose condition holds is shown, none where none holds. <code>when</code> is a condition as <code>showWhen</code> writes one (<code>&quot;botToken &amp;&amp; channelId&quot;</code>; null: always), <code>tone</code> is <code>ok</code> (green), <code>warn</code> (amber), <code>accent</code> or <code>muted</code> (grey, also without one). The pill follows the window as it is typed in, and a field a Set Argument sets counts as filled in. <code>Tx</code> translates text and tooltip. In the schema <code>&quot;headerPills&quot;: [ { &quot;states&quot;: [ { &quot;when&quot;, &quot;text&quot;, &quot;tone&quot;, &quot;tooltip&quot; } ] } ]</code>. A UIFramework before 2.2.0 shows no such pill</td>
+<td>a pill in the header that says one of several things: the first state whose condition holds is shown, none where none holds. <code>when</code> is a condition as <code>showWhen</code> writes one (<code>&quot;botToken &amp;&amp; channelId&quot;</code>; null: always), <code>tone</code> is <code>ok</code> (green), <code>warn</code> (amber), <code>error</code> (red, from 3.8.5), <code>accent</code> or <code>muted</code> (grey, also without one). The pill follows the window as it is typed in, and a field a Set Argument sets counts as filled in. <code>Tx</code> translates text and tooltip. In the schema <code>&quot;headerPills&quot;: [ { &quot;states&quot;: [ { &quot;when&quot;, &quot;text&quot;, &quot;tone&quot;, &quot;tooltip&quot; } ] } ]</code>. A UIFramework before 2.2.0 shows no such pill</td>
 </tr>
 <tr>
 <td><code>Senders(…)</code></td>
@@ -3789,7 +3887,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </tr>
 <tr>
 <td><code>About(credits, sections, links, streamerBotLink, defaultLinks, description)</code></td>
-<td>the About page. <code>description</code>: what the project does, in a line under its version. <code>credits</code>: a text under the name, or (3.6.0) a table of <code>Credit(label, text)</code> lines in a box headed <em>Credits</em>, the labels grey in a column of their own; a <code>Note(text)</code> among them is a line without a label. In the description and in a credit, <code>[text](https://…)</code> is a link that shows its address as its tooltip. Under the credits stand the project&#39;s <code>sections</code> with more than links (a note, a command: what it needs, how to support it) over the full width, in the order declared (3.7.0). Then two columns: its sections of links only (like help) on the left, <em>Project</em> on the right with <em>GitHub · Releases</em> (from <code>releases</code>), the project&#39;s own <code>links</code>, and the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s, then <em>UIFramework · Streamer.bot</em>). A window too narrow for two columns has them under each other; a project with only one of them has it over the full width. <code>defaultLinks: false</code> leaves the framework&#39;s links out, <code>streamerBotLink: false</code> only that one; every address shows once. <code>Tx</code> translates the description, the credits, the sections and the link texts. <code>H(...).Wide()</code> puts a section over the full width whatever its lines, <code>.Wide(false)</code> in the left column (in the schema <code>&quot;wide&quot;: true</code> or <code>false</code> on the section). The framework&#39;s logo sits faint in the page&#39;s bottom right corner, under everything else on the page (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove or cover it, and tabs declared for <code>about</code> are left out. In the schema <code>about: { description, credits, creditRows: [ { label, text } ], sections: [ { heading, lines, wide } ], links: [ { text, url } ], defaultLinks, streamerBotLink }</code>; an older UIFramework leaves <code>description</code> and <code>creditRows</code> out, so a project that uses them sets <code>requires: &quot;3.6.0&quot;</code></td>
+<td>the About page. <code>description</code>: what the project does, in a line under its version. <code>credits</code>: a text under the name, or (3.6.0) a table of <code>Credit(label, text)</code> lines in a box headed <em>Credits</em>, the labels grey in a column of their own; a <code>Note(text)</code> among them is a line without a label. In the description and in a credit, <code>[text](https://…)</code> is a link that shows its address as its tooltip. Under the credits stand the project&#39;s <code>sections</code> with more than links (a note, a command: what it needs, how to support it) over the full width, in the order declared (3.7.0). Then two columns: its sections of links only (like help) on the left, <em>Project</em> on the right with <em>GitHub · Releases</em> (from <code>releases</code>), the project&#39;s own <code>links</code>, and the framework&#39;s links from <code>conventions/keys.json</code> (<code>about.links</code>: <em>Report something that looks wrong</em>, which goes to the project&#39;s issues when it names its repository, else the framework&#39;s, then <em>UIFramework · Streamer.bot</em>). A window too narrow for two columns has them under each other; a project with only one of them has it over the full width. <code>defaultLinks: false</code> leaves the framework&#39;s links out, <code>streamerBotLink: false</code> only that one; every address shows once. <code>Tx</code> translates the description, the credits, the sections and the link texts. <code>H(...).Wide()</code> puts a section over the full width whatever its lines, <code>.Wide(false)</code> in the left column (in the schema <code>&quot;wide&quot;: true</code> or <code>false</code> on the section). The framework&#39;s logo sits faint in the page&#39;s bottom right corner, under everything else on the page (its tooltip names the version, a click opens the framework&#39;s page); a project cannot remove or cover it, and tabs declared for <code>about</code> are left out. In the schema <code>about: { description, credits, creditRows: [ { label, text } ], sections: [ { heading, lines, wide } ], links: [ { text, url } ], defaultLinks, streamerBotLink }</code>; an older UIFramework leaves <code>description</code> and <code>creditRows</code> out, so a project that uses them sets <code>requires: &quot;3.6.0&quot;</code> A <code>bool</code> setting on <code>page: &quot;about&quot;</code> without a section stands under the page&#39;s own switches (from 3.8.5; before, above the page)</td>
 </tr>
 <tr>
 <td><code>Tour(Tip(target, title, text), …)</code></td>
@@ -3823,7 +3921,7 @@ in it: green for <em>win</em>, <em>jackpot</em>, <em>correct</em>, <em>solved</e
         outcome: new[] { &quot;DUEL WIN|WIN&quot;, &quot;DUEL LOSS|LOSS&quot; })
 </code></pre>
 <ul>
-<li><code>styles</code>: a result and its style, <code>success</code> (green), <code>warning</code> (amber), <code>muted</code> (grey), <code>accent</code> or <code>none</code>. A <code>*</code>
+<li><code>styles</code>: a result and its style, <code>success</code> (green), <code>warning</code> (amber), <code>error</code> (red, from 3.8.5), <code>muted</code> (grey), <code>accent</code> or <code>none</code>. A <code>*</code>
 stands for any run of characters (<code>WIN-*</code>, <code>*LTTR</code>); the case does not matter. The first that fits wins, so the
 special one goes first; a result none names is coloured by its words as before.</li>
 <li><code>outcome</code>: what a result is filtered by. <code>DUEL WIN|WIN</code> puts a duel&#39;s win under <em>Win</em> in the Result filter, and a
@@ -3863,7 +3961,8 @@ with unsaved changes says so.</li>
 <li><strong>Conditions</strong> (<code>requires</code>, <code>showWhen</code>, <code>action:</code>, <code>followsAction</code>, <code>setsAction</code>) work across tabs as across
 pages: every tab is built with the page, only the ones not open are hidden.</li>
 <li><strong>The search</strong> finds a setting on any tab and opens its tab; the result says where (<em>Broadcaster › Online ›
-Card</em>). A tab is found by its title too.</li>
+Card</em>). A tab is found by its title too, a dropdown by its
+choices, a folded note by its label and its text.</li>
 <li><strong>The customise mode</strong> shows the tabs; a field moves within its tab, and to another page by its menu.</li>
 <li><strong>Screenshots</strong> from the preview (<code>-shots</code>, <code>-windowshots</code>) take each tab: the first under the page&#39;s name, the
 others with the tab&#39;s id behind it (<code>broadcaster-online.png</code>).</li>
@@ -3993,12 +4092,26 @@ as the customise mode puts them.</p>
     .Section(&quot;YouTube&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)
     .Section(&quot;Kick&quot;, page: &quot;friends&quot;, tab: &quot;platform&quot;, row: &quot;platforms1&quot;)
 </code></pre>
-<p>In the schema <code>{ &quot;name&quot;: &quot;Twitch&quot;, &quot;page&quot;: &quot;friends&quot;, &quot;tab&quot;: &quot;platform&quot;, &quot;row&quot;: &quot;platforms1&quot; }</code>. <code>tab</code> keeps <code>row</code>
+<p>In the schema <code>{ &quot;name&quot;: &quot;Twitch&quot;, &quot;page&quot;: &quot;friends&quot;, &quot;tab&quot;: &quot;platform&quot;, &quot;row&quot;: &quot;platforms1&quot; }</code>. From 3.8.5 on,
+<code>under: true</code> beside <code>row</code> puts a section below the one before it, in that one&#39;s column: two short sections one under
+the other beside a tall one. An older window gives it a column of its own. <code>tab</code> keeps <code>row</code>
 and <code>keepFields</code> to the section of that name on that tab of the page, where two tabs have a section of one name;
 without it, the section of that name on every tab takes them. The user&#39;s layout has the last word: a row of their
 own, or <code>&quot;&quot;</code> for a line of its own. <em>Reset this section</em> and <em>Reset layout</em> bring the declared row back, and
 <code>uiframework.layout.default.json</code> carries it. A name no setting declares is listed under the red &quot;i&quot;. Before 3.3.0
 the window takes no <code>tab</code> and no <code>row</code> and shows the sections one under the other.</p>
+<p>A section can be pinned: to the bottom of its page (links, say, that stand at the window&#39;s lower edge however tall the
+window is, and at the end of a page longer than it), to the top, or to the line it is on.</p>
+<pre><code class="language-csharp">    .Section(&quot;Help And Links&quot;, page: &quot;home&quot;, pin: &quot;bottom&quot;)
+</code></pre>
+<p><code>pin</code> is <code>&quot;top&quot;</code>, <code>&quot;bottom&quot;</code> or <code>&quot;here&quot;</code>; in the schema <code>{ &quot;name&quot;: &quot;Help And Links&quot;, &quot;page&quot;: &quot;home&quot;, &quot;pin&quot;: &quot;bottom&quot; }</code>.
+<code>page</code> and <code>tab</code> keep it to one section of that name, as for <code>row</code>. Nothing the user moves pushes it away; a click on its
+pin in the customise mode frees it (docs/Customize.md). The sections on its <code>row</code> go along to that end of the page, but only
+the one declared is pinned: the user can move the others away, and it keeps its width. A name no setting declares, another word, or a page the framework draws is listed under the red &quot;i&quot;. From 3.8.5;
+an older window shows the section where it is declared.</p>
+<p>A heading takes a <code>style</code> as a setting&#39;s label does (<code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strikethrough</code>, or several):
+<code>.Section(&quot;Setup&quot;, style: &quot;bold underline&quot;)</code>, in the schema <code>&quot;style&quot;</code>, with <code>page</code> and <code>tab</code> as above. The user can change
+the style of any label and heading in the customise mode.</p>
 <h3>Languages</h3>
 <p>What a project declares is English. When the layout file names another language (<code>de</code>, <code>pt-BR</code>), the window
 translates what the conventions know. The texts of the conventions&#39; keys (<code>conventions/lang/de.json</code>, <code>keys</code>)
