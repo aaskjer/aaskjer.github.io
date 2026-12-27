@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.2">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.3">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -332,6 +332,22 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.8.3] - 2026-12-27</h2>
+<p>A masked field with a long value stands beside another field, and the points pill shows only in projects with points.
+The settings action stays 1.1.0 and the host block is unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A masked field with a long value took the whole line.</strong> With a bot token in it, two fields of <em>Half width</em>, or
+one dropped beside the other, still stood one under the other, each over the whole line: the row counted the token&#39;s
+full length as room the field needs. A masked field gives way now like any other text field.</li>
+<li><strong>The points pill showed in projects without points.</strong> With Currency Core or LOYALTY POINTS installed, every window
+had a pill like <code>LOYALTY POINTS: points</code> in its header. It shows only where the project declares <code>pointsVariable</code> or
+<code>pointsName</code>.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/Schema.md</code>: when the window shows an installed points system.</li>
+</ul>
 <h2>[3.8.2] - 2026-12-26</h2>
 <p>On a page the user sorted, what a project adds in an update shows where the project declares it. The settings action
 stays 1.1.0 and the host block is unchanged.</p>
@@ -4201,7 +4217,8 @@ request, so every settings action carries them; only the host block has to be th
 (<code>currency_ProductSettings</code>) or Tawmae&#39;s LOYALTY POINTS (<code>tawmae_Settings_LOYALTY POINTS</code>) when one is installed,
 else the settings <code>pointsVariable</code> and <code>pointsName</code> (declare both; they are conventions keys with a page of their
 own). Detect on every run. The describe answer carries a detected system as <code>currency</code>, and the window shows it
-as a pill (<code>Currency Core: points</code>) and says on the two settings that they are the fallback. Reading and
+as a pill (<code>Currency Core: points</code>) and says on the two settings that they are the fallback; a project that declares
+neither of them has no points, and its window shows nothing of it. Reading and
 writing a viewer&#39;s points stays the game&#39;s: <code>CPH.GetTwitchUserVarById&lt;long&gt;(userId, currency.Variable, true)</code> and
 <code>SetTwitchUserVarById</code> (the YouTube and Kick ones likewise); both systems keep the balance right there.</p>
 <p>The values arrive as <code>UiSettings</code> with <code>Bool</code>, <code>Int</code>, <code>Long</code>, <code>Double</code>, <code>String</code>, <code>Ceiling</code> and <code>CeilingInt</code> (0 as

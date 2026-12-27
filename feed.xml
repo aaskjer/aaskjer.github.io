@@ -5,9 +5,34 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-25T23:11:12Z</updated>
+  <updated>2026-12-27T02:38:25Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.8.3: UIFramework v3.8.3 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3</id>
+    <published>2026-12-27T02:38:25Z</published>
+    <updated>2026-12-27T02:38:25Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A masked field with a long value stands beside another field, and the points pill shows only in projects with points.
+The settings action stays 1.1.0 and the host block is unchanged.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A masked field with a long value took the whole line.&lt;/strong&gt; With a bot token in it, two fields of &lt;em&gt;Half width&lt;/em&gt;, or
+one dropped beside the other, still stood one under the other, each over the whole line: the row counted the token&amp;#39;s
+full length as room the field needs. A masked field gives way now like any other text field.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The points pill showed in projects without points.&lt;/strong&gt; With Currency Core or LOYALTY POINTS installed, every window
+had a pill like &lt;code&gt;LOYALTY POINTS: points&lt;/code&gt; in its header. It shows only where the project declares &lt;code&gt;pointsVariable&lt;/code&gt; or
+&lt;code&gt;pointsName&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: when the window shows an installed points system.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4de0fb9ca4a4a20c5a488636baaed92bda0f17e0a10eef4ffa0e6c4bf0b9f4d3&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3&quot;&gt;Download v3.8.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.8.2: UIFramework v3.8.2 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.2"/>
@@ -439,45 +464,6 @@ still share a line, three to it.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;c0dd6c00597b96f14f9a431a6aad46f6a4f6d6a16196fb9ebd2b655b616f5d89&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.5.0&quot;&gt;Download v3.5.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.4.0: UIFramework v3.4.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.4.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.4.0</id>
-    <published>2026-12-18T22:39:18Z</published>
-    <updated>2026-12-18T22:39:18Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Updates say whether they are a pre-release or a stable release, and a switch offers stable releases only. The
-settings action is 1.1.0 now; &lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0, so a project on an older one goes on as it is (every
-release offered, its kind not named) and takes the new one with its next update. The host block carries the new
-number only, so refreshing it is optional.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Stable releases only.&lt;/strong&gt; A switch on every About page, kept for every extension in &lt;code&gt;UIFramework\loader.json&lt;/code&gt;
-(&lt;code&gt;&amp;quot;stableOnly&amp;quot;: true&lt;/code&gt;): the window&amp;#39;s update pill, the update notice at the start and the settings action&amp;#39;s update
-dialog (1.1.0) name only stable releases, of UIFramework and of each extension. A window that needs a newer
-UIFramework than the newest stable one still offers the pre-release it needs, and says it is one.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;latest.json&lt;/code&gt; names the kind&lt;/strong&gt; (&lt;code&gt;prerelease&lt;/code&gt;) and the newest stable release of its line (&lt;code&gt;stable&lt;/code&gt;, with its
-&lt;code&gt;version&lt;/code&gt;, &lt;code&gt;url&lt;/code&gt;, &lt;code&gt;sha256&lt;/code&gt; and &lt;code&gt;minHostStub&lt;/code&gt;). The release workflow writes both; where the file names no stable
-release yet, it takes the newest one from GitHub&amp;#39;s releases (3.0.1 for &lt;code&gt;lib/v3&lt;/code&gt;).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Updates name their kind.&lt;/strong&gt; The window&amp;#39;s title and pill (&lt;em&gt;Update v3.7.0 (pre-release)&lt;/em&gt;), the UIFramework pill,
-each update in the notice at the start (&lt;em&gt;Hangman Game v13.2.0 (pre-release), UIFramework v3.4.0 (stable)&lt;/em&gt;) and
-the settings action&amp;#39;s update dialog (&lt;em&gt;3.4.0, a pre-release&lt;/em&gt;). A pre-release&amp;#39;s dialog says where to switch to
-stable releases only.&lt;/li&gt;
-&lt;li&gt;The notice&amp;#39;s lines in the log put their own words after a dash (&lt;em&gt;- this Streamer.bot runs v13.1.1: &amp;lt;link&amp;gt;&lt;/em&gt;), as
-the re-import line does, instead of a second pair of brackets.&lt;/li&gt;
-&lt;li&gt;What &lt;code&gt;updates.json&lt;/code&gt; kept from before 3.4.0 does not know the kinds: it is asked for again once.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Loader.md&lt;/code&gt;: &lt;code&gt;stableOnly&lt;/code&gt; in &lt;code&gt;loader.json&lt;/code&gt;, &lt;code&gt;prerelease&lt;/code&gt; and &lt;code&gt;stable&lt;/code&gt; in &lt;code&gt;latest.json&lt;/code&gt;. &lt;code&gt;docs/Schema.md&lt;/code&gt; and
-&lt;code&gt;docs/Getting-Started.md&lt;/code&gt;: the kind in the update notice and the switch.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;d3eb374aa4c7da4c6fb534399b6b5e6787424f5e62f8feb8f46be7d00d4ea29d&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.4.0&quot;&gt;Download v3.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.1.0: GameVox and Stoat Bots</title>
