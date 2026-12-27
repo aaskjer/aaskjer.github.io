@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.3">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.4">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -332,6 +332,14 @@ its section here before the tag is pushed. Everything before 1.0.0 was published
 only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
 <code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
 to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+<h2>[3.8.4] - 2026-12-27</h2>
+<p>The Status Log can always be filtered for errors and warnings. The settings action stays 1.1.0 and the host block is
+unchanged.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>The Status Log always offers ERR, WRN, INF and DBG.</strong> Its level filter listed only the levels the day had, so on a
+quiet day there was no way to ask for errors or warnings. A level the day has none of shows an empty list.</li>
+</ul>
 <h2>[3.8.3] - 2026-12-27</h2>
 <p>A masked field with a long value stands beside another field, and the points pill shows only in projects with points.
 The settings action stays 1.1.0 and the host block is unchanged.</p>
