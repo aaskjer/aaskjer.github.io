@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.7">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.9">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -276,7 +276,7 @@ photographs every stop of the tour, <code>-problems</code> the panel behind the 
 <p>A tag <code>vX.Y.Z</code> with its section in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">CHANGELOG.md</a> publishes the DLL and updates the <code>latest.json</code>
 the settings actions read: <code>lib/v1/</code> for 1.x.y, <code>lib/v2/</code> for 2.x.y, <code>lib/v3/</code> for everything from 3.0.0 on, where
 a release&#39;s <code>minHostStub</code> says which settings action may take it. Only a round version (<code>3.0.0</code>) is published as a
-stable release, every other one as a pre-release.</p>
+stable release, every other one as a pre-release; the maintainer can mark one stable afterwards, as 3.5.0 was.</p>
 <pre><code>src/UIFramework           the DLL (.NET Framework 4.8, WPF)
 src/UIFramework.Tests     xUnit; HostBlock/ stands in for Streamer.bot, so stub/HostSchema.cs and stub/Stub.cs
                           compile into the tests
@@ -306,11 +306,14 @@ tools/                    update-host-block.ps1     refresh the block in a proje
                           conventions-doc.ps1       the tables in docs/Conventions.md
                           update-twitch-emotes.ps1  Twitch&#39;s global emotes for conventions/emotes
                           docs-shots.ps1            the screenshots in docs/images, rendered again
+                          count-community.ps1       the number on the README&#39;s community extensions badge
 lib/v3/latest.json        what the loader reads: version, download url, sha256 and minHostStub, the oldest
                           settings action the release works with (lib/v1, lib/v2: the lines before 3.0.0)
 docs/                     Getting-Started, Schema, Conventions, Loader, Customize; images/ the screenshots
-.github/workflows/        ci.yml (build, tests and docs/Conventions.md checked on every push and pull request),
-                          release.yml (a tag vX.Y.Z publishes the release and writes latest.json)
+.github/workflows/        ci.yml (build, tests, docs/Conventions.md, the host blocks and the demo&#39;s import checked on
+                          every push to main and every pull request),
+                          release.yml (a tag vX.Y.Z publishes the release and writes latest.json),
+                          community.yml (counts the community extensions for the badge once a week)
 .github/ISSUE_TEMPLATE/   translation.yml, the &quot;Fix a translation&quot; form
 </code></pre>
 <hr>
@@ -329,9 +332,41 @@ docs/                     Getting-Started, Schema, Conventions, Loader, Customiz
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>The release workflow puts the section for the tagged version into the GitHub release, so every version needs
 its section here before the tag is pushed. Everything before 1.0.0 was published as a pre-release. Since 2026-11-08
-only a round version (2.0.0, 3.0.0) is a stable release; every other one is published as a pre-release, and
-<code>lib/v1/latest.json</code>, which the games&#39; settings actions read, names the newest 1.x of either kind; 2.x.y goes
-to <code>lib/v2/latest.json</code>, everything from 3.0.0 on to <code>lib/v3/latest.json</code>.</p>
+only a round version (2.0.0, 3.0.0) is published as a stable release, every other one as a pre-release; a
+pre-release that has proven itself can be marked stable afterwards, as 3.5.0 was. <code>lib/v3/latest.json</code>, which the
+settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
+<code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[3.8.9] - 2026-12-27</h2>
+<p>The About page is fixed. The settings action stays 1.1.0 and the host block is unchanged.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>About stays as the project declares it.</strong> In the customise mode nothing on it can be moved, renamed or hidden, a
+project&#39;s own switch included, no field or section goes there, and its entry in the rail has no menu. What the layout
+file says about it is not read: a field that had been moved onto it or off it is back where the project puts it. This
+takes back what 3.8.5 allowed; Messages, Help and Log still take fields.</li>
+<li><strong><code>uiframework.layout.default.json</code></strong> does not list About any more.</li>
+</ul>
+<h2>[3.8.8] - 2026-12-27</h2>
+<p>Sections can be put around a pinned one again, and half the width is one click. The settings action stays 1.1.0 and the
+host block is unchanged.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Half width in the corner.</strong> A button left of the box that keeps a section&#39;s fields gives the section half the width
+and takes it back, as the menu&#39;s entry does. It is greyed for a pinned section, which keeps its width.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Around a pinned section.</strong> A section dropped above a pinned one, or under the section above its line, goes beside the
+pinned one, into the column nearest to the drop. On an edge where the next column is taken, it goes on top of that
+column. The pinned one keeps its line, its column and its width.</li>
+<li><strong>The box that keeps a section&#39;s fields</strong> has a shorter tooltip.</li>
+<li><strong>A <code>path</code> field declared for a file (<code>files</code>)</strong> has the browse button only. The button that opens the folder stays on
+the other path fields.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Thrown below the pinned line.</strong> A section dropped under the one above a pinned line ended up below that whole line.</li>
+</ul>
 <h2>[3.8.7] - 2026-12-27</h2>
 <p>A section dropped above a pinned one no longer slips out of sight. The settings action stays 1.1.0 and the host block is
 unchanged.</p>
@@ -3354,7 +3389,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>placeholders</code></td>
 <td>no</td>
-<td>for <code>template</code>, and from 3.8.5 for a text field (<code>string</code>, <code>text</code>): the names without braces, shown as chips; a click writes one at the caret</td>
+<td>for <code>template</code>, and from 3.8.5 for a text field (<code>string</code>, <code>text</code>): the names without braces, shown as chips; a click writes one at the caret (host block: <code>placeholders</code> on <code>Msg()</code>, and <code>placeholders:</code> on <code>S()</code> in a host block after 3.8.9)</td>
 </tr>
 <tr>
 <td><code>placeholderStyle</code></td>
@@ -3464,7 +3499,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>files</code></td>
 <td>no</td>
-<td>for a <code>path</code> that holds a file: the extensions its dialog offers first, <code>&quot;png,jpg,webp&quot;</code>, or <code>&quot;*&quot;</code> for any file. The browse button opens the file dialog even while the field is empty; a web address in the field stays allowed. From 3.8.5; an older window tells a file from a folder by the value and the default</td>
+<td>for a <code>path</code> that holds a file: the extensions its dialog offers first, <code>&quot;png,jpg,webp&quot;</code>, or <code>&quot;*&quot;</code> for any file. The browse button opens the file dialog even while the field is empty, and stands alone, without the button that opens the folder (from 3.8.8); a web address in the field stays allowed. From 3.8.5; an older window tells a file from a folder by the value and the default</td>
 </tr>
 <tr>
 <td><code>style</code></td>
@@ -3707,7 +3742,7 @@ settings action passes itself.</p>
 <tr>
 <td><code>path</code></td>
 <td>string</td>
-<td>text field with a button for Windows&#39; file or folder dialog and one that opens the folder in Explorer</td>
+<td>text field with a button for Windows&#39; file or folder dialog and, without <code>files</code>, one that opens the folder in Explorer</td>
 <td>relative to the Streamer.bot folder is fine; a value or default that names a file (<code>overlay\state.json</code>) gets a file dialog, and the folder button opens the folder the file is in; a choice is written as a full path</td>
 </tr>
 <tr>
@@ -3963,7 +3998,8 @@ pages: every tab is built with the page, only the ones not open are hidden.</li>
 <li><strong>The search</strong> finds a setting on any tab and opens its tab; the result says where (<em>Broadcaster › Online ›
 Card</em>). A tab is found by its title too, a dropdown by its
 choices, a folded note by its label and its text.</li>
-<li><strong>The customise mode</strong> shows the tabs; a field moves within its tab, and to another page by its menu.</li>
+<li><strong>The customise mode</strong> shows the tabs; a field is dragged within its tab, and <em>Move to page</em> in its menu
+moves it to another tab or another page.</li>
 <li><strong>Screenshots</strong> from the preview (<code>-shots</code>, <code>-windowshots</code>) take each tab: the first under the page&#39;s name, the
 others with the tab&#39;s id behind it (<code>broadcaster-online.png</code>).</li>
 </ul>

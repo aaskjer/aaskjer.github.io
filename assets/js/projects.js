@@ -116,7 +116,7 @@ window.SITE = {
         blocks: [{ features: true }],
         aside: [{ label: 'A few of its chat commands', commands: ['!Permit', '!CheckLink', '!Vote', '!AntiRaid', '!nuke'] }],
       },
-      version: 'v4.0.1', stars: 6, downloads: 144,
+      version: 'v4.0.1', stars: 6, downloads: 145,
     },
     {
       repo: 'Better-Stream-Announcements',
@@ -156,7 +156,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.1.3', stars: 1, downloads: 110,
+      version: 'v3.2.0', stars: 1, downloads: 115,
     },
     {
       repo: 'SBRefFix',
@@ -193,7 +193,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v1.0.0', stars: 1, downloads: 2,
+      version: 'v1.0.0', stars: 1, downloads: 3,
     },
     {
       repo: 'UIFramework-Streamer.bot',
@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 326,
+      version: 'v3.5.0', stars: 0, downloads: 339,
     },
     {
       repo: 'SuTo',
@@ -271,7 +271,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v2.2.1', stars: 0, downloads: 10,
+      version: 'v2.2.1', stars: 0, downloads: 11,
     },
     {
       repo: 'OBSNotes',
@@ -303,7 +303,7 @@ window.SITE = {
           { label: 'In chat', commands: ['!note', '!delnote', '!clearnotes', '!shownotes'] },
         ],
       },
-      version: 'v2.0.1', stars: 0, downloads: 18,
+      version: 'v2.0.1', stars: 0, downloads: 19,
     },
     {
       repo: 'GameCheck',
@@ -337,7 +337,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Marked in the message', list: ['🆕 New', '🔥 Ends soon', '📉 Lowest price ever', '🚫 Not in your country'] }],
       },
-      version: 'v2.1.2', stars: 0, downloads: 19,
+      version: 'v2.1.2', stars: 0, downloads: 20,
     },
     {
       repo: 'ChatCalendar',
@@ -370,7 +370,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!birthday 24.12.', '!holidays', '!nextbirthdays'] }],
       },
-      version: 'v1.0.1', stars: 0, downloads: 13,
+      version: 'v1.0.1', stars: 0, downloads: 14,
     },
     {
       repo: 'AutoBotCheck',
@@ -408,7 +408,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v1.1.0', stars: 0, downloads: 3,
+      version: 'v1.1.0', stars: 0, downloads: 4,
     },
     {
       repo: 'Blackjack-Game',
@@ -439,7 +439,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!blackjack', '!bjduel', '!house', '!stats'] }],
       },
-      version: 'v17.5.7', stars: 2, downloads: 197,
+      version: 'v17.5.7', stars: 2, downloads: 198,
     },
     {
       repo: 'Classic-Chat-Gamble',
@@ -471,7 +471,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v25.2.4', stars: 1, downloads: 182,
+      version: 'v25.2.4', stars: 1, downloads: 183,
     },
     {
       repo: 'Trivia-Game',
@@ -503,7 +503,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Trivia', '!suggest', '!TStats'] }],
       },
-      version: 'v9.3.4', stars: 2, downloads: 130,
+      version: 'v9.3.4', stars: 2, downloads: 131,
     },
     {
       repo: 'Slot-Machine-Game',
@@ -536,7 +536,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!spin', '!slots'] }],
       },
-      version: 'v16.4.4', stars: 3, downloads: 86,
+      version: 'v16.4.4', stars: 3, downloads: 87,
     },
     {
       repo: 'Hangman-Game',
@@ -569,7 +569,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!hangman', '!guess', '!g'] }],
       },
-      version: 'v13.4.1', stars: 2, downloads: 54,
+      version: 'v13.4.1', stars: 2, downloads: 55,
     },
     {
       repo: 'Battleship-Game',
@@ -602,7 +602,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!battleship', '!fire', '!fleet', '!duel'] }],
       },
-      version: 'v2.4.3', stars: 1, downloads: 14,
+      version: 'v2.4.3', stars: 1, downloads: 15,
     },
     {
       repo: 'RhymeTime',
@@ -637,7 +637,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Rhyme', '!RhymeBattle'] }],
       },
-      version: 'v2.4.3', stars: 1, downloads: 18,
+      version: 'v2.4.3', stars: 1, downloads: 19,
     },
     {
       repo: 'High-Low-Game',
@@ -676,7 +676,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Higher, lower or the same?', commands: ['!high', '!low', '!equal'] }],
       },
-      version: 'v2.3.3', stars: 0, downloads: 13,
+      version: 'v2.3.3', stars: 0, downloads: 14,
     },
   ],
 };
