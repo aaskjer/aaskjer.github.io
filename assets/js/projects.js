@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 344,
+      version: 'v3.5.0', stars: 0, downloads: 346,
     },
     {
       repo: 'SuTo',
@@ -676,7 +676,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Higher, lower or the same?', commands: ['!high', '!low', '!equal'] }],
       },
-      version: 'v2.3.3', stars: 0, downloads: 14,
+      version: 'v2.3.3', stars: 0, downloads: 15,
     },
   ],
 };
