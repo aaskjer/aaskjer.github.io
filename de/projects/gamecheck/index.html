@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/gamecheck/">
-  <meta property="og:title" content="GameCheck  •  v2.1.2">
+  <meta property="og:title" content="GameCheck  •  v2.4.0">
   <meta property="og:description" content="Kostenlose Spiele und die besten Spiele-Angebote in deinem Discord, von selbst aktuell gehalten. Ein kostenloser Streamer.bot-Import.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/gamecheck.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.1.2">
+  <meta name="twitter:data1" content="v2.4.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.1.2","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":[],"words":[],"timers":0,"sites":["discord.com","eikowagenknecht.com","gamerpower.com","github.com","gog.com","isthereanydeal.com","nintendo.com","raw.githubusercontent.com","steampowered.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.4.0","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":[],"words":[],"timers":0,"sites":["discord.com","eikowagenknecht.com","gamerpower.com","github.com","gog.com","isthereanydeal.com","nintendo.com","raw.githubusercontent.com","steampowered.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="GameCheck" data-files="CHANGELOG.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.1.2">
+<body data-repo="GameCheck" data-files="CHANGELOG.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.4.0">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -109,10 +109,13 @@
 <li><strong>Free Game Check</strong> keeps one embed each for 🎁 free games, 🧩 free DLC &amp; add-ons, 🎒 free loot, betas and in-game
 items, and 🧪 popular new demos.</li>
 <li><strong>Game Sale Check</strong> keeps one embed for 🎉 the store-wide sales running now and coming up (Steam&#39;s seasonal sales and
-Fests, Epic&#39;s and GOG&#39;s sales) and one for 💸 the top deals per store, with price, regular price, discount and end.</li>
+Fests, Epic&#39;s and GOG&#39;s sales) and one for 💸 the top deals per store, with price, regular price, discount and end.
+With a list of the games, publishers and studios you wait for, a third one, ⭐ the wishlist, shows what of it is at
+your price.</li>
 </ul>
-<p>Both run on their own: they check the stores every hour, update the messages on the minute when a giveaway or a sale
-starts or ends, and leave the messages alone when nothing changed.</p>
+<p>Both run on their own: they check the stores every hour and update the same messages in place, on the minute when a
+giveaway or a sale starts or ends. Nothing new is posted, so nobody is notified - unless you want it: a role can be
+pinged for what is new.</p>
 <h2>✨ Highlights</h2>
 <ul>
 <li>🏬 <strong>Straight from the stores.</strong> Steam and Epic Games are read directly, with exact end times and prices for your
@@ -120,11 +123,20 @@ country. GOG, Nintendo&#39;s European eShop, Prime Gaming and IsThereAnyDeal fil
 <li>✏️ <strong>Edited, not spammed.</strong> Every topic is one message that is edited in place. A new entry is marked 🆕, one that ends
 soon 🔥, a deal at its lowest price ever 📉 (with an IsThereAnyDeal key), and a giveaway the store does not offer in
 your country 🚫 (struck through). Optionally the messages are posted anew every few days, all together and in order.</li>
+<li>🔔 <strong>Alerts, if you want them.</strong> For each message a role can be pinged when something new comes in, and an action of
+your own can be started with the game&#39;s title, store and link - for your chat, a sound or a scene. Eight custom
+triggers in Streamer.bot do the same for any number of actions.</li>
+<li>⭐ <strong>Wishlists for games, publishers and studios.</strong> One for sales, with your prices: GameCheck reports what is there,
+in the cheapest store. One for free games: what is free of it is marked, and can ping a role of its own.</li>
+<li>🎚️ <strong>Only what you want to see.</strong> Filter out platforms, words in the title, free games below a normal price, and deals
+that are not at their lowest price ever.</li>
 <li>🛟 <strong>Outages don&#39;t wipe the list.</strong> A store that fails is replaced by its last good answer for up to 24 hours.</li>
 <li>🤖 <strong>Bot or webhook.</strong> With a bot the messages can be pinned and older copies cleaned up; a webhook needs no bot at all.</li>
 <li>🔒 <strong>Exports without secrets.</strong> Bot token, webhook URL and IsThereAnyDeal key can live in persisted global variables.</li>
 <li>🎮 <strong>Straight into the launcher.</strong> Optionally, Steam and Epic games open in Steam or the Epic Games Launcher instead
 of the browser.</li>
+<li>🧹 <strong>Links without tracking.</strong> Tracking parameters and click trackers are taken out of the links. Affiliate links
+stay: they pay for the free APIs of IsThereAnyDeal and GamerPower. On by default, switchable.</li>
 <li>🪟 <strong>A settings window.</strong> Everything is set in one window, built with
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework</a> like the windows of the Chat Games: a search
 over every setting, a header that says how each action posts, a layout you can rearrange. The older Set Argument
@@ -167,7 +179,7 @@ is affiliated with or endorses GameCheck.</p>
 </tr>
 <tr>
 <td><code>Game Sale Check</code></td>
-<td>the sale events and top deals messages</td>
+<td>the sale events, top deals and wishlist messages</td>
 <td><code>gamesalecheck.cs</code></td>
 </tr>
 <tr>
@@ -203,13 +215,14 @@ copies; a webhook needs no bot at all. One bot and one channel for both actions 
 <li>Open the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>, click <code>New Application</code>, then
 <code>Bot</code> → <code>Reset Token</code> and copy the token.</li>
 <li>Under <code>OAuth2</code> → <code>URL Generator</code> tick <code>bot</code>, then the permissions <code>View Channels</code>, <code>Send Messages</code>, <code>Embed Links</code>
-and <code>Read Message History</code>, plus <code>Pin Messages</code> if the messages should be pinned. Open the generated URL and
-invite the bot to your server.</li>
+and <code>Read Message History</code>, plus <code>Pin Messages</code> if the messages should be pinned and <code>Mention @everyone, @here and All Roles</code> if it should <a href="#ping-a-role">ping a role</a>. Open the generated URL and invite the bot to your server.</li>
 <li>In Discord, switch on <code>User Settings</code> → <code>Advanced</code> → <code>Developer Mode</code>, right-click the channel and choose
 <code>Copy Channel ID</code>.</li>
 </ol>
 <p><strong>Webhook</strong></p>
 <p>In the channel&#39;s settings: <code>Integrations</code> → <code>Webhooks</code> → <code>New Webhook</code> → <code>Copy Webhook URL</code>.</p>
+<p><strong>Changing from one to the other later:</strong> a bot cannot edit what a webhook posted, and the other way round. The next
+check posts new messages; delete the old ones by hand. The <strong>Log</strong> page names them.</p>
 <h2>2. The two actions (by hand)</h2>
 <p>The scripts are inside the import; the release has them as files too. Do this once for <code>Free Game Check</code> with <code>freegamecheck.cs</code> and once for <code>Game Sale Check</code> with
 <code>gamesalecheck.cs</code>:</p>
@@ -238,16 +251,21 @@ that action by its name, so the name has to be exactly <code>Free Game Check</co
 <ol>
 <li><strong>Discord:</strong> bot token and channel ID, or a webhook URL. With <em>Both actions use the same bot and channel</em>
 switched on, one set of fields serves both.</li>
-<li><strong>Free games</strong> and <strong>Sales:</strong> what is posted, your country, the platforms to leave out, the colours. An
+<li><strong>Free games</strong> and <strong>Sales:</strong> each has three tabs. <strong>What to post</strong> holds the messages and their sources, <strong>Filter</strong>
+the games, deals, platforms and stores you do not want to see, <strong>Look</strong> the marks, links, headings and colours.
+Pick your country, too: on <em>Free games</em> under <strong>Filter</strong>, on <em>Sales</em> under <strong>What to post</strong>. An
 <a href="https://isthereanydeal.com/apps/my/">IsThereAnyDeal API key</a> is optional and adds more shops.</li>
 <li><strong>Schedule:</strong> how often the stores are read (every 60 minutes unless you change it) and whether the messages
-are posted anew every few days.</li>
+are posted anew every few days, and at what time of day.</li>
 <li><code>Save</code>, then open <strong>Status</strong> and click <code>Check now</code> for each action, or restart Streamer.bot. The messages appear in
 the channel within a minute.</li>
 </ol>
 <p>The header says how each action posts with what the window holds: <code>Free: bot</code>, <code>Sales: webhook</code>, <code>not set up</code>, or
 <code>off</code> while every topic of an action is switched off.</p>
-<p><code>Ctrl+1</code> … <code>Ctrl+7</code> switch pages, <code>Ctrl+S</code> saves, and <code>Ctrl+F</code> searches all settings, by their label or their key
+<p>The page <strong>Alerts</strong> is optional. It has a tab for the free games and one for the sales, each with a
+<a href="#wishlist">wishlist</a>, the <a href="#ping-a-role">roles to ping</a> and an <a href="#start-your-own-action">action to start</a>. For more
+than one action there are <a href="#custom-triggers">custom triggers</a>.</p>
+<p align="center"><img loading="lazy" alt="The tab Sales on the Alerts page of the settings window" src="https://raw.githubusercontent.com/aaskjer/GameCheck/main/Assets/screenshots/alerts-sales-dark.png" width="460"></p><p><code>Ctrl+1</code> … <code>Ctrl+9</code> switch pages, <code>Ctrl+S</code> saves, and <code>Ctrl+F</code> searches all settings, by their label or their key
 (<code>minDiscount</code> finds <em>Min. discount</em>). The pen in the footer lets you rename, move and hide fields and pages.</p>
 <p align="center"><img loading="lazy" alt="The Status page of the settings window" src="https://raw.githubusercontent.com/aaskjer/GameCheck/main/Assets/screenshots/status-dark.png" width="460"></p><p>The <strong>Log</strong> page shows what both checks wrote into Streamer.bot&#39;s log, so a store that failed or a message that
 could not be posted is found without leaving the window.</p>
@@ -260,12 +278,178 @@ window learns which settings are held. To manage a setting in the window, delete
 sub-action, run the action once more, open the window again and set the value there. The window does not take the
 old values over by itself, so note them before you remove the sub-actions. A timer trigger left over from older
 versions can go too; the actions plan their own runs once <code>Streamer.bot Started</code> is their trigger.</p>
+<h2>Ping a role</h2>
+<p>GameCheck edits its messages, and Discord notifies nobody of an edit. With a role on the page <strong>Alerts</strong>, an extra
+message names what is new and pings that role - once for every new entry. The first run pings nobody, and neither does
+posting the messages anew.</p>
+<ol>
+<li>In Discord, switch on the <code>Developer Mode</code> (see <a href="#1-discord">Discord</a>), open <code>Server Settings</code> → <code>Roles</code>,
+right-click the role and choose <code>Copy Role ID</code>.</li>
+<li>Paste the ID into the field of the message it is for. <code>everyone</code> and <code>here</code> work too, and several can be separated
+by commas.</li>
+<li>With a bot: give it the permission <code>Mention @everyone, @here and All Roles</code>, or switch on <code>Allow anyone to @mention this role</code> in the role&#39;s settings. Without either, the message appears but notifies nobody.</li>
+</ol>
+<p><em>Delete these messages after … hours</em> takes the extra messages out of the channel again. For <strong>Sale events</strong> the role
+is pinged when a sale starts, for the <strong>wishlist</strong> when a game of it reaches its price or is given away. The top deals
+change often: with a role there, expect several pings a day. The wishlist of the free games is the one exception to
+the first run: what is free of it when you add it is news, and is pinged.</p>
+<h2>Start your own action</h2>
+<p><em>Start an action</em> on the page <strong>Alerts</strong> starts one of your Streamer.bot actions for every new entry of the messages
+ticked below it, one after the other and at most 10 per check. Each tab has an action of its own, and it gets these
+arguments:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Tab <em>Free games</em></th>
+<th>Tab <em>Sales</em></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%gameCheckTitle%</code></td>
+<td>the title</td>
+<td>the game, or the name of the sale</td>
+</tr>
+<tr>
+<td><code>%gameCheckStore%</code></td>
+<td>the store or platform</td>
+<td>the store</td>
+</tr>
+<tr>
+<td><code>%gameCheckUrl%</code></td>
+<td>the link, as in the message without the launcher page</td>
+<td>the same, empty for a sale without a page</td>
+</tr>
+<tr>
+<td><code>%gameCheckPrice%</code></td>
+<td>always empty</td>
+<td>what it costs now, empty for a sale event</td>
+</tr>
+<tr>
+<td><code>%gameCheckRegularPrice%</code></td>
+<td>what it costs otherwise, empty when that is not known</td>
+<td>what it costs without the discount, empty for a sale event</td>
+</tr>
+<tr>
+<td><code>%gameCheckDiscount%</code></td>
+<td>always empty</td>
+<td>the discount in percent, a number, empty for a sale event</td>
+</tr>
+<tr>
+<td><code>%gameCheckEnds%</code></td>
+<td>when it ends, like <code>2027-01-07 17:00</code>, empty when that is not known</td>
+<td>the same</td>
+</tr>
+<tr>
+<td><code>%gameCheckTopic%</code></td>
+<td><code>games</code>, <code>dlc</code>, <code>loot</code>, <code>demos</code> or <code>wishlist</code></td>
+<td><code>events</code>, <code>deals</code> or <code>wishlist</code></td>
+</tr>
+<tr>
+<td><code>%gameCheckNumber%</code>, <code>%gameCheckCount%</code></td>
+<td>which start this is, and how many there are</td>
+<td>the same</td>
+</tr>
+</tbody></table>
+<p>With <em>Wishlist</em> ticked, the games of the wishlist come first, and each starts the action once, as <code>wishlist</code> - not once
+more for the message it is in.</p>
+<p>The names are the same on purpose: one action can serve both tabs. <code>%gameCheckTopic%</code> says what it was started for; for
+<code>wishlist</code>, which both have, <code>%gameCheckPrice%</code> is empty when the start comes from the tab <em>Free games</em>.</p>
+<p>For a line in your Twitch chat, give the action a <code>Send Message to Channel</code> sub-action with a text like
+<code>New for free: %gameCheckTitle% (%gameCheckStore%) %gameCheckUrl%</code>. The action needs no trigger of its own.</p>
+<h2>Custom triggers</h2>
+<p><em>Start an action</em> starts one action per tab. For more than one, or a different one for each message, give your actions a
+trigger of GameCheck&#39;s: open the action, right-click <code>Triggers</code> → <code>Custom</code> → <code>GameCheck</code> → <code>Free Game Check</code> or
+<code>Game Sale Check</code>. Nothing has to be set in the window.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>It fires when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GameCheck: New Free Game</code></td>
+<td>a new free game is listed</td>
+</tr>
+<tr>
+<td><code>GameCheck: New Free DLC</code></td>
+<td>a new free DLC or add-on is listed</td>
+</tr>
+<tr>
+<td><code>GameCheck: New Free Loot</code></td>
+<td>new free loot is listed: an in-game item, a beta, a gift pack</td>
+</tr>
+<tr>
+<td><code>GameCheck: New Demo</code></td>
+<td>a new demo is listed</td>
+</tr>
+<tr>
+<td><code>GameCheck: Wished Game Free</code></td>
+<td>something of the wishlist in the tab <em>Free games</em> is free</td>
+</tr>
+<tr>
+<td><code>GameCheck: Sale Started</code></td>
+<td>a sale event starts</td>
+</tr>
+<tr>
+<td><code>GameCheck: New Deal</code></td>
+<td>a new deal is listed among the top deals</td>
+</tr>
+<tr>
+<td><code>GameCheck: Wished Game At Its Price</code></td>
+<td>a game of the wishlist in the tab <em>Sales</em> is at its price</td>
+</tr>
+</tbody></table>
+<ul>
+<li>They carry the arguments of the table above.</li>
+<li>They fire once for every new entry, each trigger at most 10 times per check, and only for messages that are switched
+on. The first run fires none, except for what is free of the wishlist.</li>
+<li>A game of a wishlist fires the wishlist&#39;s trigger and the one of the message it is in. An action with both triggers
+runs twice for it.</li>
+<li>The triggers appear in Streamer.bot once each action has run: after a restart, or after <em>Check now</em> on the Status page.</li>
+<li>The page <strong>Help</strong> of the settings window lists them all, each with a button that fires it with sample values.</li>
+</ul>
+<p align="center"><img loading="lazy" alt="The Help page of the settings window with the custom triggers" src="https://raw.githubusercontent.com/aaskjer/GameCheck/main/Assets/screenshots/help-dark.png" width="460"></p><h2>Wishlist</h2>
+<p>Each action has its own, on the page <strong>Alerts</strong>. A row is a game - the title as the store writes it, upper or lower
+case - or a publisher or studio, like <code>Riot Games</code> or <code>FromSoftware</code>: then every game of theirs counts. Endings like
+<em>Inc.</em> or <em>Entertainment</em> make no difference.</p>
+<p><strong>Sales.</strong> Next to the name stands what it may cost, in the currency of your country. With 0 any discount counts. What
+is at its price is posted in a message of its own, each game in the store that sells it cheapest; the message appears
+with the first one. For a publisher or studio the price goes for each of its games, but a game that has a row of its
+own follows that one. The games you named come first in the message, then those of the publishers and studios in turn.</p>
+<ul>
+<li>With an <a href="https://isthereanydeal.com/apps/my/">IsThereAnyDeal API key</a> the prices of all its shops are compared, for a
+publisher or studio for its best-selling games on Steam. Without one, GameCheck looks the games up on Steam.</li>
+<li>In both cases it also asks Steam, GOG and Nintendo&#39;s eShop what they have on sale of a publisher or studio. Epic
+Games has no search: there only what stands on the store&#39;s front page is found.</li>
+<li>Riot Games&#39; own games, like <em>League of Legends</em>, are free and never on sale. What is found are the games of its label
+Riot Forge.</li>
+<li>At most 10 publishers and studios are followed. What Steam has on sale of them is read every 3 hours. With many new
+names at once, some follow with the next check.</li>
+<li>The <strong>Status</strong> page names what was taken for a publisher or studio (<em>Companies</em>) and what no store knows
+(<em>Not found</em>). Stores and words you filter out are left out here as well.</li>
+</ul>
+<p><strong>Free games.</strong> Here the list has no message of its own: what is free of it is marked ⭐ in the message it is in, and
+pings its role or starts your action if you set one. A game named here is posted even if <em>Words in the title</em> or <em>Free
+games worth at least</em> would leave it out; one of a named publisher or studio only gets past the latter. Who makes a
+game is looked up on Steam, so a studio that has nothing there is found only where the source names it, or for the best
+known games, like Riot&#39;s. Only the messages that are switched on count: in-game items are <em>Free loot</em>.</p>
+<p>As a Set Argument in each action: <code>wishlist</code> = <code>Hades = 10; Elden Ring = 30; Riot Games</code>, for the free games without
+the prices.</p>
 <h2>Open in the launcher</h2>
 <p><em>Open Steam and Epic games in their launcher</em> (on <strong>Free games</strong>) and <em>Open Steam and Epic deals in their launcher</em>
 (on <strong>Sales</strong>) make the game links open in Steam or the Epic Games Launcher instead of the browser. Discord only
 opens web links, so the link goes through a small page on <a href="https://aaskjer.github.io/go/">aaskjer.github.io</a> that
 hands it on. The first time, your browser asks whether it may open Steam or Epic; tick <em>Always allow</em> to skip the
 question from then on. If no launcher is installed, the page offers the store&#39;s web page instead.</p>
+<h2>Links without tracking</h2>
+<p><em>Take the tracking out of the links</em> (on <strong>Free games</strong> and on <strong>Sales</strong>, on by default) posts the links without
+what only counts the click. Parameters such as <code>utm_source</code>, <code>gclid</code>, <code>fbclid</code> or Steam&#39;s <code>snr</code> are dropped, and a
+click tracker that carries its target in the link (<code>google.com/url?q=…</code>, <code>l.facebook.com/l.php?u=…</code>, Steam&#39;s link
+filter) is replaced by its target. Affiliate links and their parameters stay as the sources give them
+(<code>itad.link/…</code>, <code>dpbolvw.net/click-…</code>, GOG&#39;s <code>pp</code>, Humble&#39;s <code>partner</code>, <code>ref</code>): they are how IsThereAnyDeal and
+GamerPower pay for their free APIs. Nothing is looked up online. With Set Arguments, the setting is <code>cleanLinks</code>.</p>
 <h2>Where things are kept</h2>
 <ul>
 <li>The settings: <code>GameCheck\GameCheck-Settings.json</code> in the Streamer.bot folder, written only by the window, with
@@ -285,9 +469,11 @@ version when the window opens and asks before it downloads one.</li>
 <li><strong>Nothing is posted:</strong> open the <strong>Log</strong> page of the settings window. It shows the lines both checks wrote into
 Streamer.bot&#39;s log, <code>FreeGames</code> and <code>GameSales</code>: which store failed, or that the bot token or channel is
 missing. In Streamer.bot&#39;s own log the same lines start with <code>[FreeGames]</code> or <code>[GameSales]</code>.</li>
+<li><strong>The extra message is there, but nobody was notified:</strong> the bot may not mention that role, see
+<a href="#ping-a-role">Ping a role</a>.</li>
 <li><strong>The script does not compile:</strong> compare its references with the lists above.</li>
 <li><strong>The window does not open:</strong> only one window can be open at a time; look in the log for <code>[GameCheck/Settings]</code>.
-GameCheck needs UIFramework 2.3.0 or newer: with an older one installed, the settings action offers the update
+GameCheck needs UIFramework 2.12.0 or newer: with an older one installed, the settings action offers the update
 instead of opening the window.</li>
 <li><strong>&quot;There is no action named &#39;Free Game Check&#39;&quot;:</strong> the settings action did not find the check it asks. Import
 again, or give the action made by hand exactly that name.</li>
@@ -299,6 +485,126 @@ again, or give the action made by hand exactly that name.</li>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[2.4.0] - 2026-12-29</h2>
+<p>Eight new options and eight custom triggers. All of them are off until you use them: without a change in the window, both
+actions post what they posted before.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Ping a role when something new comes in.</strong> GameCheck edits its messages, and Discord notifies nobody of an edit.
+On the new page <strong>Alerts</strong>, each message can have a role: when a new free game, DLC, demo, sale, deal or wished game
+comes in, an extra message names it and pings that role - once. <em>Delete these messages after … hours</em> takes the
+extra messages out of the channel again. Nothing is pinged on the first run, nor when the messages are posted anew.
+With Set Arguments: <code>pingRoleGames</code>, <code>pingRoleDlc</code>, <code>pingRoleLoot</code>, <code>pingRoleDemos</code>, <code>pingRoleEvents</code>,
+<code>pingRoleDeals</code>, <code>pingRoleWishlist</code> (both actions), <code>pingDeleteHours</code>.</li>
+<li><strong>Start an action of your own.</strong> Pick one of your Streamer.bot actions on the page <strong>Alerts</strong>; it is started for
+every new entry, with title, store, link, prices and end as arguments (<code>%gameCheckTitle%</code>, …) - for a message in the
+chat, a sound or a scene. Each tab lists the arguments its action gets. With Set Arguments: <code>runAction</code>,
+<code>runActionFor</code>.</li>
+<li><strong>Custom triggers for any number of actions.</strong> In Streamer.bot, under Custom → GameCheck, eight triggers fire when
+something new comes in, with the same arguments: <em>New Free Game</em>, <em>New Free DLC</em>, <em>New Free Loot</em>, <em>New Demo</em> and
+<em>Wished Game Free</em> from Free Game Check, <em>Sale Started</em>, <em>New Deal</em> and <em>Wished Game At Its Price</em> from Game Sale
+Check. They appear once each action has run. The window&#39;s new <strong>Help</strong> page lists them, each with a button that fires
+it with sample values.</li>
+<li><strong>Two wishlists, for games, publishers and studios.</strong> Each action has its own on the page <strong>Alerts</strong>. A row is a
+game, or a publisher or studio like <em>Riot Games</em> or <em>FromSoftware</em>: then all of its games count.<ul>
+<li><em>Sales:</em> what is at its price is posted in a message of its own, each game in the store that sells it cheapest.
+With an IsThereAnyDeal key all of its shops are compared, without one Steam&#39;s prices are used, and what GOG,
+Nintendo and Epic Games have on sale. The Status page says which names were taken for a publisher or studio, and
+which no store knows. With Set Arguments: <code>wishlist</code> (<code>Hades = 10; Elden Ring = 30; Riot Games</code>),
+<code>embedColorWishlist</code>.</li>
+<li><em>Free games:</em> what is free of the list is marked ⭐ in its message. A game named there is posted even if a filter
+would leave it out. With Set Arguments: <code>wishlist</code> (<code>Hades; Riot Games</code>).</li>
+</ul>
+</li>
+<li><strong>Leave out entries by their title.</strong> <em>Words in the title</em> hides what you never want to see, for free games and for
+deals: whole words, <code>*</code> for any letters. With Set Arguments: <code>hideTitles</code>.</li>
+<li><strong>Only deals at their lowest price ever</strong> (📉), with an IsThereAnyDeal key. With Set Arguments: <code>onlyLows</code>.</li>
+<li><strong>Only free games worth at least …</strong> A game whose normal price nobody names is still posted. With Set Arguments:
+<code>minWorth</code>.</li>
+<li><strong>A time of day for posting anew</strong>, next to <em>Post anew every … days</em> on the page <strong>Schedule</strong>. With Set Arguments:
+<code>resendTime</code> (<code>18:00</code>).</li>
+<li><strong>Headings of your own</strong> for every message, in your language. With Set Arguments: <code>titleGames</code>, <code>titleDlc</code>,
+<code>titleLoot</code>, <code>titleDemos</code>, <code>titleEvents</code>, <code>titleDeals</code>, <code>titleWishlist</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Tabs in the settings window.</strong> <em>Free games</em> and <em>Sales</em> are split into <strong>What to post</strong>, <strong>Filter</strong> and <strong>Look</strong>,
+<em>Alerts</em> into <strong>Free games</strong> and <strong>Sales</strong>. What leaves entries out now stands under <em>Filter unwanted games</em>,
+<em>Filter unwanted platforms</em>, <em>Filter unwanted deals</em> and <em>Filter unwanted stores</em>. No setting is lost or changed.</li>
+<li>The window needs UIFramework 2.12.0 or newer. With an older one installed, the settings action offers the update.</li>
+<li><em>Delete older copies</em> never touches a message that one of the two actions still edits, also when several messages
+have the same heading.</li>
+<li>The settings window opens a little wider (626 x 720), so <em>Popular new demos</em> stays beside <em>Free loot, betas and
+in-game items</em> on the page <strong>Free games</strong>. A size you gave the window yourself is kept.</li>
+</ul>
+<p>To update, import the new version over the old one, then restart Streamer.bot once or press <em>Check now</em> for both
+actions on the Status page.</p>
+<h2>[2.3.0] - 2026-12-25</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The full game&#39;s release date, next to the demo&#39;s.</strong> <em>Show the full game&#39;s release date too</em>, on the <strong>Free
+games</strong> page and off by default, adds 🎮 with the date the full game came or comes out. Where a store only knows
+the month or the year, that is what is shown. With Set Arguments, the setting is <code>showReleaseDate</code>
+(<code>True</code>/<code>False</code>).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The date in the demos message is the demo&#39;s own</strong>, marked 🧪. Until now it was the full game&#39;s (🗓️), and
+only for Nintendo. Steam&#39;s demos show their date at once. Nintendo gives none, so Free Game Check notes when a
+demo first shows up in the eShop: Nintendo demos that are already there stay without a date.</li>
+<li><em>Demos up to … days old</em> goes by that date for Nintendo as well, so a new demo of an older game is listed too.
+For a Nintendo demo without a date the game still counts: just out, or still to come.</li>
+<li>A Nintendo demo that appears while Streamer.bot was off for more than 7 days gets no date.</li>
+<li><strong>The Status page says why a topic has no message</strong>: <em>switched off</em>, or <em>no message yet - waiting for something
+to post</em>. Before, it said <em>no message</em> for both. A topic that is on in the window but was never saved says <em>off
+until you save the settings</em>.</li>
+<li><strong>The log names numbers that cannot be used.</strong> A Set Argument that is no number is left out, one outside its limits
+is cut to the nearest one, both with a warning. Before, that happened without a word.</li>
+<li>The room in a message is shared by need: no store&#39;s list is shortened any more while there is still space.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Free loot was never posted.</strong> GamerPower files in-game items (skins, emblems, gift packs, bonus codes) as DLC, so
+they all went into the message for free DLC and add-ons, and the one for free loot had nothing to show. They are
+loot now; only what names itself a DLC, an expansion, an add-on or a content pack stays with the DLC. With <em>Free
+loot, betas and in-game items</em> switched off, those items are no longer shown.</li>
+<li><strong>Free Game Check stopped checking after the settings window had been open.</strong> Its next planned run answered the
+window&#39;s last request again instead of reading the stores, at times opened the window by itself, or planned the
+runs after it for another action. It now always runs, and plans, for itself.</li>
+<li><strong>GOG&#39;s seasonal sales were missing.</strong> The Winter Sale is linked on GOG&#39;s home page by an address of its own, not
+as a promo, and was not recognised.</li>
+<li><strong>After changing from a webhook to a bot in the same channel, nothing was updated any more.</strong> Discord does not let a
+bot edit a webhook&#39;s messages. The bot now posts its own, and the log says that the old ones have to be removed by
+hand.</li>
+<li><strong>Entries that disappeared too early.</strong> Prime Gaming offers stay until their last day is over. When all deals of a
+store end at the same moment, the store is asked again at once, not an hour later. An empty answer about demos no
+longer clears the list.</li>
+<li>Epic&#39;s sales start and end at the right hour in winter, <em>December 27 - 31</em> is read as a range within the month, and
+a sale that is only <em>Coming Soon</em> is not shown as running.</li>
+<li>A GOG sale that has ended does not come back without an end when GOG takes its page away first.</li>
+<li>An empty answer of Nintendo&#39;s eShop counts as a failure: its last deals stay, and the log says so.</li>
+<li>When Steam&#39;s calendar holds the same sale for two years, the coming one is shown.</li>
+<li>Prices in Uruguay are shown in pesos, not in dollars. GOG is asked for euros in Bulgaria and for francs in
+Switzerland.</li>
+<li>A very long link no longer pushes the entries after it out of the message; its own entry is shown without the link.</li>
+<li>With topics switched on by Set Arguments only, the window no longer shows free games and free DLC as on when their
+Set Arguments are missing.</li>
+<li>A daily resend that was missed by almost a day no longer leads to a second one an hour later.</li>
+</ul>
+<p>To update, import the new version over the old one, then restart Streamer.bot once or press <em>Check now</em> for both
+actions on the Status page, so they plan their own runs again.</p>
+<h2>[2.2.0] - 2026-12-15</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Links without tracking.</strong> <em>Take the tracking out of the links</em>, on the <strong>Free games</strong> and the <strong>Sales</strong> page
+and on by default, posts every link without what only counts the click: parameters such as <code>utm_…</code>, <code>gclid</code>,
+<code>fbclid</code> or Steam&#39;s <code>snr</code> are dropped, and a click tracker that carries its target in the link
+(<code>google.com/url?q=…</code>, <code>l.facebook.com/l.php?u=…</code>, Steam&#39;s link filter) is replaced by its target.
+Affiliate links and their parameters stay as the sources give them (<code>itad.link/…</code>, <code>dpbolvw.net/click-…</code>,
+GOG&#39;s <code>pp</code>, Humble&#39;s <code>partner</code>, <code>ref</code>): they are how IsThereAnyDeal and GamerPower pay for their free APIs.
+Nothing is looked up online. Set up with Set Arguments, the setting is <code>cleanLinks</code> (<code>True</code>/<code>False</code>).</li>
+</ul>
+<p>To update, import the new version over the old one. The messages get the cleaned links on the next check.</p>
 <h2>[2.1.2] - 2026-12-14</h2>
 <h3>Changed</h3>
 <ul>

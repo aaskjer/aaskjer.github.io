@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.8.9">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.9.1">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -150,7 +150,8 @@ lines, only while the stream is live, or inside Twitch&#39;s ad breaks. The help
 (<code>UiTimer</code>, <code>UiLive</code>, <code>UiAdBreak</code>); the settings and their Automation page come from the conventions.</li>
 <li>🧩 <strong>Triggers and methods for a streamer&#39;s own actions.</strong> A project declares its custom triggers and its
 methods for <em>Execute C# Method</em> once; the Help page lists them with their arguments, and a button fires a
-trigger with sample values.</li>
+trigger with sample values. UIFramework brings four of its own: settings saved, update available, ad break
+started and ended.</li>
 <li>📜 <strong>Log, help and about pages.</strong> A filterable log reader for the project&#39;s log files, a help page from your
 notes and commands, an about page with what the project does, its credits as a table, sections of your own (a
 points system, how to support you) and your links. Mistakes in the schema sit behind a red <strong>i</strong> in the header.</li>
@@ -336,6 +337,66 @@ only a round version (2.0.0, 3.0.0) is published as a stable release, every othe
 pre-release that has proven itself can be marked stable afterwards, as 3.5.0 was. <code>lib/v3/latest.json</code>, which the
 settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
 <code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[3.9.1] - 2026-12-29</h2>
+<p>The window no longer freezes when a project writes to a long log, and typing no longer stutters beside an <code>auto</code> action&#39;s
+box. The settings action stays 1.1.0 and the host block is unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A long log froze the window.</strong> After each write to it, the Log page put all entries into its table one by one, also
+while another page was in front: about two seconds with 10,000 entries, seven with 20,000. They go in as a
+whole now, in under 0.2 seconds. A log written to behind another page is read once, when the Log page is shown.</li>
+<li><strong>Typing stuttered on a page with an <code>auto</code> action.</strong> After each pause, and every few seconds with <code>every</code>, the window
+stood still until the project had answered, for up to 0.2 seconds. It goes on now, and the box keeps its last answer
+until the new one is there. The same goes for a dropdown with <code>optionsFrom</code> after the field it names has changed, and
+for the log.</li>
+<li><strong>A late answer could overwrite what was typed.</strong> Where a value changed while an <code>auto</code> action&#39;s answer was on its way,
+the answer, and any <code>set</code> in it, is dropped: the project is asked again with the new values anyway.</li>
+</ul>
+<h2>[3.9.0] - 2026-12-29</h2>
+<p>A project can limit or fix the window&#39;s width, the window opens where it was closed, switches with a long label stay two to
+a line, and fields, buttons and tables are easier to read. A project gets triggers for a save, an update and Twitch&#39;s ad
+breaks with one line. The settings action stays 1.1.0. The host block&#39;s <code>UiWindow</code> takes <code>minWidth</code>, <code>maxWidth</code> and
+<code>fixedWidth</code> and has <code>StandardTriggers</code>; a project refreshes it only to use one of them.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Four triggers UIFramework fires itself.</strong> <code>.StandardTriggers(&quot;Demo&quot;, &quot;demo&quot;, adBreaks: true)</code> in the window declares
+<em>Settings Saved</em>, <em>Update Available</em>, <em>Ad Break Started</em> and <em>Ad Break Ended</em> for the streamer&#39;s own actions; the names
+and codes start with the two texts. A project without <code>releases</code> gets no <em>Update Available</em>, and the ad break
+triggers are left out unless asked for. See <em>UIFramework&#39;s own triggers</em> in
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#uiframeworks-own-triggers">docs/Schema.md</a>.</li>
+<li><strong><code>UiAdBreak.Begin(CPH, args)</code></strong> opens the ad break&#39;s window as <code>Begin(args)</code> does and fires the two ad break triggers.</li>
+<li><strong><code>UpdateNotices.OwnUpdateJson</code></strong> tells a project&#39;s host block of that project&#39;s newer release, once per Streamer.bot
+start, whichever project delivers the notice.</li>
+<li><strong>The window&#39;s widths.</strong> <code>new UiWindow(&quot;My Project&quot;, minWidth: 600, maxWidth: 900)</code> limits how narrow and how wide the
+user can make the window, <code>fixedWidth: 700</code> leaves only its height to them. In the schema <code>&quot;minWidth&quot;</code>, <code>&quot;maxWidth&quot;</code>
+and <code>&quot;fixedWidth&quot;</code>. A window with a largest or a fixed width has no maximize button. It never gets narrower than its
+header and footer need.</li>
+<li><strong>The window&#39;s place.</strong> It opens where it was closed, a locked window too; until now only its size was kept. Where it
+would reach past the monitors it is moved back onto them, and where no monitor shows it any more it opens in the
+middle of the screen. The layout file keeps it in <code>window.left</code> and <code>window.top</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Room between the fields.</strong> Fields stand 8 pixels apart, and a page that starts without a heading has 12 above its first
+field. Until now a label touched the box above it. Pages a host builds in code on <code>Ui.PageStack</code> get it for their labelled
+fields too.</li>
+<li><strong>One corner for all.</strong> Buttons, text boxes, dropdowns and their lists have corners of 4 pixels; it was 6, 2 or none. A text
+box shows the accent colour under the mouse and while it is typed in, not Windows&#39; blue.</li>
+<li><strong>Pills that can be clicked</strong> (an update, the framework&#39;s version) and the colour picker&#39;s presets answer the mouse as
+buttons do.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Disabled buttons looked like enabled ones.</strong> They are faded now, <em>Remove row</em> without a selected row for one.</li>
+<li><strong>White text on a light accent.</strong> <em>Save</em> on a yellow accent could hardly be read. Its text, and the tick in a check box, is
+black or white now, whichever reads better.</li>
+<li><strong>Table titles were cut off.</strong> One too long for its column ends in an ellipsis and has the whole title in its tooltip.</li>
+<li><strong>The check boxes in tables</strong> were Windows&#39; own; they look like the window&#39;s others now.</li>
+<li><strong>A long label took the whole line.</strong> A switch whose label did not fit into half the width went on a line of its own
+and left the other half empty. The label now wraps, and the next switch stands beside it. Below 120 pixels for the
+label, or where its longest word needs more, each switch still gets its own line.</li>
+<li><strong>A label with the Twitch-only pill</strong> wraps too; it was cut at the window&#39;s edge.</li>
+</ul>
 <h2>[3.8.9] - 2026-12-27</h2>
 <p>The About page is fixed. The settings action stays 1.1.0 and the host block is unchanged.</p>
 <h3>Changed</h3>
@@ -3866,7 +3927,7 @@ whatever order the window declares them in (a page of the project&#39;s own with
 </thead>
 <tbody><tr>
 <td><code>UiWindow(title, …)</code></td>
-<td>the window title and About heading; <code>releases</code> is <code>owner/repo</code> on GitHub (repository and releases links, the update check); <code>logo</code> a URL; <code>logPrefix</code> for the framework&#39;s log lines (default <code>[Title/Settings]</code>); <code>width</code>, <code>height</code> (the size it opens with until the user closes it at another one, which the layout file keeps); <code>placeholderStyle: &quot;percent&quot;</code> for a project whose messages write <code>%user%</code> instead of <code>{user}</code> (in the schema <code>&quot;placeholderStyle&quot;: &quot;percent&quot;</code>); <code>requires: &quot;2.1.0&quot;</code> for the oldest UIFramework the window works with: a settings action from stub 0.3.3 on offers that update instead of opening the window with an older one, and without it the window stays closed (in the schema <code>&quot;requires&quot;</code>)</td>
+<td>the window title and About heading; <code>releases</code> is <code>owner/repo</code> on GitHub (repository and releases links, the update check); <code>logo</code> a URL; <code>logPrefix</code> for the framework&#39;s log lines (default <code>[Title/Settings]</code>); <code>width</code>, <code>height</code> (the size it opens with until the user closes it at another one, which the layout file keeps); <code>minWidth</code>, <code>maxWidth</code> (from 3.9.0: how narrow and how wide the user can make the window; without them 560 and no limit) or <code>fixedWidth</code> (from 3.9.0: the one width it has, only its height changes), in the schema <code>&quot;minWidth&quot;</code>, <code>&quot;maxWidth&quot;</code> and <code>&quot;fixedWidth&quot;</code>: a window with a largest or a fixed width has no maximize button, and none gets narrower than its header and footer need; <code>placeholderStyle: &quot;percent&quot;</code> for a project whose messages write <code>%user%</code> instead of <code>{user}</code> (in the schema <code>&quot;placeholderStyle&quot;: &quot;percent&quot;</code>); <code>requires: &quot;2.1.0&quot;</code> for the oldest UIFramework the window works with: a settings action from stub 0.3.3 on offers that update instead of opening the window with an older one, and without it the window stays closed (in the schema <code>&quot;requires&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>Pages(…)</code></td>
@@ -4660,7 +4721,7 @@ among its pages (<code>P(&quot;automation&quot;, &quot;Automation&quot;, &quot;�
 <pre><code class="language-csharp">EventType evt = CPH.GetEventType();
 if (evt == EventType.TwitchAdRun)
 {
-    int seconds = UiAdBreak.Begin(args, () =&gt; CPH.TriggerCodeEvent(&quot;demo_onAdBreakEnd&quot;, false));
+    int seconds = UiAdBreak.Begin(CPH, args);   // fires Ad Break Started, and Ad Break Ended when they are over
     if (seconds &gt; 0 &amp;&amp; _cfg.AdBreakStart)
         StartRounds(&quot;twitch&quot;, UiAdBreak.RoundsThatFit(seconds, roundSeconds, pauseSeconds, most));
     return true;
@@ -4675,6 +4736,8 @@ if (evt == EventType.TwitchUpcomingAd)
 <ul>
 <li><strong><code>Begin(args, ended)</code></strong> opens the window for the event&#39;s <code>adLength</code> and answers that length; 0, and no window,
 when the event carries none. <code>ended</code> runs once when the time has passed, unless another break or <code>End()</code> came first.</li>
+<li><strong><code>Begin(CPH, args, ended)</code></strong> does the same and fires the window&#39;s ad break triggers, where it declares them (see
+<a href="#uiframeworks-own-triggers"><em>UIFramework&#39;s own triggers</em></a>).</li>
 <li><strong><code>Active</code></strong>, <strong><code>SecondsLeft</code></strong>, <strong><code>Length</code></strong>: whether ads run now, for how long still, and how long the last
 break was. A game reads <code>Active</code> where a round starts, for the bonus and for <code>adBreakOnly</code>.</li>
 <li><strong><code>Announce(args, minutesBefore, out minutes, out seconds)</code></strong> is true once per ad break, when it is that near
@@ -4716,8 +4779,60 @@ arguments, so a streamer can try an action of their own without waiting for the 
 whole number or as <code>true</code>/<code>false</code> is passed as one. The host block answers this itself (<code>UiHost.Handle</code>); the
 project&#39;s <code>test</code> is not asked. A project with an older host block does not answer, and the window says so.</li>
 </ul>
-<p>The project still fires its triggers itself, where the events happen. In the schema: <code>window.triggers</code> and
+<p>The project fires its own triggers itself, where the events happen. In the schema: <code>window.triggers</code> and
 <code>window.methods</code>.</p>
+<h3>UIFramework&#39;s own triggers</h3>
+<p>Four triggers every project can have are declared in one line, and UIFramework fires them:</p>
+<pre><code class="language-csharp">.StandardTriggers(&quot;Demo&quot;, &quot;demo&quot;, adBreaks: true)
+</code></pre>
+<p>The first text stands before the names, the second before the codes. <code>UiTriggers.Register</code> registers them, and the Help
+page lists them with a Fire button, as it does the project&#39;s own.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Code</th>
+<th>Fires</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Demo: Settings Saved</td>
+<td><code>demo_onSettingsSaved</code></td>
+<td>after every save in the settings window, once the project&#39;s <code>saved:</code> is done</td>
+<td><code>settingsProject</code>, <code>settingsFile</code></td>
+</tr>
+<tr>
+<td>Demo: Update Available</td>
+<td><code>demo_onUpdateAvailable</code></td>
+<td>once per Streamer.bot start while a newer release of the project is out</td>
+<td><code>updateProject</code>, <code>updateVersion</code>, <code>updateInstalled</code>, <code>updatePrerelease</code>, <code>updateUrl</code></td>
+</tr>
+<tr>
+<td>Demo: Ad Break Started</td>
+<td><code>demo_onAdBreak</code></td>
+<td>in <code>UiAdBreak.Begin(CPH, args)</code></td>
+<td><code>adLength</code></td>
+</tr>
+<tr>
+<td>Demo: Ad Break Ended</td>
+<td><code>demo_onAdBreakEnd</code></td>
+<td>once that length has passed</td>
+<td><code>adLength</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong><code>saved: false</code></strong> and <strong><code>update: false</code></strong> leave one out. The ad break triggers come only with <strong><code>adBreaks: true</code></strong>: the
+project has to call <code>Begin</code> when ads start (see <a href="#twitchs-ad-breaks"><em>Twitch&#39;s ad breaks</em></a>).</li>
+<li><strong>Settings Saved</strong> carries no setting. An action that needs one reads the settings file, whose path from the
+Streamer.bot folder is in <code>settingsFile</code>.</li>
+<li><strong>Update Available</strong> needs <code>releases</code> in the window (without it the trigger is not declared), <code>UiUpdateNotice.Startup</code>
+in <code>Init()</code> and UIFramework.dll 3.9.0. It follows the notice&#39;s rules: the switch on the About page turns it off, and
+<em>Stable releases only</em> counts stable releases alone. It tells of the project&#39;s own releases, not of UIFramework&#39;s.</li>
+<li>A project that already fires one of these under a code of its own keeps it, or replaces it with this line and
+removes its <code>Trigger</code> and its <code>TriggerCodeEvent</code>. With the same code before <code>_on…</code> the ad break triggers keep the
+streamer&#39;s actions working.</li>
+</ul>
 <h2>Export and import</h2>
 <p>The customise mode&#39;s bar (the pen, bottom left) has <em>Export</em> and <em>Import</em>: Export writes the saved settings
 (transient ones left out, values from files of their own included) as

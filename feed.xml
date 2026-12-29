@@ -5,9 +5,130 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-29T01:07:43Z</updated>
+  <updated>2026-12-29T19:57:57Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v3.9.1: UIFramework v3.9.1 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.1</id>
+    <published>2026-12-29T19:57:57Z</published>
+    <updated>2026-12-29T19:57:57Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The window no longer freezes when a project writes to a long log, and typing no longer stutters beside an &lt;code&gt;auto&lt;/code&gt; action&amp;#39;s
+box. The settings action stays 1.1.0 and the host block is unchanged.&lt;/p&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A long log froze the window.&lt;/strong&gt; After each write to it, the Log page put all entries into its table one by one, also
+while another page was in front: about two seconds with 10,000 entries, seven with 20,000. They go in as a
+whole now, in under 0.2 seconds. A log written to behind another page is read once, when the Log page is shown.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Typing stuttered on a page with an &lt;code&gt;auto&lt;/code&gt; action.&lt;/strong&gt; After each pause, and every few seconds with &lt;code&gt;every&lt;/code&gt;, the window
+stood still until the project had answered, for up to 0.2 seconds. It goes on now, and the box keeps its last answer
+until the new one is there. The same goes for a dropdown with &lt;code&gt;optionsFrom&lt;/code&gt; after the field it names has changed, and
+for the log.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A late answer could overwrite what was typed.&lt;/strong&gt; Where a value changed while an &lt;code&gt;auto&lt;/code&gt; action&amp;#39;s answer was on its way,
+the answer, and any &lt;code&gt;set&lt;/code&gt; in it, is dropped: the project is asked again with the new values anyway.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;43e1b110a07c3f046d73dfbf3c8dd398fe3c19de005ee372ef482a7ad60fb0ad&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.1&quot;&gt;Download v3.9.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v3.9.0: UIFramework v3.9.0 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.0</id>
+    <published>2026-12-29T18:15:41Z</published>
+    <updated>2026-12-29T18:15:41Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A project can limit or fix the window&amp;#39;s width, the window opens where it was closed, switches with a long label stay two to
+a line, and fields, buttons and tables are easier to read. A project gets triggers for a save, an update and Twitch&amp;#39;s ad
+breaks with one line. The settings action stays 1.1.0. The host block&amp;#39;s &lt;code&gt;UiWindow&lt;/code&gt; takes &lt;code&gt;minWidth&lt;/code&gt;, &lt;code&gt;maxWidth&lt;/code&gt; and
+&lt;code&gt;fixedWidth&lt;/code&gt; and has &lt;code&gt;StandardTriggers&lt;/code&gt;; a project refreshes it only to use one of them.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Four triggers UIFramework fires itself.&lt;/strong&gt; &lt;code&gt;.StandardTriggers(&amp;quot;Demo&amp;quot;, &amp;quot;demo&amp;quot;, adBreaks: true)&lt;/code&gt; in the window declares
+&lt;em&gt;Settings Saved&lt;/em&gt;, &lt;em&gt;Update Available&lt;/em&gt;, &lt;em&gt;Ad Break Started&lt;/em&gt; and &lt;em&gt;Ad Break Ended&lt;/em&gt; for the streamer&amp;#39;s own actions; the names
+and codes start with the two texts. A project without &lt;code&gt;releases&lt;/code&gt; gets no &lt;em&gt;Update Available&lt;/em&gt;, and the ad break
+triggers are left out unless asked for. See &lt;em&gt;UIFramework&amp;#39;s own triggers&lt;/em&gt; in
+&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#uiframeworks-own-triggers&quot;&gt;docs/Schema.md&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;UiAdBreak.Begin(CPH, args)&lt;/code&gt;&lt;/strong&gt; opens the ad break&amp;#39;s window as &lt;code&gt;Begin(args)&lt;/code&gt; does and fires the two ad break triggers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;UpdateNotices.OwnUpdateJson&lt;/code&gt;&lt;/strong&gt; tells a project&amp;#39;s host block of that project&amp;#39;s newer release, once per Streamer.bot
+start, whichever project delivers the notice.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s widths.&lt;/strong&gt; &lt;code&gt;new UiWindow(&amp;quot;My Project&amp;quot;, minWidth: 600, maxWidth: 900)&lt;/code&gt; limits how narrow and how wide the
+user can make the window, &lt;code&gt;fixedWidth: 700&lt;/code&gt; leaves only its height to them. In the schema &lt;code&gt;&amp;quot;minWidth&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;maxWidth&amp;quot;&lt;/code&gt;
+and &lt;code&gt;&amp;quot;fixedWidth&amp;quot;&lt;/code&gt;. A window with a largest or a fixed width has no maximize button. It never gets narrower than its
+header and footer need.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The window&amp;#39;s place.&lt;/strong&gt; It opens where it was closed, a locked window too; until now only its size was kept. Where it
+would reach past the monitors it is moved back onto them, and where no monitor shows it any more it opens in the
+middle of the screen. The layout file keeps it in &lt;code&gt;window.left&lt;/code&gt; and &lt;code&gt;window.top&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Room between the fields.&lt;/strong&gt; Fields stand 8 pixels apart, and a page that starts without a heading has 12 above its first
+field. Until now a label touched the box above it. Pages a host builds in code on &lt;code&gt;Ui.PageStack&lt;/code&gt; get it for their labelled
+fields too.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One corner for all.&lt;/strong&gt; Buttons, text boxes, dropdowns and their lists have corners of 4 pixels; it was 6, 2 or none. A text
+box shows the accent colour under the mouse and while it is typed in, not Windows&amp;#39; blue.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pills that can be clicked&lt;/strong&gt; (an update, the framework&amp;#39;s version) and the colour picker&amp;#39;s presets answer the mouse as
+buttons do.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Disabled buttons looked like enabled ones.&lt;/strong&gt; They are faded now, &lt;em&gt;Remove row&lt;/em&gt; without a selected row for one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;White text on a light accent.&lt;/strong&gt; &lt;em&gt;Save&lt;/em&gt; on a yellow accent could hardly be read. Its text, and the tick in a check box, is
+black or white now, whichever reads better.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Table titles were cut off.&lt;/strong&gt; One too long for its column ends in an ellipsis and has the whole title in its tooltip.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The check boxes in tables&lt;/strong&gt; were Windows&amp;#39; own; they look like the window&amp;#39;s others now.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A long label took the whole line.&lt;/strong&gt; A switch whose label did not fit into half the width went on a line of its own
+and left the other half empty. The label now wraps, and the next switch stands beside it. Below 120 pixels for the
+label, or where its longest word needs more, each switch still gets its own line.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A label with the Twitch-only pill&lt;/strong&gt; wraps too; it was cut at the window&amp;#39;s edge.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;64d260bbac1d149bb027c4a5a47f25f87062f95f4a44610dbd7fdefeec15c98c&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.9.0&quot;&gt;Download v3.9.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>GameCheck v2.4.0: GameCheck 2.4.0: alerts, and wishlists for games and companies</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.4.0"/>
+    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.4.0</id>
+    <published>2026-12-29T17:32:38Z</published>
+    <updated>2026-12-29T17:32:38Z</updated>
+    <category term="GameCheck" label="GameCheck"/>
+    <content type="html">&lt;p&gt;GameCheck tells you when something new comes in, watches for the games, publishers and studios you wait for, and its window has tabs. This release includes the changes of 2.2.0 and 2.3.0, which had no release of their own.&lt;/p&gt;
+&lt;p&gt;Every new option is off until you use it.&lt;/p&gt;
+&lt;h3&gt;✨ New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ping a role when something new comes in.&lt;/strong&gt; On the new page &lt;strong&gt;Alerts&lt;/strong&gt;, each message can have a role: an extra message names what is new and pings it, once. It can be deleted again after some hours.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Two wishlists, for games, publishers and studios.&lt;/strong&gt; One for the sales, with what each may cost: what is at its price gets a message of its own, each game in the store that sells it cheapest. One for the free games: what is free of it is marked ⭐. &lt;em&gt;Riot Games&lt;/em&gt; or &lt;em&gt;FromSoftware&lt;/em&gt; in a row stands for all of their games.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Start an action of your own&lt;/strong&gt; for every new entry, with title, store, link and prices as arguments - for a message in your chat, a sound or a scene. Pick it on the page &lt;strong&gt;Alerts&lt;/strong&gt;; it needs no trigger.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Eight custom triggers for any number of actions&lt;/strong&gt;, in Streamer.bot under &lt;em&gt;Custom → GameCheck&lt;/em&gt;: &lt;em&gt;New Free Game&lt;/em&gt;, &lt;em&gt;New Free DLC&lt;/em&gt;, &lt;em&gt;New Free Loot&lt;/em&gt;, &lt;em&gt;New Demo&lt;/em&gt;, &lt;em&gt;Wished Game Free&lt;/em&gt;, &lt;em&gt;Sale Started&lt;/em&gt;, &lt;em&gt;New Deal&lt;/em&gt; and &lt;em&gt;Wished Game At Its Price&lt;/em&gt;. The window&amp;#39;s new &lt;strong&gt;Help&lt;/strong&gt; page lists them with their arguments, each with a button that fires it with sample values.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;More filters:&lt;/strong&gt; words in the title, only deals at their lowest price ever, only free games worth at least a price of yours.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Headings of your own&lt;/strong&gt; for every message, and a time of day for posting the messages anew.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The full game&amp;#39;s release date, next to the demo&amp;#39;s&lt;/strong&gt; (&lt;em&gt;Show the full game&amp;#39;s release date too&lt;/em&gt;). &lt;em&gt;From 2.3.0&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Links without tracking&lt;/strong&gt;, on by default. Affiliate links stay: they pay for the free APIs of IsThereAnyDeal and GamerPower. &lt;em&gt;From 2.2.0&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🔄 Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tabs in the settings window:&lt;/strong&gt; &lt;em&gt;Free games&lt;/em&gt; and &lt;em&gt;Sales&lt;/em&gt; are split into &lt;strong&gt;What to post&lt;/strong&gt;, &lt;strong&gt;Filter&lt;/strong&gt; and &lt;strong&gt;Look&lt;/strong&gt;, &lt;em&gt;Alerts&lt;/em&gt; into &lt;strong&gt;Free games&lt;/strong&gt; and &lt;strong&gt;Sales&lt;/strong&gt;. No setting is lost.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The date in the demos message is the demo&amp;#39;s own&lt;/strong&gt;, marked 🧪, instead of the full game&amp;#39;s. &lt;em&gt;From 2.3.0&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;The window needs UIFramework 2.12.0 or newer. With an older one installed, it offers the update.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Free loot was never posted&lt;/strong&gt;: in-game items all went into the message for free DLC.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Free Game Check stopped checking after the settings window had been open.&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GOG&amp;#39;s seasonal sales were missing.&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;After changing from a webhook to a bot in the same channel, nothing was updated any more.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt; has the rest.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Updated on 2026-12-29:&lt;/strong&gt; the custom triggers and the Help page came with a second upload. If you imported 2.4.0 before that, import &lt;code&gt;GameCheck.sb&lt;/code&gt; again to get them.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;🔧 Updating from 2.1.2&lt;/h3&gt;
+&lt;p&gt;Import the new version over the old one, then restart Streamer.bot once or press &lt;em&gt;Check now&lt;/em&gt; for both actions on the Status page. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.4.0&quot;&gt;Download v2.4.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.2.1: A Tidier Connect Tab, Help When a Test Doesn't Start</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.1"/>
@@ -330,24 +451,6 @@ own now.&lt;/li&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3&quot;&gt;Download v3.1.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v3.8.1: UIFramework v3.8.1 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1</id>
-    <published>2026-12-24T13:59:28Z</published>
-    <updated>2026-12-24T13:59:28Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A group taken out of a &lt;code&gt;grouplist&lt;/code&gt; no longer opens the list of groups over the names left. The settings action stays
-1.1.0 and the host block is unchanged.&lt;/p&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Taking a group out opened the list of groups.&lt;/strong&gt; Since 3.8.0 the names stand under the box, so the list lay over
-them and had to be closed before the next one could be taken out. The cursor still goes to the box; the list stays
-closed until the box is typed in or clicked, or Down is pressed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;c049f5b1ff9c3d31b697dd53c3893ceb4846db7e9146588ebdc733aeb4890f85&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.1&quot;&gt;Download v3.8.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>Better Stream Announcements v3.1.2: Uptime on Live Announcements, Stricter With What Others Send</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2"/>
     <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2</id>
@@ -381,43 +484,6 @@ closed until the box is typed in or clicked, or Down is pressed.&lt;/li&gt;
 &lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;945ab8994ae13ddf763d64155cb00cc7bedfe4b8ed93a7f7650bac090a7036b3&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v312--uptime-on-live-announcements-stricter-with-what-others-send&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.2&quot;&gt;Download v3.1.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.8.0: UIFramework v3.8.0 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0</id>
-    <published>2026-12-24T13:00:55Z</published>
-    <updated>2026-12-24T13:00:55Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A name list can ask what a name belongs to, a platform for one, and its names stand under its box. The window&amp;#39;s
-release check gives GitHub ten seconds instead of three. The settings action stays 1.1.0 and the host block is
-unchanged.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A dropdown before a name list&amp;#39;s box.&lt;/strong&gt; A &lt;code&gt;namelist&lt;/code&gt; or a &lt;code&gt;grouplist&lt;/code&gt; whose &lt;code&gt;options&lt;/code&gt; have values of more than one
-character (&lt;code&gt;&amp;quot;twitch|Twitch&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;youtube|YouTube&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;kick|Kick&amp;quot;&lt;/code&gt;) shows them in a dropdown before the box, on one
-line with it. A name is stored with the value picked (&lt;code&gt;kick:alice&lt;/code&gt;) and shown as &lt;code&gt;Kick: alice&lt;/code&gt;; a group taken for one
-is still suggested for the others. Names stored without one stay as they are. Options of one character name symbols,
-as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The names of a list stand under its box.&lt;/strong&gt; They stood before it and pushed the box on, to the side and down a line,
-with every name added. Now the box stays where it is, in every &lt;code&gt;namelist&lt;/code&gt; and &lt;code&gt;grouplist&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Version check failed&lt;/code&gt; in the log after a Streamer.bot start.&lt;/strong&gt; A window opened in Streamer.bot&amp;#39;s first minute
-could log &lt;code&gt;Version check failed&lt;/code&gt; with a cancelled task and show no update, though GitHub had answered at once:
-Streamer.bot is busy then, and the answer was handled after the three seconds the check waited. It waits ten now.
-The check runs beside the window, so the window opens as fast as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: the &lt;code&gt;options&lt;/code&gt; that say what the names of a &lt;code&gt;namelist&lt;/code&gt; or a &lt;code&gt;grouplist&lt;/code&gt; belong to.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;7d3681a8a0262b74bfed349cfbaa0d74f01783a01e43cde76adc35397b8011be&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.0&quot;&gt;Download v3.8.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Blackjack Game v17.5.7: One pair of switches</title>
@@ -752,23 +818,5 @@ window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code
 no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/rhymetime/&quot;&gt;RhymeTime on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Blackjack Game v17.5.5: The settings action 1.0.0, on UIFramework 3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5"/>
-    <id>https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5</id>
-    <published>2026-12-14T09:58:35Z</published>
-    <updated>2026-12-14T09:58:35Z</updated>
-    <category term="Blackjack-Game" label="Blackjack Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
-window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;BJG-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An update straight from a version before v17.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
-no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Blackjack-Game/releases/tag/v17.5.5&quot;&gt;Download v17.5.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/blackjack-game/&quot;&gt;Blackjack Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>
