@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.2.0">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.2.1">
   <meta property="og:description" content="Embeds zum Streamstart und Streamende in Discord, Stoat oder GameVox, für dich und befreundete Streamer. Eine kostenlose Streamer.bot-Erweiterung.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.2.0">
+  <meta name="twitter:data1" content="v3.2.1">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.2.0","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.2.1","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.0">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.1">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -201,7 +201,8 @@ and stay as they are.</p>
 <td>Hands every new announcement to those subscriptions.</td>
 </tr>
 </tbody></table>
-<p>Leave everything inside the <code>NO TOUCHY!</code> sub-action groups as it is.</p>
+<p>Leave everything inside the <code>NO TOUCHY!</code> sub-action groups as it is. The one exception is the Delay in
+<code>Broadcaster Online</code> while you test your own announcement (<a href="#test-it-before-you-go-live">Test It Before You Go Live</a>).</p>
 <p>The Settings window is built with <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework</a>. The first time you open it,
 BsA asks to download <code>UIFramework.dll</code> from GitHub into Streamer.bot&#39;s folder; say <strong>Yes</strong> once and it is there for
 good, for every extension that uses it.</p>
@@ -282,8 +283,9 @@ text. Only the bot can show the stream&#39;s preview picture: Stoat takes pictur
 Your own announcements and the Streamer Friends ones have settings of their own, so they can go to different channels:
 every page has a webhook and a bot channel for each of the two, all on its <strong>Connect</strong> tab.</p>
 <h3>Connect</h3>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/discord-bot.png" alt="Discord Connect tab" width="680"></p><p>The first tab of the Discord, GameVox and Stoat pages holds everything that connects BsA to that platform: your bot on the
-left, <strong>Broadcaster Webhook</strong> and <strong>Streamer Friends Webhook</strong> on the right, the bot&#39;s channels below.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/discord-bot.png" alt="Discord Connect tab" width="680"></p><p>The first tab of the Discord, GameVox and Stoat pages holds everything that connects BsA to that platform. At the top, where to post:
+<strong>Broadcaster</strong> on the left and <strong>Streamer Friends</strong> on the right, each with a bot channel and a webhook. Below that your
+bot, and its status and profile.</p>
 <ul>
 <li><strong>A webhook</strong> needs no bot: paste its URL into <strong>Webhook</strong>. <strong>How do I create a Discord webhook?</strong> (or GameVox, or
 Stoat) under it has the steps. <strong>Post Through The Webhook</strong> switches it off without losing the URL.</li>
@@ -301,6 +303,10 @@ why it was refused. <strong>Send Test Ended Message</strong> on the two <strong>
 it again after changing a setting to see it anew. A test carries <strong>🧪 Test announcement</strong> above the post, pings nobody, is
 not crossposted, ignores your filters and leaves your real announcements alone. <strong>Remove Test Posts</strong> deletes them all.
 The two Send buttons save the window first.</p>
+<p><strong>&quot;The action &#39;Broadcaster Online&#39; didn&#39;t start&quot;?</strong> That action waits two minutes before it posts, so that the platform has a
+preview picture by then, and the test gives up after 15 seconds. In Streamer.bot, open <code>Broadcaster Online</code>, expand its
+<code>NO TOUCHY!</code> group and switch off the <strong>Delay</strong> sub-action for the test. Switch it on again afterwards. The tests on the
+Streamer Friends page don&#39;t need this.</p>
 <h2>Broadcaster</h2>
 <h3>Platforms</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-platforms.png" alt="Broadcaster Platforms tab" width="680"></p><p>A switch for each platform you stream on, and the keys it needs. Where your announcement is posted is set on the
@@ -486,7 +492,7 @@ makes the ended message&#39;s title a link to the friend&#39;s channel; off, it 
 <h2>Discord</h2>
 <h3>Bot</h3>
 <p>The webhooks and the bot&#39;s channels are explained under <a href="#connect">Connect</a>. On the same tab, your own Discord bot: <strong>Run The Bot</strong>, its token, your <strong>Server ID</strong> and the bot admins (users or roles; while empty,
-everyone with <strong>Manage Server</strong> counts as one), then the channels it posts into. Below that, the status and activity it
+everyone with <strong>Manage Server</strong> counts as one). The channels it posts into are at the top of the tab. Below the bot, the status and activity it
 shows (<strong>Set Bot Presence</strong>), and its name, avatar, banner and description (<strong>Bot Profile</strong>): with <strong>Manage Bot Profile</strong> off, BsA
 leaves them as they are on Discord. A webhook alone needs none of this, but the bot is what runs the slash commands and
 the roles, and its token is what turns a <code>@name</code> in a stream title into a mention.</p>
@@ -659,6 +665,9 @@ channel, a member or a role and copy its ID</li>
 <p>Nothing is posted. The button asks Twitch, YouTube and Kick for your channels and for the first Streamer Friend on each list, with the logins and keys BsA already has, so names, pictures, titles and categories are real, and a stream that is live right now brings its viewers and picture along. Whatever a platform can&#39;t tell (a viewer count while you&#39;re offline) or won&#39;t answer (no Kick app set up, no Google API key) is filled in with an example, and the notes above the message say so. The page draws its own copy of Discord, so spacing can differ a little from the real message.</p>
 <p><strong>Q: Can I send a test announcement?</strong></p>
 <p>Yes, since v3.2.0: <strong>Send Test Announcement</strong> on <strong>Broadcaster → Online</strong> and <strong>Streamer Friends → Online</strong>, and <strong>Send Test Ended Message</strong> on both <strong>Offline</strong> tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn&#39;t crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. <strong>Remove Test Posts</strong> deletes them again; posts of a webhook or bot you&#39;ve replaced since then have to be deleted by hand.</p>
+<p><strong>Q: The test says &quot;The action &#39;Broadcaster Online&#39; didn&#39;t start&quot;. Why?</strong></p>
+<p>Most likely because of its Delay. <code>Broadcaster Online</code> waits two minutes before it posts, so that the platform has a preview picture by then, but the test gives up after 15 seconds. A second click while the test still waits can say that <code>[BsA] - .Settings Host</code> did not answer within five seconds; that has the same cause.</p>
+<p>In Streamer.bot, open <code>Broadcaster Online</code>, expand its <code>NO TOUCHY!</code> group, switch off the <strong>Delay</strong> sub-action and test again. <strong>Switch it on again afterwards</strong>, or your real announcements can go out without a preview picture. If it still doesn&#39;t start, check that the action is enabled and that its queue isn&#39;t held up.</p>
 <p><strong>Q: Can I use my own preview picture?</strong></p>
 <p>Yes: <strong>Custom Preview (URL or File)</strong> on <strong>Broadcaster → Online → Embed Style</strong> takes a web address or, since v3.2.0, a PNG, JPG, GIF or WebP file on your PC, up to 10 MB. It replaces the platform&#39;s preview on every platform. <strong>Use Custom Preview</strong> switches it off and keeps the entry. A Stoat webhook can&#39;t show pictures; the Stoat bot can.</p>
 <p><strong>Q: Which placeholders can I use in the messages?</strong></p>
@@ -1023,6 +1032,21 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.2.1 — A Tidier Connect Tab, Help When a Test Doesn&#39;t Start</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: only <code>[BsA] - .Settings Host</code> carries new code. Your settings and your switches stay as they are.</li>
+<li><strong>Rearranged the Connect tab yourself?</strong> Your own order stays. To get the new one, reset the layout in the window&#39;s customise mode (the pencil at the bottom left).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The Connect tab of Discord, GameVox and Stoat starts with where to post.</strong> <strong>Broadcaster</strong> and <strong>Streamer Friends</strong> stand side by side at the top, each with its bot channel and its webhook together. The bot follows below at full width, then its status and profile. The separate <strong>Broadcaster Webhook</strong> and <strong>Streamer Friends Webhook</strong> sections are gone; their settings are the same.</li>
+<li><strong>&quot;The action &#39;Broadcaster Online&#39; didn&#39;t start&quot;</strong> after <strong>Send Test Announcement</strong> now names the most likely reason: the action&#39;s two-minute <strong>Delay</strong>, hidden in its <code>NO TOUCHY!</code> group. Switch it off for the test and on again afterwards.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide and FAQ:</strong> what to do when a test of your own announcement doesn&#39;t start, and new pictures of the three Connect tabs.</li>
+</ul>
 <h2>v3.2.0 — Test Announcements, Your Own Preview Picture, Streams That End Unseen</h2>
 <h3>Upgrade notes</h3>
 <ul>
