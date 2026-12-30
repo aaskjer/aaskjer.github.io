@@ -156,7 +156,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.2.1', stars: 1, downloads: 121,
+      version: 'v3.2.1', stars: 1, downloads: 124,
     },
     {
       repo: 'SBRefFix',
@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 351,
+      version: 'v3.5.0', stars: 0, downloads: 353,
     },
     {
       repo: 'SuTo',
@@ -439,7 +439,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!blackjack', '!bjduel', '!house', '!stats'] }],
       },
-      version: 'v17.5.7', stars: 2, downloads: 198,
+      version: 'v17.5.7', stars: 2, downloads: 199,
     },
     {
       repo: 'Classic-Chat-Gamble',
@@ -471,7 +471,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v25.2.4', stars: 1, downloads: 183,
+      version: 'v25.2.4', stars: 1, downloads: 184,
     },
     {
       repo: 'Trivia-Game',
@@ -503,7 +503,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Trivia', '!suggest', '!TStats'] }],
       },
-      version: 'v9.3.4', stars: 2, downloads: 132,
+      version: 'v9.3.4', stars: 2, downloads: 133,
     },
     {
       repo: 'Slot-Machine-Game',
@@ -536,7 +536,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!spin', '!slots'] }],
       },
-      version: 'v16.4.4', stars: 3, downloads: 87,
+      version: 'v16.4.4', stars: 3, downloads: 88,
     },
     {
       repo: 'Hangman-Game',
@@ -569,7 +569,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!hangman', '!guess', '!g'] }],
       },
-      version: 'v13.4.1', stars: 2, downloads: 55,
+      version: 'v13.4.1', stars: 2, downloads: 56,
     },
     {
       repo: 'Battleship-Game',
@@ -676,7 +676,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Higher, lower or the same?', commands: ['!high', '!low', '!equal'] }],
       },
-      version: 'v2.3.3', stars: 0, downloads: 15,
+      version: 'v2.3.3', stars: 0, downloads: 16,
     },
   ],
 };
