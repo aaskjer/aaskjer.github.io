@@ -2,6 +2,8 @@
 // GameCheck's embeds link here instead of to steam:// - /go/?steam=<appid> or /go/?epic=p/<slug> -
 // and this page hands the link on. Only these two forms are accepted, each checked against a strict
 // pattern, so the page can never send anyone to an address of someone else's choosing.
+// Since the links show a preview of the game, they come by way of go.twitchsentry.workers.dev
+// (_workers/go/src/index.js), which accepts the same two forms and sends a person on to this page.
 (function () {
   var STORES = {
     steam: {
