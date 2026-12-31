@@ -337,7 +337,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Marked in the message', list: ['🆕 New', '🔥 Ends soon', '📉 Lowest price ever', '🚫 Not in your country'] }],
       },
-      version: 'v2.4.0', stars: 0, downloads: 28,
+      version: 'v2.5.0', stars: 0, downloads: 39,
     },
     {
       repo: 'ChatCalendar',

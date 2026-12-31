@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/gamecheck/">
-  <meta property="og:title" content="GameCheck  •  v2.4.0">
+  <meta property="og:title" content="GameCheck  •  v2.5.0">
   <meta property="og:description" content="Kostenlose Spiele und die besten Spiele-Angebote in deinem Discord, von selbst aktuell gehalten. Ein kostenloser Streamer.bot-Import.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/gamecheck.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v2.4.0">
+  <meta name="twitter:data1" content="v2.5.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../../assets/js/milestones.js" defer></script>
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"2.4.0","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":[],"words":[],"timers":0,"sites":["discord.com","eikowagenknecht.com","gamerpower.com","github.com","gog.com","isthereanydeal.com","nintendo.com","raw.githubusercontent.com","steampowered.com"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"2.5.0","made":"1.0.7","min":"1.0.7","actions":3,"code":3,"commands":[],"words":[],"timers":0,"sites":["discord.com","eikowagenknecht.com","gamerpower.com","github.com","gog.com","isthereanydeal.com","nintendo.com","raw.githubusercontent.com","steampowered.com"],"updateCheck":false}</script>
 </head>
-<body data-repo="GameCheck" data-files="CHANGELOG.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.4.0">
+<body data-repo="GameCheck" data-files="CHANGELOG.md|Import-String.md|README.md|Setup-Guide.md" data-release="v2.5.0">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -129,7 +129,7 @@ triggers in Streamer.bot do the same for any number of actions.</li>
 <li>⭐ <strong>Wishlists for games, publishers and studios.</strong> One for sales, with your prices: GameCheck reports what is there,
 in the cheapest store. One for free games: what is free of it is marked, and can ping a role of its own.</li>
 <li>🎚️ <strong>Only what you want to see.</strong> Filter out platforms, words in the title, free games below a normal price, and deals
-that are not at their lowest price ever.</li>
+outside your range of discounts or not at their lowest price ever.</li>
 <li>🛟 <strong>Outages don&#39;t wipe the list.</strong> A store that fails is replaced by its last good answer for up to 24 hours.</li>
 <li>🤖 <strong>Bot or webhook.</strong> With a bot the messages can be pinned and older copies cleaned up; a webhook needs no bot at all.</li>
 <li>🔒 <strong>Exports without secrets.</strong> Bot token, webhook URL and IsThereAnyDeal key can live in persisted global variables.</li>
@@ -441,7 +441,8 @@ the prices.</p>
 <p><em>Open Steam and Epic games in their launcher</em> (on <strong>Free games</strong>) and <em>Open Steam and Epic deals in their launcher</em>
 (on <strong>Sales</strong>) make the game links open in Steam or the Epic Games Launcher instead of the browser. Discord only
 opens web links, so the link goes through a small page on <a href="https://aaskjer.github.io/go/">aaskjer.github.io</a> that
-hands it on. The first time, your browser asks whether it may open Steam or Epic; tick <em>Always allow</em> to skip the
+hands it on. The link itself starts with <code>go.twitchsentry.workers.dev</code>: passed on in a chat, it shows the game&#39;s name,
+description and picture. The first time, your browser asks whether it may open Steam or Epic; tick <em>Always allow</em> to skip the
 question from then on. If no launcher is installed, the page offers the store&#39;s web page instead.</p>
 <h2>Links without tracking</h2>
 <p><em>Take the tracking out of the links</em> (on <strong>Free games</strong> and on <strong>Sales</strong>, on by default) posts the links without
@@ -485,6 +486,29 @@ again, or give the action made by hand exactly that name.</li>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body" lang="en"><h1>Changelog</h1>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+<h2>[2.5.0] - 2026-12-31</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>A range for the discount.</strong> <em>Max. discount</em> stands next to <em>Min. discount</em> on the page <strong>Sales</strong>, tab <strong>Filter</strong>:
+with 50 and 80, only deals from -50% to -80% are posted. The default, 99, sets no upper limit, so nothing changes
+until you lower it. With Set Arguments: <code>maxDiscount</code>.</li>
+<li><strong>Bundles on Steam.</strong> <em>Also bundles on Steam</em> on the page <strong>Sales</strong> adds the bundles of two games or more that one of
+Steam&#39;s current top sellers on sale is in, marked <em>Bundle</em>, with price, discount and end. They stand right behind that
+game, count towards <em>Deals per store</em>, and your filters apply to them as to any other deal. Off until you switch it
+on. With Set Arguments: <code>includeBundles</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><em>Max. price</em> stands next to <em>Deals per store</em> now, with the two discounts below them.</li>
+<li><em>Sale events</em> and <em>Top deals</em> stand side by side on the page <strong>Sales</strong>, each below the switch of its message (with
+UIFramework 3.3.0 or newer; an older one shows them one below the other).</li>
+<li>The settings action is UIFramework&#39;s 1.1.0. It says whether an update of UIFramework is a stable release or a
+pre-release, and offers stable releases only if you want it to.</li>
+<li><strong>A preview for the launcher links.</strong> With <em>Open Steam and Epic games in their launcher</em> (or <em>deals</em>) on, a game&#39;s
+link shows the game&#39;s name, description and picture where somebody passes it on, in Discord or another chat. For
+that the link starts with <code>go.twitchsentry.workers.dev</code> now; it opens the game in its launcher as before, and links
+that are already posted keep working.</li>
+</ul>
 <h2>[2.4.0] - 2026-12-29</h2>
 <p>Eight new options and eight custom triggers. All of them are off until you use them: without a change in the window, both
 actions post what they posted before.</p>

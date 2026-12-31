@@ -5,9 +5,35 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-30T23:18:45Z</updated>
+  <updated>2026-12-31T18:11:46Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>GameCheck v2.5.0: GameCheck 2.5.0: a range for the discount, and Steam's bundles</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.5.0"/>
+    <id>https://github.com/aaskjer/GameCheck/releases/tag/v2.5.0</id>
+    <published>2026-12-31T18:11:46Z</published>
+    <updated>2026-12-31T18:11:46Z</updated>
+    <category term="GameCheck" label="GameCheck"/>
+    <content type="html">&lt;p&gt;GameCheck can post only the deals within a range of discounts, and Steam&amp;#39;s bundles beside its games.&lt;/p&gt;
+&lt;h3&gt;✨ New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A range for the discount.&lt;/strong&gt; &lt;em&gt;Max. discount&lt;/em&gt; stands next to &lt;em&gt;Min. discount&lt;/em&gt; on the page &lt;strong&gt;Sales&lt;/strong&gt;, tab &lt;strong&gt;Filter&lt;/strong&gt;: with 50 and 80, only deals from -50% to -80% are posted. The default, 99, sets no upper limit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bundles on Steam.&lt;/strong&gt; &lt;em&gt;Also bundles on Steam&lt;/em&gt; on the page &lt;strong&gt;Sales&lt;/strong&gt; adds the bundles of two games or more that one of Steam&amp;#39;s current top sellers on sale is in, marked &lt;em&gt;Bundle&lt;/em&gt;, with price, discount and end. They count towards &lt;em&gt;Deals per store&lt;/em&gt;, and your filters apply to them as to any other deal. Off until you switch it on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🔄 Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A preview for the launcher links.&lt;/strong&gt; With &lt;em&gt;Open Steam and Epic games in their launcher&lt;/em&gt; (or &lt;em&gt;deals&lt;/em&gt;) on, a game&amp;#39;s link shows the game&amp;#39;s name, description and picture where somebody passes it on. The link starts with &lt;code&gt;go.twitchsentry.workers.dev&lt;/code&gt; now; links that are already posted keep working.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The page Sales is laid out anew:&lt;/strong&gt; &lt;em&gt;Sale events&lt;/em&gt; and &lt;em&gt;Top deals&lt;/em&gt; stand side by side (with UIFramework 3.3.0 or newer), and the four filters of the deals two by two. No setting is lost.&lt;/li&gt;
+&lt;li&gt;The settings action says whether an update of UIFramework is a stable release or a pre-release.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;With Set Arguments, the new options are &lt;code&gt;maxDiscount&lt;/code&gt; and &lt;code&gt;includeBundles&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;🔧 Updating&lt;/h3&gt;
+&lt;p&gt;Import the new version over the old one, then restart Streamer.bot once or press &lt;em&gt;Check now&lt;/em&gt; for both actions on the Status page. The three actions are replaced; the settings file, the bot token, the webhook URL, the IsThereAnyDeal key and the messages in Discord stay.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Import the attached &lt;code&gt;GameCheck.sb&lt;/code&gt;, or paste the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Import-String.md&quot;&gt;import string&lt;/a&gt;. To set the actions up by hand, the three scripts are attached as well. See the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/Setup-Guide.md&quot;&gt;setup guide&lt;/a&gt; and the &lt;a href=&quot;https://github.com/aaskjer/GameCheck/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/GameCheck/releases/tag/v2.5.0&quot;&gt;Download v2.5.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/gamecheck/&quot;&gt;GameCheck on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v3.10.0: UIFramework v3.10.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.10.0"/>
@@ -798,23 +824,5 @@ window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code
 no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/battleship-game/&quot;&gt;Battleship Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>RhymeTime v2.4.3: The settings action 1.0.0, on UIFramework 3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3"/>
-    <id>https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3</id>
-    <published>2026-12-14T09:58:47Z</published>
-    <updated>2026-12-14T09:58:47Z</updated>
-    <category term="RhymeTime" label="RhymeTime"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
-window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;RT-settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An update straight from a version before v2.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
-no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/RhymeTime/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/rhymetime/&quot;&gt;RhymeTime on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>
