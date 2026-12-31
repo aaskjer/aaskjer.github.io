@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v3.5.0', stars: 0, downloads: 363,
+      version: 'v3.5.0', stars: 0, downloads: 366,
     },
     {
       repo: 'SuTo',
@@ -471,7 +471,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v25.2.4', stars: 1, downloads: 185,
+      version: 'v25.2.4', stars: 1, downloads: 186,
     },
     {
       repo: 'Trivia-Game',
@@ -503,7 +503,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Trivia', '!suggest', '!TStats'] }],
       },
-      version: 'v9.3.4', stars: 2, downloads: 133,
+      version: 'v9.3.4', stars: 2, downloads: 134,
     },
     {
       repo: 'Slot-Machine-Game',
@@ -536,7 +536,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!spin', '!slots'] }],
       },
-      version: 'v16.4.4', stars: 3, downloads: 89,
+      version: 'v16.4.4', stars: 3, downloads: 90,
     },
     {
       repo: 'Hangman-Game',
@@ -569,7 +569,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!hangman', '!guess', '!g'] }],
       },
-      version: 'v13.4.1', stars: 2, downloads: 56,
+      version: 'v13.4.1', stars: 2, downloads: 57,
     },
     {
       repo: 'Battleship-Game',
@@ -602,7 +602,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!battleship', '!fire', '!fleet', '!duel'] }],
       },
-      version: 'v2.4.3', stars: 1, downloads: 15,
+      version: 'v2.4.3', stars: 1, downloads: 16,
     },
     {
       repo: 'RhymeTime',
@@ -637,7 +637,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!Rhyme', '!RhymeBattle'] }],
       },
-      version: 'v2.4.3', stars: 1, downloads: 19,
+      version: 'v2.4.3', stars: 1, downloads: 20,
     },
     {
       repo: 'High-Low-Game',
