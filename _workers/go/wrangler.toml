@@ -1,0 +1,16 @@
+# The Worker behind https://go.twitchsentry.workers.dev: link previews for GameCheck's store links
+# (see src/index.js). Deploy with `npx wrangler deploy` in this folder (Wrangler 4.69 or newer).
+name = "go"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Cloudflare keeps the finished pages, by the Cache-Control each one carries, and answers from them
+# without running the Worker. The Cache API does nothing on workers.dev; this does.
+[cache]
+enabled = true
+
+# No logs of the requests: the privacy page says that nothing is kept.
+[observability]
+enabled = false
