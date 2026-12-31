@@ -5,9 +5,57 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-31T18:11:46Z</updated>
+  <updated>2026-12-31T20:31:07Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Better Stream Announcements v3.2.3: Clearer Switches for Your Own Stream</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.3"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.3</id>
+    <published>2026-12-31T20:31:07Z</published>
+    <updated>2026-12-31T20:31:07Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;Clearer names for the switches of your own stream, and the two that belong together stand side by side.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Nothing to redo.&lt;/strong&gt; Import it over the old version; every switch stays as you set it.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Broadcaster → Online:&lt;/strong&gt; &lt;strong&gt;Announce My Stream&lt;/strong&gt; is now &lt;strong&gt;Send &amp;#39;Online&amp;#39; Announcement&lt;/strong&gt;, and &lt;strong&gt;Update Announcements&lt;/strong&gt; stands beside it as &lt;strong&gt;Update the Live Announcement&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Broadcaster → Offline:&lt;/strong&gt; &lt;strong&gt;Edit Or Post When I End&lt;/strong&gt; is now &lt;strong&gt;Send an &amp;#39;Offline&amp;#39; Announcement&lt;/strong&gt;, and &lt;strong&gt;Edit Live Announcement Instead&lt;/strong&gt; stands beside it as &lt;strong&gt;Update the Live Announcement&lt;/strong&gt;. The first decides whether an ended message goes out, the second whether your live announcement turns into it or a new message is posted.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Their help texts&lt;/strong&gt; say what on and off do.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rearranged these tabs yourself?&lt;/strong&gt; Your own order stays until you reset the layout.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;5ef61cf86d2c48de97815b0c7c570c4ff0a2f47932254359eba19d43df735aaf&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v323--clearer-switches-for-your-own-stream&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.3&quot;&gt;Download v3.2.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Better Stream Announcements v3.2.2: Tests Stay Tests, and Clean Up After Themselves</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.2"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.2</id>
+    <published>2026-12-31T19:01:46Z</published>
+    <updated>2026-12-31T19:01:46Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;Test announcements clean up after themselves, and a test can no longer cost you the announcement of your next stream.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Nothing to redo.&lt;/strong&gt; Import it over the old version; your settings and your switches stay as they are.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Used &lt;code&gt;Test Trigger&lt;/code&gt; on &lt;code&gt;Broadcaster Online&lt;/code&gt; to announce a stream by hand?&lt;/strong&gt; That is a test now: it pings nobody and is removed after 5 minutes.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Test posts are removed automatically,&lt;/strong&gt; 5 minutes after they were sent or ended, on Discord, GameVox and Stoat. &lt;strong&gt;Remove Test Posts&lt;/strong&gt; still removes them right away.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A trigger fired by hand is a test.&lt;/strong&gt; Right-click → &lt;code&gt;Test Trigger&lt;/code&gt; on &lt;code&gt;Broadcaster Online&lt;/code&gt; or &lt;code&gt;Broadcaster Offline&lt;/code&gt; posts or ends a test announcement and never touches your real ones.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Your next stream wasn&amp;#39;t announced, but its ended message came.&lt;/strong&gt; After a &lt;code&gt;Test Trigger&lt;/code&gt;, or when the end of a stream was missed, BsA took you for still live. It now sees by the stream itself that it is a new one, also without API keys.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;836783141e9a1b4b0102f12498f06b2d82805a01e6e74dd70583ffe8208c9581&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v322--tests-stay-tests-and-clean-up-after-themselves&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.2&quot;&gt;Download v3.2.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>GameCheck v2.5.0: GameCheck 2.5.0: a range for the discount, and Steam's bundles</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/GameCheck/releases/tag/v2.5.0"/>
@@ -23,7 +71,7 @@
 &lt;/ul&gt;
 &lt;h3&gt;🔄 Changed&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A preview for the launcher links.&lt;/strong&gt; With &lt;em&gt;Open Steam and Epic games in their launcher&lt;/em&gt; (or &lt;em&gt;deals&lt;/em&gt;) on, a game&amp;#39;s link shows the game&amp;#39;s name, description and picture where somebody passes it on. The link starts with &lt;code&gt;go.twitchsentry.workers.dev&lt;/code&gt; now; links that are already posted keep working.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A preview for the launcher links.&lt;/strong&gt; With &lt;em&gt;Open Steam and Epic games in their launcher&lt;/em&gt; (or &lt;em&gt;deals&lt;/em&gt;) on, a game&amp;#39;s link shows the game&amp;#39;s name, description and picture where somebody passes it on. The link starts with &lt;code&gt;go.twitchsentry.workers.dev&lt;/code&gt; now; links that are already posted keep working. Some newer Epic games get a general preview only, as Epic&amp;#39;s open interface does not know them.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;The page Sales is laid out anew:&lt;/strong&gt; &lt;em&gt;Sale events&lt;/em&gt; and &lt;em&gt;Top deals&lt;/em&gt; stand side by side (with UIFramework 3.3.0 or newer), and the four filters of the deals two by two. No setting is lost.&lt;/li&gt;
 &lt;li&gt;The settings action says whether an update of UIFramework is a stable release or a pre-release.&lt;/li&gt;
 &lt;/ul&gt;
@@ -788,41 +836,5 @@ window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code
 no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1&quot;&gt;Download v13.4.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Classic Chat Gamble v25.2.4: The settings action 1.0.0, on UIFramework 3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4"/>
-    <id>https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4</id>
-    <published>2026-12-14T19:55:36Z</published>
-    <updated>2026-12-14T19:55:36Z</updated>
-    <category term="Classic-Chat-Gamble" label="Classic Chat Gamble"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
-window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;configs.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An update straight from a version before v25.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
-no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Classic-Chat-Gamble/releases/tag/v25.2.4&quot;&gt;Download v25.2.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/classic-chat-gamble/&quot;&gt;Classic Chat Gamble on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Battleship Game v2.4.3: The settings action 1.0.0, on UIFramework 3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3"/>
-    <id>https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3</id>
-    <published>2026-12-14T19:55:33Z</published>
-    <updated>2026-12-14T19:55:33Z</updated>
-    <category term="Battleship-Game" label="Battleship Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
-window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;BSG-Settings.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An update straight from a version before v2.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
-no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Battleship-Game/releases/tag/v2.4.3&quot;&gt;Download v2.4.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/battleship-game/&quot;&gt;Battleship Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

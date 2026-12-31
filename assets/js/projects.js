@@ -156,7 +156,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.2.1', stars: 1, downloads: 126,
+      version: 'v3.2.3', stars: 1, downloads: 130,
     },
     {
       repo: 'SBRefFix',
@@ -337,7 +337,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Marked in the message', list: ['🆕 New', '🔥 Ends soon', '📉 Lowest price ever', '🚫 Not in your country'] }],
       },
-      version: 'v2.5.0', stars: 0, downloads: 39,
+      version: 'v2.5.0', stars: 0, downloads: 41,
     },
     {
       repo: 'ChatCalendar',

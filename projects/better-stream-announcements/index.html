@@ -20,12 +20,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.2.1">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.2.3">
   <meta property="og:description" content="Go-live and stream-ended embeds in Discord, Stoat or GameVox, for you and your streamer friends. A free Streamer.bot extension.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.2.1">
+  <meta name="twitter:data1" content="v3.2.3">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.2.1","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.2.3","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.1">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.3">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -211,9 +211,9 @@ good, for every extension that uses it.</p>
 Settings window, which are saved with your settings, so an update never changes them. These start switched off, so
 nothing is posted before you have set it up:</p>
 <ul>
-<li><strong>Your own stream.</strong> If BsA should announce it, switch on <strong>Announce My Stream</strong> on <a href="#online">Broadcaster → Online</a>
-and <strong>Edit Or Post When I End</strong> on <a href="#offline">Broadcaster → Offline</a> once Discord, GameVox or Stoat has somewhere to
-post (<a href="#where-announcements-go">Where Announcements Go</a>).</li>
+<li><strong>Your own stream.</strong> If BsA should announce it, switch on <strong>Send &#39;Online&#39; Announcement</strong> on
+<a href="#online">Broadcaster → Online</a> and <strong>Send an &#39;Offline&#39; Announcement</strong> on <a href="#offline">Broadcaster → Offline</a> once
+Discord, GameVox or Stoat has somewhere to post (<a href="#where-announcements-go">Where Announcements Go</a>).</li>
 <li><strong>Your platforms.</strong> Every platform has a switch under <a href="#platforms">Broadcaster → Platforms</a>. <strong>Announce Twitch</strong>,
 <strong>Announce YouTube</strong> and <strong>Announce Kick</strong> start switched on. If you stream on Picarto, Owncast, Rumble or TikTok,
 switch that platform on there and fill in your channel.</li>
@@ -301,8 +301,10 @@ If you want one post, switch one of the two off.</p>
 every bot and webhook set up for that page, with your texts, colors and layout, and says for each one whether it arrived or
 why it was refused. <strong>Send Test Ended Message</strong> on the two <strong>Offline</strong> tabs ends that post the way a real one ends; click
 it again after changing a setting to see it anew. A test carries <strong>🧪 Test announcement</strong> above the post, pings nobody, is
-not crossposted, ignores your filters and leaves your real announcements alone. <strong>Remove Test Posts</strong> deletes them all.
-The two Send buttons save the window first.</p>
+not crossposted, ignores your filters and leaves your real announcements alone. It is removed automatically 5 minutes
+after it was sent or ended; <strong>Remove Test Posts</strong> deletes all tests right away. The two Send buttons save the window first.</p>
+<p>Streamer.bot&#39;s own <code>Test Trigger</code> on a Twitch, YouTube or Kick trigger of <code>Broadcaster Online</code> or <code>Broadcaster Offline</code>
+does the same: it posts or ends a test, never a real announcement.</p>
 <p><strong>&quot;The action &#39;Broadcaster Online&#39; didn&#39;t start&quot;?</strong> That action waits two minutes before it posts, so that the platform has a
 preview picture by then, and the test gives up after 15 seconds. In Streamer.bot, open <code>Broadcaster Online</code>, expand its
 <code>NO TOUCHY!</code> group and switch off the <strong>Delay</strong> sub-action for the test. Switch it on again afterwards. The tests on the
@@ -315,7 +317,7 @@ Discord, GameVox and Stoat pages (<a href="#where-announcements-go">Where Announ
 <li><p><strong>A switch per platform.</strong> <strong>Announce Twitch</strong> to <strong>Announce TikTok</strong> decide which of your streams BsA announces. A
 platform you switch off is left out, and what you entered for it stays, greyed out, for when you switch it back on.
 Twitch, YouTube and Kick start switched on; Picarto, Owncast, Rumble and TikTok start switched off. If you switch a
-platform off while you&#39;re live there, its announcement is still ended. <strong>Announce My Stream</strong> on
+platform off while you&#39;re live there, its announcement is still ended. <strong>Send &#39;Online&#39; Announcement</strong> on
 <a href="#online">Online</a> switches all of them at once.</p>
 </li>
 <li><p><strong>YouTube</strong> needs a Google API key, <strong>Kick</strong> a Client ID and Client Secret of its own. Twitch needs nothing here: it
@@ -344,7 +346,13 @@ has a key field of its own, so each works without the other; the same key can go
 </li>
 </ul>
 <h3>Online</h3>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p><p>The post that goes out when you go live. <strong>Announce My Stream</strong> at the top switches <code>Broadcaster Online</code> on or off.</p>
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p><p>The post that goes out when you go live. Two switches at the top decide about it:</p>
+<ul>
+<li><strong>Send &#39;Online&#39; Announcement</strong> switches the announcement on or off, for all your platforms.</li>
+<li><strong>Update the Live Announcement</strong> keeps title, game and viewer count current while you stream on Picarto, Owncast,
+Rumble or TikTok. Twitch, YouTube and Kick only tell BsA when you go live and when you end.</li>
+</ul>
+<p>Below them:</p>
 <ul>
 <li><strong>Filters:</strong> post only for certain categories, or for titles that contain one of your keywords, both separated by
 commas. Empty means always.</li>
@@ -355,13 +363,12 @@ looks like a game: <code>Hardcore day 3 [Minecraft]</code>, and the same with <c
 <code>-- --</code>. Tags like <code>[DE]</code>, <code>[18+]</code>, <code>(Day 3)</code> or <code>(!discord)</code> are skipped. With a SteamGridDB key the game brings
 its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.
 <strong>Show Uptime</strong> adds how long you&#39;ve been live under the viewer count, as of the post&#39;s last update, so it needs
-<strong>Update Announcements</strong>. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
+<strong>Update the Live Announcement</strong>. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
 shows on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you&#39;re live.</li>
-<li><strong>Embed Style:</strong> keep the post up to date while you stream (<strong>Update Announcements</strong>), publish it to the servers that
-follow your announcement channel (<strong>Auto Crosspost</strong>), the card or the classic embed (<strong>Components V2 Layout</strong>), one
-card for all platforms when you multistream (<strong>One Card for Multistreams</strong>), the <strong>Watch</strong> button, and where the side
-bar&#39;s color comes from — your profile color, a random one, or a fixed color per platform, with <strong>Fallback Embed Color</strong>
-for a platform whose own color is empty. The button beside each color opens a picker.</li>
+<li><strong>Embed Style:</strong> publish the post to the servers that follow your announcement channel (<strong>Auto Crosspost</strong>), the card
+or the classic embed (<strong>Components V2 Layout</strong>), one card for all platforms when you multistream (<strong>One Card for
+Multistreams</strong>), the <strong>Watch</strong> button, and where the side bar&#39;s color comes from — your profile color, a random one,
+or a fixed color per platform, with <strong>Fallback Embed Color</strong> for a platform whose own color is empty. The button beside each color opens a picker.</li>
 <li><strong>Custom Preview (URL or File):</strong> a picture of your own in place of the platform&#39;s preview, on every platform: a web
 address, or a PNG, JPG, GIF or WebP file on this PC, up to 10 MB. <strong>Use Custom Preview</strong> switches it off without
 emptying the field. When the picture can&#39;t be used, because the file is gone for example, the platform&#39;s own preview is
@@ -382,10 +389,15 @@ channels and the first friend on each list, with the logins and keys you already
 and categories are the real ones; a stream that is live right now brings its viewers and its picture too. Notes above
 the message say what is an example. Click the button again after a change.</p>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/preview-in-browser.png" alt="Preview in Browser" width="680"></p><h3>Offline</h3>
-<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-offline.png" alt="Broadcaster Offline tab" width="680"></p><p>What happens to that post when you stop; <strong>Edit Or Post When I End</strong> switches <code>Broadcaster Offline</code> on or off. With <strong>Edit
-Live Announcement Instead</strong> on (the default), the live post turns into the stream-ended one; with it off, a separate
-message is posted in the same channel, through the bot and through a webhook alike. It pings no one: the mentions went
-out with the live post. Content, a VOD or channel button and the texts work as on Online, and <strong>Show Stream Length</strong> adds how long the stream ran (&quot;Live for
+<p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/broadcaster-offline.png" alt="Broadcaster Offline tab" width="680"></p><p>What happens to that post when you stop. Two switches at the top decide about it:</p>
+<ul>
+<li><strong>Send an &#39;Offline&#39; Announcement</strong> decides whether anything happens. Off, nothing is changed or posted, and the live
+post stays as if you were still live.</li>
+<li><strong>Update the Live Announcement</strong> decides how. On (the default), the live post turns into the stream-ended one. Off, a
+separate message is posted in the same Discord channel, through the bot and through a webhook alike, and the live post
+stays. GameVox and Stoat always change the live post.</li>
+</ul>
+<p>The ended message pings no one: the mentions went out with the live post. Content, a VOD or channel button and the texts work as on Online, and <strong>Show Stream Length</strong> adds how long the stream ran (&quot;Live for
 3h 12m&quot;), from when the platform says the stream started rather than from the announcement; on a multistream card, the
 length of the platform that ended last. The card or embed follows Online&#39;s <strong>Components V2 Layout</strong>. <strong>Embed Style</strong> has
 a color per platform and <strong>Random Embed Color</strong>, as on Online; <strong>Standard Embed Color</strong> wins over the platform colors
@@ -664,7 +676,10 @@ channel, a member or a role and copy its ID</li>
 <p>Yes, since v3.0.0: click <strong>Preview in Browser</strong> at the top right of <strong>Broadcaster → Online</strong>. Your browser opens with the announcement drawn the way Discord shows it, with the settings as they are in the Settings window, unsaved changes included, so you can try a setting and look again without saving. Tabs on the page switch to the ended message, to a Streamer Friend&#39;s announcement, and between Twitch, YouTube and Kick; the light theme and the phone width are one click away. The same button sits on Broadcaster → Offline and on both Streamer Friends pages.</p>
 <p>Nothing is posted. The button asks Twitch, YouTube and Kick for your channels and for the first Streamer Friend on each list, with the logins and keys BsA already has, so names, pictures, titles and categories are real, and a stream that is live right now brings its viewers and picture along. Whatever a platform can&#39;t tell (a viewer count while you&#39;re offline) or won&#39;t answer (no Kick app set up, no Google API key) is filled in with an example, and the notes above the message say so. The page draws its own copy of Discord, so spacing can differ a little from the real message.</p>
 <p><strong>Q: Can I send a test announcement?</strong></p>
-<p>Yes, since v3.2.0: <strong>Send Test Announcement</strong> on <strong>Broadcaster → Online</strong> and <strong>Streamer Friends → Online</strong>, and <strong>Send Test Ended Message</strong> on both <strong>Offline</strong> tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn&#39;t crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. <strong>Remove Test Posts</strong> deletes them again; posts of a webhook or bot you&#39;ve replaced since then have to be deleted by hand.</p>
+<p>Yes, since v3.2.0: <strong>Send Test Announcement</strong> on <strong>Broadcaster → Online</strong> and <strong>Streamer Friends → Online</strong>, and <strong>Send Test Ended Message</strong> on both <strong>Offline</strong> tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn&#39;t crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. Since v3.2.2 a test post is removed automatically 5 minutes after it was sent or ended; <strong>Remove Test Posts</strong> deletes all of them right away. Posts of a webhook or bot you&#39;ve replaced since then have to be deleted by hand.</p>
+<p><strong>Q: Can I use Streamer.bot&#39;s &quot;Test Trigger&quot; on Broadcaster Online or Offline?</strong></p>
+<p>Yes. Since v3.2.2 that is a test like the ones from the Settings window: <code>Test Trigger</code> on a Twitch, YouTube or Kick trigger of <code>Broadcaster Online</code> posts a test announcement, and on <code>Broadcaster Offline</code> it ends that test. It pings nobody, isn&#39;t crossposted, leaves your real announcements alone and is removed after 5 minutes. The platform has to be switched on under <strong>Broadcaster → Platforms</strong>, and <strong>Send &#39;Online&#39; Announcement</strong> (for <code>Broadcaster Offline</code>: <strong>Send an &#39;Offline&#39; Announcement</strong>) has to be on.</p>
+<p>Until v3.2.1 it counted as a real go-live. BsA then took you for live, and your next stream could go without an announcement while its ended message still came. If that happened to you, update; there is nothing to reset.</p>
 <p><strong>Q: The test says &quot;The action &#39;Broadcaster Online&#39; didn&#39;t start&quot;. Why?</strong></p>
 <p>Most likely because of its Delay. <code>Broadcaster Online</code> waits two minutes before it posts, so that the platform has a preview picture by then, but the test gives up after 15 seconds. A second click while the test still waits can say that <code>[BsA] - .Settings Host</code> did not answer within five seconds; that has the same cause.</p>
 <p>In Streamer.bot, open <code>Broadcaster Online</code>, expand its <code>NO TOUCHY!</code> group, switch off the <strong>Delay</strong> sub-action and test again. <strong>Switch it on again afterwards</strong>, or your real announcements can go out without a preview picture. If it still doesn&#39;t start, check that the action is enabled and that its queue isn&#39;t held up.</p>
@@ -681,7 +696,7 @@ channel, a member or a role and copy its ID</li>
 <p><strong>Q: I stream on Picarto, Owncast, Rumble or TikTok. Can BsA announce my own stream there?</strong></p>
 <p>Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick only, so for the other four a new action, <code>Broadcaster (Other Platforms)</code>, checks every 2 minutes whether you&#39;re live and hands what it finds to <code>Broadcaster Online</code> and <code>Broadcaster Offline</code>. Switch the platform on under <strong>Broadcaster → Platforms</strong> (<strong>Announce Picarto</strong>, <strong>Announce Owncast</strong>, <strong>Announce Rumble</strong> or <strong>Announce TikTok</strong>) and fill in your channel (Picarto: your channel name; Owncast: your server&#39;s address; Rumble: your Live Stream API URL from <code>rumble.com/account/livestream-api</code> and your channel page; TikTok: your user name). The announcement then goes to the same places with the same texts, mentions and colors as on Twitch, and joins the multistream card. Because it checks on a timer, the post can come up to a few minutes after you went live. It works without Streamer Friends.</p>
 <p><strong>Q: I don&#39;t stream on one of the platforms (any more). Do I have to delete its key or channel?</strong></p>
-<p>No. Since v3.1.3 every platform has its own switch under <strong>Broadcaster → Platforms</strong>: <strong>Announce Twitch</strong>, <strong>Announce YouTube</strong>, <strong>Announce Kick</strong>, <strong>Announce Picarto</strong>, <strong>Announce Owncast</strong>, <strong>Announce Rumble</strong> and <strong>Announce TikTok</strong>. Switch off the one you don&#39;t need: BsA leaves that platform out and keeps what you entered, so switching it back on is all it takes. Twitch, YouTube and Kick start switched on, the other four switched off. If you switch a platform off while you&#39;re live there, its announcement is still ended. <strong>Check My Other Platforms</strong>, which switched Picarto, Owncast, Rumble and TikTok together, is gone: an update hands its setting to the four new switches. <strong>Announce My Stream</strong> on the Online tab still switches all of your announcements at once.</p>
+<p>No. Since v3.1.3 every platform has its own switch under <strong>Broadcaster → Platforms</strong>: <strong>Announce Twitch</strong>, <strong>Announce YouTube</strong>, <strong>Announce Kick</strong>, <strong>Announce Picarto</strong>, <strong>Announce Owncast</strong>, <strong>Announce Rumble</strong> and <strong>Announce TikTok</strong>. Switch off the one you don&#39;t need: BsA leaves that platform out and keeps what you entered, so switching it back on is all it takes. Twitch, YouTube and Kick start switched on, the other four switched off. If you switch a platform off while you&#39;re live there, its announcement is still ended. <strong>Check My Other Platforms</strong>, which switched Picarto, Owncast, Rumble and TikTok together, is gone: an update hands its setting to the four new switches. <strong>Send &#39;Online&#39; Announcement</strong> on the Online tab still switches all of your announcements at once.</p>
 <p><strong>Q: My announcement on YouTube (or Picarto, Owncast, Rumble, TikTok) shows no game. Can it?</strong></p>
 <p>Those platforms don&#39;t report one, but since v3.0.0 BsA can read it from your stream title: switch on <strong>Game From Title</strong> on <strong>Broadcaster → Online → Embed Content</strong> and put the game in brackets, e.g. <code>Hardcore day 3 [Minecraft]</code>. <code>( )</code>, <code>{ }</code>, <code>|pipes without spaces|</code> and <code>-- --</code> work too; the first part that looks like a game counts, and tags like <code>[DE]</code>, <code>[18+]</code>, <code>(Day 3)</code> or <code>(!discord)</code> are skipped. With a SteamGridDB key under <strong>Broadcaster → Platforms</strong>, the game brings its box art as well. Twitch and Kick keep the game they report. For your friends, the same switch is on <strong>Streamer Friends → Online → Embed Content</strong>, with a SteamGridDB key of its own under <strong>Streamer Friends → Platforms</strong> (the same key can go into both).</p>
 <p><strong>Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?</strong></p>
@@ -708,11 +723,12 @@ channel, a member or a role and copy its ID</li>
 <p>Check, in this order:</p>
 <ol>
 <li><strong>Status Log</strong> in the Settings window. It usually says why in one line.</li>
-<li><strong>Announce My Stream is on</strong> (Broadcaster → Online), and <strong>Edit Or Post When I End</strong> (Broadcaster → Offline) for the end of the stream. Both start switched off, so nothing goes out before you&#39;ve set things up. Their actions, <code>Broadcaster Online</code> and <code>Broadcaster Offline</code>, stay enabled in Streamer.bot.</li>
+<li><strong>Send &#39;Online&#39; Announcement is on</strong> (Broadcaster → Online; <strong>Announce My Stream</strong> until v3.2.2), and <strong>Send an &#39;Offline&#39; Announcement</strong> (Broadcaster → Offline; <strong>Edit Or Post When I End</strong> until v3.2.2) for the end of the stream. Both start switched off, so nothing goes out before you&#39;ve set things up. Their actions, <code>Broadcaster Online</code> and <code>Broadcaster Offline</code>, stay enabled in Streamer.bot.</li>
 <li><strong>Filter by Category / Filter by Title</strong> (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.</li>
 <li>You were live a moment ago. Within the <strong>Session Cooldown</strong> (1 hour by default) after your stream ended, BsA turns the old announcement live again instead of posting a new one (next question).</li>
 <li>Nowhere to post: no bot channel (with that bot&#39;s token) and no webhook on the <strong>Connect</strong> tab of the Discord, GameVox or Stoat page, or the ones you set up are switched off there (<strong>Post Through The Bot</strong>, <strong>Post Through The Webhook</strong>). <strong>Home → Right Now</strong> says so in its first line.</li>
 <li>Discord or your connection was down at that moment. BsA tries again by itself, up to five more times about 2 minutes apart, as long as you&#39;re still live.</li>
+<li>Only the ended message came? Up to v3.2.1, <code>Test Trigger</code> on <code>Broadcaster Online</code> or a missed end of your last stream could make BsA think you were still live. Update to v3.2.2 or newer.</li>
 </ol>
 <p><strong>Send Test Announcement</strong> on the same tab shows right away whether your bots and webhooks work.</p>
 <p><strong>Q: My stream dropped and came back. Do I get a second announcement?</strong></p>
@@ -755,7 +771,7 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 <p>It asks the platform. <strong>Show Stream Length</strong> on Broadcaster → Offline counts from when Twitch, YouTube or Kick says your stream started, which Broadcaster Online notes when it announces the stream, so a late announcement doesn&#39;t make the stream look shorter. On YouTube it also asks when the broadcast ended, because Streamer.bot only notices that at its next check; Twitch and Kick tell Streamer.bot right away, so the offline event marks the end. When a platform doesn&#39;t answer (no Google API key, no Kick app), BsA counts from its own announcement as before. A multistream card shows the length of the platform that ended last.</p>
 <p>For a Streamer Friend, the start is the platform&#39;s too (Picarto doesn&#39;t say, so there it&#39;s when BsA first saw the stream). The end is the last check that saw the stream live, or, on YouTube and Owncast, the end the platform reports.</p>
 <p><strong>Q: Can the live announcement show how long the stream has been running?</strong></p>
-<p>Yes, since v3.1.2: switch on <strong>Show Uptime</strong> on <strong>Broadcaster → Online</strong> or <strong>Streamer Friends → Online</strong>. It adds &quot;Uptime 3h 12m&quot; under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs <strong>Update Announcements</strong>; in a stream&#39;s first minute it is left out. The ended message says &quot;Live for 3h 12m&quot; instead (<strong>Show Stream Length</strong>).</p>
+<p>Yes, since v3.1.2: switch on <strong>Show Uptime</strong> on <strong>Broadcaster → Online</strong> or <strong>Streamer Friends → Online</strong>. It adds &quot;Uptime 3h 12m&quot; under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs <strong>Update the Live Announcement</strong> (for your friends: <strong>Update Announcements</strong>); in a stream&#39;s first minute it is left out. The ended message says &quot;Live for 3h 12m&quot; instead (<strong>Show Stream Length</strong>).</p>
 <p><strong>Q: Show Uptime is on, but my own Twitch, YouTube or Kick announcement shows none.</strong></p>
 <p>Those three tell BsA when your stream starts and when it ends, and nothing in between, so BsA doesn&#39;t edit that announcement while you&#39;re live. The uptime shows on your Picarto, Owncast, Rumble and TikTok announcements, which BsA checks itself while you&#39;re live, and on every Streamer Friend&#39;s.</p>
 <hr>
@@ -789,7 +805,7 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 </ul>
 <p>Either way BsA gives up on the edit after a while (10 minutes after an outright rejection, 45 minutes while rate limited) and closes the session anyway, so the role comes off and the announcement is deleted on schedule.</p>
 <p><strong>Q: How do I stop a brand-new &quot;ended&quot; message from being posted every time?</strong></p>
-<p>For friends, there is no separate one: <strong>Send &#39;Ended&#39; Message</strong> (Streamer Friends → Offline) edits the live announcement into its ended form, whether <strong>Update Announcements</strong> is on or not. For your own stream, keep <strong>Edit Live Announcement Instead</strong> on (Broadcaster → Offline, the default); switched off, BsA posts a new message.</p>
+<p>For friends, there is no separate one: <strong>Send &#39;Ended&#39; Message</strong> (Streamer Friends → Offline) edits the live announcement into its ended form, whether <strong>Update Announcements</strong> is on or not. For your own stream, keep <strong>Update the Live Announcement</strong> on (Broadcaster → Offline, the default; <strong>Edit Live Announcement Instead</strong> until v3.2.2). Switched off, BsA posts a new message on Discord; GameVox and Stoat always change the live post. If you want nothing at all when you end, switch off <strong>Send an &#39;Offline&#39; Announcement</strong>.</p>
 <p><strong>Q: Can members add themselves instead of me typing everyone into the lists?</strong></p>
 <p>Yes, with self-linking (Discord → Role Assign → <strong>Members May Link Themselves</strong>; GameVox and Stoat have their own on their Role Assign tabs). A member runs <code>/streamerfriends link</code>, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.</p>
 <hr>
@@ -1032,6 +1048,75 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.2.3 — Clearer Switches for Your Own Stream</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: three of the sixteen scripts carry new code (the Settings window, Broadcaster Online and Offline). Only names and places changed; every switch stays as you set it.</li>
+<li><strong>Rearranged these tabs yourself?</strong> Your own order stays. To get the new one, reset the layout in the window&#39;s customise mode (the pencil at the bottom left).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>The two switches that belong together stand side by side</strong> at the top of <strong>Broadcaster → Online</strong> and <strong>Broadcaster → Offline</strong>, with names that say what they do:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Before</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Online</td>
+<td>Announce My Stream</td>
+<td><strong>Send &#39;Online&#39; Announcement</strong></td>
+</tr>
+<tr>
+<td>Online</td>
+<td>Update Announcements (Embed Style)</td>
+<td><strong>Update the Live Announcement</strong></td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Edit Or Post When I End</td>
+<td><strong>Send an &#39;Offline&#39; Announcement</strong></td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Edit Live Announcement Instead (Embed Style)</td>
+<td><strong>Update the Live Announcement</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Their help texts say what on and off do.</strong> On Offline, the first switch decides whether an ended message goes out at all, the second whether the live announcement turns into it or a new message is posted. GameVox and Stoat always change the live announcement.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide and FAQ:</strong> the new names, and new pictures of both tabs.</li>
+</ul>
+<h2>v3.2.2 — Tests Stay Tests, and Clean Up After Themselves</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Nothing to redo.</strong> Import the new version over the old one: eleven of the sixteen scripts carry new code (Broadcaster Online, Offline and Other Platforms, all seven Streamer Friends actions and the Settings window). Your settings and your switches stay as they are.</li>
+<li><strong>Used <code>Test Trigger</code> on <code>Broadcaster Online</code> to announce a stream by hand?</strong> That is a test now: it pings nobody and is removed after 5 minutes. A stream of yours is announced by the platform&#39;s own event.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li><strong>Test posts are removed automatically,</strong> 5 minutes after they were sent or ended, on Discord, GameVox and Stoat, through bots and webhooks. <strong>Remove Test Posts</strong> still removes them right away. If Streamer.bot is closed in the meantime, they go after the next start: a friend&#39;s with the next check of that platform, your own with the next run of <code>Broadcaster (Other Platforms)</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>A trigger fired by hand is a test.</strong> Right-click → <code>Test Trigger</code> on a Twitch, YouTube or Kick trigger of <code>Broadcaster Online</code> or <code>Broadcaster Offline</code> used to count as a real go-live or a real end. Now it posts, or ends, a test announcement, as the buttons in the Settings window do: no ping, no crosspost, and your real announcements stay untouched.</li>
+<li><strong>Remove Test Posts for your own stream</strong> no longer waits for the two-minute <strong>Delay</strong> in <code>Broadcaster Online</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Your next stream wasn&#39;t announced, but its ended message came.</strong> After a <code>Test Trigger</code> on <code>Broadcaster Online</code>, or when the end of a stream was missed, BsA took you for still live and left out the next go-live. It now sees by the stream itself that it is a new one: on Twitch and Kick by the start time that comes with the go-live, on YouTube by the video. That works without API keys. A short break still brings your old announcement back, as set under <strong>Reconnect Window</strong> and <strong>Session Cooldown</strong>.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide and FAQ:</strong> when test posts disappear, and what <code>Test Trigger</code> does.</li>
+</ul>
 <h2>v3.2.1 — A Tidier Connect Tab, Help When a Test Doesn&#39;t Start</h2>
 <h3>Upgrade notes</h3>
 <ul>
