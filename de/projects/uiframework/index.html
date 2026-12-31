@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.9.1">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.10.0">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -337,6 +337,22 @@ only a round version (2.0.0, 3.0.0) is published as a stable release, every othe
 pre-release that has proven itself can be marked stable afterwards, as 3.5.0 was. <code>lib/v3/latest.json</code>, which the
 settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
 <code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[3.10.0] - 2026-12-30</h2>
+<p>Each box of a <code>multi</code> field can say what it stands for, and the footer counts every box and every name that was changed.
+The settings action stays 1.1.0. The host block&#39;s <code>S</code> takes <code>optionHelp</code>; a project refreshes it only to use that.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>What an option means: <code>optionHelp</code>.</strong> On a <code>multi</code> field, <code>optionHelp: new[] { &quot;voice: Someone joins or leaves a voice channel.&quot; }</code> (in the schema <code>&quot;optionHelp&quot;: { &quot;voice&quot;: &quot;...&quot; }</code>) is the tooltip of that option&#39;s box. Until now every
+box showed the field&#39;s own <code>help</code>. An option without a text of its own still does, and the field&#39;s <code>help</code> stands on its
+caption. The texts are translated as option labels are, and the red <strong>i</strong> names one for an option the field does not
+have. See <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md">docs/Schema.md</a>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Every box and every name counts.</strong> Three boxes ticked in one <code>multi</code> field, or three names added to a <code>namelist</code> or
+<code>grouplist</code>, were &quot;1 unsaved change&quot;. They are three now, in the footer and in the question on closing. A box put back
+as it was saved counts no more. A list&#39;s or a table&#39;s rows are still one change together.</li>
+</ul>
 <h2>[3.9.1] - 2026-12-29</h2>
 <p>The window no longer freezes when a project writes to a long log, and typing no longer stutters beside an <code>auto</code> action&#39;s
 box. The settings action stays 1.1.0 and the host block is unchanged.</p>
@@ -3523,6 +3539,11 @@ conventions cannot know.</p>
 <td>on a dropdown: per option value the keys of the fields that option shows, <code>{ &quot;igdb&quot;: [&quot;igdbClientId&quot;, &quot;igdbClientSecret&quot;], &quot;opentdb&quot;: [&quot;cacheSize&quot;] }</code> (host block: <code>shows: new[] { &quot;igdb: igdbClientId, igdbClientSecret&quot;, &quot;opentdb: cacheSize&quot; }</code>). A field named by several options shows with any of them; a field with a <code>showWhen</code> of its own needs both</td>
 </tr>
 <tr>
+<td><code>optionHelp</code></td>
+<td>no</td>
+<td>on a <code>multi</code>: per option value what it means, <code>{ &quot;voice&quot;: &quot;Someone joins or leaves a voice channel.&quot; }</code> (host block: <code>optionHelp: new[] { &quot;voice: Someone joins or leaves a voice channel.&quot; }</code>), shown as the tooltip of its box. An option without one shows the field&#39;s <code>help</code>, which also stands on the field&#39;s caption; a field that shows no caption has its <code>help</code> under each box&#39;s own text. A DLL before 3.10.0 shows <code>help</code> at every box</td>
+</tr>
+<tr>
 <td><code>masked</code></td>
 <td>no</td>
 <td>true: a text field shown as dots, with an eye button that reveals it (a token, a client secret); the value is saved like any other</td>
@@ -3669,7 +3690,7 @@ stops whose stored value none of its options has keeps it as an extra entry (the
 and saves it back unchanged until the user picks another. The slider finds a number&#39;s stop by its value: a stored 2
 is the stop <code>&quot;2.0&quot;</code>. Numbers are written and compared with a point whatever the system&#39;s language.</p>
 <p>A list&#39;s <code>columns</code> are objects in the schema, <code>{ &quot;key&quot;: &quot;word&quot;, &quot;kind&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Word&quot;, &quot;readOnly&quot;: true, &quot;platform&quot;: &quot;kick&quot; }</code>; the host block&#39;s <code>&quot;word|text|Word|readonly&quot;</code> is read from a schema written by hand too. So is
-<code>shows</code> as the host block takes it, <code>[&quot;igdb: igdbClientId, igdbClientSecret&quot;]</code>.</p>
+<code>shows</code> as the host block takes it, <code>[&quot;igdb: igdbClientId, igdbClientSecret&quot;]</code>, and <code>optionHelp</code>, <code>[&quot;voice: Someone joins or leaves a voice channel.&quot;]</code>.</p>
 <p>What the red <strong>i</strong> names in a declaration, beyond a key or an option that does not exist: <code>panel</code>, <code>auto</code> or
 <code>confirm</code> on a field that is no button; <code>placeholders</code> on one that is no message and no text; a <code>platform</code> other than twitch,
 youtube or kick; a <code>{placeholder}</code> in a message&#39;s or a text field&#39;s default text that its <code>placeholders</code> do not list (a
@@ -3683,7 +3704,8 @@ page <code>sblog</code> named without a Streamer.bot log declared; <code>rowsFro
 a key that is no setting, or beside <code>file</code> or <code>transient</code>; <code>rowKey</code>, <code>fixedRows</code>, <code>rowNumbers</code> or <code>filter</code> on a field that is no list, <code>fitWidth</code> on one that is neither a list nor a table, a <code>rowKey</code>
 column the list does not have, a <code>filter</code> condition without an operator or one that names what is neither a column
 nor a setting (such a condition counts as holding, so every row shows); <code>optionsFrom</code> on a field that is no dropdown, one that names itself or a key
-that is no setting; a <code>multi</code> without options, or whose default names a value none of them has; a
+that is no setting; a <code>multi</code> without options, or whose default names a value none of them has; <code>optionHelp</code> for an
+option the <code>multi</code> does not have, or on another kind of field; a
 <code>time</code> with <code>min</code> or <code>max</code>, or whose default is not written <code>HH:mm</code>; a <code>global</code> on a button, a note, a table or a
 list, without a name, together with <code>file</code>, or named by two settings (such a field is locked, so its value never
 falls back to a file); a <code>requires</code> that is no version, or above the UIFramework that opened the window; a group of pages without an id
@@ -4053,7 +4075,8 @@ they land on. <strong>Ctrl+Tab</strong> and <strong>Ctrl+PageDown</strong> open 
 <strong>Ctrl+PageUp</strong> the one before, from anywhere in the window.</li>
 <li><strong>A screen reader</strong> meets a tab list named after the page, with its tabs as tab items, the open one selected; a tab
 with unsaved changes says so.</li>
-<li><strong>Unsaved changes</strong>: a tab that holds some has a dot beside its title, besides the count in the footer.</li>
+<li><strong>Unsaved changes</strong>: a tab that holds some has a dot beside its title, besides the count in the footer. That counts each
+changed field, but each box of a <code>multi</code> and each name of a <code>namelist</code> or <code>grouplist</code> for itself (from 3.10.0).</li>
 <li><strong>Conditions</strong> (<code>requires</code>, <code>showWhen</code>, <code>action:</code>, <code>followsAction</code>, <code>setsAction</code>) work across tabs as across
 pages: every tab is built with the page, only the ones not open are hidden.</li>
 <li><strong>The search</strong> finds a setting on any tab and opens its tab; the result says where (<em>Broadcaster › Online ›
@@ -4217,7 +4240,7 @@ wording. A label or help the project worded itself is looked up by that wording 
 conventions&#39; translation of the key stands, and in a language the conventions do not translate it stays as the
 project wrote it. Pages are titled by id (<code>pages</code>) where the language has a title of its own for the id; in a
 language with only the English titles a page keeps the title it declares. Short declared texts are looked up by
-their English wording (<code>texts</code>): section headings, pill texts, page titles, option labels, message groups, list
+their English wording (<code>texts</code>): section headings, pill texts, page titles, option labels and <code>optionHelp</code>, message groups, list
 column headers, the log page&#39;s switch, and the help and about pages line by line (headings, notes, what a command
 does, link texts, the about page&#39;s credits). What nothing knows stays as declared, and the user&#39;s own names (a
 language of the user&#39;s own, or a name the layout file keeps; <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">Customize.md</a>) still have the last word.</p>
