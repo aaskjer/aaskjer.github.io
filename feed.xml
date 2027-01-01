@@ -5,9 +5,106 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2026-12-31T20:31:07Z</updated>
+  <updated>2027-01-01T18:19:15Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>Better Stream Announcements v3.2.4: Ended Messages the Same Everywhere, Clearer Help Texts</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.4"/>
+    <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.4</id>
+    <published>2027-01-01T18:19:15Z</published>
+    <updated>2027-01-01T18:19:15Z</updated>
+    <category term="Better-Stream-Announcements" label="Better Stream Announcements"/>
+    <content type="html">&lt;p&gt;Your ended message now behaves the same on Discord, GameVox and Stoat, and the help texts are easier to read.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Import it over the old version;&lt;/strong&gt; your settings and your switches stay as they are.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The Settings window needs UIFramework 4.0.0.&lt;/strong&gt; The first time you open it, BsA asks to download it: answer &lt;strong&gt;Yes&lt;/strong&gt;. With &lt;strong&gt;No&lt;/strong&gt; the window stays closed, and your announcements keep running.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Update the Live Announcement&lt;/strong&gt; on &lt;strong&gt;Broadcaster → Offline&lt;/strong&gt; counts for GameVox and Stoat too. Switched off, the live announcement stays there as well and the ended message is a second post, which pings nobody. Switched on, nothing changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Names and commands stand out&lt;/strong&gt; in every tooltip, note and guide.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;New guides for the keys:&lt;/strong&gt; Google, Kick, Twitch and SteamGridDB, step by step, with the links inside.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tidier Platforms tabs:&lt;/strong&gt; Picarto, Owncast, Rumble and TikTok stand together under &lt;strong&gt;Other Platforms&lt;/strong&gt; for your friends as well.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Take back a change, find a change:&lt;/strong&gt; the arrow at the bottom left takes back the last unsaved change on a page, and a click on &amp;quot;3 unsaved changes&amp;quot; takes you to them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A Picarto application of your own did nothing,&lt;/strong&gt; because Picarto moved the address that hands out its tokens. You still don&amp;#39;t need one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kick needs no SteamGridDB key for box art,&lt;/strong&gt; unlike the help texts said.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- release footer --&gt;&lt;hr&gt;
+&lt;p&gt;SHA-256 of BetterStreamAnnouncements.sb: &lt;code&gt;a5b3778a8ca678b703da981ce9b14d05435d948993a16187445cf051d47376b1&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/CHANGELOG.md#v324--ended-messages-the-same-everywhere-clearer-help-texts&quot;&gt;Full changelog&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/Setup-Guide.md&quot;&gt;Setup Guide&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/blob/main/FAQ.md&quot;&gt;FAQ&lt;/a&gt; · &lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/issues&quot;&gt;Report a problem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.4&quot;&gt;Download v3.2.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/better-stream-announcements/&quot;&gt;Better Stream Announcements on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v4.0.0: UIFramework v4.0.0</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.0"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.0</id>
+    <published>2027-01-01T15:45:15Z</published>
+    <updated>2027-01-01T15:45:15Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;The first stable release since 3.5.0; what the pre-releases 3.6.0 to 3.10.0 brought is in it. New: the footer takes back
+the last unsaved change on a page and goes from one unsaved change to the next, commands in texts show as code, the colour
+picker can be cancelled, and updates are offered as stable releases only unless a user wants pre-releases too. A row a
+project writes into its list while the window saves that list stays in it.&lt;/p&gt;
+&lt;p&gt;No project has to follow: every published settings action runs with it (&lt;code&gt;MinHostStub&lt;/code&gt; stays 0.1.0). The new settings
+action is 1.2.0; a project takes it with its own next update. In the host block only its &lt;code&gt;StubVersion&lt;/code&gt; changed.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Undo in the footer.&lt;/strong&gt; The button that resets the page takes back the last unsaved change on that page, one per click.
+Once none is left it resets the page, with the question it always asked; its tooltip says which of the two it does. One
+change is a text typed, a dropdown or a slider moved, one box of a &lt;code&gt;multi&lt;/code&gt; field, one name, one cell or row of a list. A
+page reset and everything a button&amp;#39;s answer sets on that page go back in one click, and what a field with &lt;code&gt;ask&lt;/code&gt; had
+set goes back with that field, also where the field itself is never saved (&lt;code&gt;transient&lt;/code&gt;, a slider of presets). The
+project is not asked about values that go back. The field that changed is brought into view and blinks, of a list the
+row. Other pages and what is saved stay as they are.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;From &amp;quot;3 unsaved changes&amp;quot; to the changes.&lt;/strong&gt; The number in the footer is a link now: a click opens the page and the tab
+of an unsaved change, brings it into view and lets it blink, and the next click goes to the next one. After
+the last it starts over. It begins on the page in front. A box of a &lt;code&gt;multi&lt;/code&gt; field and a name added to a list are gone to
+one by one, a list shows the first row that changed. For names taken out the field itself blinks, and for a field that a
+condition hides right now the part of the page it belongs to. Tab reaches the link, Enter follows it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Commands in texts as code.&lt;/strong&gt; Text in backticks, &lt;code&gt;`/streamerfriends link`&lt;/code&gt;, shows without them in the code font on
+a grey ground: in help texts and tooltips, in notes, on the Help and About pages and in the tour. Up to 24 characters
+stay on one line, longer code breaks at its spaces only. A backtick without a second one on its line stays as written,
+an address in backticks is no link, and labels and headings are left alone. The search and a screen reader get the
+text without the backticks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cancel in the colour picker.&lt;/strong&gt; &lt;em&gt;Cancel&lt;/em&gt; or Esc puts back what the field held when the picker opened, also an empty
+field or a colour&amp;#39;s name. Until now every way out kept the colour last clicked. &lt;em&gt;Done&lt;/em&gt; and a click beside the picker
+still keep it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stable releases only is on by default.&lt;/strong&gt; The update dialog, the window&amp;#39;s update pill, the update notice at the start
+and the trigger &lt;em&gt;Update Available&lt;/em&gt; name stable releases only, of UIFramework and of every extension. Who wants
+pre-releases too switches &lt;em&gt;Stable releases only&lt;/em&gt; off on any About page, which &lt;code&gt;UIFramework\loader.json&lt;/code&gt; keeps as
+&lt;code&gt;&amp;quot;stableOnly&amp;quot;: false&lt;/code&gt;. Until now off was kept by saying nothing, so it is on once for everybody. The window writes
+that down when it opens, and the settings action 1.1.0 then follows as well; one before 1.1.0 goes on offering every
+release. A window that needs a newer UIFramework still offers the pre-release it needs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Settings action 1.2.0.&lt;/strong&gt; It takes a &lt;code&gt;loader.json&lt;/code&gt; that says nothing for stable releases only, also for the first
+download of UIFramework.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reset page waits until nothing on the page is unsaved.&lt;/strong&gt; With unsaved changes the same button is the undo. A project
+that explains the button in its own tour (&lt;code&gt;resetPage&lt;/code&gt;) may want to say so.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Texts that already have backticks look different.&lt;/strong&gt; Two on one line were shown as typed until now and make code from
+this version on. A project that marks its commands this way needs 4.0.0: an older window shows the backticks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One button for a colour instead of two.&lt;/strong&gt; The button with the palette beside the swatch is gone: it did what a click
+on the swatch does. The swatch is reached with Tab and opened with Enter or Space, and a screen reader names it. The
+text &lt;code&gt;colour.pick&lt;/code&gt; has left the language files with it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A second click on the swatch closes the picker.&lt;/strong&gt; It closed and opened again at once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A row written during a save was lost.&lt;/strong&gt; This concerns a list in a file of its own (&lt;code&gt;file&lt;/code&gt;) with a &lt;code&gt;rowKey&lt;/code&gt;, which the
+project writes to as well. A save reads the file, merges the user&amp;#39;s changes into it and swaps the result in. What the
+project wrote between the read and the swap, a birthday from a chat command for example, was written over without a
+word. The window now compares the file once more before the swap and merges again when it has changed, up to five
+times. If it changes each time, the project&amp;#39;s file stays as it is and the window says that it could not save. What is
+left is the swap itself, less than a millisecond.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;For the moment of the swap such a file cannot be written into.&lt;/strong&gt; A project that writes straight into it tries again
+when that fails, as it does for a read. See &lt;em&gt;Writing it while the window saves&lt;/em&gt; in &lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md&quot;&gt;docs/Schema.md&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;e0b1fc852f3c7d277893bc26ab6140d68f1b1412f5602e0f063173fb5cfb36c3&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.0&quot;&gt;Download v4.0.0&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.2.3: Clearer Switches for Your Own Stream</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.3"/>
@@ -458,31 +555,6 @@ quiet day there was no way to ask for errors or warnings. A level the day has no
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.4&quot;&gt;Download v3.8.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>UIFramework v3.8.3: UIFramework v3.8.3 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3</id>
-    <published>2026-12-27T02:38:25Z</published>
-    <updated>2026-12-27T02:38:25Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;A masked field with a long value stands beside another field, and the points pill shows only in projects with points.
-The settings action stays 1.1.0 and the host block is unchanged.&lt;/p&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A masked field with a long value took the whole line.&lt;/strong&gt; With a bot token in it, two fields of &lt;em&gt;Half width&lt;/em&gt;, or
-one dropped beside the other, still stood one under the other, each over the whole line: the row counted the token&amp;#39;s
-full length as room the field needs. A masked field gives way now like any other text field.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The points pill showed in projects without points.&lt;/strong&gt; With Currency Core or LOYALTY POINTS installed, every window
-had a pill like &lt;code&gt;LOYALTY POINTS: points&lt;/code&gt; in its header. It shows only where the project declares &lt;code&gt;pointsVariable&lt;/code&gt; or
-&lt;code&gt;pointsName&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: when the window shows an installed points system.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4de0fb9ca4a4a20c5a488636baaed92bda0f17e0a10eef4ffa0e6c4bf0b9f4d3&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.3&quot;&gt;Download v3.8.3&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
     <title>Better Stream Announcements v3.1.3: Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3"/>
     <id>https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.1.3</id>
@@ -818,23 +890,5 @@ window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code
 no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Slot-Machine-Game/releases/tag/v16.4.4&quot;&gt;Download v16.4.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/slot-machine-game/&quot;&gt;Slot Machine Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Hangman Game v13.4.1: The settings action 1.0.0, on UIFramework 3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1"/>
-    <id>https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1</id>
-    <published>2026-12-14T19:55:39Z</published>
-    <updated>2026-12-14T19:55:39Z</updated>
-    <category term="Hangman-Game" label="Hangman Game"/>
-    <content type="html">&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;The settings action is 1.0.0, the host block UIFramework 3.0.1&amp;#39;s. The window offers UIFramework 3.0.1 on its next
-open. Nothing in your settings changes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The window&amp;#39;s layout file has moved.&lt;/strong&gt; &lt;code&gt;uiframework.layout.json&lt;/code&gt;, which keeps the theme and your layout of the
-window, lies in the folder &lt;code&gt;UIFramework&lt;/code&gt; next to &lt;code&gt;configs.json&lt;/code&gt; now. The window moves it there by itself.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An update straight from a version before v13.0.0&lt;/strong&gt; starts the window dark: &lt;code&gt;DarkMode&lt;/code&gt; in the old settings file is
-no longer taken over. The button at the bottom left picks the theme; the settings themselves are read as before.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/Hangman-Game/releases/tag/v13.4.1&quot;&gt;Download v13.4.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/hangman-game/&quot;&gt;Hangman Game on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

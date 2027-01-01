@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aaskjer.github.io/de/projects/uiframework/">
-  <meta property="og:title" content="UIFramework  •  v3.5.0">
+  <meta property="og:title" content="UIFramework  •  v4.0.0">
   <meta property="og:description" content="Ein Einstellungsfenster für jedes Streamer.bot-Chat-Spiel: in einer Tabelle deklariert, mit Tour, Log-Leser und Selbst-Updates.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/uiframework.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.5.0">
+  <meta name="twitter:data1" content="v4.0.0">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · neue Releases" href="../../../feed.xml">
   <link rel="icon" href="../../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
   <script src="../../../assets/js/project.js" defer></script>
   <script src="../../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v3.10.0">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v4.0.0">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="topbar">
@@ -106,8 +106,10 @@
   
   <a href="https://github.com/search?q=aaskjer%2FUIFramework-Streamer.bot+in%3Areadme+-user%3Aaaskjer&type=repositories"></a>
 </p><p align="center">
-  <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases"><b>Releases</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/For-Streamers.md"><b>For Streamers</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md"><b>Getting Started</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md"><b>Customize</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md"><b>Schema</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Conventions.md"><b>Conventions</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/examples/DemoGame"><b>Demo Game</b></a> &nbsp;·&nbsp;
@@ -123,6 +125,26 @@ one look for every project that uses it, and pages built from data the project d
 its settings in a table, one line each; the framework draws the window, checks what is typed, saves the file and
 asks your action whenever a button needs an answer. Nothing to install: the settings action downloads the DLL on
 first use, checked against its published SHA-256, and offers new releases when the window opens.</p>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>use an extension that opens its settings in this window</td>
+<td><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/For-Streamers.md">For streamers</a>: the download it asks for, updates, what you can turn off</td>
+</tr>
+<tr>
+<td>give your own extension such a window</td>
+<td><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md">Getting started</a>: a demo to paste in, then your own project</td>
+</tr>
+<tr>
+<td>correct a text, report a bug or change UIFramework</td>
+<td><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></td>
+</tr>
+</tbody></table>
 <h2>✨ Highlights</h2>
 <ul>
 <li>🧱 <strong>Pages from a table.</strong> Numbers, percents, durations, dropdowns and sliders, switches, name and group chips,
@@ -236,22 +258,24 @@ UIFramework out.</li>
 <code>uiframework-streamerbot</code>. The <em>community extensions</em> badge counts public repositories on GitHub once a week; forks
 do not count.</p>
 <h2>🚀 Use it in your own project</h2>
-<p>Two files and nothing to install. <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md">docs/Getting-Started.md</a> sets up the demo game step
-by step, each step with the ready file to paste, then shows how to make it your own;
-<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/examples/DemoGame">examples/DemoGame</a> is the result.</p>
 <ol>
-<li>Paste the host block from <code>stub/HostSchema.cs</code> into your extension&#39;s action, right below its usings (it needs
-none of its own), and fill in its table (one line per setting) and its window (title, pages, help).</li>
-<li>Call <code>UiHost.Handle(args, CPH, ...)</code> first thing in <code>Execute()</code>; it answers the settings window.</li>
-<li>Make a second action from <code>stub/Stub.cs</code>, put the first action&#39;s name into <code>GameActionName</code> (and its id into
-<code>GameActionId</code>, so a rename does not lose it) and give it a
-trigger. The window opens with pages, validation, a customise mode, export/import and self-updates.</li>
+<li><strong>Try the demo.</strong> <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md">Getting started</a> puts a small dice game with a settings window into your
+Streamer.bot. It is two files to paste, with nothing to change in them; <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/examples/DemoGame">examples/DemoGame</a> has
+it as an import too.</li>
+<li><strong>Make it your own.</strong> Your settings go into a table, one line each, with your window declared above it. The window
+then opens with pages, validation, a customise mode, export/import and self-updates.
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md#make-it-your-own">Make it your own</a> goes through what to change.</li>
+<li><strong>Share it.</strong> <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md#before-you-share-it">Before you share it</a> lists what an export needs to work
+on other PCs.</li>
 </ol>
-<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md#what-your-users-get-on-their-machine">docs/Getting-Started.md</a> also says what your users
-get on their machine: the first download, the update question and how to turn it off.
-<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md">docs/Schema.md</a> lists every kind of setting and every part of the window declaration,
-<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">docs/Loader.md</a> how the stub fetches and updates the DLL, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">docs/Customize.md</a>
-what users can change, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Conventions.md">docs/Conventions.md</a> the keys and texts every window knows.</p>
+<p>For a project you already have, the host block from <code>stub/HostSchema.cs</code> goes into its action, right below the usings,
+and <code>UiHost.Handle(args, CPH, ...)</code> becomes the first call in <code>Execute()</code>. <code>stub/Stub.cs</code> is the second action, which
+opens the window: put the first one&#39;s name into <code>GameActionName</code>.
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Getting-Started.md#a-project-you-already-have">The steps</a> are in Getting started as well.</p>
+<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md">docs/Schema.md</a> lists every kind of setting and every part of the window declaration,
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">docs/Loader.md</a> how the settings action fetches and updates the DLL,
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Customize.md">docs/Customize.md</a> what users can change, <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Conventions.md">docs/Conventions.md</a> the keys and
+texts every window knows.</p>
 <h2>🧩 How it fits together</h2>
 <ol>
 <li><strong>Conventions</strong> (<code>conventions/keys.json</code>, <code>conventions/lang/*.json</code>, <code>conventions/emotes/</code>, inside the DLL):
@@ -263,60 +287,9 @@ global emotes. <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob
 Survives every import.</li>
 </ol>
 <h2>🛠️ Development</h2>
-<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says where fixes, translations and ideas go and what a pull request has to
-pass; a security problem goes through <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-<p><code>dotnet build UIFramework.slnx</code> builds the DLL, the tests and the preview; <code>dotnet test</code> runs the tests. CI builds
-with the .NET SDK 10.0.x.
-<code>src/UIFramework.Preview/bin/Debug/net48/UIFramework.Preview.exe</code> opens a Blackjack-shaped sample window, or with
-<code>-schema hosts/&lt;game&gt;/schema.json</code> the window a game declares. <code>-theme dark</code> or <code>light</code> sets the theme, and
-<code>-customize</code> opens the window in the customise mode. <code>-shots &lt;folder&gt;</code> renders every page to PNG,
-<code>-windowshots &lt;folder&gt;</code> the whole window per page at the page&#39;s full height (<code>-pages</code>, <code>-names</code>), each tab of a page
-with tabs under its own name (<code>broadcaster-online.png</code>); <code>-settle 3000</code>
-waits that long for emote pictures, and <code>-pick 1</code> picks the first row of every grid. With <code>-windowshots</code>, <code>-tour</code>
-photographs every stop of the tour, <code>-problems</code> the panel behind the red <strong>i</strong> and <code>-search &lt;text&gt;</code> the search bar.</p>
-<p>A tag <code>vX.Y.Z</code> with its section in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CHANGELOG.md">CHANGELOG.md</a> publishes the DLL and updates the <code>latest.json</code>
-the settings actions read: <code>lib/v1/</code> for 1.x.y, <code>lib/v2/</code> for 2.x.y, <code>lib/v3/</code> for everything from 3.0.0 on, where
-a release&#39;s <code>minHostStub</code> says which settings action may take it. Only a round version (<code>3.0.0</code>) is published as a
-stable release, every other one as a pre-release; the maintainer can mark one stable afterwards, as 3.5.0 was.</p>
-<pre><code>src/UIFramework           the DLL (.NET Framework 4.8, WPF)
-src/UIFramework.Tests     xUnit; HostBlock/ stands in for Streamer.bot, so stub/HostSchema.cs and stub/Stub.cs
-                          compile into the tests
-src/UIFramework.Preview   opens the window without Streamer.bot
-stub/                     Stub.cs, the generic settings action (loader + bridge); HostSchema.cs, the host block a
-                          project pastes in; HostReader.cs, what the other actions of a project with several carry
-                          instead, to read the settings
-examples/DemoGame/        the smallest game with a window: DemoGame.cs, DemoGame.sb (the import), schema.json,
-                          a README
-examples/Tabs/            a window with tabs and preview buttons, as its host block writes it (schema.json)
-hosts/&lt;name&gt;/             for each of the eight games: schema.json, what it answers, with the window (read by the
-                          tests and the screenshots), and HostBlock.cs, the game&#39;s table and window in the current host
-                          block, without the block&#39;s comments (a game takes it over with its next release);
-                          hosts/gamecheck, hosts/obsnotes and hosts/suto have the schema.json alone
-conventions/              keys.json, lang/&lt;code&gt;.json and emotes/, embedded into the DLL
-assets/logo/              the logo, the wordmark and the mark in several sizes (its README says which file is for
-                          what); the two logo PNGs are embedded into the DLL for the About page
-tools/                    update-host-block.ps1     refresh the block in a project&#39;s action, keeping its table
-                                                    (-Reader: the host reader of an action that only reads;
-                                                    -NoComments: without the template&#39;s comments)
-                          strip-comments.ps1        C# without its comments: the settings action for a project
-                          copy-host-block.ps1       a game&#39;s block into its other action and into hosts/&lt;name&gt;/
-                          check-stub.ps1            compile the stub and the demo the Streamer.bot way; needs a
-                                                    Streamer.bot install (-StreamerBotPath) and the RoslynHost a
-                                                    game project builds (-RoslynHostTools)
-                          build-import.ps1          keep an export&#39;s code on the files
-                          conventions-doc.ps1       the tables in docs/Conventions.md
-                          update-twitch-emotes.ps1  Twitch&#39;s global emotes for conventions/emotes
-                          docs-shots.ps1            the screenshots in docs/images, rendered again
-                          count-community.ps1       the number on the README&#39;s community extensions badge
-lib/v3/latest.json        what the loader reads: version, download url, sha256 and minHostStub, the oldest
-                          settings action the release works with (lib/v1, lib/v2: the lines before 3.0.0)
-docs/                     Getting-Started, Schema, Conventions, Loader, Customize; images/ the screenshots
-.github/workflows/        ci.yml (build, tests, docs/Conventions.md, the host blocks and the demo&#39;s import checked on
-                          every push to main and every pull request),
-                          release.yml (a tag vX.Y.Z publishes the release and writes latest.json),
-                          community.yml (counts the community extensions for the badge once a week)
-.github/ISSUE_TEMPLATE/   translation.yml, the &quot;Fix a translation&quot; form
-</code></pre>
+<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says where fixes, translations and ideas go, how to build and preview the window,
+what lives in which folder, what a pull request has to pass and how a release is made. A security problem goes through
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 <hr>
 <h2>Credits</h2>
 <ul>
@@ -337,6 +310,87 @@ only a round version (2.0.0, 3.0.0) is published as a stable release, every othe
 pre-release that has proven itself can be marked stable afterwards, as 3.5.0 was. <code>lib/v3/latest.json</code>, which the
 settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
 <code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[Unreleased]</h2>
+<p>The docs start where a newcomer does, and the demo&#39;s import compiles wherever Streamer.bot is installed. The DLL, the
+settings action and the host block are unchanged.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The demo&#39;s import compiles wherever Streamer.bot is installed.</strong> Streamer.bot 1.0.7 had written the paths to Windows&#39; DLLs
+relative to its own folder, and they only led somewhere with Streamer.bot directly under <code>C:\</code>. <code>tools/build-import.ps1</code>
+now writes them in full, for a project&#39;s own export too, and <code>-Check</code> names an import that still has the short ones.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li><code>docs/For-Streamers.md</code> is new: the first download, updates, stable and pre-releases, and what to do when the window does not
+open. It is the page to link for the users of a project.</li>
+<li><code>docs/Getting-Started.md</code>: what you need, the four words every page uses, <em>Before you share it</em>, the demo&#39;s trigger names
+among what to change, and how to get and run the scripts under <em>Keeping up</em>. The sample for a project you already have
+compiles as printed.</li>
+<li><code>README.md</code> says where to start for streamers, project authors and contributors. Building, the preview, the folders and
+the releases are in <code>CONTRIBUTING.md</code> now.</li>
+<li><code>docs/Customize.md</code> starts with a table of what to do for what. <code>docs/Loader.md</code> leaves the history of the settings action
+to this file.</li>
+</ul>
+<h2>[4.0.0] - 2027-01-01</h2>
+<p>The first stable release since 3.5.0; what the pre-releases 3.6.0 to 3.10.0 brought is in it. New: the footer takes back
+the last unsaved change on a page and goes from one unsaved change to the next, commands in texts show as code, the colour
+picker can be cancelled, and updates are offered as stable releases only unless a user wants pre-releases too. A row a
+project writes into its list while the window saves that list stays in it.</p>
+<p>No project has to follow: every published settings action runs with it (<code>MinHostStub</code> stays 0.1.0). The new settings
+action is 1.2.0; a project takes it with its own next update. In the host block only its <code>StubVersion</code> changed.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Undo in the footer.</strong> The button that resets the page takes back the last unsaved change on that page, one per click.
+Once none is left it resets the page, with the question it always asked; its tooltip says which of the two it does. One
+change is a text typed, a dropdown or a slider moved, one box of a <code>multi</code> field, one name, one cell or row of a list. A
+page reset and everything a button&#39;s answer sets on that page go back in one click, and what a field with <code>ask</code> had
+set goes back with that field, also where the field itself is never saved (<code>transient</code>, a slider of presets). The
+project is not asked about values that go back. The field that changed is brought into view and blinks, of a list the
+row. Other pages and what is saved stay as they are.</li>
+<li><strong>From &quot;3 unsaved changes&quot; to the changes.</strong> The number in the footer is a link now: a click opens the page and the tab
+of an unsaved change, brings it into view and lets it blink, and the next click goes to the next one. After
+the last it starts over. It begins on the page in front. A box of a <code>multi</code> field and a name added to a list are gone to
+one by one, a list shows the first row that changed. For names taken out the field itself blinks, and for a field that a
+condition hides right now the part of the page it belongs to. Tab reaches the link, Enter follows it.</li>
+<li><strong>Commands in texts as code.</strong> Text in backticks, <code>`/streamerfriends link`</code>, shows without them in the code font on
+a grey ground: in help texts and tooltips, in notes, on the Help and About pages and in the tour. Up to 24 characters
+stay on one line, longer code breaks at its spaces only. A backtick without a second one on its line stays as written,
+an address in backticks is no link, and labels and headings are left alone. The search and a screen reader get the
+text without the backticks.</li>
+<li><strong>Cancel in the colour picker.</strong> <em>Cancel</em> or Esc puts back what the field held when the picker opened, also an empty
+field or a colour&#39;s name. Until now every way out kept the colour last clicked. <em>Done</em> and a click beside the picker
+still keep it.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Stable releases only is on by default.</strong> The update dialog, the window&#39;s update pill, the update notice at the start
+and the trigger <em>Update Available</em> name stable releases only, of UIFramework and of every extension. Who wants
+pre-releases too switches <em>Stable releases only</em> off on any About page, which <code>UIFramework\loader.json</code> keeps as
+<code>&quot;stableOnly&quot;: false</code>. Until now off was kept by saying nothing, so it is on once for everybody. The window writes
+that down when it opens, and the settings action 1.1.0 then follows as well; one before 1.1.0 goes on offering every
+release. A window that needs a newer UIFramework still offers the pre-release it needs.</li>
+<li><strong>Settings action 1.2.0.</strong> It takes a <code>loader.json</code> that says nothing for stable releases only, also for the first
+download of UIFramework.</li>
+<li><strong>Reset page waits until nothing on the page is unsaved.</strong> With unsaved changes the same button is the undo. A project
+that explains the button in its own tour (<code>resetPage</code>) may want to say so.</li>
+<li><strong>Texts that already have backticks look different.</strong> Two on one line were shown as typed until now and make code from
+this version on. A project that marks its commands this way needs 4.0.0: an older window shows the backticks.</li>
+<li><strong>One button for a colour instead of two.</strong> The button with the palette beside the swatch is gone: it did what a click
+on the swatch does. The swatch is reached with Tab and opened with Enter or Space, and a screen reader names it. The
+text <code>colour.pick</code> has left the language files with it.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A second click on the swatch closes the picker.</strong> It closed and opened again at once.</li>
+<li><strong>A row written during a save was lost.</strong> This concerns a list in a file of its own (<code>file</code>) with a <code>rowKey</code>, which the
+project writes to as well. A save reads the file, merges the user&#39;s changes into it and swaps the result in. What the
+project wrote between the read and the swap, a birthday from a chat command for example, was written over without a
+word. The window now compares the file once more before the swap and merges again when it has changed, up to five
+times. If it changes each time, the project&#39;s file stays as it is and the window says that it could not save. What is
+left is the swap itself, less than a millisecond.</li>
+<li><strong>For the moment of the swap such a file cannot be written into.</strong> A project that writes straight into it tries again
+when that fails, as it does for a read. See <em>Writing it while the window saves</em> in <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md">docs/Schema.md</a>.</li>
+</ul>
 <h2>[3.10.0] - 2026-12-30</h2>
 <p>Each box of a <code>multi</code> field can say what it stands for, and the footer counts every box and every name that was changed.
 The settings action stays 1.1.0. The host block&#39;s <code>S</code> takes <code>optionHelp</code>; a project refreshes it only to use that.</p>
@@ -2944,6 +2998,34 @@ the file its game already reads.</li>
 window with pages, a Try button, a chat preview and a customise mode sets it up. The code comes in ready files to
 paste, and nothing in them needs changing. Turning the demo into your own project comes after that, in
 <a href="#make-it-your-own">Make it your own</a>.</p>
+<p><strong>You need</strong> Windows and Streamer.bot 1.0.0 or newer. For an answer to <code>!roll</code>, Streamer.bot also has to be connected
+to your Twitch, YouTube or Kick account; the settings window opens without one.</p>
+<p>Four words come up again and again:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>your action</strong></td>
+<td>the action with your project&#39;s own code; here the demo&#39;s game</td>
+</tr>
+<tr>
+<td><strong>host block</strong></td>
+<td>the part of UIFramework you paste into your action. Your settings and your window are declared in it. The file is <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/stub/HostSchema.cs"><code>stub/HostSchema.cs</code></a></td>
+</tr>
+<tr>
+<td><strong>settings action</strong></td>
+<td>a second action, which opens the window. Its code is the same in every project, apart from the name of your action. The file is <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/stub/Stub.cs"><code>stub/Stub.cs</code></a>, so other pages also call it the <em>stub</em></td>
+</tr>
+<tr>
+<td><strong>loader</strong></td>
+<td>the part of the settings action that downloads <code>UIFramework.dll</code>, the file that draws the window, and keeps it up to date</td>
+</tr>
+</tbody></table>
+<p>The demo, step by step:</p>
 <table>
 <thead>
 <tr>
@@ -2982,7 +3064,8 @@ paste, and nothing in them needs changing. Turning the demo into your own projec
 <p><strong>In a hurry?</strong> Use <em>Import</em> in Streamer.bot and drop in
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/examples/DemoGame/DemoGame.sb"><code>examples/DemoGame/DemoGame.sb</code></a>: that is steps 1 to 3 in one go. The
 settings action is called <strong>.Demo GUI</strong> there, the command <strong>Run DemoGame</strong>. The command arrives switched off,
-so tick <em>Enabled</em> on it in <em>Commands</em>, then go on with <a href="#step-4-open-the-window">step 4</a>.</p>
+so tick <em>Enabled</em> on it in <em>Commands</em>, then go on with <a href="#step-4-open-the-window">step 4</a>. The import is for trying
+the demo out; a project of your own starts with <a href="#make-it-your-own">actions of its own</a>.</p>
 </blockquote>
 <p><strong>How to copy a file:</strong> open its <em>raw</em> link (in each step below) and press <kbd>Ctrl</kbd>+<kbd>A</kbd>,
 <kbd>Ctrl</kbd>+<kbd>C</kbd>. On a file&#39;s GitHub page, the <em>Copy raw file</em> button at the top right does the same.
@@ -3018,15 +3101,15 @@ window, declared once) right below the <code>using</code> lines, and the game it
 Change nothing: its line <code>private const string GameActionName = &quot;Demo Game&quot;;</code> already names the action from
 step 1.</li>
 <li><em>Compile</em>, then <em>Save and Compile</em>. Nothing to add under <em>References</em>.</li>
-<li>Give it a trigger that only you use, since it opens a window on your PC: a hotkey, a Stream Deck button, or a
-command (as in step 2) that only the broadcaster may run.</li>
+<li>Give it a trigger. Under <em>Triggers</em>: right-click, <em>Add</em> → <em>Core</em> → <em>Test</em>. It fires only when you fire it in
+Streamer.bot, which suits an action that opens a window on your PC. A hotkey, a Stream Deck button or a command (as
+in step 2) that only the broadcaster may run works as well.</li>
 </ol>
 <h2>Step 4: open the window</h2>
-<p>Fire the trigger from step 3. Without a hotkey or a deck at hand, right-click the trigger under <em>Triggers</em> and
-pick <em>Test Trigger</em>.</p>
+<p>Right-click the <em>Test</em> trigger from step 3 and pick <em>Test Trigger</em>.</p>
 <ul>
 <li><strong>The first time,</strong> a question comes up: download <code>UIFramework.dll</code> into <code>&lt;Streamer.bot&gt;\UIFramework\lib\&lt;version&gt;\</code>?
-<em>Yes</em>. The file is checked against its published SHA-256 before it is used.</li>
+<em>Yes</em>. It is the newest stable release, and it is checked against its published SHA-256 before it is used.</li>
 <li><strong>The window opens with a tour</strong> that rings one part after the other and says what it does: the pages, a
 setting, the <em>Roll</em> button that tries a roll without sending anything to chat, the <em>Messages</em> page with its
 placeholder chips and chat preview, saving, resetting, the theme and the customise mode. <em>Next</em> goes on, Esc
@@ -3059,6 +3142,10 @@ user variable <code>points</code>.</p>
 <td>Only part of the file was pasted. Paste the whole <code>DemoGame.cs</code> (step 1).</td>
 </tr>
 <tr>
+<td>Compile errors after the import</td>
+<td>Streamer.bot is older than 1.0.0. If it is not, paste the two files by hand (steps 1 and 3).</td>
+</tr>
+<tr>
 <td>A dialog <em>The settings window cannot open</em>, saying there is no action named &#39;Demo Game&#39;</td>
 <td>The game action is not named exactly <code>Demo Game</code> (step 1).</td>
 </tr>
@@ -3080,7 +3167,10 @@ user variable <code>points</code>.</p>
 </tr>
 </tbody></table>
 <h2>Make it your own</h2>
-<p>The demo becomes your own project in <code>DemoGame.cs</code> (save it under your project&#39;s name) and one line of <code>Stub.cs</code>:</p>
+<p>Begin with new actions and a new command, made as in steps 1 to 3 and named after your project. Do not build on the
+imported demo: an import keeps the ids of its actions, so your project would carry the demo&#39;s, and for a streamer who
+has both, importing one could overwrite the other.</p>
+<p>What changes is in <code>DemoGame.cs</code> (save it under your project&#39;s name) and in one line of <code>Stub.cs</code>:</p>
 <ol>
 <li><p><strong>Names.</strong> In <code>CPHInline</code>: <code>ActionName</code> (your action&#39;s name; the log lines carry it), <code>SettingsFile</code>,
 <code>CurrentVersion</code>, and the short host id <code>&quot;demo&quot;</code> in the <code>UiHost.Handle</code> and <code>UiUpdateNotice.Startup</code> calls. In
@@ -3101,7 +3191,7 @@ the settings action: <code>GameActionName</code>, the same name as <code>ActionN
 <tr>
 <td><code>GameActionId</code></td>
 <td>the settings action (<code>Stub.cs</code>), the line below it; optional</td>
-<td>your action&#39;s id in Streamer.bot (a GUID; every run gets it as the argument <code>actionId</code>, and an export carries it). With it the settings action finds your action by the id and runs it by the id, so the settings still open after a streamer renamed the action; an import keeps the id. Left empty, or where no action has that id (an action made by hand), the action is found by <code>GameActionName</code>, and the log says so once (stub 0.3.3). Several ids, with commas between them, where more than one action answers the window: the first that is there and switched on is asked</td>
+<td>your action&#39;s id in Streamer.bot (right-click the action, <em>Copy Action Id</em>). With it the settings still open after a streamer renamed your action; an import keeps the id. Left empty, or where no action has that id, the action is found by <code>GameActionName</code>, and the log says so once. Several ids, with commas between them, where more than one action answers the window: the first that is there and switched on is asked</td>
 </tr>
 <tr>
 <td><code>ActionName</code></td>
@@ -3122,6 +3212,11 @@ the settings action: <code>GameActionName</code>, the same name as <code>ActionN
 <td><code>CurrentVersion</code></td>
 <td>your action</td>
 <td>your project&#39;s version: the About page shows it, the update check compares it</td>
+</tr>
+<tr>
+<td>the triggers&#39; name and code</td>
+<td><code>.StandardTriggers(&quot;Demo&quot;, &quot;demo&quot;)</code> in the window, <code>UiTriggers.Register(CPH, &quot;Demo Game&quot;)</code> in <code>Init()</code></td>
+<td>the triggers your project offers a streamer&#39;s own actions (<em>Demo: Settings Saved</em>) and the category they are listed under. Left as they are, they are the demo&#39;s, and an action waiting for one runs for both</td>
 </tr>
 <tr>
 <td>the window&#39;s title</td>
@@ -3161,50 +3256,52 @@ with a repository and credits of your own:</p>
     .Help(H(&quot;Playing&quot;, Cmd(&quot;!roll&quot;, &quot;Rolls the die once.&quot;)))
     .About(credits: new[] { Credit(&quot;Made by&quot;, &quot;you&quot;) }, description: &quot;One command, one die.&quot;);
 </code></pre>
-<p><code>releases</code> is your GitHub repository. It gives the About page its links, the window its check for a new
-version of your project, and your project a place in the update notice once per Streamer.bot start (<code>Init()</code>,
-see <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#update-notice">Schema.md</a>). <code>Cooldowns</code> is how the cooldown settings reach the command: after
-every save, the settings action sets its global and per-user cooldown from those two keys. Without it they are
-just numbers in the file. Name the command by its text (<code>&quot;!roll&quot;</code>), its name, or its id (right-click the
-command in Streamer.bot to copy it). For a project you ship, the id is the safer choice: an export and import
-keep it, and it still holds when a streamer renames the command. <code>About</code> puts what the project does under its
-version and the credits in a table, one <code>Credit(label, text)</code> a row; <code>[text](https://…)</code> in either is a link.</p>
+<p><code>releases</code> is your GitHub repository. It gives the About page its links, the window its check for a new version of
+your project, and your project a place in the <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#update-notice">update notice</a> once per Streamer.bot start.
+<code>Init()</code> starts that notice, and runs at the start only with <em>Precompile on Application Start</em> ticked on your
+action&#39;s Execute Code sub-action (right-click it). <code>Cooldowns</code> is how the cooldown settings reach the command: after
+every save, the settings action sets its global and per-user cooldown from those two keys. Without it they are just
+numbers in the file. Name the command by its text (<code>&quot;!roll&quot;</code>), its name, or its id (right-click the command in
+Streamer.bot to copy it). For a project you ship, the id is the safer choice: an export and import keep it, and it
+still holds when a streamer renames the command. <code>About</code> puts what the project does under its version and the credits
+in a table, one <code>Credit(label, text)</code> a row; <code>[text](https://…)</code> in either is a link. The demo&#39;s <code>Tour</code>, <code>Samples</code>
+and <code>Answer</code> name its own settings (<code>sides</code>, <code>tryRoll</code>): change them along with the table, or leave them out.</p>
 </li>
 <li><p><strong>Your code,</strong> in <code>CPHInline</code>: read the settings with <code>UiSettings.Load(SettingsFile, CPH.LogWarn)</code>, then
-<code>s.Int(&quot;sides&quot;)</code>, <code>s.Bool(&quot;useBot&quot;)</code>, <code>s.String(&quot;msgRoll&quot;)</code>. A damaged file gives the backup of the last save,
-and the log says so.</p>
+<code>s.Int(&quot;sides&quot;)</code>, <code>s.Bool(&quot;useBot&quot;)</code>, <code>s.String(&quot;msgRoll&quot;)</code>. A damaged file gives the backup of the last save, and
+the log says so.</p>
 </li>
 </ol>
-<h3>A game you already have</h3>
+<h3>A project you already have</h3>
 <ol>
 <li><p>Paste the host block from <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/stub/HostSchema.cs"><code>stub/HostSchema.cs</code></a>
 (<a href="https://raw.githubusercontent.com/aaskjer/UIFramework-Streamer.bot/main/stub/HostSchema.cs">raw</a>), from
 <code>// --- UIFramework host block</code> to <code>// --- end UIFramework host block ---</code>, into your action <strong>right below
-its <code>using</code> lines</strong>, as in <code>DemoGame.cs</code> and every game on UIFramework. It needs no usings of its own and no
-reference beyond Newtonsoft.Json, which every action has, so anywhere after the usings works as well (at the
-end, or inside the <code>CPHInline</code> class). It is not an action of its own: pasted alone into an Execute Code, it
-does nothing.</p>
+its <code>using</code> lines</strong>, as in <code>DemoGame.cs</code>. It needs no usings of its own and no reference beyond Newtonsoft.Json,
+which every action has, so anywhere after the usings works as well (at the end, or inside the <code>CPHInline</code> class).
+It is not an action of its own: pasted alone into an Execute Code, it does nothing.</p>
 </li>
 <li><p>Fill in its <code>Window</code> (<code>// __WINDOW__</code>) and <code>Table</code> (<code>// __TABLE__</code>) as above.</p>
 </li>
 <li><p>Three constants in <code>CPHInline</code>, then, first thing in <code>Execute()</code>, the call that answers the window:</p>
-<pre><code class="language-csharp">private const string ActionName = &quot;My Game&quot;;                          // your game action&#39;s name
-private const string SettingsFile = &quot;Chat Games/My Game/settings.json&quot;; // relative to the Streamer.bot folder
+<pre><code class="language-csharp">private const string ActionName = &quot;My Project&quot;;                   // your action&#39;s name
+private const string SettingsFile = &quot;My Project/settings.json&quot;;   // relative to the Streamer.bot folder
 private const string CurrentVersion = &quot;v1.0.0&quot;;
 
 public bool Execute()
 {
-    if (UiHost.Handle(args, CPH, ActionName, &quot;mygame&quot;, CurrentVersion, SettingsFile))
+    if (UiHost.Handle(args, CPH, ActionName, &quot;myproject&quot;, CurrentVersion, SettingsFile))
         return true;
     var s = UiSettings.Load(SettingsFile, CPH.LogWarn);
-    // ... the game, reading s.Int(&quot;...&quot;), s.Bool(&quot;...&quot;), s.String(&quot;...&quot;)
+    // ... your code, reading s.Int(&quot;...&quot;), s.Bool(&quot;...&quot;), s.String(&quot;...&quot;)
+    return true;
 }
 </code></pre>
 </li>
 <li><p>For the update notice once per Streamer.bot start (<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#update-notice">Schema.md</a>), in <code>CPHInline</code>:</p>
 <pre><code class="language-csharp">public void Init()
 {
-    UiUpdateNotice.Startup(CPH, ActionName, &quot;mygame&quot;, CurrentVersion, SettingsFile);
+    UiUpdateNotice.Startup(CPH, ActionName, &quot;myproject&quot;, CurrentVersion, SettingsFile);
 }
 </code></pre>
 <p>and tick <em>Precompile on Application Start</em> on your action&#39;s Execute Code sub-action (right-click it).</p>
@@ -3213,8 +3310,29 @@ public bool Execute()
 <code>GameActionName</code>.</p>
 </li>
 </ol>
+<h2>Before you share it</h2>
+<ol>
+<li><strong>Ids.</strong> Put your action&#39;s id into <code>GameActionId</code>, and name the command in <code>Cooldowns</code> by its id instead of its
+text. An import keeps both, and they still hold after a streamer renames the action or the command.</li>
+<li><strong>Version.</strong> <code>CurrentVersion</code> is the version you release, and the tag of the GitHub release is the same
+(<code>v1.0.0</code>). The update check compares the two; <code>releases</code> in the window says in which repository.</li>
+<li><strong>Update notice.</strong> <em>Precompile on Application Start</em> is ticked on your action&#39;s Execute Code sub-action. The export
+carries it.</li>
+<li><strong>Export.</strong> Right-click each of the two actions, <em>Add to Export</em>, then <em>Export</em> in the toolbar at the top. The
+command goes along with its action. An export from Streamer.bot 1.1.0 or newer cannot be imported into 1.0.x
+(<a href="https://docs.streamer.bot/guide/core/import-export">Streamer.bot&#39;s docs</a>).</li>
+<li><strong>References.</strong> Streamer.bot 1.0.7 writes the paths to Windows&#39; own DLLs into an export as seen from your
+Streamer.bot folder. On most other PCs they lead nowhere, and your code does not compile there.
+<a href="https://github.com/aaskjer/SBRefFix">SBRefFix</a> repairs the export.</li>
+<li><strong>A test.</strong> Import it into a second Streamer.bot in another folder, <code>D:\</code> or the desktop for instance, open the
+settings and save. That is what your users will see, the download included.</li>
+<li><strong>Your README.</strong> Link <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/For-Streamers.md">For streamers</a>: it explains the download, the update question and how to
+turn it off.</li>
+</ol>
+<p>With this repository on your PC, <code>tools\build-import.ps1</code> does step 5 as well, and brings the scripts in the export up
+to date with your files; the comment at its top shows the call.</p>
 <h2>Good to know</h2>
-<h3>The game action and the window</h3>
+<h3>Your action and the window</h3>
 <p><strong>Keep the code your action&#39;s last sub-action</strong>, with nothing before it that acts. The window runs the whole
 action for each of its requests, and a sub-action after the code still runs once <code>Handle</code> has answered and the
 code returned <code>true</code>. A chat message or a sound there would go out every time the window asks something.</p>
@@ -3229,7 +3347,7 @@ and <code>emotes</code> fill special fields. A project with plain settings passe
 <code>CPH.RunAction(..., true)</code> and waits; a request it has given up on is skipped, not run late. One that has started
 gets 30 seconds more, after which the window stops waiting and goes on without its answer. A handler that takes
 long on purpose (an import) calls <code>UiHost.StillWorking()</code> every few seconds, and each call gives it 30 seconds
-from then (stub 0.3.2 and on). The window stays usable meanwhile: a Try button is greyed until its answer is
+from then. The window stays usable meanwhile: a Try button is greyed until its answer is
 there, and the check before a save keeps the input away. An answer that never came reads &quot;the extension did not
 answer&quot;, not &quot;done&quot;. So inside <code>test</code>, <code>validate</code>, <code>saved</code>, <code>table</code> and <code>emotes</code>:</p>
 <ul>
@@ -3240,8 +3358,7 @@ gets, and the window is left without an answer (a save asks whether to save unch
 <li>Keep it short: no <code>CPH.Wait</code>, no web requests. Work that takes long goes into <code>saved</code> with <code>RunAction(..., false)</code>
 or into your action&#39;s own run.</li>
 <li>An action you run from there runs as usual: the host block clears the window&#39;s arguments (<code>uiframework.request</code>
-and the others) before your handler runs. A host block older than UIFramework 1.2.0 does not;
-<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">Loader.md</a> has the line to add then.</li>
+and the others) before your handler runs.</li>
 </ul>
 <h3>Settings that were Set Arguments</h3>
 <p>A project that was set up with Set Argument sub-actions keeps them working. Read the settings with
@@ -3253,7 +3370,7 @@ var s = UiSettings.Load(SettingsFile, CPH.LogWarn).With(args);
 <p>A Set Argument named like a setting, or like one of its old keys (<code>aliases</code>), then wins over the file, and the
 window shows that setting with a <em>Set Argument</em> pill and the argument&#39;s name instead of a field. Whoever only
 pastes the new code keeps their values, and a value can still differ per action (a dry run for one of three).
-<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#the-games-side">Schema.md</a> says how a value is read and which arguments count.</p>
+<a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Schema.md#the-projects-side">Schema.md</a> says how a value is read and which arguments count.</p>
 <p>An import replaces an action together with its sub-actions, so a Set Argument the user changed is back at its
 shipped value after every update. A value that should last belongs in the settings file, which no import touches;
 a Set Argument is for the exception.</p>
@@ -3314,7 +3431,8 @@ settings apply. The demo pays a win into that variable with <code>CPH.GetTwitchU
 <li>Validation: limits, a <code>requires</code> that greys a field out, your <code>validate</code> answer before a save.</li>
 <li>A Messages page with placeholder chips and a live preview, sender switches, a cooldown group.</li>
 <li>A Log page that follows your log folder as your project writes it (<code>.Log(folder, files)</code> in the window).</li>
-<li>Reset to defaults, per page or all; unsaved-change tracking; dark and light theme; an accent colour.</li>
+<li>Reset to defaults, per page or all; unsaved-change tracking with an undo per page and a click that goes from one
+change to the next; dark and light theme; an accent colour.</li>
 <li>The customise mode: users rename, move and hide fields and pages, and move sections or set them side by side.
 Their changes go into <code>uiframework.layout.json</code> in the folder <code>UIFramework</code> next to the settings file, the names
 they give into a language file of their own beside it; both survive every import of your extension. The layout
@@ -3326,50 +3444,35 @@ kind, a requirement on a key that is not there) or something fails while the win
 all, with a <em>Copy</em> button for a bug report, so you see it without reading Streamer.bot&#39;s log. The pages stay clean.</li>
 </ul>
 <h3>What your users get on their machine</h3>
-<p>This is what to tell a streamer who imports your extension, or link them here:</p>
-<ul>
-<li><strong>First open:</strong> the settings action asks whether to download <code>UIFramework.dll</code> from this repository&#39;s
-release into <code>&lt;Streamer.bot&gt;\UIFramework\lib\&lt;version&gt;\</code> (for example <code>lib\1.2.0\UIFramework.dll</code>). The file is
-checked against its published SHA-256 before it is used. *No* opens the <code>lib</code> folder so they can put the DLL
-there themselves, in a folder named after its version; <em>Cancel</em> leaves everything as it is.</li>
-<li><strong>Updates:</strong> when a newer framework release is out, the window asks before it downloads anything. <em>No</em> skips
-that version for every extension, and the update notice at the start no longer names it. <em>Cancel</em> (or closing
-the dialog) means &quot;not now&quot; and shows the version as a pill in the window&#39;s header until it is taken.</li>
-<li><strong>Stable releases only:</strong> the switch <em>Stable releases only</em> on any About page (<code>&quot;stableOnly&quot;: true</code> in
-<code>&lt;Streamer.bot&gt;\UIFramework\loader.json</code>) holds for every extension: the update dialog, the window&#39;s update pill
-and the update notice at the start name only stable releases. Without it they name each release&#39;s kind, a
-pre-release or a stable release. A window that needs a newer UIFramework still offers the pre-release it needs.</li>
-<li><strong>Turning the update check off:</strong> <code>{ &quot;autoUpdate&quot;: false }</code> in <code>&lt;Streamer.bot&gt;\UIFramework\loader.json</code> turns it
-off for every extension, and the update notice at the start then leaves UIFramework&#39;s releases out. For one
-extension alone, <code>&quot;autoUpdate&quot;: false</code> goes into its <code>uiframework.layout.json</code>, in the folder <code>UIFramework</code> next
-to its settings file (<code>settingsFile</code>, relative to the Streamer.bot folder). The window then opens with the DLL it
-has and asks nothing.</li>
-<li><strong>Without the window:</strong> your action needs the DLL for two things only, the update notice at the start and the
-live check (<code>UiLive</code>), and does without both when it is not there. With the settings action disabled, your
-project keeps working with its settings file, which can still be edited by hand.</li>
-</ul>
-<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">Loader.md</a> has the details: where <code>latest.json</code> comes from, the hash on every load, what happens
-offline.</p>
+<p><a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/For-Streamers.md">For streamers</a> is the page for them, and the one to link in your README: the first download,
+updates, stable and pre-releases, what to do when the window does not open.</p>
+<p>Your action needs the DLL for two things only, the update notice at the start and the live check (<code>UiLive</code>), and does
+without both when it is not there. With the settings action disabled, your project keeps working with its settings
+file, which can still be edited by hand. <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">Loader.md</a> has the details: where <code>latest.json</code> comes from, the
+hash on every load, what happens offline.</p>
 <h3>Keeping up</h3>
-<p>The host block is the same in every project. When a new framework release changes it, run</p>
-<pre><code class="language-powershell">tools\update-host-block.ps1 -File &quot;C:\...\YourGame.cs&quot;
+<p>The host block is the same in every project. When a new framework release changes it, a script swaps it in your file.
+It comes with this repository: clone it, or take <em>Code</em> → <em>Download ZIP</em> on GitHub and unpack it. In PowerShell, in
+the repository&#39;s folder:</p>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File tools\update-host-block.ps1 -File &quot;C:\...\YourProject.cs&quot;
 </code></pre>
-<p>which swaps the block and keeps your Window and Table. Before it writes, it saves a copy of the file as <code>.bak</code>.
-It refuses, and writes nothing, when the old block holds lines of yours outside the Window and the Table, which
-the swap would drop, or when the Table&#39;s end cannot be told for sure. <code>-Force</code> writes anyway; <code>-Check</code> only tells
+<p>Windows does not run scripts by default; <code>-ExecutionPolicy Bypass</code> allows it for this one call. The script swaps the
+block and keeps your Window and Table. Before it writes, it saves a copy of the file as <code>.bak</code>. It refuses, and writes
+nothing, when the old block holds lines of yours outside the Window and the Table, which the swap would drop, or when
+the Table&#39;s end cannot be told for sure. <code>-Force</code> writes anyway; <code>-Check</code> only tells
 whether the block is current. The settings action never changes per project; replace it with the new
 <code>stub/Stub.cs</code> when a release says so.</p>
 <p>The comments in the block and in the settings action explain the framework, not your project. To leave them out
 of your scripts, add <code>-NoComments</code> once: the block comes without them, your Window and Table keep theirs, and
 every later run leaves the block that way. For the settings action,
-<code>tools\strip-comments.ps1 -File stub\Stub.cs -Out &quot;C:\...\YourSettings.cs&quot;</code> writes the copy without comments;
-<code>GameActionName</code> and <code>GameActionId</code> go into it as before. The comments stay readable in <code>stub/</code> and in the
-example game.</p>
+<code>tools\strip-comments.ps1 -File stub\Stub.cs -Out &quot;C:\...\YourSettings.cs&quot;</code> (called the same way) writes the copy
+without comments; <code>GameActionName</code> and <code>GameActionId</code> go into it as before. The comments stay readable in <code>stub/</code> and
+in the example game.</p>
 </div>
       </section>
       <section class="md" data-doc="schema" data-label="Schema" data-file="docs/Schema.md">
         <h2 class="doc-label">Schema</h2>
-        <div class="doc-body" lang="en"><h1>Schema: what a game declares</h1>
+        <div class="doc-body" lang="en"><h1>Schema: what a project declares</h1>
 <p>The schema is everything the settings window needs to know about a project: the settings it reads, and the window
 they are shown in. Your action holds both in its host block (<code>stub/HostSchema.cs</code>, pasted into the action), reads
 its values through the same table, and answers the window&#39;s <code>describe</code> request with the whole thing as JSON.
@@ -3436,7 +3539,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>help</code></td>
 <td>no</td>
-<td>one sentence, the field&#39;s tooltip (a tooltip has a fixed width and wraps); a line under the field once the user turns on <em>Help under fields</em> (customise bar, or the bulb of a locked window). A placeholder it names (<code>{name}</code>, <code>{/name}</code>, <code>%name%</code>) shows in a code font and the accent colour, in a note&#39;s text too; the text itself stays as written</td>
+<td>one sentence, the field&#39;s tooltip (a tooltip has a fixed width and wraps); a line under the field once the user turns on <em>Help under fields</em> (customise bar, or the bulb of a locked window). A placeholder it names (<code>{name}</code>, <code>{/name}</code>, <code>%name%</code>) shows in a code font and the accent colour, in a note&#39;s text too; the text itself stays as written. What stands in backticks (<code>`/command`</code>) shows as code (from 4.0.0, see <em>Code in texts</em>)</td>
 </tr>
 <tr>
 <td><code>min</code>, <code>max</code></td>
@@ -3556,7 +3659,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>global</code></td>
 <td>no</td>
-<td>the name of a persisted global of Streamer.bot that holds this value instead of the settings file (a token another action reads from there). The settings action reads it when the window opens and writes it after a save; the value is never in the file, an export or the log, and a reset leaves it. Needs stub 0.3.3; see <em>A secret in a global</em> under <em>The game&#39;s side</em></td>
+<td>the name of a persisted global of Streamer.bot that holds this value instead of the settings file (a token another action reads from there). The settings action reads it when the window opens and writes it after a save; the value is never in the file, an export or the log, and a reset leaves it. Needs stub 0.3.3; see <em>A secret in a global</em> under <em>The project&#39;s side</em></td>
 </tr>
 <tr>
 <td><code>readOnly</code></td>
@@ -3631,7 +3734,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>rowKey</code></td>
 <td>no</td>
-<td>for a <code>list</code> the project writes to as well: the columns that together name a row, <code>&quot;Date,Name&quot;</code>. A save then merges, by that key, what the window loaded, what it holds now and what the file holds at that moment: a row the project added meanwhile stays, a cell the user changed wins, a row the user removed goes. See <em>A list the project fills</em> under <em>The game&#39;s side</em></td>
+<td>for a <code>list</code> the project writes to as well: the columns that together name a row, <code>&quot;Date,Name&quot;</code>. A save then merges, by that key, what the window loaded, what it holds now and what the file holds at that moment: a row the project added meanwhile stays, a cell the user changed wins, a row the user removed goes. See <em>A list the project fills</em> under <em>The project&#39;s side</em></td>
 </tr>
 <tr>
 <td><code>fixedRows</code></td>
@@ -3661,7 +3764,7 @@ conventions cannot know.</p>
 <tr>
 <td><code>rowsFrom</code></td>
 <td>no</td>
-<td>for a <code>list</code> the project keeps itself (notes in a file per category that its chat commands write, rows in a database): the key of the field its rows depend on, <code>&quot;&quot;</code> for none. The window neither reads nor writes such a list. It asks the project for the rows (<code>rows:</code> in <code>UiHost.Handle</code>) when the pages are built and again shortly after that field changes, shows them to edit, counts an edit as an unsaved change, and on Save hands the project the rows as they are, with the rows it was given (<code>saveRows:</code>); the project answers the rows as it keeps them. While the list has unsaved changes, the field it depends on does not move on: it goes back, and the footer says to save or undo first. Nothing of the list is in the settings file, an export or a reset, and a default it declares is not shown. Rows the project does not take stay unsaved, with the reason behind the red <strong>i</strong>. See <em>A list the project keeps</em> under <em>The game&#39;s side</em></td>
+<td>for a <code>list</code> the project keeps itself (notes in a file per category that its chat commands write, rows in a database): the key of the field its rows depend on, <code>&quot;&quot;</code> for none. The window neither reads nor writes such a list. It asks the project for the rows (<code>rows:</code> in <code>UiHost.Handle</code>) when the pages are built and again shortly after that field changes, shows them to edit, counts an edit as an unsaved change, and on Save hands the project the rows as they are, with the rows it was given (<code>saveRows:</code>); the project answers the rows as it keeps them. While the list has unsaved changes, the field it depends on does not move on: it goes back, and the footer says to save or undo first. Nothing of the list is in the settings file, an export or a reset, and a default it declares is not shown. Rows the project does not take stay unsaved, with the reason behind the red <strong>i</strong>. See <em>A list the project keeps</em> under <em>The project&#39;s side</em></td>
 </tr>
 <tr>
 <td><code>file</code></td>
@@ -3923,6 +4026,13 @@ Streamer.bot folder. Programs and scripts (<code>.exe</code>, <code>.bat</code>,
 (<code>mailto:</code>, <code>ms-settings:</code>) are not opened; the footer says so. A UIFramework before 2.12.0 ignores it.</p>
 </li>
 </ul>
+<h3>Code in texts</h3>
+<p>A command in a help text, a note, a line of the Help or the About page or a stop of the tour stands apart when it is
+written in backticks (from 4.0.0): <code>&quot;help&quot;: &quot;Members add themselves with `/streamerfriends link`.&quot;</code> shows
+<code>/streamerfriends link</code> in the code font on a grey ground, without the backticks. Up to 24 characters stay on one line;
+longer code breaks at its spaces only. A backtick without a second one on the same line stays as written, a placeholder or
+an address in backticks is code like the rest, and <code>{name}</code> outside them looks as before. Labels, titles and headings stay
+as written, and an older window shows the backticks everywhere.</p>
 <h2>The window</h2>
 <p>The window declaration says what the window is called and how it is laid out. Everything is optional. A page a setting names but the window does not is made up on the way;
 <code>messages</code> appears once there are templates, <code>help</code> once there are help sections, custom triggers or methods, and
@@ -4076,7 +4186,10 @@ they land on. <strong>Ctrl+Tab</strong> and <strong>Ctrl+PageDown</strong> open 
 <li><strong>A screen reader</strong> meets a tab list named after the page, with its tabs as tab items, the open one selected; a tab
 with unsaved changes says so.</li>
 <li><strong>Unsaved changes</strong>: a tab that holds some has a dot beside its title, besides the count in the footer. That counts each
-changed field, but each box of a <code>multi</code> and each name of a <code>namelist</code> or <code>grouplist</code> for itself (from 3.10.0).</li>
+changed field, but each box of a <code>multi</code> and each name of a <code>namelist</code> or <code>grouplist</code> for itself (from 3.10.0).
+The footer&#39;s button for the page (<code>resetPage</code>) takes the changes on the page in front back one by one, the last one
+first, on whichever tab it is, and resets the page once none is left (from 4.0.0). A click on the count goes to the
+unsaved changes one after the other, over all pages and tabs and round again (from 4.0.0).</li>
 <li><strong>Conditions</strong> (<code>requires</code>, <code>showWhen</code>, <code>action:</code>, <code>followsAction</code>, <code>setsAction</code>) work across tabs as across
 pages: every tab is built with the page, only the ones not open are hidden.</li>
 <li><strong>The search</strong> finds a setting on any tab and opens its tab; the result says where (<em>Broadcaster › Online ›
@@ -4318,7 +4431,8 @@ file. The red <strong>i</strong> names an id that is no GUID, a mapping of neith
 setting or takes no value. In the schema: <code>&quot;adopt&quot;: [ { &quot;action&quot;: &quot;&lt;id&gt;&quot;, &quot;map&quot;: [ &quot;old&gt;new&quot;, &quot;#&lt;subActionId&gt;&gt;key&quot; ] } ]</code>
 and <code>&quot;adoptExcept&quot;: [ &quot;&lt;&lt; YOUR_* &gt;&gt;&quot; ]</code> in the window; a DLL that does not know <code>adopt</code> opens the window without
 the values, and one before 2.6.0 takes over what <code>adoptExcept</code> names.</p>
-<h2>The game&#39;s side</h2>
+<p><a id="the-games-side"></a></p>
+<h2>The project&#39;s side</h2>
 <p><code>UiHost.Handle(args, CPH, actionName, host, version, settingsFile, …)</code> is the first thing your action calls. It
 answers the settings action&#39;s requests and returns true, so the action returns at once; otherwise it returns false
 and your action does its usual work. Every request must leave the project as it was: no chat output, no state
@@ -4460,7 +4574,7 @@ else the settings <code>pointsVariable</code> and <code>pointsName</code> (decla
 own). Detect on every run. The describe answer carries a detected system as <code>currency</code>, and the window shows it
 as a pill (<code>Currency Core: points</code>) and says on the two settings that they are the fallback; a project that declares
 neither of them has no points, and its window shows nothing of it. Reading and
-writing a viewer&#39;s points stays the game&#39;s: <code>CPH.GetTwitchUserVarById&lt;long&gt;(userId, currency.Variable, true)</code> and
+writing a viewer&#39;s points stays the project&#39;s: <code>CPH.GetTwitchUserVarById&lt;long&gt;(userId, currency.Variable, true)</code> and
 <code>SetTwitchUserVarById</code> (the YouTube and Kick ones likewise); both systems keep the balance right there.</p>
 <p>The values arrive as <code>UiSettings</code> with <code>Bool</code>, <code>Int</code>, <code>Long</code>, <code>Double</code>, <code>String</code>, <code>Ceiling</code> and <code>CeilingInt</code> (0 as
 &quot;no limit&quot;), <code>Clamp</code>, <code>Token</code> (one value as JSON) and <code>Raw</code> (the JSON object). <code>UiSettings.Load(path)</code> reads the
@@ -4508,6 +4622,10 @@ missing file for an empty list, as <code>UiSettings.Load</code> does for the set
 look again every 40 ms, five times at most; still missing, read the <code>.bak</code>. A file that is held is read again the
 same way. Never write a fresh default file in its place: the window&#39;s next save keeps that as the <code>.bak</code>, and the
 backup of the user&#39;s list is gone.</p>
+<p><strong>Writing it while the window saves:</strong> with <code>rowKey</code>, a row your project writes between the window&#39;s read and its swap
+stays (from 4.0.0). The window compares the file once more before the swap and merges again when it has changed; a file
+that changes on all five tries is left as it is, and the window says that it could not save. From that look to the swap
+the file cannot be written into. A write that fails then is tried again as a read is.</p>
 <h2>Update notice</h2>
 <p>Streamers who do not open the settings every day still hear of updates: once per Streamer.bot start, one notice
 names what is new, for example <em>🔔 Updates are out: Hangman Game v13.2.0 (pre-release), UIFramework v3.4.0
@@ -4528,9 +4646,9 @@ skipped that version or with the release check off (<code>skipVersion</code> or 
 <code>UIFramework\loader.json</code>, or in the <code>uiframework.layout.json</code> of every project of the run; see
 <a href="https://github.com/aaskjer/UIFramework-Streamer.bot/blob/main/docs/Loader.md">Loader.md</a>); and *import it again* for a project whose settings action is older than that release
 needs (<code>minHostStub</code>; the window notes the settings action&#39;s version when it opens). Each update says whether it
-is a pre-release or a stable release. With *Stable releases only* on an About page (<code>&quot;stableOnly&quot;: true</code> in
-<code>UIFramework\loader.json</code>) the notice names each one&#39;s newest stable release and leaves out one that has none
-newer than it runs.</p>
+is a pre-release or a stable release. The notice names each one&#39;s newest stable release and leaves out one that has
+none newer than it runs, unless *Stable releases only* is off on the About page (<code>&quot;stableOnly&quot;: false</code> in
+<code>UIFramework\loader.json</code>; on by default from 4.0.0).</p>
 </li>
 <li><p><strong>When:</strong> about 20 seconds after the first project starts, so every project that starts with Streamer.bot is in
 it, and once GitHub&#39;s answers are there (asked in the background at most twice a day, kept in
@@ -4851,7 +4969,7 @@ project has to call <code>Begin</code> when ads start (see <a href="#twitchs-ad-
 Streamer.bot folder is in <code>settingsFile</code>.</li>
 <li><strong>Update Available</strong> needs <code>releases</code> in the window (without it the trigger is not declared), <code>UiUpdateNotice.Startup</code>
 in <code>Init()</code> and UIFramework.dll 3.9.0. It follows the notice&#39;s rules: the switch on the About page turns it off, and
-<em>Stable releases only</em> counts stable releases alone. It tells of the project&#39;s own releases, not of UIFramework&#39;s.</li>
+<em>Stable releases only</em> (on by default from 4.0.0) counts stable releases alone. It tells of the project&#39;s own releases, not of UIFramework&#39;s.</li>
 <li>A project that already fires one of these under a code of its own keeps it, or replaces it with this line and
 removes its <code>Trigger</code> and its <code>TriggerCodeEvent</code>. With the same code before <code>_on…</code> the ad break triggers keep the
 streamer&#39;s actions working.</li>

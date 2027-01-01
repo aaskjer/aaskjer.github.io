@@ -20,12 +20,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://aaskjer.github.io/projects/better-stream-announcements/">
-  <meta property="og:title" content="Better Stream Announcements  •  v3.2.3">
+  <meta property="og:title" content="Better Stream Announcements  •  v3.2.4">
   <meta property="og:description" content="Go-live and stream-ended embeds in Discord, Stoat or GameVox, for you and your streamer friends. A free Streamer.bot extension.">
   <meta property="og:image" content="https://aaskjer.github.io/assets/img/scenes/better-stream-announcements.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:label1" content="Version">
-  <meta name="twitter:data1" content="v3.2.3">
+  <meta name="twitter:data1" content="v3.2.4">
   <link rel="alternate" type="application/atom+xml" title="aaskjer · new releases" href="../../feed.xml">
   <link rel="icon" href="../../assets/img/avatar.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
   <script src="../../assets/js/milestones.js" defer></script>
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
-  <script type="application/json" id="import-facts">{"version":"3.2.3","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
+  <script type="application/json" id="import-facts">{"version":"3.2.4","made":"1.0.7","min":"1.0.7","actions":17,"code":16,"commands":[],"words":[],"timers":9,"sites":["discord.com","gamevox.com","github.com","googleapis.com","kick.com","picarto.tv","raw.githubusercontent.com","steamgriddb.com","stoat.chat","twitch.tv"],"updateCheck":false}</script>
 </head>
-<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.3">
+<body data-repo="Better-Stream-Announcements" data-files="CHANGELOG.md|FAQ.md|Import-String.md|README.md|Setup-Guide.md" data-release="v3.2.4">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -204,8 +204,10 @@ and stay as they are.</p>
 <p>Leave everything inside the <code>NO TOUCHY!</code> sub-action groups as it is. The one exception is the Delay in
 <code>Broadcaster Online</code> while you test your own announcement (<a href="#test-it-before-you-go-live">Test It Before You Go Live</a>).</p>
 <p>The Settings window is built with <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework</a>. The first time you open it,
-BsA asks to download <code>UIFramework.dll</code> from GitHub into Streamer.bot&#39;s folder; say <strong>Yes</strong> once and it is there for
-good, for every extension that uses it.</p>
+BsA asks to download <code>UIFramework.dll</code> from GitHub into Streamer.bot&#39;s folder; say <strong>Yes</strong> and it is there for every
+extension that uses it. When an update of BsA needs a newer one (v3.2.4 needs 4.0.0), it asks again: <strong>Yes</strong> downloads it
+and opens the window, <strong>No</strong> leaves the window closed, while your announcements keep running. If another extension has
+already opened an older one, BsA says so; restart Streamer.bot once then.</p>
 <h2>Switch On What You Use</h2>
 <p>Every action and timer comes switched on: leave them so in Streamer.bot. What runs is decided by the switches in the
 Settings window, which are saved with your settings, so an update never changes them. These start switched off, so
@@ -240,15 +242,16 @@ switched off (<strong>Broadcaster: off</strong>, <strong>Friends: off</strong>) 
 channel but no token (<strong>Discord bot: no token</strong>).</p>
 <p><code>Ctrl+F</code> or the magnifying glass finds any setting, note or page by a word in its name or help, and takes you there.
 <code>Ctrl+S</code> or <strong>Save</strong> saves and keeps the window open, <strong>Save &amp; Exit</strong> closes it, <strong>Cancel</strong> drops what you changed. The
-footer counts your unsaved changes, and a dot marks every tab that holds some. The buttons at the bottom left switch
-between the light and the dark theme, reset every setting or only the page in view to its default (nothing changes
-until you save), and the pen turns on the customise mode, where you can rename, move and hide fields and export or
+footer counts your unsaved changes, a click on the number takes you from one to the next, and a dot marks every tab that
+holds some. The buttons at the bottom left switch between the light and the dark theme, reset every setting, and take
+back the last unsaved change on the page in view; once none is left, that button resets the page to its defaults. Nothing
+changes until you save. The pen turns on the customise mode, where you can rename, move and hide fields and export or
 import your settings.</p>
 <p>Hover over a field to read what it does. Longer explanations sit in folds under their field: click <strong>How do I create a
 Discord webhook?</strong>, <strong>How do I make a GameVox bot?</strong> or a question like it to open one. A setting that does nothing at the moment, because the switch it
-depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it. A link
-under a field opens the page where you get that key. Every setting is stored in <code>Announcements\Discord\settings.json</code>
-next to Streamer.bot.</p>
+depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it.
+The folds that say how to get a key link the pages you need. Every setting is stored in
+<code>Announcements\Discord\settings.json</code> next to Streamer.bot.</p>
 <p><strong>Run The Bot</strong> on the Discord, GameVox and Stoat pages runs that platform&#39;s bot only: switched off, it goes offline;
 switched on, it comes online within two minutes. <strong>Answer /streamerfriends</strong> is the same per platform.</p>
 <p>The four tabs that shape a message, <strong>Broadcaster</strong> and <strong>Streamer Friends</strong> → <strong>Online</strong> and <strong>Offline</strong>, have
@@ -320,14 +323,16 @@ Twitch, YouTube and Kick start switched on; Picarto, Owncast, Rumble and TikTok 
 platform off while you&#39;re live there, its announcement is still ended. <strong>Send &#39;Online&#39; Announcement</strong> on
 <a href="#online">Online</a> switches all of them at once.</p>
 </li>
-<li><p><strong>YouTube</strong> needs a Google API key, <strong>Kick</strong> a Client ID and Client Secret of its own. Twitch needs nothing here: it
-comes through Streamer.bot&#39;s own Twitch connection.</p>
+<li><p><strong>YouTube</strong> needs a Google API key, <strong>Kick</strong> a Client ID and Client Secret of its own. The folds under the fields,
+<strong>How do I get a Google API key?</strong> and <strong>How do I create a Kick app?</strong>, go through it step by step. Twitch needs nothing
+here: it comes through Streamer.bot&#39;s own Twitch connection.</p>
 </li>
 <li><p><strong>Other Platforms:</strong> Streamer.bot only has stream events for Twitch, YouTube and Kick. For your own stream on
 Picarto, Owncast, Rumble or TikTok, switch the platform on and fill it in:</p>
 <ul>
 <li><strong>Picarto:</strong> your channel name. Picarto answers without a key; Client ID, Client Secret and Bearer Token are only
-for the day it starts refusing again (the log says so).</li>
+for the day it starts refusing again (the log says so). You would get them at
+<a href="https://oauth.picarto.tv/">oauth.picarto.tv</a>, as the fold below the fields describes.</li>
 <li><strong>Owncast:</strong> your server&#39;s address.</li>
 <li><strong>Rumble:</strong> your channel&#39;s Live Stream API URL from <code>rumble.com/account/livestream-api</code>, and your channel page for
 the <strong>Watch</strong> button. A channel or video link in the API field doesn&#39;t work: Rumble tells the live state only through
@@ -340,9 +345,9 @@ finds to <code>Broadcaster Online</code> and <code>Broadcaster Offline</code>, s
 same places, texts, mentions and multistream card, with a color per platform on Online and Offline. It doesn&#39;t need
 Streamer Friends.</p>
 </li>
-<li><p><strong>SteamGridDB</strong> (optional) adds the game&#39;s box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
-and TikTok report no game, so they only get box art with <strong>Game From Title</strong> on <a href="#online">Online</a>. Streamer Friends
-has a key field of its own, so each works without the other; the same key can go into both.</p>
+<li><p><strong>SteamGridDB</strong> (optional) adds the game&#39;s box art on YouTube, Picarto, Owncast, Rumble and TikTok. They report no
+game, so it also takes <strong>Game From Title</strong> on <a href="#online">Online</a>. Twitch and Kick bring their own box art. Streamer
+Friends has a key field of its own, so each works without the other; the same key can go into both.</p>
 </li>
 </ul>
 <h3>Online</h3>
@@ -394,8 +399,8 @@ the message say what is an example. Click the button again after a change.</p>
 <li><strong>Send an &#39;Offline&#39; Announcement</strong> decides whether anything happens. Off, nothing is changed or posted, and the live
 post stays as if you were still live.</li>
 <li><strong>Update the Live Announcement</strong> decides how. On (the default), the live post turns into the stream-ended one. Off, a
-separate message is posted in the same Discord channel, through the bot and through a webhook alike, and the live post
-stays. GameVox and Stoat always change the live post.</li>
+separate message is posted in the same channel and the live post stays, on Discord, GameVox and Stoat alike, through
+bots and webhooks.</li>
 </ul>
 <p>The ended message pings no one: the mentions went out with the live post. Content, a VOD or channel button and the texts work as on Online, and <strong>Show Stream Length</strong> adds how long the stream ran (&quot;Live for
 3h 12m&quot;), from when the platform says the stream started rather than from the announcement; on a multistream card, the
@@ -417,11 +422,12 @@ in their <strong>Streamer Friends</strong> sections (<a href="#where-announcemen
 <li><strong>Twitch:</strong> a Client ID and Client Secret of your own Twitch app. Streamer.bot&#39;s login only covers your own channel, not
 other people&#39;s.</li>
 <li><strong>YouTube:</strong> a Google API key. <strong>Kick:</strong> a Client ID and Client Secret.</li>
-<li><strong>Picarto, Owncast, Rumble and TikTok</strong> need nothing. Picarto&#39;s Client ID, Client Secret and Bearer Token are only
-for the day it starts refusing lookups again.</li>
+<li><strong>Picarto, Owncast, Rumble and TikTok</strong>, under <strong>Other Platforms</strong>, need nothing. Picarto&#39;s Client ID, Client Secret
+and Bearer Token are only for the day it starts refusing lookups again.</li>
 <li><strong>SteamGridDB</strong> (optional): box art for a friend&#39;s game on YouTube, Picarto, Owncast, Rumble and TikTok, with
 <strong>Game From Title</strong> on <a href="#online-1">Online</a>. Separate from Broadcaster&#39;s key; the same key works in both.</li>
 </ul>
+<p>The folds under the fields say step by step how to get each key.</p>
 <p>The Discord Server ID lives on <a href="#connect">Discord → Connect</a>; the roles, <code>/bsa setup</code> and the slash commands share it.</p>
 <h3>Promotion</h3>
 <p align="center"><img loading="lazy" src="https://raw.githubusercontent.com/aaskjer/Better-Stream-Announcements/main/Assets/setup-guide/friends-promotion.png" alt="Streamer Friends Promotion tab" width="680"></p><p>Who gets announced. Each platform has a list of its own, comma-separated:</p>
@@ -637,7 +643,7 @@ channel, a member or a role and copy its ID</li>
 <hr>
 <p><strong>Q: The Settings GUI won&#39;t open / crashes Streamer.bot entirely. What do I do?</strong></p>
 <ul>
-<li>Since v3.0.0 the window is built by <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework</a>. The first time, <code>[BsA] - .Settings</code> asks to download <code>UIFramework.dll</code> into Streamer.bot&#39;s folder; answer <strong>Yes</strong>. If GitHub can&#39;t be reached, <strong>No</strong> shows the folder to put the file in by hand. Keep <code>[BsA] - .Settings Host</code> enabled: it builds the pages.</li>
+<li>Since v3.0.0 the window is built by <a href="https://github.com/aaskjer/UIFramework-Streamer.bot">UIFramework</a>. The first time, <code>[BsA] - .Settings</code> asks to download <code>UIFramework.dll</code> into Streamer.bot&#39;s folder; answer <strong>Yes</strong>. It asks again when an update needs a newer one: v3.2.4 needs UIFramework 4.0.0, and with <strong>No</strong> the window stays closed. If it says an older version is running already, another extension opened it first: restart Streamer.bot, then open the settings again. If GitHub can&#39;t be reached, <strong>No</strong> shows the folder to put the file in by hand. Keep <code>[BsA] - .Settings Host</code> enabled: it builds the pages.</li>
 <li>Look at the Streamer.bot log for the error and please report it on <a href="https://github.com/aaskjer/Better-Stream-Announcements/issues">GitHub Issues</a>.</li>
 <li>A damaged or empty <code>settings.json</code> no longer stops BsA: since v3.2.0 the actions read the copy of the save before it (<code>settings.json.bak</code>), as the window does, and the log says so. Open the window, look your settings over and <strong>Save</strong> to write a good file again.</li>
 <li>If closing and reopening the Settings window and then toggling <strong>Show Debug / Testing Sections</strong> ever took the whole process down: that was a real bug (stale cross-thread UI elements) and it&#39;s fixed in the latest version. Update if you&#39;re still on an older release.</li>
@@ -651,7 +657,7 @@ channel, a member or a role and copy its ID</li>
 <p>To restore, pick a backup under <strong>Restore</strong>, choose the parts and click <strong>Restore This Backup</strong>. It first backs up what is in use, so a restore can be undone the same way. The settings then appear in the window as unsaved changes: look them over and <strong>Save</strong>. Crosspost subscriptions and member links go back right away. On a new PC: import BsA, restore your backup and save. The switches for what BsA runs come back with your settings; the actions and timers in Streamer.bot stay switched on as they were imported. The Custom Crosspost subscriptions also need their <strong>recovery code</strong> there, since the key only works under the Windows account that made it (see the moving-PC question under Custom Crosspost).</p>
 <hr>
 <p><strong>Q: How do I reset settings to defaults?</strong></p>
-<p>With the two buttons at the bottom left of the Settings window: the curved arrow puts every setting back to its default, the arrow beside it only the page in view. Nothing is written until you save, so <strong>Cancel</strong> undoes either one. To keep a copy of your settings first, use <strong>Backup &amp; Restore</strong>. <strong>Show Debug / Testing Sections</strong> is a separate switch under <strong>About</strong>; it only reveals the debug settings mentioned elsewhere in this FAQ and doesn&#39;t reset anything.</p>
+<p>With the two buttons at the bottom left of the Settings window: the round arrow puts every setting back to its default. The arrow beside it takes back the last unsaved change on the page in view, one per click; once none is left, it puts that page back to its defaults. Nothing is written until you save, so <strong>Cancel</strong> undoes either one. To keep a copy of your settings first, use <strong>Backup &amp; Restore</strong>. <strong>Show Debug / Testing Sections</strong> is a separate switch under <strong>About</strong>; it only reveals the debug settings mentioned elsewhere in this FAQ and doesn&#39;t reset anything.</p>
 <hr>
 <p><strong>Q: I saved settings but nothing changed. Why?</strong></p>
 <p>Most scripts (Streamer Friends, Broadcaster) read <code>settings.json</code> again at the start of their next <code>Execute()</code>, so the next trigger already uses your change, no restart needed. <strong>Bot Presence</strong> and <strong>Presence Role Assign</strong> go further: they watch the file and apply relevant changes (presence text, bot profile, role lists) live, usually within a second.</p>
@@ -805,7 +811,7 @@ Profile Color</strong> on Broadcaster → Offline reuses the color Broadcaster O
 </ul>
 <p>Either way BsA gives up on the edit after a while (10 minutes after an outright rejection, 45 minutes while rate limited) and closes the session anyway, so the role comes off and the announcement is deleted on schedule.</p>
 <p><strong>Q: How do I stop a brand-new &quot;ended&quot; message from being posted every time?</strong></p>
-<p>For friends, there is no separate one: <strong>Send &#39;Ended&#39; Message</strong> (Streamer Friends → Offline) edits the live announcement into its ended form, whether <strong>Update Announcements</strong> is on or not. For your own stream, keep <strong>Update the Live Announcement</strong> on (Broadcaster → Offline, the default; <strong>Edit Live Announcement Instead</strong> until v3.2.2). Switched off, BsA posts a new message on Discord; GameVox and Stoat always change the live post. If you want nothing at all when you end, switch off <strong>Send an &#39;Offline&#39; Announcement</strong>.</p>
+<p>For friends, there is no separate one: <strong>Send &#39;Ended&#39; Message</strong> (Streamer Friends → Offline) edits the live announcement into its ended form, whether <strong>Update Announcements</strong> is on or not. For your own stream, keep <strong>Update the Live Announcement</strong> on (Broadcaster → Offline, the default; <strong>Edit Live Announcement Instead</strong> until v3.2.2). Switched off, BsA posts a new message and leaves the live post as it is, on Discord and, since v3.2.4, on GameVox and Stoat as well. If you want nothing at all when you end, switch off <strong>Send an &#39;Offline&#39; Announcement</strong>.</p>
 <p><strong>Q: Can members add themselves instead of me typing everyone into the lists?</strong></p>
 <p>Yes, with self-linking (Discord → Role Assign → <strong>Members May Link Themselves</strong>; GameVox and Stoat have their own on their Role Assign tabs). A member runs <code>/streamerfriends link</code>, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.</p>
 <hr>
@@ -1048,6 +1054,31 @@ If you still find bugs or have something to say, I&#39;d love to hear it :)</p>
         <h2 class="doc-label">Changelog</h2>
         <div class="doc-body"><h1>Changelog</h1>
 <p>All notable changes to Better Stream Announcements are documented here.</p>
+<h2>v3.2.4 — Ended Messages the Same Everywhere, Clearer Help Texts</h2>
+<h3>Upgrade notes</h3>
+<ul>
+<li><strong>Import the new version over the old one.</strong> Twelve of the sixteen scripts carry new code. Your settings and your switches stay as they are.</li>
+<li><strong>The Settings window needs UIFramework 4.0.0.</strong> The first time you open it, BsA asks to download it: answer <strong>Yes</strong>, and the window opens with it. Streamer.bot only has to be restarted if another extension has an older version open already; BsA tells you. With <strong>No</strong> the window stays closed, and your announcements keep running.</li>
+<li><strong>Switched off Update the Live Announcement on Broadcaster → Offline?</strong> Then GameVox and Stoat now get the ended message as a second post as well. To keep one post per stream, switch it on.</li>
+<li><strong>Rearranged the Platforms tabs yourself?</strong> Your own order stays. To get the new one, reset the layout in the window&#39;s customise mode (the pencil at the bottom left).</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Update the Live Announcement</strong> on <strong>Broadcaster → Offline</strong> counts for Discord, GameVox and Stoat alike. Until now GameVox and Stoat changed the live announcement however it was set. Switched off, the live announcement stays there too and the ended message is a new post, which pings nobody. On, nothing changes. <strong>Send Test Ended Message</strong> follows the switch as well.</li>
+<li><strong>Names and commands stand out in the help texts.</strong> Fields, switches, buttons, file names and commands such as <code>/streamerfriends link</code> have a look of their own in every tooltip, note and guide.</li>
+<li><strong>The guides for the keys are new.</strong> How to get a Google API key, a Kick app, a Twitch application and a SteamGridDB key is described step by step as those sites have it today, checked against their own documentation and forms, and each guide links the pages you need.</li>
+<li><strong>The Platforms tabs are tidier.</strong> Streamer Friends has Picarto, Owncast, Rumble and TikTok together under <strong>Other Platforms</strong>, as Broadcaster does, and on Broadcaster the platforms moved closer together.</li>
+<li><strong>Take back a change, find a change.</strong> The arrow at the bottom left takes back the last unsaved change on a page, one per click, and resets the page once none is left. A click on &quot;3 unsaved changes&quot; takes you from one to the next. Both come with UIFramework 4.0.0.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A Picarto application of your own did nothing.</strong> Picarto moved the address that hands out its tokens, so Client ID and Client Secret had no effect, for your own stream, your friends&#39; and for self-linking. BsA uses the new address, and the guide says where Picarto keeps its applications. You still don&#39;t need one: Picarto answers without.</li>
+<li><strong>The help texts said Kick needs a SteamGridDB key for box art.</strong> It doesn&#39;t: Kick brings its own.</li>
+</ul>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Setup Guide and FAQ:</strong> the ended message on GameVox and Stoat, SteamGridDB, UIFramework 4.0.0, and new pictures of seven pages.</li>
+</ul>
 <h2>v3.2.3 — Clearer Switches for Your Own Stream</h2>
 <h3>Upgrade notes</h3>
 <ul>
