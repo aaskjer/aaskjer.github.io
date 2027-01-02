@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v4.1.1">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v4.2.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -310,6 +310,25 @@ only a round version (2.0.0, 3.0.0) is published as a stable release, every othe
 pre-release can be marked stable afterwards, as 3.5.0 and 4.0.1 were. <code>lib/v3/latest.json</code>, which the
 settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
 <code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[4.2.0] - 2027-01-02</h2>
+<p>An extension can put its sections into another one, under one heading. The host block has the new <code>inside</code> for it; the settings action
+is unchanged.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Sections inside another one, declared by the extension.</strong> <code>.Section(&quot;Filter&quot;, page: &quot;game&quot;, row: &quot;board&quot;, inside: &quot;Scoreboard&quot;)</code>
+puts a section below the heading &quot;Scoreboard&quot;, as the customise mode does with a section of the user&#39;s own (<code>inside</code> in
+<code>window.sections</code>). The section around needs no setting and no declaration of its own. In the normal window it is a heading
+over the others, gone while none of them shows (unless it is pinned); in the customise mode it is a frame around them that can be moved, taken apart and reset.
+The user&#39;s layout has the last word, and one of their own by the same name stays the only one. An older window
+passes over <code>inside</code> and shows the sections without the common heading. <code>uiframework.layout.default.json</code> names it as <code>in</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A section of the user&#39;s own keeps its lines on another page.</strong> Sections in it that only the extension puts side by side (<code>row</code>) stood one
+under the other once the whole was moved to another page.</li>
+<li><strong>A section moved to another page stands on that page.</strong> Where it had once stood in a section of the user&#39;s own there, it went
+back into that one.</li>
+</ul>
 <h2>[4.1.1] - 2027-01-02</h2>
 <p>A condition and the user&#39;s <em>Hide</em> and <em>Show</em> switch the same thing, and sections with the same heading stay apart. The settings action
 and the host block are unchanged.</p>
@@ -4427,6 +4446,20 @@ without it, the section of that name on every tab takes them. The user&#39;s lay
 own, or <code>&quot;&quot;</code> for a line of its own. <em>Reset this section</em> and <em>Reset layout</em> bring the declared row back, and
 <code>uiframework.layout.default.json</code> carries it. A name no setting declares is listed under the red &quot;i&quot;. Before 3.3.0
 the window takes no <code>tab</code> and no <code>row</code> and shows the sections one under the other.</p>
+<p>Sections can stand inside another one, below its heading: <code>inside</code> names it, as the customise mode puts them into a section of
+the user&#39;s own.</p>
+<pre><code class="language-csharp">    .Section(&quot;Filter&quot;, page: &quot;game&quot;, row: &quot;board&quot;, inside: &quot;Scoreboard&quot;)
+    .Section(&quot;Monthly reset&quot;, page: &quot;game&quot;, row: &quot;board&quot;, inside: &quot;Scoreboard&quot;)
+</code></pre>
+<p>In the schema <code>{ &quot;name&quot;: &quot;Filter&quot;, &quot;page&quot;: &quot;game&quot;, &quot;row&quot;: &quot;board&quot;, &quot;inside&quot;: &quot;Scoreboard&quot; }</code>, with <code>page</code> and <code>tab</code> as above. The
+section around them needs no setting and no declaration of its own; settings it has stand above the sections in it. It is where
+the first of what is in it is declared, can stand inside another one itself, and a <code>.Section(&quot;Scoreboard&quot;, …)</code> gives it a <code>row</code>,
+a <code>pin</code>, a <code>style</code> or another <code>title</code> while a condition holds. A <code>pin</code> of a section in it means the top or the bottom of the section
+around it. Its heading is translated like any other. In the normal window that heading is all there is of it,
+and it shows while something in it does (pinned, it stays like any pinned one the user emptied); a <code>showWhen</code> belongs to the sections in it, since one on &quot;Scoreboard&quot; counts for that section&#39;s own
+settings only. The user&#39;s layout has the last word: a section they took out stays out, and one of their own by that name is the same
+section, not a second one. A section inside itself, or one with neither a setting nor a section in it, is listed under the red &quot;i&quot;. From 4.2.0; an older window passes over it
+and shows the sections without the common heading.</p>
 <p>A section can be pinned: to the bottom of its page (links, say, that stand at the window&#39;s lower edge however tall the
 window is, and at the end of a page longer than it), to the top, or to the line it is on.</p>
 <pre><code class="language-csharp">    .Section(&quot;Help And Links&quot;, page: &quot;home&quot;, pin: &quot;bottom&quot;)
