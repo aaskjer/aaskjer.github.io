@@ -39,7 +39,7 @@
   <script src="../../assets/js/project.js" defer></script>
   <script src="../../assets/js/search.js" defer></script>
 </head>
-<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v4.0.2">
+<body data-repo="UIFramework-Streamer.bot" data-files="CHANGELOG.md|README.md|docs/Getting-Started.md|docs/Schema.md" data-release="v4.1.0">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
@@ -310,6 +310,49 @@ only a round version (2.0.0, 3.0.0) is published as a stable release, every othe
 pre-release can be marked stable afterwards, as 3.5.0 and 4.0.1 were. <code>lib/v3/latest.json</code>, which the
 settings actions from 1.0.0 on read, names the newest release from 3.0.0 on and the newest stable one;
 <code>lib/v1/latest.json</code> and <code>lib/v2/latest.json</code> name the last 1.x and 2.x for older settings actions.</p>
+<h2>[4.1.0] - 2027-01-02</h2>
+<p>Rows of a table can be removed with a right-click, and a switch stays where it is when its label wraps. The settings action and the
+host block are unchanged.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>The rows of a list shown as a table have a right-click menu with <em>Remove row</em>.</strong> The button of that name, under the table and grey until
+a row was picked, was easy to miss. The menu removes the row it opens on, or all picked ones where that is one of them; in a cell
+being typed in it has <em>Cut</em>, <em>Copy</em> and <em>Paste</em> too, as before. Like the button and Delete, it is an unsaved change that undo takes
+back. Lists with <code>fixedRows</code> and read-only tables do not have it. An extension changes nothing for it.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>A field with a condition of its own (<code>showWhen</code>, or the <code>shows</code> of a dropdown) comes with it, hidden by hand or not.</strong> <em>Hide</em> took it
+away for good, a warning that shows only when it is needed, too. In the customise mode <em>Hide</em> is greyed out for such a field; one
+hidden before shows again once its condition holds. Messages, a field the extension hides, and one only its section has a
+condition for stay hidden as before.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A switch stays where it is when its label wraps.</strong> It stood in the middle of its label, so it went down with every further line, and
+two on one line were not level. It is level with the first line of its label now, the pill <em>Twitch only</em> too, and the text alone
+goes on below. So are the boxes of a <code>multi</code> field.</li>
+</ul>
+<h2>[4.0.3] - 2027-01-02</h2>
+<p>Fields put together on one line stay there, and the customise mode shows what a condition hides. The settings action and the host
+block are unchanged.</p>
+<h3>Changed</h3>
+<ul>
+<li><strong>The customise mode shows what a condition hides.</strong> A field that its <code>showWhen</code> or its section&#39;s hides right now is half-transparent
+there and has the word <em>hidden</em> beside it, where it looked like any other field before. The tooltip of the word says that a condition does
+it. In the normal window nothing changes.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A field put into an empty place no longer sends another one a line down.</strong> Where one field of the line was a little too wide for an
+equal share of it, a switch with <em>Twitch only</em> behind its label for one, the last field went below. On a line the user put together
+labels wrap now, and a wider field takes what it needs from the others; the fields go on more lines only where they do not fit beside
+each other that way. The rows an extension declares are as they were.</li>
+<li><strong>Fields on the About page keep to their <code>showWhen</code> and <code>requires</code> in the customise mode.</strong> They stood there whatever the
+condition said.</li>
+<li><strong>A switch that sets an action of Streamer.bot (<code>setsAction</code>) shows in the customise mode whether the action is on.</strong> It
+showed its default there.</li>
+</ul>
 <h2>[4.0.2] - 2027-01-02</h2>
 <p>A section of the user&#39;s own has a frame in the normal window only where the user turns it on. The settings action and the host
 block are unchanged.</p>
@@ -3983,7 +4026,7 @@ settings action passes itself.</p>
 <tr>
 <td><code>list</code></td>
 <td>array</td>
-<td>row editor: a cell per column, remove, <em>Add row</em>, <em>Restore defaults</em>; with a <code>text</code> column or more than three columns a table instead, edited in place: one line per row, a click into a cell edits it, a <code>bool</code> column is a checkbox in every row, a search box above, Delete removes the picked rows</td>
+<td>row editor: a cell per column, remove, <em>Add row</em>, <em>Restore defaults</em>; with a <code>text</code> column or more than three columns a table instead, edited in place: one line per row, a click into a cell edits it, a <code>bool</code> column is a checkbox in every row, a search box above; <em>Remove row</em> below the table or in a row&#39;s right-click menu, or Delete, removes the picked rows</td>
 <td><code>columns</code> required; empty rows are dropped on save; with <code>file</code>/<code>field</code> in a file of its own; a row keeps the properties no column shows</td>
 </tr>
 <tr>
