@@ -156,7 +156,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.2.4', stars: 1, downloads: 134,
+      version: 'v3.2.4', stars: 1, downloads: 138,
     },
     {
       repo: 'SBRefFix',
@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v4.0.1', stars: 0, downloads: 387,
+      version: 'v4.0.1', stars: 0, downloads: 394,
     },
     {
       repo: 'SuTo',

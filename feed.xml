@@ -5,9 +5,38 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2027-01-02T12:38:24Z</updated>
+  <updated>2027-01-02T15:18:11Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v4.1.1: UIFramework v4.1.1 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.1.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.1.1</id>
+    <published>2027-01-02T15:18:11Z</published>
+    <updated>2027-01-02T15:18:11Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A condition and the user&amp;#39;s &lt;em&gt;Hide&lt;/em&gt; and &lt;em&gt;Show&lt;/em&gt; switch the same thing, and sections with the same heading stay apart. The settings action
+and the host block are unchanged.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A condition and the user&amp;#39;s &lt;em&gt;Hide&lt;/em&gt; and &lt;em&gt;Show&lt;/em&gt; switch the same thing.&lt;/strong&gt; A field with a condition (&lt;code&gt;showWhen&lt;/code&gt;, its own or its section&amp;#39;s, or
+the &lt;code&gt;shows&lt;/code&gt; of a dropdown) is hidden and shown by it just as by hand, and its menu has &lt;em&gt;Hide&lt;/em&gt; or &lt;em&gt;Show&lt;/em&gt; like any other, where 4.1.0 had
+&lt;em&gt;Hide&lt;/em&gt; greyed out. What the user picks counts until the condition says the same itself with the saved settings, so a warning
+hidden by hand is back when it is needed the next time. &lt;em&gt;Show&lt;/em&gt; brings a field the condition hides, and in the layout file that is &lt;code&gt;shown&lt;/code&gt;. A reset
+leaves the value of a field hidden by hand alone again, and the tour leaves its stop out.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Two sections with the same heading stay two.&lt;/strong&gt; Where the user named one section as the next one is called, or a translation had one
+heading for both, they were drawn as one, and the line the second shares with others (&lt;code&gt;row&lt;/code&gt;) was lost. Sections are told apart by
+the name the extension declares now. An extension is no longer told that a section is split where only such a name made it look so,
+and the note about one that is names it as declared.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A button with an answer box stands at the fields of its row.&lt;/strong&gt; An action with &lt;code&gt;panel&lt;/code&gt; on a &lt;code&gt;row&lt;/code&gt;, or on a line the user put
+together, was at the height of the labels. Its answer goes under the whole line as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;c66c6612826b4440c15d376b941835d3160227a0a7556251638590eb9d363ccd&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.1.1&quot;&gt;Download v4.1.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>UIFramework v4.1.0: UIFramework v4.1.0 (pre-release)</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.1.0"/>
@@ -527,36 +556,6 @@ takes back what 3.8.5 allowed; Messages, Help and Log still take fields.&lt;/li&
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;bf099a8ceeb68f86d951786e08e7598e3f12465a890be693162402632a6d49d0&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.9&quot;&gt;Download v3.8.9&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.8.8: UIFramework v3.8.8 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.8"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.8</id>
-    <published>2026-12-27T21:06:03Z</published>
-    <updated>2026-12-27T21:06:03Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Sections can be put around a pinned one again, and half the width is one click. The settings action stays 1.1.0 and the
-host block is unchanged.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Half width in the corner.&lt;/strong&gt; A button left of the box that keeps a section&amp;#39;s fields gives the section half the width
-and takes it back, as the menu&amp;#39;s entry does. It is greyed for a pinned section, which keeps its width.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Around a pinned section.&lt;/strong&gt; A section dropped above a pinned one, or under the section above its line, goes beside the
-pinned one, into the column nearest to the drop. On an edge where the next column is taken, it goes on top of that
-column. The pinned one keeps its line, its column and its width.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The box that keeps a section&amp;#39;s fields&lt;/strong&gt; has a shorter tooltip.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A &lt;code&gt;path&lt;/code&gt; field declared for a file (&lt;code&gt;files&lt;/code&gt;)&lt;/strong&gt; has the browse button only. The button that opens the folder stays on
-the other path fields.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Thrown below the pinned line.&lt;/strong&gt; A section dropped under the one above a pinned line ended up below that whole line.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;2dc34a6394a40d4acc2c0a5dcbf8c1ea4aa1fed8d9a5668844a2db012f93e28d&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.8&quot;&gt;Download v3.8.8&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.1.3: Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat</title>
