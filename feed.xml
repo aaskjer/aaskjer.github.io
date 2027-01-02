@@ -5,9 +5,79 @@
   <link rel="self" type="application/atom+xml" href="https://aaskjer.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aaskjer.github.io/"/>
   <id>https://aaskjer.github.io/feed.xml</id>
-  <updated>2027-01-01T18:19:15Z</updated>
+  <updated>2027-01-02T03:37:09Z</updated>
   <author><name>aaskjer</name><uri>https://github.com/aaskjer</uri></author>
   <icon>https://aaskjer.github.io/assets/img/avatar.png</icon>
+  <entry>
+    <title>UIFramework v4.0.2: UIFramework v4.0.2 (pre-release)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.2"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.2</id>
+    <published>2027-01-02T03:37:09Z</published>
+    <updated>2027-01-02T03:37:09Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;A section of the user&amp;#39;s own has a frame in the normal window only where the user turns it on. The settings action and the host
+block are unchanged.&lt;/p&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A section of the user&amp;#39;s own has no frame in the normal window.&lt;/strong&gt; One with other sections in it had a frame there that nothing
+took away. &lt;em&gt;Frame in the normal window&lt;/em&gt; in its heading&amp;#39;s menu puts one around it, with fields alone in it too; the layout file
+keeps that as &lt;code&gt;sections.&amp;lt;page&amp;gt;.&amp;lt;name&amp;gt;.frame&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;35b4f63522997e73655262678335a29d9ece83b76a54f0939bb171c5fe3bebdb&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.2&quot;&gt;Download v4.0.2&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>UIFramework v4.0.1: UIFramework v4.0.1</title>
+    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.1"/>
+    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.1</id>
+    <published>2027-01-02T02:35:21Z</published>
+    <updated>2027-01-02T02:35:21Z</updated>
+    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
+    <content type="html">&lt;p&gt;In the customise mode, a section of the user&amp;#39;s own holds other sections, and a field goes anywhere on its line without moving
+the rest. A read-only table sorts its numbers by their value. The docs start where a newcomer does, and the demo&amp;#39;s import
+compiles wherever Streamer.bot is installed. The settings action and the host block are unchanged.&lt;/p&gt;
+&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sections of the user&amp;#39;s own.&lt;/strong&gt; A right-click on a free spot of a page, &lt;em&gt;New empty section&lt;/em&gt;, adds one that stays without a field. It takes
+single fields and whole sections, which keep their heading in it and can be taken out again, by dragging or by &lt;em&gt;Move to
+section&lt;/em&gt; in a heading&amp;#39;s menu. &lt;em&gt;Delete this section&lt;/em&gt; takes an empty one away.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Free places on a line.&lt;/strong&gt; The empty half beside a field of half the width, and the empty third behind two numbers, take a
+dropped field, the one on that line too. &lt;em&gt;Move left&lt;/em&gt; and &lt;em&gt;Move right&lt;/em&gt; (Alt+Left, Alt+Right) do it without the mouse, and &lt;em&gt;Close
+the gap&lt;/em&gt; gives the room back to the fields of the line.&lt;/li&gt;
+&lt;li&gt;The layout file has &lt;code&gt;fields.&amp;lt;key&amp;gt;.column&lt;/code&gt; and &lt;code&gt;.columns&lt;/code&gt;, and &lt;code&gt;sections.&amp;lt;page&amp;gt;.&amp;lt;name&amp;gt;.added&lt;/code&gt; and &lt;code&gt;.in&lt;/code&gt;. An earlier version passes over
+them: a field of half the width stands on the left there, and the sections stand one under the other.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Moving a field leaves the others where they are.&lt;/strong&gt; What leaves a line in the customise mode leaves its place empty, where the
+fields behind it moved up before, and a field dropped between two lines gets one of its own.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;em&gt;New section&lt;/em&gt; in a field&amp;#39;s menu&lt;/strong&gt; makes a section of the user&amp;#39;s own as well: it stays when its field leaves, and takes others.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A field of half the width that &lt;code&gt;showWhen&lt;/code&gt; hides leaves no blank strip.&lt;/strong&gt; The empty half beside it kept its height.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A click on a header of a read-only table (&lt;code&gt;table&lt;/code&gt;) sorts numbers by their value.&lt;/strong&gt; The cells were compared as text: a rank
+column went 1, 10, 11, 2, and 52.468 stood behind 45.494.356. Numbers with separators for thousands count as numbers, rows that are
+equal in the column keep the order the project sent them in, and the order stays when the table is read again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The demo&amp;#39;s import compiles wherever Streamer.bot is installed.&lt;/strong&gt; Streamer.bot 1.0.7 had written the paths to Windows&amp;#39; DLLs
+relative to its own folder, and they only led somewhere with Streamer.bot directly under &lt;code&gt;C:\&lt;/code&gt;. &lt;code&gt;tools/build-import.ps1&lt;/code&gt;
+now writes them in full, for a project&amp;#39;s own export too, and &lt;code&gt;-Check&lt;/code&gt; names an import that still has the short ones.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Docs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;docs/For-Streamers.md&lt;/code&gt; is new: the first download, updates, stable and pre-releases, and what to do when the window does not
+open. It is the page to link for the users of a project.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/Getting-Started.md&lt;/code&gt;: what you need, the four words every page uses, &lt;em&gt;Before you share it&lt;/em&gt;, the demo&amp;#39;s trigger names
+among what to change, and how to get and run the scripts under &lt;em&gt;Keeping up&lt;/em&gt;. The sample for a project you already have
+compiles as printed.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;README.md&lt;/code&gt; says where to start for streamers, project authors and contributors. Building, the preview, the folders and
+the releases are in &lt;code&gt;CONTRIBUTING.md&lt;/code&gt; now.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/Customize.md&lt;/code&gt; starts with a table of what to do for what. &lt;code&gt;docs/Loader.md&lt;/code&gt; leaves the history of the settings action
+to this file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4af3bf62f7307c6ea28d052434234be8adfc6c18aa95214f0bb006c48d40d569&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v4.0.1&quot;&gt;Download v4.0.1&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Better Stream Announcements v3.2.4: Ended Messages the Same Everywhere, Clearer Help Texts</title>
     <link rel="alternate" type="text/html" href="https://github.com/aaskjer/Better-Stream-Announcements/releases/tag/v3.2.4"/>
@@ -473,86 +543,6 @@ a change took about 5 seconds and now takes about 0.4.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;e2206333c9f2a16b64e5c8e3bdbf09a99450cfd6aee7d644990f8744a876fde9&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.6&quot;&gt;Download v3.8.6&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.8.5: UIFramework v3.8.5 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.5"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.5</id>
-    <published>2026-12-27T15:10:32Z</published>
-    <updated>2026-12-27T15:10:32Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;Sections can be pinned, fields can stand under no heading again, and pills, chips, notes and the About page take more
-from a project. The settings action stays 1.1.0. The host block&amp;#39;s &lt;code&gt;Section&lt;/code&gt; takes &lt;code&gt;under&lt;/code&gt; and &lt;code&gt;pin&lt;/code&gt;, &lt;code&gt;Section&lt;/code&gt; and
-&lt;code&gt;S&lt;/code&gt; take &lt;code&gt;style&lt;/code&gt;, &lt;code&gt;S&lt;/code&gt; takes &lt;code&gt;files&lt;/code&gt;; a project refreshes it only to declare one of them.&lt;/p&gt;
-&lt;h3&gt;Added&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Pinned sections.&lt;/strong&gt; In the customise mode the pin in the corner of a section&amp;#39;s frame keeps it on the line it is on,
-&lt;em&gt;Pin to the top&lt;/em&gt; and &lt;em&gt;Pin to the bottom&lt;/em&gt; in its menu at an end of its page, whatever is moved around it. At the
-bottom it stands at the window&amp;#39;s lower edge while the page is short, and at the end of a long one. It keeps its place
-and its width without any field too. A project declares it with &lt;code&gt;.Section(&amp;quot;Help And Links&amp;quot;, pin: &amp;quot;bottom&amp;quot;)&lt;/code&gt; (&lt;code&gt;&amp;quot;top&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;bottom&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;here&amp;quot;&lt;/code&gt;); the user can let go of it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Swap.&lt;/strong&gt; &lt;em&gt;Swap with&lt;/em&gt; in the menu of a field and of a section, or a drop with Ctrl held, has the two change places,
-each with the other&amp;#39;s section, line and width.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Fields on Messages, Help, Log and About.&lt;/strong&gt; &lt;em&gt;Move to page&lt;/em&gt; and the rail offer these pages too, for fields and sections.
-The project&amp;#39;s switches on the About page can be sorted.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A box for &lt;em&gt;Keep its fields in it&lt;/em&gt;&lt;/strong&gt; in the corner of a section&amp;#39;s frame, beside the pin: the menu&amp;#39;s entry with one
-click. It takes the place of the lock behind the heading.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bold, italic, underlined, struck through.&lt;/strong&gt; &lt;em&gt;Style&lt;/em&gt; in the menu of a field and of a section&amp;#39;s heading writes the
-label of a field, a switch or a button, or the heading, in any of the four or several together. A project declares it
-with &lt;code&gt;style&lt;/code&gt; (&lt;code&gt;S(..., style: &amp;quot;bold&amp;quot;)&lt;/code&gt;, &lt;code&gt;.Section(&amp;quot;Setup&amp;quot;, style: &amp;quot;bold underline&amp;quot;)&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A path that is a file.&lt;/strong&gt; &lt;code&gt;files: &amp;quot;png,jpg,webp&amp;quot;&lt;/code&gt; on a &lt;code&gt;path&lt;/code&gt; setting always opens the file dialog, also while the field
-is empty or holds a web address, with those kinds first (&lt;code&gt;&amp;quot;*&amp;quot;&lt;/code&gt;: any file).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Red.&lt;/strong&gt; &lt;code&gt;error&lt;/code&gt; is a &lt;code&gt;tone&lt;/code&gt; for a line in an action&amp;#39;s answer and for a header pill, and a colour for the results of the
-Log page (&lt;code&gt;log.styles&lt;/code&gt;). An older UIFramework shows it grey or leaves the colour out.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Placeholder chips under a text field.&lt;/strong&gt; &lt;code&gt;placeholders&lt;/code&gt; works on a field of kind &lt;code&gt;string&lt;/code&gt; or &lt;code&gt;text&lt;/code&gt; too, on any page:
-a chip for each under the field, a click writes it at the caret.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Move to a tab.&lt;/strong&gt; &lt;em&gt;Move to page&lt;/em&gt; in the customise mode opens the tabs of a page that has them, for a section and for
-a field, the other tabs of its own page included. The layout file keeps the tab in &lt;code&gt;fields.&amp;lt;key&amp;gt;.tab&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sections one under the other beside a tall one, declared.&lt;/strong&gt; &lt;code&gt;.Section(..., row: &amp;quot;r&amp;quot;, under: true)&lt;/code&gt; puts a section below
-the one before it in the row, in its column, which so far only the customise mode could do.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Switches on the About page.&lt;/strong&gt; A &lt;code&gt;bool&lt;/code&gt; setting on the page &lt;code&gt;about&lt;/code&gt; without a section stands under &lt;em&gt;Stable releases
-only&lt;/em&gt;, in the same look, instead of above the page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A layout from an answer.&lt;/strong&gt; An action&amp;#39;s answer can carry &lt;code&gt;layout&lt;/code&gt;, the JSON of a layout file, for a project whose
-restore brings one back.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A note that stands out.&lt;/strong&gt; A note on a page whose text begins with 💡 or ⚠️ is a box with a coloured bar and a symbol,
-and the first of several lines is its heading. Every other note stays grey text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The search finds more.&lt;/strong&gt; A dropdown by its choices, and a folded note by its label and its text; going to the note
-opens it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A text field&amp;#39;s default text is checked&lt;/strong&gt; for placeholders its &lt;code&gt;placeholders&lt;/code&gt; do not list, as a message&amp;#39;s is.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Fixed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A field could not be put among those without a heading.&lt;/strong&gt; Dropped on or beside a field before the first heading, it
-kept its section and pulled the fields after it in as well. It stands under no heading now, &lt;em&gt;Move up&lt;/em&gt; included.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;A third field landed on a line of two.&lt;/strong&gt; A field dropped beside one that had left a shared line joined the old
-neighbour too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;em&gt;Half width&lt;/em&gt; stayed greyed out&lt;/strong&gt; for a field whose neighbours on the line had been moved away.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Docs&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;docs/Customize.md&lt;/code&gt;: pinned sections, swapping, fields on the framework&amp;#39;s own pages, &lt;em&gt;Move to page&lt;/em&gt; with tabs,
-&lt;code&gt;fields.&amp;lt;key&amp;gt;.tab&lt;/code&gt;, &lt;em&gt;Style&lt;/em&gt;, and &lt;code&gt;pin&lt;/code&gt;, &lt;code&gt;at&lt;/code&gt; and &lt;code&gt;order&lt;/code&gt; of a section.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;docs/Schema.md&lt;/code&gt;: the tone &lt;code&gt;error&lt;/code&gt;, notes that stand out, &lt;code&gt;placeholders&lt;/code&gt; on a text field, &lt;code&gt;style&lt;/code&gt;, &lt;code&gt;files&lt;/code&gt;, and &lt;code&gt;under&lt;/code&gt; and
-&lt;code&gt;pin&lt;/code&gt; for a section.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;4437d24e00e1fd258395d1f11db2dc22cdb8083acdccb06874c06be6425dc538&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.5&quot;&gt;Download v3.8.5&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>UIFramework v3.8.4: UIFramework v3.8.4 (pre-release)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.4"/>
-    <id>https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.4</id>
-    <published>2026-12-27T12:36:24Z</published>
-    <updated>2026-12-27T12:36:24Z</updated>
-    <category term="UIFramework-Streamer.bot" label="UIFramework"/>
-    <content type="html">&lt;p&gt;The Status Log can always be filtered for errors and warnings. The settings action stays 1.1.0 and the host block is
-unchanged.&lt;/p&gt;
-&lt;h3&gt;Changed&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The Status Log always offers ERR, WRN, INF and DBG.&lt;/strong&gt; Its level filter listed only the levels the day had, so on a
-quiet day there was no way to ask for errors or warnings. A level the day has none of shows an empty list.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SHA-256 of UIFramework.dll: &lt;code&gt;3dcac403c43aa7281fd22e4269f6bf0cfcb3ce6f06508272d65688764cc25c22&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://github.com/aaskjer/UIFramework-Streamer.bot/releases/tag/v3.8.4&quot;&gt;Download v3.8.4&lt;/a&gt; · &lt;a href=&quot;https://aaskjer.github.io/projects/uiframework/&quot;&gt;UIFramework on aaskjer.github.io&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Better Stream Announcements v3.1.3: Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat</title>
