@@ -156,7 +156,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Slash commands in Discord', commands: ['/bsa setup', '/streamerfriends', '/crosspost'] }],
       },
-      version: 'v3.2.4', stars: 1, downloads: 132,
+      version: 'v3.2.4', stars: 1, downloads: 134,
     },
     {
       repo: 'SBRefFix',
@@ -233,7 +233,7 @@ window.SITE = {
         ],
         aside: [{ label: 'Built on it', logos: ['Blackjack-Game', 'Battleship-Game', 'Slot-Machine-Game', 'Classic-Chat-Gamble', 'Trivia-Game', 'Hangman-Game', 'RhymeTime', 'High-Low-Game', 'GameCheck'] }],
       },
-      version: 'v4.0.0', stars: 0, downloads: 371,
+      version: 'v4.0.0', stars: 0, downloads: 374,
     },
     {
       repo: 'SuTo',
@@ -271,7 +271,7 @@ window.SITE = {
           ] },
         ],
       },
-      version: 'v2.2.1', stars: 0, downloads: 11,
+      version: 'v2.2.1', stars: 0, downloads: 12,
     },
     {
       repo: 'OBSNotes',
@@ -370,7 +370,7 @@ window.SITE = {
         ],
         aside: [{ label: 'In chat', commands: ['!birthday 24.12.', '!holidays', '!nextbirthdays'] }],
       },
-      version: 'v1.0.1', stars: 0, downloads: 14,
+      version: 'v1.0.1', stars: 0, downloads: 15,
     },
     {
       repo: 'AutoBotCheck',
